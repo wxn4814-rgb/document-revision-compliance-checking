@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_29",
+  "new_id": "img_6",
+  "score": 0.977069696969697,
+  "old_caption": "图20-2 关键指标趋势图",
+  "new_caption": "图5-2 关键指标趋势图",
+  "old_name": "/word/media/image6.png",
+  "new_name": "/word/media/image7.png",
+  "old_heading_path": [
+    "冷链物流体系专题20：阶段评估"
+  ],
+  "new_heading_path": [
+    "冷链物流体系专题04：阶段评估"
+  ],
+  "old_label": "图20-2 关键指标趋势图",
+  "new_label": "图5-2 关键指标趋势图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 0.9545454545454546,
+      "caption": 0.88,
+      "path": 0.9333333333333333,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

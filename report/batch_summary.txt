@@ -1,0 +1,137 @@
+[SUCCESS] group_01
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_01\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_01\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_01\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_01\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_01\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_01\diff_images\run_20260328_215813
+[SUCCESS] group_03
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_03\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_03\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_03\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_03\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_03\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_03\diff_images\run_20260328_215846
+[SUCCESS] group_04
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_04\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_04\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_04\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_04\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_04\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_04\diff_images\run_20260328_215921
+[SUCCESS] group_05
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_05\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_05\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_05\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_05\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_05\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_05\diff_images\run_20260328_215958
+[SUCCESS] group_06
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_06\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_06\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_06\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_06\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_06\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_06\diff_images\run_20260328_220034
+[SUCCESS] group_07
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_07\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_07\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_07\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_07\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_07\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_07\diff_images\run_20260328_220108
+[SUCCESS] group_08
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_08\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_08\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_08\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_08\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_08\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_08\diff_images\run_20260328_220145
+[SUCCESS] group_09
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_09\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_09\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_09\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_09\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_09\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_09\diff_images\run_20260328_220221
+[SUCCESS] group_10
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_10\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_10\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_10\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_10\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_10\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_10\diff_images\run_20260328_220256
+[SUCCESS] group_11
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_11\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_11\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_11\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_11\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_11\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_11\diff_images\run_20260328_220333
+[SUCCESS] group_12
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_12\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_12\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_12\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_12\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_12\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_12\diff_images\run_20260328_220411
+[SUCCESS] group_13
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_13\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_13\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_13\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_13\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_13\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_13\diff_images\run_20260328_220446
+[SUCCESS] group_14
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_14\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_14\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_14\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_14\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_14\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_14\diff_images\run_20260328_220525
+[SUCCESS] group_15
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_15\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_15\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_15\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_15\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_15\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_15\diff_images\run_20260328_220601
+[SUCCESS] group_16
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_16\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_16\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_16\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_16\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_16\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_16\diff_images\run_20260328_220637
+[SUCCESS] group_17
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_17\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_17\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_17\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_17\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_17\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_17\diff_images\run_20260328_220716
+[SUCCESS] group_18
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_18\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_18\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_18\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_18\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_18\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_18\diff_images\run_20260328_220754
+[SUCCESS] group_19
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_19\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_19\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_19\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_19\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_19\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_19\diff_images\run_20260328_220830
+[SUCCESS] group_20
+  original: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_20\original.docx
+  revised : E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_20\revised.docx
+  full    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_20\full_compare_output.txt
+  text    : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_20\text_change_report.txt
+  multi   : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_20\multimodal_report.txt
+  images  : E:\pythonProjects\documnet_compare\test\test_document_tree_align\report\group_20\diff_images\run_20260328_220908
+
+总计: 19
+成功: 19
+失败: 0

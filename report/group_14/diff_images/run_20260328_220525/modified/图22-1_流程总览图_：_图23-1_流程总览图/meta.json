@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_31",
+  "new_id": "img_33",
+  "score": 0.9832865612648222,
+  "old_caption": "图22-1 流程总览图",
+  "new_caption": "图23-1 流程总览图",
+  "old_name": "/word/media/image28.png",
+  "new_name": "/word/media/image29.png",
+  "old_heading_path": [
+    "农产品加工专题22：实施基础"
+  ],
+  "new_heading_path": [
+    "农产品加工专题22：实施基础"
+  ],
+  "old_label": "图22-1 流程总览图",
+  "new_label": "图23-1 流程总览图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 0.9565217391304348,
+      "caption": 0.9090909090909091,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

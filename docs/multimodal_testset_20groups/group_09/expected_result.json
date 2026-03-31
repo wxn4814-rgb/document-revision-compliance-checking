@@ -1,0 +1,59 @@
+{
+  "group_id": 9,
+  "topic": "港口数字化",
+  "original_pages_target": 45,
+  "original_image_count": 33,
+  "original_table_count": 12,
+  "revised_image_count": 33,
+  "revised_table_count": 12,
+  "modification_summary": {
+    "section_modify": 1,
+    "block_delete": 1,
+    "block_split": 1,
+    "span_modify": 1,
+    "image_modify": 1,
+    "table_modify": 1
+  },
+  "modifications": [
+    {
+      "type": "section_modify",
+      "target": "section_07",
+      "old_title": "港口数字化专题07：重点任务",
+      "new_title": "港口数字化专题07：重点任务（修订）"
+    },
+    {
+      "type": "block_delete",
+      "target": "section_07",
+      "index": 2,
+      "text": "从实施效果看，港口数字化相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+    },
+    {
+      "type": "block_split",
+      "target": "section_07",
+      "index": 1,
+      "old": "结合前期调研结果，港口数字化专题07：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+      "new_blocks": [
+        "结合前期调研结果，",
+        "拆分补充：港口数字化专题07：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+      ]
+    },
+    {
+      "type": "span_modify",
+      "target": "section_08",
+      "index": 0,
+      "old": "围绕港口数字化，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。港口数字化专题08：保障机制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+      "new": "围绕港口数字化，本次修订从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。港口数字化专题08：保障机制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+    },
+    {
+      "type": "image_modify",
+      "target": "section_09",
+      "old_image": "image_47.png",
+      "new_image": "image_79.png"
+    },
+    {
+      "type": "table_modify",
+      "target": "section_11",
+      "table_id": "table_11_01"
+    }
+  ]
+}

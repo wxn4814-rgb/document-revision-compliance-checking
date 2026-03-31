@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_12",
+  "new_id": "img_12",
+  "score": 0.9454545454545455,
+  "old_caption": "图9-1 关键指标趋势图",
+  "new_caption": "图9-1 流程总览图",
+  "old_name": "/word/media/image3.png",
+  "new_name": "/word/media/image3.png",
+  "old_heading_path": [
+    "职业教育改革专题09：总体安排"
+  ],
+  "new_heading_path": [
+    "职业教育改革专题09：总体安排"
+  ],
+  "old_label": "图9-1 关键指标趋势图",
+  "new_label": "图9-1 流程总览图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.5454545454545454,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 1.0
+    }
+  }
+}

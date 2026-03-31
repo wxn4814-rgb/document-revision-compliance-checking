@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_0",
+  "new_id": "img_11",
+  "score": 0.9172582417582418,
+  "old_caption": "图1-1 阶段里程碑图",
+  "new_caption": "图8-2 流程总览图",
+  "old_name": "/word/media/image1.png",
+  "new_name": "/word/media/image1.png",
+  "old_heading_path": [
+    "垃圾分类专题01：实施基础"
+  ],
+  "new_heading_path": [
+    "垃圾分类专题08：总体安排"
+  ],
+  "old_label": "图1-1 阶段里程碑图",
+  "new_label": "图8-2 流程总览图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.47619047619047616,
+      "path": 0.6153846153846154,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

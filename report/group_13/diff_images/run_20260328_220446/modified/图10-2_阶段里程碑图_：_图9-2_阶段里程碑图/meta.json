@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_14",
+  "new_id": "img_13",
+  "score": 0.9798478260869565,
+  "old_caption": "图10-2 阶段里程碑图",
+  "new_caption": "图9-2 阶段里程碑图",
+  "old_name": "/word/media/image1.png",
+  "new_name": "/word/media/image1.png",
+  "old_heading_path": [
+    "城市更新专题10：阶段评估"
+  ],
+  "new_heading_path": [
+    "城市更新专题10：阶段评估"
+  ],
+  "old_label": "图10-2 阶段里程碑图",
+  "new_label": "图9-2 阶段里程碑图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.8695652173913043,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

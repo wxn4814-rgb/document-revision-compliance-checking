@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_10",
+  "new_id": "img_10",
+  "score": 0.9040065713791844,
+  "old_caption": "图8-1 资源配置图",
+  "new_caption": "图8-1 阶段里程碑图",
+  "old_name": "/word/media/image11.png",
+  "new_name": "/word/media/image11.png",
+  "old_heading_path": [
+    "绿色建筑专题08：重点任务"
+  ],
+  "new_heading_path": [
+    "绿色建筑新增专题96：协同推进与复盘机制"
+  ],
+  "old_label": "图8-1 资源配置图",
+  "new_label": "图8-1 阶段里程碑图",
+  "details": {
+    "breakdown": {
+      "visual": 0.9728516156290165,
+      "dhash": 0.97265625,
+      "hist": 0.9733074687633885,
+      "exact": 0.0,
+      "name": 1.0,
+      "caption": 0.5714285714285714,
+      "path": 0.42424242424242425,
+      "size": 0.9820592823712948,
+      "order": 1.0
+    }
+  }
+}

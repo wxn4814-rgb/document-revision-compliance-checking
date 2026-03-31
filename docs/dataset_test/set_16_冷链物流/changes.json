@@ -1,0 +1,446 @@
+[
+  {
+    "category": "section",
+    "operation": "rename_section",
+    "location": "S03",
+    "detail": "标题由“3. 现状诊断”调整为“3. 现状诊断与问题归因”。"
+  },
+  {
+    "category": "section",
+    "operation": "add_section",
+    "location": "S12A",
+    "detail": "新增顶级章节“12A. 场景化能力提升专题”。"
+  },
+  {
+    "category": "section",
+    "operation": "delete_section",
+    "location": "A04",
+    "detail": "删除附录章节“附录4 问题清单与整改台账”。"
+  },
+  {
+    "category": "section",
+    "operation": "move_section",
+    "location": "S08",
+    "detail": "将章节“8. 风险与异常事件”移动到“S07”之前。"
+  },
+  {
+    "category": "section",
+    "operation": "merge_section",
+    "location": "S05_01",
+    "detail": "将原“5.1”和“5.2”合并为一个联合分析子章节。"
+  },
+  {
+    "category": "section",
+    "operation": "split_section",
+    "location": "S04_03",
+    "detail": "将“4.2 瓶颈节点识别”拆分出新的“4.3 异常处理链路复盘”。"
+  },
+  {
+    "category": "section",
+    "operation": "rename_section",
+    "location": "A02",
+    "detail": "标题由“附录2 访谈纪要与现场观察”调整为“附录2 访谈纪要、观察记录与现场照片说明”。"
+  },
+  {
+    "category": "section",
+    "operation": "add_section",
+    "location": "S11_03",
+    "detail": "在第11章新增“边界条件与实施约束”子章节。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P003",
+    "detail": "在段落尾部新增一句：同时，建议将时窗预约与工单追踪完整率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P004",
+    "detail": "在段落尾部新增一句：同时，建议将逆向链路优化与工单追踪完整率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P005",
+    "detail": "在段落尾部新增一句：同时，建议将温控告警分级与温控异常率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P006",
+    "detail": "在段落尾部新增一句：同时，建议将时窗预约与车辆周转效率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P007",
+    "detail": "在段落尾部新增一句：同时，建议将逆向链路优化与货损率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P008",
+    "detail": "在段落尾部新增一句：同时，建议将时窗预约与货损率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P009",
+    "detail": "在段落尾部新增一句：同时，建议将温控告警分级与工单追踪完整率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P010",
+    "detail": "在段落尾部新增一句：同时，建议将设备校准与退货完结时长监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P011",
+    "detail": "在段落尾部新增一句：同时，建议将车辆保温改造与车辆周转效率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P012",
+    "detail": "在段落尾部新增一句：同时，建议将逆向链路优化与签收准时率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P013",
+    "detail": "在段落尾部新增一句：同时，建议将逆向链路优化与温控异常率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P014",
+    "detail": "在段落尾部新增一句：同时，建议将温控告警分级与签收准时率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P015",
+    "detail": "在段落尾部新增一句：同时，建议将设备校准与车辆周转效率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P016",
+    "detail": "在段落尾部新增一句：同时，建议将时窗预约与工单追踪完整率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P017",
+    "detail": "在段落尾部新增一句：同时，建议将设备校准与温控异常率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_insert",
+    "location": "P018",
+    "detail": "在段落尾部新增一句：同时，建议将温控告警分级与车辆周转效率监测联动，避免改进动作停留在台账层面。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P019",
+    "detail": "将首句细化为包含“尤其在退货完结时长上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P020",
+    "detail": "将首句细化为包含“尤其在货损率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P021",
+    "detail": "将首句细化为包含“尤其在工单追踪完整率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P022",
+    "detail": "将首句细化为包含“尤其在温控异常率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P023",
+    "detail": "将首句细化为包含“尤其在工单追踪完整率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P024",
+    "detail": "将首句细化为包含“尤其在退货完结时长上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P025",
+    "detail": "将首句细化为包含“尤其在车辆周转效率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P026",
+    "detail": "将首句细化为包含“尤其在货损率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P027",
+    "detail": "将首句细化为包含“尤其在温控异常率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P028",
+    "detail": "将首句细化为包含“尤其在工单追踪完整率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P029",
+    "detail": "将首句细化为包含“尤其在温控异常率上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_replace",
+    "location": "P030",
+    "detail": "将首句细化为包含“尤其在退货完结时长上表现得更为明显”的表达。"
+  },
+  {
+    "category": "span",
+    "operation": "span_delete",
+    "location": "P031",
+    "detail": "删除句子：调研中不少一线人员提到，当前最突出的矛盾并非工作量绝对增加，而是前端承诺、后台处理与跨部门协同之间缺乏统一节拍，这使得工单追踪完整率和退货完结时长改善速度明显慢于管理层预期。"
+  },
+  {
+    "category": "span",
+    "operation": "span_delete",
+    "location": "P032",
+    "detail": "删除句子：结合访谈和台账记录判断，退货逆向链路弱对货损率的影响具有累积性，往往先体现在局部等待和重复确认上，随后才会转化为投诉、返工或履约偏差。"
+  },
+  {
+    "category": "span",
+    "operation": "span_delete",
+    "location": "P035",
+    "detail": "删除句子：结合访谈和台账记录判断，高温季节扰动对车辆周转效率的影响具有累积性，往往先体现在局部等待和重复确认上，随后才会转化为投诉、返工或履约偏差。"
+  },
+  {
+    "category": "span",
+    "operation": "span_delete",
+    "location": "P036",
+    "detail": "删除句子：结合访谈和台账记录判断，高温季节扰动对货损率的影响具有累积性，往往先体现在局部等待和重复确认上，随后才会转化为投诉、返工或履约偏差。"
+  },
+  {
+    "category": "span",
+    "operation": "span_delete",
+    "location": "P037",
+    "detail": "删除句子：如果继续沿用当前做法，退货完结时长很可能在下一轮业务波峰中再次出现闭环不足，因此需要将温控告警分级纳入常态机制，而不是只在专项整治期间临时推进。"
+  },
+  {
+    "category": "block",
+    "operation": "merge_block",
+    "location": "P045",
+    "detail": "将段落P045与紧随其后的段落P046合并。"
+  },
+  {
+    "category": "block",
+    "operation": "merge_block",
+    "location": "P047",
+    "detail": "将段落P047与紧随其后的段落P048合并。"
+  },
+  {
+    "category": "block",
+    "operation": "split_block",
+    "location": "P051",
+    "detail": "将段落P051拆分为两段，新段落ID为SP3400。"
+  },
+  {
+    "category": "block",
+    "operation": "split_block",
+    "location": "P054",
+    "detail": "将段落P054拆分为两段，新段落ID为SP2900。"
+  },
+  {
+    "category": "block",
+    "operation": "add_block",
+    "location": "S03_02",
+    "detail": "在章节S03_02中新增段落AP1293。"
+  },
+  {
+    "category": "block",
+    "operation": "add_block",
+    "location": "S09_02",
+    "detail": "在章节S09_02中新增段落AP7450。"
+  },
+  {
+    "category": "block",
+    "operation": "add_block",
+    "location": "A02_01",
+    "detail": "在章节A02_01中新增段落AP6580。"
+  },
+  {
+    "category": "block",
+    "operation": "add_block",
+    "location": "S12_02",
+    "detail": "在章节S12_02中新增段落AP6111。"
+  },
+  {
+    "category": "block",
+    "operation": "delete_block",
+    "location": "P056",
+    "detail": "删除段落块P056。"
+  },
+  {
+    "category": "block",
+    "operation": "delete_block",
+    "location": "P057",
+    "detail": "删除段落块P057。"
+  },
+  {
+    "category": "block",
+    "operation": "delete_block",
+    "location": "P058",
+    "detail": "删除段落块P058。"
+  },
+  {
+    "category": "block",
+    "operation": "delete_block",
+    "location": "P059",
+    "detail": "删除段落块P059。"
+  },
+  {
+    "category": "block",
+    "operation": "move_block",
+    "location": "P061",
+    "detail": "将段落块P061移动到章节S06_02的开头。"
+  },
+  {
+    "category": "block",
+    "operation": "move_block",
+    "location": "P062",
+    "detail": "将段落块P062移动到章节S10_01的开头。"
+  },
+  {
+    "category": "block",
+    "operation": "move_block",
+    "location": "P063",
+    "detail": "将段落块P063移动到章节S11_02的开头。"
+  },
+  {
+    "category": "block",
+    "operation": "move_block",
+    "location": "P064",
+    "detail": "将段落块P064移动到章节A01_02的开头。"
+  },
+  {
+    "category": "table",
+    "operation": "modify_table",
+    "location": "T001",
+    "detail": "修改表格标题及前3行数值，标题由“项目背景与目标关键指标观察表”调整为“项目背景与目标关键指标观察与修订表”。"
+  },
+  {
+    "category": "table",
+    "operation": "delete_table",
+    "location": "T002",
+    "detail": "删除表格T002。"
+  },
+  {
+    "category": "table",
+    "operation": "move_table",
+    "location": "T003",
+    "detail": "将该表格移动至9.1章节末尾。"
+  },
+  {
+    "category": "table",
+    "operation": "modify_table",
+    "location": "T004",
+    "detail": "为表格新增1行样本数据。"
+  },
+  {
+    "category": "table",
+    "operation": "add_table",
+    "location": "AT1703",
+    "detail": "在10.2章节新增表格“新增专项整改排程表”。"
+  },
+  {
+    "category": "image",
+    "operation": "modify_image",
+    "location": "F001",
+    "detail": "更新首张图片的数据序列与图注。"
+  },
+  {
+    "category": "image",
+    "operation": "delete_image",
+    "location": "F002",
+    "detail": "删除图片F002。"
+  },
+  {
+    "category": "image",
+    "operation": "move_image",
+    "location": "F003",
+    "detail": "将该图片移动至7.1章节前部。"
+  },
+  {
+    "category": "image",
+    "operation": "add_image",
+    "location": "AF9658",
+    "detail": "新增一张散点对比图。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P011",
+    "detail": "微调段内表述并强化对退货完结时长的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P012",
+    "detail": "微调段内表述并强化对退货完结时长的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P013",
+    "detail": "微调段内表述并强化对工单追踪完整率的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P014",
+    "detail": "微调段内表述并强化对工单追踪完整率的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P015",
+    "detail": "微调段内表述并强化对温控异常率的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P016",
+    "detail": "微调段内表述并强化对工单追踪完整率的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P017",
+    "detail": "微调段内表述并强化对签收准时率的描述。"
+  },
+  {
+    "category": "span",
+    "operation": "span_update",
+    "location": "P018",
+    "detail": "微调段内表述并强化对货损率的描述。"
+  }
+]

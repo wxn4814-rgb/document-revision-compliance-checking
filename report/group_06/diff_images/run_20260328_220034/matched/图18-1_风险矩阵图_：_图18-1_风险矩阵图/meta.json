@@ -1,0 +1,27 @@
+{
+  "relation": "match",
+  "old_id": "img_25",
+  "new_id": "img_26",
+  "caption": "图18-1 风险矩阵图",
+  "image_name": "/word/media/image25.png",
+  "heading_path": [
+    "海绵城市建设专题18：阶段评估"
+  ],
+  "label": "图18-1 风险矩阵图",
+  "old_label": "图18-1 风险矩阵图",
+  "new_label": "图18-1 风险矩阵图",
+  "score": 0.994195652173913,
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 0.9565217391304348,
+      "caption": 1.0,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

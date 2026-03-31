@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_11",
+  "new_id": "img_12",
+  "score": 0.982195652173913,
+  "old_caption": "图8-2 实施路线图",
+  "new_caption": "图9-2 实施路线图",
+  "old_name": "/word/media/image12.png",
+  "new_name": "/word/media/image13.png",
+  "old_heading_path": [
+    "冷链物流体系专题08：实施基础"
+  ],
+  "new_heading_path": [
+    "冷链物流体系专题08：实施基础"
+  ],
+  "old_label": "图8-2 实施路线图",
+  "new_label": "图9-2 实施路线图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 0.9565217391304348,
+      "caption": 0.9,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

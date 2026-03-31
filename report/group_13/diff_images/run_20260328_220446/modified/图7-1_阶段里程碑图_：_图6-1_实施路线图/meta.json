@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_9",
+  "new_id": "img_8",
+  "score": 0.9306428571428572,
+  "old_caption": "图7-1 阶段里程碑图",
+  "new_caption": "图6-1 实施路线图",
+  "old_name": "/word/media/image10.png",
+  "new_name": "/word/media/image9.png",
+  "old_heading_path": [
+    "城市更新专题07：总体安排"
+  ],
+  "new_heading_path": [
+    "城市更新专题07：总体安排"
+  ],
+  "old_label": "图7-1 阶段里程碑图",
+  "new_label": "图6-1 实施路线图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 0.9333333333333333,
+      "caption": 0.47619047619047616,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

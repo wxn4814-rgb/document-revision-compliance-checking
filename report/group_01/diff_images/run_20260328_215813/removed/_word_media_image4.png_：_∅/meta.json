@@ -1,0 +1,14 @@
+{
+  "relation": "removed",
+  "raw_relation": "delete",
+  "image_id": "img_3",
+  "caption": null,
+  "image_name": "/word/media/image4.png",
+  "heading_path": [
+    "Results & Discussion",
+    "5.5 迁移性能对比"
+  ],
+  "label": "/word/media/image4.png",
+  "score": 0.0,
+  "details": {}
+}

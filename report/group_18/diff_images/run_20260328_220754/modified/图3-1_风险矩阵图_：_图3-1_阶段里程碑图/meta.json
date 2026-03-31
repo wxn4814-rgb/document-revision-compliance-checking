@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_3",
+  "new_id": "img_3",
+  "score": 0.9485714285714286,
+  "old_caption": "图3-1 风险矩阵图",
+  "new_caption": "图3-1 阶段里程碑图",
+  "old_name": "/word/media/image4.png",
+  "new_name": "/word/media/image4.png",
+  "old_heading_path": [
+    "垃圾分类专题03：风险控制"
+  ],
+  "new_heading_path": [
+    "垃圾分类专题03：风险控制"
+  ],
+  "old_label": "图3-1 风险矩阵图",
+  "new_label": "图3-1 阶段里程碑图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.5714285714285714,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 1.0
+    }
+  }
+}

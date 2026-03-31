@@ -1,0 +1,1176 @@
+{
+  "dataset_name": "multimodal_testset_20groups",
+  "group_count": 20,
+  "coverage_summary": {
+    "section_modify": 8,
+    "block_add": 9,
+    "block_split": 8,
+    "span_modify": 7,
+    "image_modify": 5,
+    "table_modify": 5,
+    "section_add": 7,
+    "block_delete": 6,
+    "block_merge": 7,
+    "span_add": 7,
+    "image_add": 5,
+    "table_add": 5,
+    "section_delete": 7,
+    "block_modify": 8,
+    "span_delete": 6,
+    "image_delete": 5,
+    "table_delete": 5,
+    "image_move": 5,
+    "table_move": 5
+  },
+  "groups": [
+    {
+      "group_id": 1,
+      "topic": "城市轨道交通",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 33,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_add": 1,
+        "block_split": 1,
+        "span_modify": 1,
+        "image_modify": 1,
+        "table_modify": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_03",
+          "old_title": "城市轨道交通专题03：保障机制",
+          "new_title": "城市轨道交通专题03：保障机制（修订）"
+        },
+        {
+          "type": "block_add",
+          "target": "section_04",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "block_split",
+          "target": "section_05",
+          "index": 1,
+          "old": "从实施效果看，城市轨道交通相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new_blocks": [
+            "从实施效果看，",
+            "拆分补充：城市轨道交通相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+          ]
+        },
+        {
+          "type": "span_modify",
+          "target": "section_06",
+          "index": 0,
+          "old": "结合前期调研结果，城市轨道交通专题06：保障机制提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，城市轨道交通专题06：保障机制提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "image_modify",
+          "target": "section_08",
+          "old_image": "image_36.png",
+          "new_image": "image_55.png"
+        },
+        {
+          "type": "table_modify",
+          "target": "section_10",
+          "table_id": "table_10_01"
+        }
+      ]
+    },
+    {
+      "group_id": 2,
+      "topic": "县域医疗体系",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 35,
+      "revised_table_count": 13,
+      "modification_summary": {
+        "section_add": 1,
+        "block_delete": 1,
+        "block_merge": 1,
+        "span_add": 1,
+        "image_add": 1,
+        "table_add": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_91",
+          "after": "section_05"
+        },
+        {
+          "type": "block_delete",
+          "target": "section_07",
+          "index": 2,
+          "text": "在风险控制方面，建议把县域医疗体系任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "block_merge",
+          "target": "section_08",
+          "index": 2,
+          "old_blocks": [
+            "在风险控制方面，建议把县域医疗体系任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。",
+            "本段进一步说明，资料中的数字并不追求与现实项目完全一致，但会遵循合理范围，例如覆盖率、完成率、满意度和预算执行率等指标都会控制在真实文书常见区间内。通过这种方式，文档既保持研究测试用途，又尽量接近真实审核语境。"
+          ],
+          "new": "在风险控制方面，建议把县域医疗体系任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。此外，本段进一步说明，资料中的数字并不追求与现实项目完全一致，但会遵循合理范围，例如覆盖率、完成率、满意度和预算执行率等指标都会控制在真实文书常见区间内。通过这种方式，文档既保持研究测试用途，又尽量接近真实审核语境。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_09",
+          "index": 1,
+          "old": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+          "new": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。同时补充对阶段验收标准、归档格式和数据复核频率的说明。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。"
+        },
+        {
+          "type": "image_add",
+          "target": "section_12",
+          "image": "image_60.png"
+        },
+        {
+          "type": "table_add",
+          "target": "section_11",
+          "table_id": "table_11_03"
+        }
+      ]
+    },
+    {
+      "group_id": 3,
+      "topic": "工业园区节能",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 30,
+      "revised_table_count": 10,
+      "modification_summary": {
+        "section_delete": 1,
+        "block_modify": 1,
+        "block_split": 1,
+        "span_delete": 1,
+        "image_delete": 1,
+        "table_delete": 1
+      },
+      "modifications": [
+        {
+          "type": "section_delete",
+          "target": "section_06",
+          "title": "工业园区节能专题06：总体安排"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_02",
+          "index": 0,
+          "old": "围绕工业园区节能，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。工业园区节能专题02：总体安排部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕工业园区节能，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。工业园区节能专题02：总体安排部分强调用统一口径和修订留痕梳理项目底数与口径版本，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "block_split",
+          "target": "section_10",
+          "index": 1,
+          "old": "结合前期调研结果，工业园区节能专题10：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new_blocks": [
+            "结合前期调研结果，",
+            "拆分补充：工业园区节能专题10：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+          ]
+        },
+        {
+          "type": "span_delete",
+          "target": "section_11",
+          "index": 0,
+          "old": "围绕工业园区节能，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。工业园区节能专题11：风险控制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕工业园区节能，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "image_delete",
+          "target": "section_12",
+          "image": "image_70.png"
+        },
+        {
+          "type": "table_delete",
+          "target": "section_12",
+          "table_id": "table_12_01"
+        }
+      ]
+    },
+    {
+      "group_id": 4,
+      "topic": "农村供水",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 33,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_add": 1,
+        "block_merge": 1,
+        "span_modify": 1,
+        "image_move": 1,
+        "table_move": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_14",
+          "old_title": "农村供水专题14：保障机制",
+          "new_title": "农村供水专题14：保障机制（修订）"
+        },
+        {
+          "type": "block_add",
+          "target": "section_15",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "block_merge",
+          "target": "section_16",
+          "index": 2,
+          "old_blocks": [
+            "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+            "在风险控制方面，建议把农村供水任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+          ],
+          "new": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。此外，在风险控制方面，建议把农村供水任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "span_modify",
+          "target": "section_17",
+          "index": 1,
+          "old": "从实施效果看，农村供水相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，农村供水相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_move",
+          "from": "section_18",
+          "to": "section_19",
+          "image": "image_19.png"
+        },
+        {
+          "type": "table_move",
+          "from": "section_04",
+          "to": "section_05",
+          "table_id": "table_04_01"
+        }
+      ]
+    },
+    {
+      "group_id": 5,
+      "topic": "职业教育改革",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 34,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_add": 1,
+        "section_delete": 1,
+        "block_modify": 1,
+        "span_add": 1,
+        "image_modify": 1,
+        "table_modify": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_92",
+          "after": "section_09"
+        },
+        {
+          "type": "section_delete",
+          "target": "section_13",
+          "title": "职业教育改革专题13：风险控制"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_03",
+          "index": 0,
+          "old": "从实施效果看，职业教育改革相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，职业教育改革相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_04",
+          "index": 0,
+          "old": "从实施效果看，职业教育改革相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，职业教育改革相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。同时补充对阶段验收标准、归档格式和数据复核频率的说明。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_modify",
+          "target": "section_02",
+          "old_image": "image_62.png",
+          "new_image": "image_67.png"
+        },
+        {
+          "type": "table_modify",
+          "target": "section_02",
+          "table_id": "table_02_01"
+        }
+      ]
+    },
+    {
+      "group_id": 6,
+      "topic": "海绵城市建设",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 34,
+      "revised_table_count": 13,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_delete": 1,
+        "block_add": 1,
+        "span_delete": 1,
+        "image_add": 1,
+        "table_add": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_01",
+          "old_title": "海绵城市建设专题01：阶段评估",
+          "new_title": "海绵城市建设专题01：阶段评估（修订）"
+        },
+        {
+          "type": "block_delete",
+          "target": "section_12",
+          "index": 2,
+          "text": "从实施效果看，海绵城市建设相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "block_add",
+          "target": "section_12",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "span_delete",
+          "target": "section_12",
+          "index": 0,
+          "old": "围绕海绵城市建设，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。海绵城市建设专题12：实施基础部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕海绵城市建设，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "image_add",
+          "target": "section_07",
+          "image": "image_45.png"
+        },
+        {
+          "type": "table_add",
+          "target": "section_03",
+          "table_id": "table_03_03"
+        }
+      ]
+    },
+    {
+      "group_id": 7,
+      "topic": "养老服务网络",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 30,
+      "revised_table_count": 11,
+      "modification_summary": {
+        "section_delete": 1,
+        "block_split": 1,
+        "block_modify": 1,
+        "span_modify": 1,
+        "image_delete": 1,
+        "table_delete": 1
+      },
+      "modifications": [
+        {
+          "type": "section_delete",
+          "target": "section_20",
+          "title": "养老服务网络专题20：风险控制"
+        },
+        {
+          "type": "block_split",
+          "target": "section_09",
+          "index": 1,
+          "old": "从实施效果看，养老服务网络相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new_blocks": [
+            "从实施效果看，",
+            "拆分补充：养老服务网络相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+          ]
+        },
+        {
+          "type": "block_modify",
+          "target": "section_09",
+          "index": 0,
+          "old": "结合前期调研结果，养老服务网络专题09：实施基础提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，养老服务网络专题09：实施基础提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "span_modify",
+          "target": "section_09",
+          "index": 2,
+          "old": "拆分补充：养老服务网络相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "拆分补充：养老服务网络相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_delete",
+          "target": "section_08",
+          "image": "image_22.png"
+        },
+        {
+          "type": "table_delete",
+          "target": "section_08",
+          "table_id": "table_08_01"
+        }
+      ]
+    },
+    {
+      "group_id": 8,
+      "topic": "冷链物流体系",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 34,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_add": 1,
+        "block_merge": 1,
+        "block_add": 1,
+        "span_add": 1,
+        "image_move": 1,
+        "table_move": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_93",
+          "after": "section_02"
+        },
+        {
+          "type": "block_merge",
+          "target": "section_03",
+          "index": 2,
+          "old_blocks": [
+            "在风险控制方面，建议把冷链物流体系任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。",
+            "本段进一步说明，资料中的数字并不追求与现实项目完全一致，但会遵循合理范围，例如覆盖率、完成率、满意度和预算执行率等指标都会控制在真实文书常见区间内。通过这种方式，文档既保持研究测试用途，又尽量接近真实审核语境。"
+          ],
+          "new": "在风险控制方面，建议把冷链物流体系任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。此外，本段进一步说明，资料中的数字并不追求与现实项目完全一致，但会遵循合理范围，例如覆盖率、完成率、满意度和预算执行率等指标都会控制在真实文书常见区间内。通过这种方式，文档既保持研究测试用途，又尽量接近真实审核语境。"
+        },
+        {
+          "type": "block_add",
+          "target": "section_03",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_05",
+          "index": 0,
+          "old": "从实施效果看，冷链物流体系相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，冷链物流体系相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。同时补充对阶段验收标准、归档格式和数据复核频率的说明。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_move",
+          "from": "section_10",
+          "to": "section_11",
+          "image": "image_39.png"
+        },
+        {
+          "type": "table_move",
+          "from": "section_09",
+          "to": "section_10",
+          "table_id": "table_09_01"
+        }
+      ]
+    },
+    {
+      "group_id": 9,
+      "topic": "港口数字化",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 33,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_delete": 1,
+        "block_split": 1,
+        "span_modify": 1,
+        "image_modify": 1,
+        "table_modify": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_07",
+          "old_title": "港口数字化专题07：重点任务",
+          "new_title": "港口数字化专题07：重点任务（修订）"
+        },
+        {
+          "type": "block_delete",
+          "target": "section_07",
+          "index": 2,
+          "text": "从实施效果看，港口数字化相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "block_split",
+          "target": "section_07",
+          "index": 1,
+          "old": "结合前期调研结果，港口数字化专题07：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new_blocks": [
+            "结合前期调研结果，",
+            "拆分补充：港口数字化专题07：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+          ]
+        },
+        {
+          "type": "span_modify",
+          "target": "section_08",
+          "index": 0,
+          "old": "围绕港口数字化，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。港口数字化专题08：保障机制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕港口数字化，本次修订从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。港口数字化专题08：保障机制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "image_modify",
+          "target": "section_09",
+          "old_image": "image_47.png",
+          "new_image": "image_79.png"
+        },
+        {
+          "type": "table_modify",
+          "target": "section_11",
+          "table_id": "table_11_01"
+        }
+      ]
+    },
+    {
+      "group_id": 10,
+      "topic": "应急指挥平台",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 32,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_delete": 1,
+        "block_add": 1,
+        "block_merge": 1,
+        "span_add": 1,
+        "image_add": 1,
+        "table_add": 1
+      },
+      "modifications": [
+        {
+          "type": "section_delete",
+          "target": "section_02",
+          "title": "应急指挥平台专题02：重点任务"
+        },
+        {
+          "type": "block_add",
+          "target": "section_04",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "block_merge",
+          "target": "section_05",
+          "index": 2,
+          "old_blocks": [
+            "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+            "在风险控制方面，建议把应急指挥平台任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+          ],
+          "new": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。此外，在风险控制方面，建议把应急指挥平台任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_06",
+          "index": 0,
+          "old": "结合前期调研结果，应急指挥平台专题06：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，应急指挥平台专题06：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。同时补充对阶段验收标准、归档格式和数据复核频率的说明。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "image_add",
+          "target": "section_06",
+          "image": "image_36.png"
+        },
+        {
+          "type": "table_add",
+          "target": "section_06",
+          "table_id": "table_06_03"
+        }
+      ]
+    },
+    {
+      "group_id": 11,
+      "topic": "文旅融合项目",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 34,
+      "revised_table_count": 11,
+      "modification_summary": {
+        "section_add": 1,
+        "block_modify": 1,
+        "block_delete": 1,
+        "span_delete": 1,
+        "image_delete": 1,
+        "table_delete": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_94",
+          "after": "section_16"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_16",
+          "index": 0,
+          "old": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "block_delete",
+          "target": "section_17",
+          "index": 2,
+          "text": "在风险控制方面，建议把文旅融合项目任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "span_delete",
+          "target": "section_17",
+          "index": 0,
+          "old": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_delete",
+          "target": "section_17",
+          "image": "image_13.png"
+        },
+        {
+          "type": "table_delete",
+          "target": "section_10",
+          "table_id": "table_10_01"
+        }
+      ]
+    },
+    {
+      "group_id": 12,
+      "topic": "校园安全治理",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 33,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_split": 1,
+        "block_add": 1,
+        "span_modify": 1,
+        "image_move": 1,
+        "table_move": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_12",
+          "old_title": "校园安全治理专题12：保障机制",
+          "new_title": "校园安全治理专题12：保障机制（修订）"
+        },
+        {
+          "type": "block_split",
+          "target": "section_13",
+          "index": 1,
+          "old": "结合前期调研结果，校园安全治理专题13：保障机制提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new_blocks": [
+            "结合前期调研结果，",
+            "拆分补充：校园安全治理专题13：保障机制提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+          ]
+        },
+        {
+          "type": "block_add",
+          "target": "section_14",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "span_modify",
+          "target": "section_14",
+          "index": 0,
+          "old": "围绕校园安全治理，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。校园安全治理专题14：重点任务部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕校园安全治理，本次修订从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。校园安全治理专题14：重点任务部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "image_move",
+          "from": "section_15",
+          "to": "section_14",
+          "image": "image_18.png"
+        },
+        {
+          "type": "table_move",
+          "from": "section_11",
+          "to": "section_12",
+          "table_id": "table_11_01"
+        }
+      ]
+    },
+    {
+      "group_id": 13,
+      "topic": "城市更新",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 32,
+      "revised_table_count": 11,
+      "modification_summary": {
+        "section_delete": 1,
+        "block_modify": 1,
+        "block_merge": 1,
+        "span_add": 1,
+        "image_modify": 1,
+        "table_modify": 1
+      },
+      "modifications": [
+        {
+          "type": "section_delete",
+          "target": "section_05",
+          "title": "城市更新专题05：实施基础"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_06",
+          "index": 0,
+          "old": "结合前期调研结果，城市更新专题06：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，城市更新专题06：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "block_merge",
+          "target": "section_06",
+          "index": 2,
+          "old_blocks": [
+            "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+            "在风险控制方面，建议把城市更新任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+          ],
+          "new": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。此外，在风险控制方面，建议把城市更新任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_06",
+          "index": 0,
+          "old": "结合前期调研结果，城市更新专题06：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，城市更新专题06：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。同时补充对阶段验收标准、归档格式和数据复核频率的说明。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "image_modify",
+          "target": "section_06",
+          "old_image": "image_02.png",
+          "new_image": "image_11.png"
+        },
+        {
+          "type": "table_modify",
+          "target": "section_06",
+          "table_id": "table_06_01"
+        }
+      ]
+    },
+    {
+      "group_id": 14,
+      "topic": "农产品加工",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 35,
+      "revised_table_count": 13,
+      "modification_summary": {
+        "section_add": 1,
+        "block_delete": 1,
+        "block_split": 1,
+        "span_delete": 1,
+        "image_add": 1,
+        "table_add": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_95",
+          "after": "section_18"
+        },
+        {
+          "type": "block_delete",
+          "target": "section_18",
+          "index": 2,
+          "text": "在风险控制方面，建议把农产品加工任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "block_split",
+          "target": "section_19",
+          "index": 1,
+          "old": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+          "new_blocks": [
+            "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，",
+            "拆分补充：也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。"
+          ]
+        },
+        {
+          "type": "span_delete",
+          "target": "section_20",
+          "index": 0,
+          "old": "从实施效果看，农产品加工相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，农产品加工相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_add",
+          "target": "section_19",
+          "image": "image_21.png"
+        },
+        {
+          "type": "table_add",
+          "target": "section_12",
+          "table_id": "table_12_03"
+        }
+      ]
+    },
+    {
+      "group_id": 15,
+      "topic": "政务服务优化",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 32,
+      "revised_table_count": 11,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_add": 1,
+        "block_modify": 1,
+        "span_modify": 1,
+        "image_delete": 1,
+        "table_delete": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_09",
+          "old_title": "政务服务优化专题09：总体安排",
+          "new_title": "政务服务优化专题09：总体安排（修订）"
+        },
+        {
+          "type": "block_add",
+          "target": "section_09",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_10",
+          "index": 0,
+          "old": "围绕政务服务优化，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。政务服务优化专题10：风险控制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕政务服务优化，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。政务服务优化专题10：风险控制部分强调用统一口径和修订留痕梳理项目底数与口径版本，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "span_modify",
+          "target": "section_11",
+          "index": 0,
+          "old": "围绕政务服务优化，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。政务服务优化专题11：风险控制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕政务服务优化，本次修订从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。政务服务优化专题11：风险控制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "image_delete",
+          "target": "section_10",
+          "image": "image_36.png"
+        },
+        {
+          "type": "table_delete",
+          "target": "section_09",
+          "table_id": "table_09_01"
+        }
+      ]
+    },
+    {
+      "group_id": 16,
+      "topic": "智慧水务",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 32,
+      "revised_table_count": 11,
+      "modification_summary": {
+        "section_delete": 1,
+        "block_merge": 1,
+        "block_add": 1,
+        "span_add": 1,
+        "image_move": 1,
+        "table_move": 1
+      },
+      "modifications": [
+        {
+          "type": "section_delete",
+          "target": "section_11",
+          "title": "智慧水务专题11：风险控制"
+        },
+        {
+          "type": "block_merge",
+          "target": "section_12",
+          "index": 2,
+          "old_blocks": [
+            "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+            "在风险控制方面，建议把智慧水务任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+          ],
+          "new": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。此外，在风险控制方面，建议把智慧水务任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "block_add",
+          "target": "section_13",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_13",
+          "index": 1,
+          "old": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。",
+          "new": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。同时补充对阶段验收标准、归档格式和数据复核频率的说明。"
+        },
+        {
+          "type": "image_move",
+          "from": "section_12",
+          "to": "section_13",
+          "image": "image_53.png"
+        },
+        {
+          "type": "table_move",
+          "from": "section_03",
+          "to": "section_04",
+          "table_id": "table_03_01"
+        }
+      ]
+    },
+    {
+      "group_id": 17,
+      "topic": "绿色建筑",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 35,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_add": 1,
+        "block_modify": 1,
+        "block_delete": 1,
+        "span_delete": 1,
+        "image_modify": 1,
+        "table_modify": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_96",
+          "after": "section_07"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_07",
+          "index": 0,
+          "old": "从实施效果看，绿色建筑相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，绿色建筑相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "block_delete",
+          "target": "section_08",
+          "index": 2,
+          "text": "在风险控制方面，建议把绿色建筑任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+        },
+        {
+          "type": "span_delete",
+          "target": "section_08",
+          "index": 0,
+          "old": "从实施效果看，绿色建筑相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，绿色建筑相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_modify",
+          "target": "section_08",
+          "old_image": "image_52.png",
+          "new_image": "image_23.png"
+        },
+        {
+          "type": "table_modify",
+          "target": "section_08",
+          "table_id": "table_08_01"
+        }
+      ]
+    },
+    {
+      "group_id": 18,
+      "topic": "垃圾分类",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 34,
+      "revised_table_count": 13,
+      "modification_summary": {
+        "section_modify": 1,
+        "block_split": 1,
+        "block_merge": 1,
+        "span_add": 1,
+        "image_add": 1,
+        "table_add": 1
+      },
+      "modifications": [
+        {
+          "type": "section_modify",
+          "target": "section_19",
+          "old_title": "垃圾分类专题19：保障机制",
+          "new_title": "垃圾分类专题19：保障机制（修订）"
+        },
+        {
+          "type": "block_split",
+          "target": "section_20",
+          "index": 1,
+          "old": "结合前期调研结果，垃圾分类专题20：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new_blocks": [
+            "结合前期调研结果，",
+            "拆分补充：垃圾分类专题20：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+          ]
+        },
+        {
+          "type": "block_merge",
+          "target": "section_20",
+          "index": 2,
+          "old_blocks": [
+            "拆分补充：垃圾分类专题20：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+            "从实施效果看，垃圾分类相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+          ],
+          "new": "拆分补充：垃圾分类专题20：重点任务提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。此外，从实施效果看，垃圾分类相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "span_add",
+          "target": "section_21",
+          "index": 0,
+          "old": "围绕垃圾分类，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。垃圾分类专题21：风险控制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。",
+          "new": "围绕垃圾分类，本节从目标定位、实施边界、既有基础和阶段性瓶颈四个方面展开说明。同时补充对阶段验收标准、归档格式和数据复核频率的说明。垃圾分类专题21：风险控制部分强调用统一口径梳理项目底数，避免后续指标和口径发生偏移。当前材料显示，项目推进并非单点建设，而是要同步考虑建设计划、资金节奏、人员组织与跨部门协同机制，因此文本中保留了较多执行层面的约束条件。"
+        },
+        {
+          "type": "image_add",
+          "target": "section_21",
+          "image": "image_09.png"
+        },
+        {
+          "type": "table_add",
+          "target": "section_05",
+          "table_id": "table_05_03"
+        }
+      ]
+    },
+    {
+      "group_id": 19,
+      "topic": "基层公共卫生",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 31,
+      "revised_table_count": 11,
+      "modification_summary": {
+        "section_delete": 1,
+        "block_add": 1,
+        "block_modify": 1,
+        "span_modify": 1,
+        "image_delete": 1,
+        "table_delete": 1
+      },
+      "modifications": [
+        {
+          "type": "section_delete",
+          "target": "section_15",
+          "title": "基层公共卫生专题15：重点任务"
+        },
+        {
+          "type": "block_add",
+          "target": "section_16",
+          "index": 1,
+          "text": "新增段落：补充对里程碑验收、资料归档要求和外部评估频率的说明，以测试 block add 识别能力。"
+        },
+        {
+          "type": "block_modify",
+          "target": "section_16",
+          "index": 0,
+          "old": "结合前期调研结果，基层公共卫生专题16：保障机制提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，基层公共卫生专题16：保障机制提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "span_modify",
+          "target": "section_17",
+          "index": 0,
+          "old": "结合前期调研结果，基层公共卫生专题17：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。",
+          "new": "结合前期调研结果，基层公共卫生专题17：总体安排提出应优先解决数据来源分散、过程留痕不足和责任链条不完整的问题。为保证论证具有可操作性，本段特别给出时间节点、责任单位、输出成果和风险缓释路径，便于在版本比对时识别改写、拆分和合并等细粒度变化。"
+        },
+        {
+          "type": "image_delete",
+          "target": "section_16",
+          "image": "image_18.png"
+        },
+        {
+          "type": "table_delete",
+          "target": "section_07",
+          "table_id": "table_07_01"
+        }
+      ]
+    },
+    {
+      "group_id": 20,
+      "topic": "新能源示范园",
+      "original_pages_target": 45,
+      "original_image_count": 33,
+      "original_table_count": 12,
+      "revised_image_count": 34,
+      "revised_table_count": 12,
+      "modification_summary": {
+        "section_add": 1,
+        "section_modify": 1,
+        "block_split": 1,
+        "span_delete": 1,
+        "image_move": 1,
+        "table_move": 1
+      },
+      "modifications": [
+        {
+          "type": "section_add",
+          "target": "section_add_97",
+          "after": "section_03"
+        },
+        {
+          "type": "section_modify",
+          "target": "section_04",
+          "old_title": "新能源示范园专题04：阶段评估",
+          "new_title": "新能源示范园专题04：阶段评估（修订）"
+        },
+        {
+          "type": "block_split",
+          "target": "section_04",
+          "index": 1,
+          "old": "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。",
+          "new_blocks": [
+            "为增强材料真实感，本测试文档将场景设置为政府或公共服务项目的正式报告体例。段落中既包含原则性表述，",
+            "拆分补充：也包含可核对的指标、工作分工和风险提示，以便对比模块在长文档条件下同时处理 section、block、span、表格和图片对象。"
+          ]
+        },
+        {
+          "type": "span_delete",
+          "target": "section_05",
+          "index": 0,
+          "old": "从实施效果看，新能源示范园相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+          "new": "从实施效果看，新能源示范园相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+        },
+        {
+          "type": "image_move",
+          "from": "section_04",
+          "to": "section_05",
+          "image": "image_73.png"
+        },
+        {
+          "type": "table_move",
+          "from": "section_02",
+          "to": "section_03",
+          "table_id": "table_02_01"
+        }
+      ]
+    }
+  ]
+}

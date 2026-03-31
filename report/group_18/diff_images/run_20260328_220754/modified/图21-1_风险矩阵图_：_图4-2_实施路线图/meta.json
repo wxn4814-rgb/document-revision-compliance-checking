@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_30",
+  "new_id": "img_5",
+  "score": 0.9027527472527472,
+  "old_caption": "图21-1 风险矩阵图",
+  "new_caption": "图4-2 实施路线图",
+  "old_name": "/word/media/image6.png",
+  "new_name": "/word/media/image6.png",
+  "old_heading_path": [
+    "垃圾分类专题21：风险控制"
+  ],
+  "new_heading_path": [
+    "垃圾分类专题04：总体安排"
+  ],
+  "old_label": "图21-1 风险矩阵图",
+  "new_label": "图4-2 实施路线图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.38095238095238093,
+      "path": 0.5384615384615384,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

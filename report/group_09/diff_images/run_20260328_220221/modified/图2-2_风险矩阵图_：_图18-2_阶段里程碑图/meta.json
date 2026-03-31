@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_2",
+  "new_id": "img_26",
+  "score": 0.9157597402597403,
+  "old_caption": "图2-2 风险矩阵图",
+  "new_caption": "图18-2 阶段里程碑图",
+  "old_name": "/word/media/image3.png",
+  "new_name": "/word/media/image3.png",
+  "old_heading_path": [
+    "港口数字化专题02：保障机制"
+  ],
+  "new_heading_path": [
+    "港口数字化专题18：风险控制"
+  ],
+  "old_label": "图2-2 风险矩阵图",
+  "new_label": "图18-2 阶段里程碑图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.45454545454545453,
+      "path": 0.6428571428571429,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

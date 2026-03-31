@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_5",
+  "new_id": "img_29",
+  "score": 0.9644632107023411,
+  "old_caption": "图4-2 阶段里程碑图",
+  "new_caption": "图20-2 阶段里程碑图",
+  "old_name": "/word/media/image6.png",
+  "new_name": "/word/media/image6.png",
+  "old_heading_path": [
+    "垃圾分类专题04：总体安排"
+  ],
+  "new_heading_path": [
+    "垃圾分类专题20：重点任务"
+  ],
+  "old_label": "图4-2 阶段里程碑图",
+  "new_label": "图20-2 阶段里程碑图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.8695652173913043,
+      "path": 0.6153846153846154,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "relation": "modified",
+  "old_id": "img_23",
+  "new_id": "img_24",
+  "score": 0.9381086956521739,
+  "old_caption": "图16-2 阶段里程碑图",
+  "new_caption": "图17-2 风险矩阵图",
+  "old_name": "/word/media/image23.png",
+  "new_name": "/word/media/image23.png",
+  "old_heading_path": [
+    "新能源示范园专题16：重点任务"
+  ],
+  "new_heading_path": [
+    "新能源示范园专题16：重点任务"
+  ],
+  "old_label": "图16-2 阶段里程碑图",
+  "new_label": "图17-2 风险矩阵图",
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 0.5217391304347826,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    }
+  }
+}

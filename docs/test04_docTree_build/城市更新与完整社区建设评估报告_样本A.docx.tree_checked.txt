@@ -1,0 +1,143 @@
+DocumentRoot: 城市更新与完整社区建设评估报告 [doc_id=城市更新与完整社区建设评估报告_样本A, source=docx]
+├── Region[preface] [id=region_preface, conf=1.00]
+│   ├── ParagraphBlock [id=blk_0, idx=1, attach=direct_under_region]: 以江岚市老旧小区改造与公共服务补短板项目为例
+│   │   └── Span[sentence] #0: 以江岚市老旧小区改造与公共服务补短板项目为例
+│   ├── TableBlock [id=blk_1, idx=3, attach=direct_under_region refs=['table_0']]: 委托/使用场景 | 长文档解析、标题树识别、表格/图片抽取测试 文档类型 | 综合评估报告（模拟真实业务文档） 编制周期 | 2025年1月至2025年12月 样本/范围 |…
+│   └── TableBlock [id=blk_2, idx=5, attach=direct_under_region refs=['table_1']]: 阅读提示 • 适合作为“多级标题 + 长段落 + 图表 + 跨页附表”的解析样本。 • 含有摘要、结论、实施路径、分项评估和附录，适合验证目录树的稳健性。 • 报告页内存在图…
+├── Region[body] [id=region_body, conf=1.00]
+│   ├── Section L1: 摘要 [id=sec_body_0, source=semantic_guess, conf=0.92]
+│   │   ├── ParagraphBlock [id=blk_3, idx=9, attach=direct_under_section]: 本报告围绕江岚市老旧小区更新与完整社区建设项目开展综合评估，重点关注项目立项逻辑、空间更新成效、居民体验改善、资金执行效率以及后续运维机制。样本覆盖中心城区 15 个更新片区…
+│   │   │   ├── Span[sentence] #0: 本报告围绕江岚市老旧小区更新与完整社区建设项目开展综合评估，重点关注项目立项逻辑、空间更新成效、居民体验改善、资金执行效率以及后续运维机制。
+│   │   │   └── Span[sentence] #1: 样本覆盖中心城区 15 个更新片区，既包含建成年代较早、基础设施老化明显的居住社区，也包括近年来人口净流入较快、公共服务缺口相对集中的新型混合社区。
+│   │   ├── ParagraphBlock [id=blk_4, idx=10, attach=direct_under_section]: 评估显示，项目在雨污分流、外立面修缮、无障碍通行、停车秩序整治和社区公共空间再配置等方面取得了较为明确的改善效果，居民对“环境整洁度提升”和“夜间照明改善”的感知最为敏感；与…
+│   │   │   ├── Span[sentence] #0: 评估显示，项目在雨污分流、外立面修缮、无障碍通行、停车秩序整治和社区公共空间再配置等方面取得了较为明确的改善效果，居民对“环境整洁度提升”和“夜间照明改善”的感知最为敏感；
+│   │   │   └── Span[sentence] #1: 与此同时，停车矛盾转移、商铺界面整治与经营活力之间的平衡、后续物业维保责任界定等问题，仍然是决定项目长期效果的关键约束。
+│   │   ├── ParagraphBlock [id=blk_5, idx=11, attach=direct_under_section]: 从治理机制看，推进节奏较快的片区普遍具备三个共同特征：一是前期居民协商充分，需求分层梳理较细；二是街道、住建、城管与管线单位形成了较稳定的联席机制；三是在施工阶段保留了小规模…
+│   │   │   ├── Span[sentence] #0: 从治理机制看，推进节奏较快的片区普遍具备三个共同特征：一是前期居民协商充分，需求分层梳理较细；
+│   │   │   ├── Span[sentence] #1: 二是街道、住建、城管与管线单位形成了较稳定的联席机制；
+│   │   │   └── Span[sentence] #2: 三是在施工阶段保留了小规模方案微调空间，能够根据现场条件和居民反馈进行动态优化。
+│   │   ├── TableBlock [id=blk_6, idx=12, attach=direct_under_section refs=['table_2']]: 核心判断 • 整体成效判断为“中上”，基础设施短板补齐效果显著。 • 居民主观满意度改善速度快于客观指标改善速度，说明感知价值较高。 • 运维治理若不能同步升级，部分成果在 …
+│   │   └── TableBlock [id=blk_7, idx=14, attach=direct_under_section refs=['table_3']]: 覆盖居民户数 | 样本片区数 | 居民总体满意度 | 项目资金执行率 | 重点问题闭环率 19,240 户 | 15 个 | 82% | 91.4% | 87.6%
+│   ├── Section L1 (1): 1. 项目背景与评估方法 [id=sec_body_1, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_8, idx=17, attach=direct_under_section]: 江岚市自 2024 年起将城市更新工作由“单点改造”逐步转向“片区统筹”，其政策意图并非单纯刷新建筑外观，而是借由基础设施修补、公共空间重组和社区服务功能嵌入，缓解老旧小区在…
+│   │   │   ├── Span[sentence] #0: 江岚市自 2024 年起将城市更新工作由“单点改造”逐步转向“片区统筹”，其政策意图并非单纯刷新建筑外观，而是借由基础设施修补、公共空间重组和社区服务功能嵌入，缓解老旧小区在安全、便利与治理…
+│   │   │   └── Span[sentence] #1: 与传统以工程验收为核心的管理方式相比，本轮项目更强调“居民是否真正愿意使用改造后的空间”和“改造后能否形成稳定维护机制”。
+│   │   ├── ParagraphBlock [id=blk_9, idx=18, attach=direct_under_section]: 本次评估采用资料审核、片区踏勘、居民问卷、物业访谈和街道座谈相结合的方式。资料审核部分重点核对立项文本、工程台账、预算执行表和片区协调会议纪要；现场踏勘关注公共空间实际使用强…
+│   │   │   ├── Span[sentence] #0: 本次评估采用资料审核、片区踏勘、居民问卷、物业访谈和街道座谈相结合的方式。
+│   │   │   ├── Span[sentence] #1: 资料审核部分重点核对立项文本、工程台账、预算执行表和片区协调会议纪要；
+│   │   │   ├── Span[sentence] #2: 现场踏勘关注公共空间实际使用强度、管线整理效果、标识系统可读性及无障碍通达性；
+│   │   │   └── Span[sentence] #3: 居民问卷共回收 1,126 份有效样本，并对其中 80 名受访者开展了短访谈，以核验问卷数据与实际体验之间是否一致。
+│   │   ├── ParagraphBlock [id=blk_10, idx=19, attach=direct_under_section]: 为了控制评估偏差，报告同时引入“更新强度”与“人口结构复杂度”两个维度进行分层比较。更新强度较高但人口结构相对单一的片区，在满意度上通常领先；而老龄人口占比较高、业态混杂、停…
+│   │   │   ├── Span[sentence] #0: 为了控制评估偏差，报告同时引入“更新强度”与“人口结构复杂度”两个维度进行分层比较。
+│   │   │   ├── Span[sentence] #1: 更新强度较高但人口结构相对单一的片区，在满意度上通常领先；
+│   │   │   └── Span[sentence] #2: 而老龄人口占比较高、业态混杂、停车压力大的片区，即便工程完成度较高，居民评价也更趋分化。
+│   │   ├── CaptionBlock [id=blk_11, idx=20, attach=direct_under_section]: 表1 评估对象结构与抽样分布
+│   │   │   └── Span[sentence] #0: 表1 评估对象结构与抽样分布
+│   │   ├── TableBlock [id=blk_12, idx=21, attach=direct_under_section refs=['table_4']]: 类别 | 片区数 | 覆盖小区 | 建筑面积(万㎡) | 居民访谈样本 | 说明 核心更新片区 | 6 | 18 | 241 | 36 | 基础设施老化集中、历史欠账较多 交…
+│   │   └── TableBlock [id=blk_13, idx=23, attach=direct_under_section refs=['table_5']]: 方法学提示 • 工程进度与居民感知并不总是同步，需要同时观察硬件完成度和空间使用变化。 • 问卷评分中“基本满意”占比较高，说明项目整体认可度较高，但仍需关注沉默型不满。
+│   ├── Section L1 (2): 2. 空间更新成效与居民体验变化 [id=sec_body_2, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_14, idx=26, attach=direct_under_section]: 从空间层面看，改造最直接的成效体现在通行组织更清晰、照明连续性更好以及原本边角化的公共空间被重新激活。多数片区通过拆除零散违建、整理非机动车停放点和增设可停可坐的口袋空间，显…
+│   │   │   ├── Span[sentence] #0: 从空间层面看，改造最直接的成效体现在通行组织更清晰、照明连续性更好以及原本边角化的公共空间被重新激活。
+│   │   │   ├── Span[sentence] #1: 多数片区通过拆除零散违建、整理非机动车停放点和增设可停可坐的口袋空间，显著降低了居民对“环境破败”和“空间无序”的负面评价。
+│   │   │   └── Span[sentence] #2: 尤其在老年人活动频率较高的片区，座椅、坡道、扶手和夜间照明的细微改善，往往比大体量景观改造更能带来稳定的满意度提升。
+│   │   ├── ParagraphBlock [id=blk_15, idx=27, attach=direct_under_section]: 不过，空间改善也暴露出新的治理需求。例如部分片区在新增停车位后，并未同步形成清晰的收费与秩序维护规则，导致短期内停车冲突有所缓和，但违停回潮速度较快。另有片区通过统一店招、门…
+│   │   │   ├── Span[sentence] #0: 不过，空间改善也暴露出新的治理需求。
+│   │   │   ├── Span[sentence] #1: 例如部分片区在新增停车位后，并未同步形成清晰的收费与秩序维护规则，导致短期内停车冲突有所缓和，但违停回潮速度较快。
+│   │   │   └── Span[sentence] #2: 另有片区通过统一店招、门头和围挡改善街面观感，却因过度标准化削弱了沿街商业的识别度，影响经营者后续配合意愿。
+│   │   ├── ParagraphBlock [id=blk_16, idx=28, attach=direct_under_section]: 居民反馈表明，感知价值较高的改造动作大多具有“高频、小尺度、可立即使用”的特点。这意味着后续项目不应只强调景观层面的“大变化”，而应在楼道照明、路面平整、垃圾投放动线、儿童停…
+│   │   │   ├── Span[sentence] #0: 居民反馈表明，感知价值较高的改造动作大多具有“高频、小尺度、可立即使用”的特点。
+│   │   │   └── Span[sentence] #1: 这意味着后续项目不应只强调景观层面的“大变化”，而应在楼道照明、路面平整、垃圾投放动线、儿童停留空间和雨天通行连续性等细部问题上持续投入。
+│   │   ├── CaptionBlock [id=blk_17, idx=29, attach=direct_under_section]: 表2 典型空间问题改善情况
+│   │   │   └── Span[sentence] #0: 表2 典型空间问题改善情况
+│   │   ├── TableBlock [id=blk_18, idx=30, attach=direct_under_section refs=['table_6']]: 问题类型 | 改造前表现 | 主要措施 | 改造后观察结果 | 仍存风险 夜间照明不足 | 主通道照度不均、盲区多 | 更换灯具并补设节点照明 | 夜间通行投诉显著下降，居民…
+│   │   ├── ImageBlock [id=blk_19, idx=32, attach=direct_under_section refs=['img_0']]: /word/media/image1.png
+│   │   ├── CaptionBlock [id=blk_20, idx=33, attach=direct_under_section]: 图1 老旧小区更新进度与居民满意度变化
+│   │   │   └── Span[sentence] #0: 图1 老旧小区更新进度与居民满意度变化
+│   │   ├── ImageBlock [id=blk_21, idx=34, attach=direct_under_section refs=['img_1']]: /word/media/image2.png
+│   │   └── CaptionBlock [id=blk_22, idx=35, attach=direct_under_section]: 图2 项目推进闭环示意图
+│   │       └── Span[sentence] #0: 图2 项目推进闭环示意图
+│   ├── Section L1 (3): 3. 资金执行与协同治理效率 [id=sec_body_3, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_23, idx=37, attach=direct_under_section]: 从资金侧看，江岚市在项目初期即将财政资金、平台公司配套与社会资本引入纳入统一盘子，有助于提高片区统筹能力，也减少了“今年修路、明年挖路”的重复建设风险。财政资金主要承担兜底性…
+│   │   │   ├── Span[sentence] #0: 从资金侧看，江岚市在项目初期即将财政资金、平台公司配套与社会资本引入纳入统一盘子，有助于提高片区统筹能力，也减少了“今年修路、明年挖路”的重复建设风险。
+│   │   │   └── Span[sentence] #1: 财政资金主要承担兜底性和公益性较强的基础设施更新，平台公司负责打通项目实施中的统筹协调与现金流管理，社会资本更多参与社区商业界面、停车设施和局部运营类空间改造。
+│   │   ├── ParagraphBlock [id=blk_24, idx=38, attach=direct_under_section]: 但在执行中，资金拨付节奏与现场条件变化之间仍然存在错位。部分片区由于地下管线情况复杂，导致设计变更增多，原预算中对“不可预见工程量”的留白不足，审批和变更手续拉长了现场停工时…
+│   │   │   ├── Span[sentence] #0: 但在执行中，资金拨付节奏与现场条件变化之间仍然存在错位。
+│   │   │   ├── Span[sentence] #1: 部分片区由于地下管线情况复杂，导致设计变更增多，原预算中对“不可预见工程量”的留白不足，审批和变更手续拉长了现场停工时间。
+│   │   │   └── Span[sentence] #2: 协同效率较高的片区，通常会在月度例会上同步审议设计微调、预算腾挪和居民反馈处理事项，从而降低问题在不同部门之间反复流转的成本。
+│   │   ├── ParagraphBlock [id=blk_25, idx=39, attach=direct_under_section]: 报告认为，后续城市更新项目应将“运维准备”前置到工程建设阶段，包括照明维护责任、设施保洁频次、停车秩序管理和公共空间运营规则。只有当建设与运维一体设计时，资金效率才可能真正转…
+│   │   │   ├── Span[sentence] #0: 报告认为，后续城市更新项目应将“运维准备”前置到工程建设阶段，包括照明维护责任、设施保洁频次、停车秩序管理和公共空间运营规则。
+│   │   │   └── Span[sentence] #1: 只有当建设与运维一体设计时，资金效率才可能真正转化为居民长期可感知的治理成效。
+│   │   ├── ListBlock [id=blk_26, idx=40, attach=direct_under_section]: • 预算执行率整体较高，但设计变更审批仍是影响工期的关键因素。
+│   │   │   └── Span[enumeration_item] #0: • 预算执行率整体较高，但设计变更审批仍是影响工期的关键因素。
+│   │   ├── ListBlock [id=blk_27, idx=41, attach=direct_under_section]: • 街道一级如果缺少稳定的项目经理角色，问题闭环速度会明显下降。
+│   │   │   └── Span[enumeration_item] #0: • 街道一级如果缺少稳定的项目经理角色，问题闭环速度会明显下降。
+│   │   ├── ListBlock [id=blk_28, idx=42, attach=direct_under_section]: • 运营类空间的后续收益安排需更透明，才能提升社会资本持续参与意愿。
+│   │   │   └── Span[enumeration_item] #0: • 运营类空间的后续收益安排需更透明，才能提升社会资本持续参与意愿。
+│   │   ├── ImageBlock [id=blk_29, idx=44, attach=direct_under_section refs=['img_2']]: /word/media/image3.png
+│   │   └── CaptionBlock [id=blk_30, idx=45, attach=direct_under_section]: 图3 各片区项目资金构成
+│   │       └── Span[sentence] #0: 图3 各片区项目资金构成
+│   ├── Section L1 (4): 4. 分片区评估与典型经验 [id=sec_body_4, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_31, idx=47, attach=direct_under_section]: 核心更新片区的共同特征是问题暴露充分、居民诉求集中，因而更容易形成相对明确的建设优先级。相较之下，混合功能片区常常需要在居住舒适、商业活力与交通组织之间寻找平衡，项目目标更复…
+│   │   │   ├── Span[sentence] #0: 核心更新片区的共同特征是问题暴露充分、居民诉求集中，因而更容易形成相对明确的建设优先级。
+│   │   │   └── Span[sentence] #1: 相较之下，混合功能片区常常需要在居住舒适、商业活力与交通组织之间寻找平衡，项目目标更复杂，也更依赖持续协商。
+│   │   ├── ParagraphBlock [id=blk_32, idx=48, attach=direct_under_section]: 北河街道的“先协商、再施工、边实施边公示”机制值得关注。该街道在每个片区设置居民联络员，并将施工节点、交通绕行、噪音时段和方案微调理由按周公示，显著降低了施工扰民引发的冲突。…
+│   │   │   ├── Span[sentence] #0: 北河街道的“先协商、再施工、边实施边公示”机制值得关注。
+│   │   │   ├── Span[sentence] #1: 该街道在每个片区设置居民联络员，并将施工节点、交通绕行、噪音时段和方案微调理由按周公示，显著降低了施工扰民引发的冲突。
+│   │   │   └── Span[sentence] #2: 南岸片区则通过把养老助餐点、社区卫生服务站和便民商业整合进同一处公共空间，实现了建设投资与运营活力的叠加。
+│   │   ├── ParagraphBlock [id=blk_33, idx=49, attach=direct_under_section]: 经验表明，真正可复制的并不是某一种景观做法，而是“问题分级、居民协商、工程统筹、运维移交”四个环节是否闭合。没有闭环的项目，往往在竣工后半年内重新出现投诉积压。
+│   │   │   ├── Span[sentence] #0: 经验表明，真正可复制的并不是某一种景观做法，而是“问题分级、居民协商、工程统筹、运维移交”四个环节是否闭合。
+│   │   │   └── Span[sentence] #1: 没有闭环的项目，往往在竣工后半年内重新出现投诉积压。
+│   │   ├── CaptionBlock [id=blk_34, idx=50, attach=direct_under_section]: 表3 典型片区综合评分
+│   │   │   └── Span[sentence] #0: 表3 典型片区综合评分
+│   │   └── TableBlock [id=blk_35, idx=51, attach=direct_under_section refs=['table_7']]: 片区 | 安全提升 | 便利提升 | 环境改善 | 治理协同 | 综合判断 北河片区 | A | A | A- | A | 适合作为完整社区建设样板 东门片区 | B+ | …
+│   ├── Section L1 (5): 5. 居民画像与需求分层 [id=sec_body_5, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_36, idx=54, attach=direct_under_section]: 在同样完成基础设施更新的情况下，不同人群对项目效果的感知存在明显差异。老年居民更关注夜间照明、坡道连续性、休息座椅和社区卫生服务可达性；有儿童家庭更重视楼下停留空间、慢行安全…
+│   │   │   ├── Span[sentence] #0: 在同样完成基础设施更新的情况下，不同人群对项目效果的感知存在明显差异。
+│   │   │   ├── Span[sentence] #1: 老年居民更关注夜间照明、坡道连续性、休息座椅和社区卫生服务可达性；
+│   │   │   ├── Span[sentence] #2: 有儿童家庭更重视楼下停留空间、慢行安全与雨天出行便利；
+│   │   │   ├── Span[sentence] #3: 沿街经营者则更在意施工扰动周期、门头整治方式以及客流组织是否受影响。
+│   │   │   └── Span[sentence] #4: 若评估只看总体平均分，往往会掩盖这些差异。
+│   │   ├── ParagraphBlock [id=blk_37, idx=55, attach=direct_under_section]: 问卷交叉分析表明，老年人口占比较高且物业管理基础较弱的片区，对“改造后是否有人持续维护”这一问题最为敏感；商住混合片区则对“秩序提升是否以牺牲经营灵活性为代价”更为关注。这说…
+│   │   │   ├── Span[sentence] #0: 问卷交叉分析表明，老年人口占比较高且物业管理基础较弱的片区，对“改造后是否有人持续维护”这一问题最为敏感；
+│   │   │   ├── Span[sentence] #1: 商住混合片区则对“秩序提升是否以牺牲经营灵活性为代价”更为关注。
+│   │   │   └── Span[sentence] #2: 这说明城市更新若希望在不同片区都取得较高认可度，必须在前期需求识别中引入更细的人群画像。
+│   │   ├── ParagraphBlock [id=blk_38, idx=56, attach=direct_under_section]: 建议后续片区在实施前形成简化版居民画像表，至少区分高龄居民、学龄儿童家庭、租住人口和沿街经营主体四类对象，并明确其高频场景。这样不仅有助于方案设计，也有利于后续解释工作更具针…
+│   │   │   ├── Span[sentence] #0: 建议后续片区在实施前形成简化版居民画像表，至少区分高龄居民、学龄儿童家庭、租住人口和沿街经营主体四类对象，并明确其高频场景。
+│   │   │   └── Span[sentence] #1: 这样不仅有助于方案设计，也有利于后续解释工作更具针对性。
+│   │   ├── CaptionBlock [id=blk_39, idx=57, attach=direct_under_section]: 表4 不同居民群体的高频关注点
+│   │   │   └── Span[sentence] #0: 表4 不同居民群体的高频关注点
+│   │   └── TableBlock [id=blk_40, idx=58, attach=direct_under_section refs=['table_8']]: 居民群体 | 最关注的场景 | 典型诉求 | 改造中应优先回应的问题 | 后评估观察重点 高龄居民 | 夜间出行、就医、休息停留 | 照明连续、坡道顺畅、座椅充足 | 坡道坡…
+│   ├── Section L1 (6): 6. 问题清单与后续建议 [id=sec_body_6, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_41, idx=61, attach=direct_under_section]: 尽管项目整体效果较好，但从长期治理视角看，当前仍存在三类容易被低估的问题。第一类是“建设完成、规则未到位”，典型表现为停车、垃圾投放、临街经营和广场活动使用秩序仍需再组织；第…
+│   │   │   ├── Span[sentence] #0: 尽管项目整体效果较好，但从长期治理视角看，当前仍存在三类容易被低估的问题。
+│   │   │   ├── Span[sentence] #1: 第一类是“建设完成、规则未到位”，典型表现为停车、垃圾投放、临街经营和广场活动使用秩序仍需再组织；
+│   │   │   ├── Span[sentence] #2: 第二类是“工程标准统一、片区差异不足”，即个别改造方案过于依赖通用模板，未能充分回应本地居住结构和业态特征；
+│   │   │   └── Span[sentence] #3: 第三类是“短期效果明显、后续维护储备不足”，特别是在公共照明、小型设施和绿化细部方面更为突出。
+│   │   ├── ParagraphBlock [id=blk_42, idx=62, attach=direct_under_section]: 建议后续项目建立轻量化后评估制度，在竣工 3 个月、6 个月和 12 个月分别回访居民、物业和街道，重点观察空间使用率、问题回流率和设施完好率三项指标；同时把运维经费、责任边…
+│   │   │   ├── Span[sentence] #0: 建议后续项目建立轻量化后评估制度，在竣工 3 个月、6 个月和 12 个月分别回访居民、物业和街道，重点观察空间使用率、问题回流率和设施完好率三项指标；
+│   │   │   └── Span[sentence] #1: 同时把运维经费、责任边界和居民自组织参与方式写入移交清单，避免成果在移交后快速折损。
+│   │   ├── ParagraphBlock [id=blk_43, idx=63, attach=direct_under_section]: 对计划开展新一轮更新的片区，应优先使用“问题地图 + 居民画像 + 设施资产台账”的方式进行前期摸底，而不是直接套用上一批项目的工程清单。只有在需求识别阶段做细，后续的设计、…
+│   │   │   ├── Span[sentence] #0: 对计划开展新一轮更新的片区，应优先使用“问题地图 + 居民画像 + 设施资产台账”的方式进行前期摸底，而不是直接套用上一批项目的工程清单。
+│   │   │   └── Span[sentence] #1: 只有在需求识别阶段做细，后续的设计、施工和治理协同才能真正形成高质量闭环。
+│   │   └── TableBlock [id=blk_44, idx=64, attach=direct_under_section refs=['table_9']]: 建议优先级 • 优先完善停车、垃圾投放、夜间照明等高频使用场景的运维规则。 • 在新项目立项时同步明确后评估安排和运维预算。 • 对混合功能片区，增加商业与居民共治的协商环节。
+│   ├── Section L1 (7): 7. 运维机制与绩效跟踪安排 [id=sec_body_7, source=number_pattern, conf=0.97]
+│   │   ├── ParagraphBlock [id=blk_45, idx=67, attach=direct_under_section]: 多数更新项目在竣工验收时已接近完成 90% 以上的建设目标，但居民真正形成稳定满意往往发生在后续 3 至 6 个月。这一阶段如果没有及时处理小修补、秩序维护和使用规则解释，项…
+│   │   │   ├── Span[sentence] #0: 多数更新项目在竣工验收时已接近完成 90% 以上的建设目标，但居民真正形成稳定满意往往发生在后续 3 至 6 个月。
+│   │   │   ├── Span[sentence] #1: 这一阶段如果没有及时处理小修补、秩序维护和使用规则解释，项目评价会迅速分化。
+│   │   │   └── Span[sentence] #2: 因此，运维移交不是工程结束后的附属动作，而应视为完整社区建设的一部分。
+│   │   ├── ParagraphBlock [id=blk_46, idx=68, attach=direct_under_section]: 样本中绩效跟踪做得较好的片区，会在月度层面追踪四类数据：设施完好率、问题回流率、空间使用率和居民二次投诉情况。相比仅统计“工单是否关闭”，这些指标更能反映项目是否真正融入日常…
+│   │   │   ├── Span[sentence] #0: 样本中绩效跟踪做得较好的片区，会在月度层面追踪四类数据：设施完好率、问题回流率、空间使用率和居民二次投诉情况。
+│   │   │   └── Span[sentence] #1: 相比仅统计“工单是否关闭”，这些指标更能反映项目是否真正融入日常生活。
+│   │   ├── ParagraphBlock [id=blk_47, idx=69, attach=direct_under_section]: 建议建立街道牵头、物业执行、居民代表参与的简化后评估机制，用季度短报替代一次性总结，持续观察改造结果是否被稳定保留。
+│   │   │   └── Span[sentence] #0: 建议建立街道牵头、物业执行、居民代表参与的简化后评估机制，用季度短报替代一次性总结，持续观察改造结果是否被稳定保留。
+│   │   └── TableBlock [id=blk_48, idx=70, attach=direct_under_section refs=['table_10']]: 建议的跟踪节奏 • 竣工后 1 个月核查设施完好与使用规则上墙情况。 • 竣工后 3 个月回访居民并识别问题回流。 • 竣工后 6 个月将空间使用率与运维成本联合评估。
+│   └── Section L1 (8): 8. 附录：扩展样本记录 [id=sec_body_8, source=number_pattern, conf=0.97]
+│       ├── ParagraphBlock [id=blk_49, idx=73, attach=direct_under_section]: 为便于后续进行表格跨页、句级切分和样本抽取测试，附录额外提供了片区观察记录的节选数据。内容涵盖片区属性、问题类型、已完成措施、现场观察和备注。
+│       │   ├── Span[sentence] #0: 为便于后续进行表格跨页、句级切分和样本抽取测试，附录额外提供了片区观察记录的节选数据。
+│       │   └── Span[sentence] #1: 内容涵盖片区属性、问题类型、已完成措施、现场观察和备注。
+│       ├── ParagraphBlock [id=blk_50, idx=74, attach=direct_under_section]: 附表：扩展样本记录（节选）
+│       │   └── Span[sentence] #0: 附表：扩展样本记录（节选）
+│       └── TableBlock [id=blk_51, idx=75, attach=direct_under_section refs=['table_11']]: 片区 | 样本点位 | 主要问题 | 已采取措施 | 现场观察 | 备注 北河片区 | A-01 | 楼栋入口台阶高差大 | 加装坡道并调整扶手角度 | 老年居民通行停顿明显…
+└── Region[appendix] [id=region_appendix, conf=1.00]
+    └── ParagraphBlock [id=blk_52, idx=77, attach=fallback_to_region]: 附录表格为节选样本，适合作为文档树中“附录/扩展数据表”的识别测试对象。
+        └── Span[sentence] #0: 附录表格为节选样本，适合作为文档树中“附录/扩展数据表”的识别测试对象。

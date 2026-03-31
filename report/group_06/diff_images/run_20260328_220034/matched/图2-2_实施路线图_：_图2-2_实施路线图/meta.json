@@ -1,0 +1,27 @@
+{
+  "relation": "match",
+  "old_id": "img_2",
+  "new_id": "img_2",
+  "caption": "图2-2 实施路线图",
+  "image_name": "/word/media/image3.png",
+  "heading_path": [
+    "海绵城市建设专题02：保障机制"
+  ],
+  "label": "图2-2 实施路线图",
+  "old_label": "图2-2 实施路线图",
+  "new_label": "图2-2 实施路线图",
+  "score": 1.0,
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 1.0,
+      "caption": 1.0,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 1.0
+    }
+  }
+}

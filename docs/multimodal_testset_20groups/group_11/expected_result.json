@@ -1,0 +1,54 @@
+{
+  "group_id": 11,
+  "topic": "文旅融合项目",
+  "original_pages_target": 45,
+  "original_image_count": 33,
+  "original_table_count": 12,
+  "revised_image_count": 34,
+  "revised_table_count": 11,
+  "modification_summary": {
+    "section_add": 1,
+    "block_modify": 1,
+    "block_delete": 1,
+    "span_delete": 1,
+    "image_delete": 1,
+    "table_delete": 1
+  },
+  "modifications": [
+    {
+      "type": "section_add",
+      "target": "section_add_94",
+      "after": "section_16"
+    },
+    {
+      "type": "block_modify",
+      "target": "section_16",
+      "index": 0,
+      "old": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+      "new": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+    },
+    {
+      "type": "block_delete",
+      "target": "section_17",
+      "index": 2,
+      "text": "在风险控制方面，建议把文旅融合项目任务拆分为准备期、建设期和优化期三个阶段，分别设置质量门槛、验收清单和例外处理机制。这样既能形成较清晰的章节层次，也能在修订版本中自然容纳新增段落、删除段落、句内增补和跨段合并等多种修改类型。"
+    },
+    {
+      "type": "span_delete",
+      "target": "section_17",
+      "index": 0,
+      "old": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。",
+      "new": "从实施效果看，文旅融合项目相关任务通常呈现“前期准备长、集中建设快、验收优化慢”的节奏特征。若在制度、预算和采购三个环节之间缺乏联动，容易造成表格数据与正文描述不一致，因此本节要求在文本、表格和图片说明中保持同一语义主线。"
+    },
+    {
+      "type": "image_delete",
+      "target": "section_17",
+      "image": "image_13.png"
+    },
+    {
+      "type": "table_delete",
+      "target": "section_10",
+      "table_id": "table_10_01"
+    }
+  ]
+}
