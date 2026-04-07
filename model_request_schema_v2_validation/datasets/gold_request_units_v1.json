@@ -1,0 +1,182 @@
+[
+  {
+    "gold_id": "G-RU-01",
+    "action_demand": "补充",
+    "target_entity": "图3图例",
+    "target_kind": "figure",
+    "request_text": "例如，图3展示了关键实验结果，缺少图例，导致解释较为困难",
+    "source_text": "例如，图3展示了关键实验结果，缺少图例，导致解释较为困难",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-02",
+    "action_demand": "澄清",
+    "target_entity": "基线方法定义",
+    "target_kind": "method",
+    "request_text": "此外，论文未明确定义实验中使用的基线方法",
+    "source_text": "此外，论文未明确定义实验中使用的基线方法",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-03",
+    "action_demand": "澄清",
+    "target_entity": "结果讨论",
+    "target_kind": "result",
+    "request_text": "作者们需要更详细的解释和讨论",
+    "source_text": "部分结果也缺乏深入讨论；例如，图3显示UCB-E和UCB-E-LRF在不同数据集中表现不一致；作者们需要更详细的解释和讨论",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-04",
+    "action_demand": "论证",
+    "target_entity": "归因解释",
+    "target_kind": "claim",
+    "request_text": "作者将此归因于数据集难度的不同",
+    "source_text": "作者将此归因于数据集难度的不同",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-05",
+    "action_demand": "修正",
+    "target_entity": "数据集配对结论",
+    "target_kind": "claim",
+    "request_text": "然而，在比较（GSM8K模型、PIQA模型）和（GSM8K提示、PIQA提示）等数据集配对时，结论存在矛盾",
+    "source_text": "然而，在比较（GSM8K模型、PIQA模型）和（GSM8K提示、PIQA提示）等数据集配对时，结论存在矛盾",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-06",
+    "action_demand": "校对",
+    "target_entity": "拼写/排版修正",
+    "target_kind": "language",
+    "request_text": "第186行：通过自适应选择——>通过自适应选择",
+    "source_text": "第186行：通过自适应选择——>通过自适应选择；校样阅读是修复拼写错误的必要手段",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-07",
+    "action_demand": "澄清",
+    "target_entity": "第190行变量定义",
+    "target_kind": "equation",
+    "request_text": "在第190行的方程中，a代表什么？",
+    "source_text": "在第190行的方程中，a代表什么？",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-08",
+    "action_demand": "澄清",
+    "target_entity": "概念映射",
+    "target_kind": "concept",
+    "request_text": "我建议用表格或映射来跟踪不同的概念及其含义",
+    "source_text": "我建议用表格或映射来跟踪不同的概念及其含义",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-09",
+    "action_demand": "澄清",
+    "target_entity": "表2-H值含义说明",
+    "target_kind": "table",
+    "request_text": "但说明中没有解释高低值意味着什么，或者表格引用处附近也没有说明",
+    "source_text": "在表2中，列出了每个数据集的H1值；但说明中没有解释高低值意味着什么，或者表格引用处附近也没有说明；我不得不参考提到它的推论1，重新阅读以弄清楚高低值的含义，后来在第4.4节找到解释",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-10",
+    "action_demand": "重组",
+    "target_entity": "表2列顺序",
+    "target_kind": "table",
+    "request_text": "我会把“数据集名称”和“方法集”列互换，或者把“大小 m x n” 列转换成“大小 x m”，这样列和大小顺序自然",
+    "source_text": "在表2中，列的顺序是：“数据集名称”、“大小 m x n”、“方法集”；大小为 m x n，m 代表方法，n 代表数据样本；我会把“数据集名称”和“方法集”列互换，或者把“大小 m x n” 列转换成“大小 x m”，这样列和大小顺序自然",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-11",
+    "action_demand": "补充",
+    "target_entity": "图3图例",
+    "target_kind": "figure",
+    "request_text": "图3中没有曲线颜色的图例",
+    "source_text": "图3中没有曲线颜色的图例",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-12",
+    "action_demand": "补充",
+    "target_entity": "图4图例",
+    "target_kind": "figure",
+    "request_text": "图4的说明中提到UCB-E和UBC-E-LRF是蓝色和红色（至少图4是这样），但其他曲线并未被提及",
+    "source_text": "图4的说明中提到UCB-E和UBC-E-LRF是蓝色和红色（至少图4是这样），但其他曲线并未被提及",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-13",
+    "action_demand": "补充",
+    "target_entity": "图3排序说明",
+    "target_kind": "figure",
+    "request_text": "图3将数据集按H值从高到低排序，4.4页（2页前）提到按硬度排序",
+    "source_text": "图3将数据集按H值从高到低排序，4.4页（2页前）提到按硬度排序；没有提到它们是按难到易排序的，也没有提到H越高就难，H越低越简单；它可以从整篇文本中推断出来，但并不立刻显而易见",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-14",
+    "action_demand": "论证",
+    "target_entity": "三层级认知过程模式-理论合理性",
+    "target_kind": "framework",
+    "request_text": "提出的由三个层级组成的层级认知过程模式的理性值得验证",
+    "source_text": "提出的由三个层级组成的层级认知过程模式的理性值得验证",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-15",
+    "action_demand": "论证",
+    "target_entity": "三层级认知过程模式-必要充分性",
+    "target_kind": "framework",
+    "request_text": "首先，这三个层次对认知过程来说既必要又充分吗？",
+    "source_text": "首先，这三个层次对认知过程来说既必要又充分吗？",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-16",
+    "action_demand": "论证",
+    "target_entity": "三层级认知过程模式-问题覆盖性",
+    "target_kind": "framework",
+    "request_text": "如果解决了这三个层面的问题，我们能否解决MLLM认知过程相关的问题？",
+    "source_text": "如果解决了这三个层面的问题，我们能否解决MLLM认知过程相关的问题？",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-17",
+    "action_demand": "论证",
+    "target_entity": "三层级认知过程模式-基准一致性",
+    "target_kind": "framework",
+    "request_text": "其次，本文所提出的评估基准和扩展MLLM的能力是否与这三个层级相符？",
+    "source_text": "其次，本文所提出的评估基准和扩展MLLM的能力是否与这三个层级相符？",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-18",
+    "action_demand": "比较",
+    "target_entity": "提出的方法-自反思替代性",
+    "target_kind": "method",
+    "request_text": "它能否通过自我反思直接实施，而无需额外培训？",
+    "source_text": "本文提出的方法在根本上与MLLM自反思方法相似；它能否通过自我反思直接实施，而无需额外培训？",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-19",
+    "action_demand": "比较",
+    "target_entity": "DualFocus比较",
+    "target_kind": "related_work",
+    "request_text": "与本文提出的方法类似的是DualFocus [1]，它不仅主动评估图像质量，还执行更复杂的主动接地",
+    "source_text": "与本文提出的方法类似的是DualFocus [1]，它不仅主动评估图像质量，还执行更复杂的主动接地",
+    "is_primary_request": true
+  },
+  {
+    "gold_id": "G-RU-20",
+    "action_demand": "论证",
+    "target_entity": "评估数据集规模充分性",
+    "target_kind": "dataset",
+    "request_text": "最后，本文使用的评估数据集相对较小，这使得评估结果的说服力较弱",
+    "source_text": "最后，本文使用的评估数据集相对较小，这使得评估结果的说服力较弱",
+    "is_primary_request": true
+  }
+]
