@@ -2,16 +2,20 @@ import sys
 from pathlib import Path
 import unittest
 
-ROOT = Path('/mnt/data')
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from models import RequestUnit, ExplicitLocator, DiffEvidenceBinding
-from block_aligner import BlockMatch, BlockEditType
-from section_aligner import SectionAlignment
-from span_aligner import SpanMatch, SpanEditType
-from multimodal_aligner import MultiModalMatch
-from compliance_checking import ComplianceChecker, DiffBundle
+from model_request_schema_v3_diff_aware.request_unit_final.models import (
+    DiffEvidenceBinding,
+    ExplicitLocator,
+    RequestUnit,
+)
+from model_revision_align.block_aligner import BlockEditType, BlockMatch
+from model_revision_align.multimodal_aligner import MultiModalMatch
+from model_revision_align.section_aligner import SectionAlignment
+from model_revision_align.span_aligner import SpanEditType, SpanMatch
+from model_compliance_checking import ComplianceChecker, DiffBundle
 
 
 class ComplianceCheckingTests(unittest.TestCase):
