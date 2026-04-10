@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import List, Sequence
 
@@ -46,7 +46,7 @@ class ComplianceChecker:
         evidence_pool = evidence_index.query(
             alignment_levels=profile.preferred_alignment_levels,
             modalities=profile.candidate_modalities,
-            edit_ops=None,  # 不提前卡死 edit op，保留近邻泛化
+            edit_ops=None,
         )
         if not evidence_pool:
             evidence_pool = evidence_index.evidences
@@ -95,21 +95,40 @@ class ComplianceChecker:
         score = coverage.global_score
         target_cov = self._lookup_obligation(coverage, f"{ru.id}:target")
         edit_cov = self._lookup_obligation(coverage, f"{ru.id}:edit")
+        has_phrase_guard = self._has_obligation(coverage, f"{ru.id}:phrase")
+        has_citation_guard = self._has_obligation(coverage, f"{ru.id}:citation")
+        edit_sensitive = ru.action_demand in {"\u4fee\u6b63", "\u5220\u9664", "\u6821\u5bf9"} or ru.target_kind in {"language", "line"}
+        citation_effective_edit = edit_cov
+        section_evidence_count = sum(1 for evidence_id in coverage.selected_evidence_ids if evidence_id.startswith("SEC-"))
+        if has_citation_guard and coverage.citation_change and target_cov >= 0.75:
+            citation_effective_edit = max(citation_effective_edit, 0.60)
 
         if ru.verifiability == "low":
-            if score >= self.config.partial_threshold:
-                return "not_checkable"
             return "not_checkable"
 
         if not coverage.selected_evidence_ids:
             return "not_satisfied"
 
-        if score >= self.config.full_threshold and target_cov >= 0.75 and edit_cov >= 0.60:
+        if score >= self.config.full_threshold and target_cov >= 0.75 and citation_effective_edit >= 0.60:
+            if edit_sensitive and not coverage.joint_target_edit:
+                return "not_satisfied"
+            if has_phrase_guard and not coverage.local_phrase_edit:
+                return "not_satisfied"
+            if has_citation_guard and not coverage.citation_change:
+                return "not_satisfied"
+            if ru.target_kind == "section" and len(ru.explicit_refs) > 1 and section_evidence_count < len(ru.explicit_refs):
+                return "partially_satisfied"
             if coverage.structural_only and ru.target_kind not in {"section", "framework", "dataset", "claim", "related_work"}:
                 return "partially_satisfied"
             return "fully_satisfied"
 
         if score >= self.config.partial_threshold and target_cov >= 0.45:
+            if edit_sensitive and (citation_effective_edit < 0.35 or not coverage.joint_target_edit):
+                return "not_satisfied"
+            if has_phrase_guard and not coverage.local_phrase_edit:
+                return "not_satisfied"
+            if has_citation_guard and not coverage.citation_change:
+                return "not_satisfied"
             return "partially_satisfied"
 
         return "not_satisfied"
@@ -127,13 +146,15 @@ class ComplianceChecker:
         return max(0.0, min(1.0, base))
 
     def _build_rationale(self, ru: RequestUnit, coverage: CoverageResult, verdict: str) -> str:
+        target = ru.target_entity or ru.request_text
         if not coverage.selected_evidence_ids:
-            return f"未找到与请求“{ru.target_entity or ru.request_text}”相匹配的修改证据，因此判定为 {verdict}。"
+            return f"No aligned evidence was found for target '{target}', so the verdict is {verdict}."
         level = "/".join(coverage.selected_alignment_levels) if coverage.selected_alignment_levels else "unknown"
         ops = ",".join(coverage.selected_edit_ops) if coverage.selected_edit_ops else "unknown"
         return (
-            f"围绕“{ru.target_entity or ru.request_text}”检索到 {len(coverage.selected_evidence_ids)} 条 {level} 证据，"
-            f"其主要 edit op 为 {ops}，义务覆盖得分为 {coverage.global_score:.3f}，因此判定为 {verdict}。"
+            f"Retrieved {len(coverage.selected_evidence_ids)} evidence items for '{target}' "
+            f"from {level} alignment, with edit ops {ops}; final coverage score={coverage.global_score:.3f}, "
+            f"verdict={verdict}."
         )
 
     def _missing_aspects(self, obligations, coverage: CoverageResult) -> List[str]:
@@ -154,3 +175,6 @@ class ComplianceChecker:
             if key.startswith(prefix):
                 return value
         return 0.0
+
+    def _has_obligation(self, coverage: CoverageResult, prefix: str) -> bool:
+        return any(key.startswith(prefix) for key in coverage.obligation_coverage)

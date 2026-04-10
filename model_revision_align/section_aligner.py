@@ -135,6 +135,21 @@ def title_similarity(a: str, b: str) -> float:
     return min(1.0, 0.55 * s1 + 0.35 * s2 + 0.10 * contain)
 
 
+def leading_prefix_similarity(a: str, b: str) -> float:
+    na = re.sub(r"\s+", "", normalize_title(a))
+    nb = re.sub(r"\s+", "", normalize_title(b))
+    if not na or not nb:
+        return 0.0
+    common = 0
+    for ca, cb in zip(na, nb):
+        if ca != cb:
+            break
+        common += 1
+    if common == 0:
+        return 0.0
+    return common / max(len(na), len(nb))
+
+
 def number_similarity(a: str, b: str) -> float:
     a = (a or "").strip()
     b = (b or "").strip()
@@ -226,6 +241,7 @@ def score_section_pair(old_sec: SectionNode, new_sec: SectionNode, i: int, n_old
     old_num = extract_number_prefix(old_sec)
     new_num = extract_number_prefix(new_sec)
     t_score = title_similarity(old_sec.title_text, new_sec.title_text)
+    prefix_score = leading_prefix_similarity(old_sec.title_text, new_sec.title_text)
     n_score = number_similarity(old_num, new_num)
     p_score = path_similarity(old_sec, new_sec)
     o_score = order_similarity(i, n_old, j, n_new)
@@ -243,6 +259,12 @@ def score_section_pair(old_sec: SectionNode, new_sec: SectionNode, i: int, n_old
         + 0.16 * s_score
         - level_penalty
     )
+
+    # Same section numbering with a shared leading topic usually indicates a rename,
+    # not an add+delete split. Keep the boost small so unrelated same-number sections
+    # still rely on title/subtree evidence.
+    if old_num and new_num and old_num == new_num and prefix_score >= 0.20:
+        fused += 0.12 * prefix_score
 
     if old_num and new_num and n_score == 0.0 and t_score < 0.45:
         fused = min(fused, 0.28)

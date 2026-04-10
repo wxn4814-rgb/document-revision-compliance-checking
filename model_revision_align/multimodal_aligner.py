@@ -429,7 +429,37 @@ def _image_exact_signature(img: Any) -> str:
 def _caption_equal_strict(i1: Any, i2: Any) -> bool:
     c1 = _norm(getattr(i1, "caption", "") or "")
     c2 = _norm(getattr(i2, "caption", "") or "")
-    return bool(c1 or c2) and c1 == c2
+    return c1 == c2
+
+
+def _image_section_sim(i1: Any, i2: Any) -> float:
+    return _heading_sim(getattr(i1, "heading_path", []), getattr(i2, "heading_path", []))
+
+
+def _image_exact_match_candidates(old_images: List[Any], new_images: List[Any]) -> List[Tuple[float, float, float, int, int]]:
+    pairs: List[Tuple[float, float, float, int, int]] = []
+    for i, old_img in enumerate(old_images):
+        old_sig = _image_exact_signature(old_img)
+        for j, new_img in enumerate(new_images):
+            if old_sig != _image_exact_signature(new_img):
+                continue
+            path_sim = _image_section_sim(old_img, new_img)
+            order_shift = abs((getattr(old_img, "order_index", 0) or 0) - (getattr(new_img, "order_index", 0) or 0))
+            order_score = 1.0 if order_shift <= 2 else max(0.0, 1.0 - (order_shift - 2) / 40.0)
+            caption_score = 1.0 if _caption_equal_strict(old_img, new_img) else 0.0
+            pairs.append((path_sim, caption_score, order_score, i, j))
+    pairs.sort(reverse=True)
+    return pairs
+
+
+def _classify_exact_image_relation(i1: Any, i2: Any, bd: Dict[str, float]) -> str:
+    path_sim = bd["path"]
+    order_shift = abs((getattr(i1, "order_index", 0) or 0) - (getattr(i2, "order_index", 0) or 0))
+    if path_sim >= 0.97:
+        return "match"
+    if path_sim >= 0.60 or order_shift > 2:
+        return "moved"
+    return "match"
 
 
 def _image_score(i1: Any, i2: Any) -> Tuple[float, Dict[str, float]]:
@@ -543,6 +573,10 @@ def _classify_image_relation(
     visual = max(bd["visual"], bd["exact"])
     path_sim = bd["path"]
     order_sim = bd["order"]
+    caption_equal = _caption_equal_strict(i1, i2)
+
+    if bd["exact"] >= 1.0:
+        return _classify_exact_image_relation(i1, i2, bd)
 
     fused = (
         0.78 * visual +
@@ -558,7 +592,7 @@ def _classify_image_relation(
         return "unpairable"
 
     # caption 只要不严格一致，就不能是 match / moved
-    if not _caption_equal_strict(i1, i2):
+    if not caption_equal:
         return "modified"
 
     # 只有视觉高 + caption严格一致，才允许 match / moved
@@ -610,11 +644,11 @@ def _seq_align(scores: list[list[float]], gap_penalty: float = -0.45):
     return out
 
 def align_images(old_images: List[Any], new_images: List[Any],
-                 pre_match_threshold: float = 0.76,
-                 modify_threshold: float = 0.74,
+                 pre_match_threshold: float = 0.6,
+                 modify_threshold: float = 0.65,
                  unchanged_threshold: float = 0.88,
-                 visual_gate: float = 0.72,
-                 visual_margin: float = 0.05,
+                 visual_gate: float = 0.65,
+                 visual_margin: float = 0.08,
                  score_margin: float = 0.08) -> List[MultiModalMatch]:
     matches: List[MultiModalMatch] = []
 
@@ -634,18 +668,35 @@ def align_images(old_images: List[Any], new_images: List[Any],
     used_i: set[int] = set()
     used_j: set[int] = set()
 
-    # 1) 先做高置信预配对：以视觉优先排序，caption 只做次级 tie-break
+    for _path_sim, _caption_score, _order_score, i, j in _image_exact_match_candidates(old_images, new_images):
+        if i in used_i or j in used_j:
+            continue
+        _, bd = _image_score(old_images[i], new_images[j])
+        rel = _classify_exact_image_relation(old_images[i], new_images[j], bd)
+        used_i.add(i)
+        used_j.add(j)
+        matches.append(MultiModalMatch(
+            modality="image",
+            relation=rel,
+            old_id=old_images[i].image_id,
+            new_id=new_images[j].image_id,
+            score=float(max(bd["visual"], bd["exact"])),
+            details={"breakdown": bd, "reason": "exact_signature"}
+        ))
+
     pairs = []
     for i in range(len(old_images)):
         for j in range(len(new_images)):
+            if i in used_i or j in used_j:
+                continue
             if not admissible[i][j]:
                 continue
             bd = breakdown[i][j]
             visual = max(bd["visual"], bd["exact"])
-            pairs.append((visual, scores[i][j], bd["caption"], bd["path"], -abs(i - j), i, j))
+            pairs.append((bd["path"], visual, bd["caption"], scores[i][j], -abs(i - j), i, j))
     pairs.sort(reverse=True)
 
-    for visual, score, cap, path, neg_dist, i, j in pairs:
+    for path, visual, cap, score, neg_dist, i, j in pairs:
         if i in used_i or j in used_j:
             continue
         if visual < pre_match_threshold:
@@ -667,7 +718,6 @@ def align_images(old_images: List[Any], new_images: List[Any],
             details={"breakdown": bd}
         ))
 
-    # 2) 剩余项再做顺序对齐，但只允许 admissible 候选参与 match
     rem_i = [i for i in range(len(old_images)) if i not in used_i]
     rem_j = [j for j in range(len(new_images)) if j not in used_j]
 
@@ -704,7 +754,6 @@ def align_images(old_images: List[Any], new_images: List[Any],
             matched_rem_i.add(i)
             matched_rem_j.add(j)
 
-    # 3) 未配对剩余项 => add/delete
     for i in rem_i:
         if i not in matched_rem_i:
             matches.append(MultiModalMatch("image", "delete", old_images[i].image_id, None, 0.0, {}))
@@ -714,13 +763,6 @@ def align_images(old_images: List[Any], new_images: List[Any],
 
     return matches
 
-
-# -------------------------
-# 公式对齐
-# -------------------------
-# -------------------------
-# 公式对齐
-# -------------------------
 
 def _formula_norm(f: Any) -> str:
     txt = _norm(getattr(f, "text", "") or "")

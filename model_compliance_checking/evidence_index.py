@@ -33,6 +33,30 @@ def _ensure_list(value: Any) -> List[Any]:
     return [value]
 
 
+def _split_path(value: Any) -> List[str]:
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        parts = [str(v).strip() for v in value if _norm(v)]
+        return _uniq_keep_order(parts)
+    text = _norm(value)
+    if not text:
+        return []
+    if " > " in text:
+        return _uniq_keep_order(part.strip() for part in text.split(" > ") if _norm(part))
+    return [text]
+
+
+def _extract_explicit_refs(*chunks: str, limit: int = 8) -> List[str]:
+    refs: List[str] = []
+    text = " ".join(str(chunk or "") for chunk in chunks if chunk)
+    if not text:
+        return []
+    refs.extend(match.group(0) for match in re.finditer(r"\d+(?:\.\d+)*", text))
+    refs.extend(match.group(0) for match in re.finditer(r"(?:图|表|式|Section|Figure|Table|Eq(?:uation)?)\s*\d+(?:\.\d+)*", text, flags=re.I))
+    return _uniq_keep_order(refs)[:limit]
+
+
 def _extract_keywords(*chunks: str, limit: int = 24) -> List[str]:
     text = " ".join(_norm(c) for c in chunks if c)
     if not text:
@@ -87,9 +111,10 @@ class DiffEvidenceIndex:
     @classmethod
     def from_diff_bundle(cls, bundle: DiffBundle) -> "DiffEvidenceIndex":
         idx = cls()
-        idx.extend(cls._from_section_alignments(bundle.section_alignments))
-        idx.extend(cls._from_block_matches(bundle.block_matches))
-        idx.extend(cls._from_span_matches(bundle.span_matches))
+        section_evidences, old_section_ctx, new_section_ctx = cls._from_section_alignments(bundle.section_alignments)
+        idx.extend(section_evidences)
+        idx.extend(cls._from_block_matches(bundle.block_matches, old_section_ctx, new_section_ctx))
+        idx.extend(cls._from_span_matches(bundle.span_matches, old_section_ctx, new_section_ctx))
         idx.extend(cls._from_multimodal_matches(bundle.multimodal_matches))
         return idx
 
@@ -107,15 +132,37 @@ class DiffEvidenceIndex:
         return "weak"
 
     @classmethod
-    def _from_section_alignments(cls, items: Sequence[object]) -> List[EvidenceRecord]:
+    def _from_section_alignments(
+        cls,
+        items: Sequence[object],
+    ) -> Tuple[List[EvidenceRecord], Dict[str, Dict[str, object]], Dict[str, Dict[str, object]]]:
         out: List[EvidenceRecord] = []
+        old_context: Dict[str, Dict[str, object]] = {}
+        new_context: Dict[str, Dict[str, object]] = {}
         for i, s in enumerate(items or []):
             old_title = _norm(getattr(s, "old_title", ""))
             new_title = _norm(getattr(s, "new_title", ""))
             old_path = _norm(getattr(s, "old_path", ""))
             new_path = _norm(getattr(s, "new_path", ""))
+            old_path_parts = _split_path(old_path)
+            new_path_parts = _split_path(new_path)
+            explicit_refs = _extract_explicit_refs(old_title, new_title, old_path, new_path)
             score = float(getattr(s, "score", 0.0) or 0.0)
             edit_op = _as_str_enum(getattr(s, "status", "matched"), "matched")
+            old_section_id = getattr(s, "old_section_id", None)
+            new_section_id = getattr(s, "new_section_id", None)
+            if old_section_id:
+                old_context[old_section_id] = {
+                    "section_title": old_title,
+                    "heading_path": old_path_parts,
+                    "explicit_refs": explicit_refs,
+                }
+            if new_section_id:
+                new_context[new_section_id] = {
+                    "section_title": new_title,
+                    "heading_path": new_path_parts,
+                    "explicit_refs": explicit_refs,
+                }
             out.append(EvidenceRecord(
                 evidence_id=f"SEC-{i + 1}",
                 alignment_level="section",
@@ -124,14 +171,15 @@ class DiffEvidenceIndex:
                 score=score,
                 confidence=0.95,
                 strength=cls._strength_for("section", edit_op, score),
-                old_id=getattr(s, "old_section_id", None),
-                new_id=getattr(s, "new_section_id", None),
+                old_id=old_section_id,
+                new_id=new_section_id,
                 old_text=old_title,
                 new_text=new_title,
                 section_title_old=old_title,
                 section_title_new=new_title,
-                heading_path_old=_ensure_list(old_path) if old_path else [],
-                heading_path_new=_ensure_list(new_path) if new_path else [],
+                heading_path_old=old_path_parts,
+                heading_path_new=new_path_parts,
+                explicit_refs=explicit_refs,
                 keywords=_extract_keywords(old_title, new_title, old_path, new_path, getattr(s, "reason", "")),
                 notes=_uniq_keep_order([getattr(s, "reason", "")]),
                 raw_details={
@@ -143,14 +191,35 @@ class DiffEvidenceIndex:
                     "subtree_score": getattr(s, "subtree_score", 0.0),
                 },
             ))
-        return out
+        return out, old_context, new_context
 
     @classmethod
-    def _from_block_matches(cls, items: Sequence[object]) -> List[EvidenceRecord]:
+    def _from_block_matches(
+        cls,
+        items: Sequence[object],
+        old_section_ctx: Dict[str, Dict[str, object]],
+        new_section_ctx: Dict[str, Dict[str, object]],
+    ) -> List[EvidenceRecord]:
         out: List[EvidenceRecord] = []
         for i, b in enumerate(items or []):
             edit_op = _as_str_enum(getattr(b, "edit_type", "rewrite"), "rewrite")
             score = float(getattr(b, "score", 0.0) or 0.0)
+            old_section_id = getattr(b, "section_old_id", None)
+            new_section_id = getattr(b, "section_new_id", None)
+            old_ctx = old_section_ctx.get(old_section_id or "", {})
+            new_ctx = new_section_ctx.get(new_section_id or "", {})
+            section_title_old = _norm(old_ctx.get("section_title", ""))
+            section_title_new = _norm(new_ctx.get("section_title", ""))
+            heading_path_old = _split_path(old_ctx.get("heading_path", []))
+            heading_path_new = _split_path(new_ctx.get("heading_path", []))
+            explicit_refs = _extract_explicit_refs(
+                getattr(b, "old_text", ""),
+                getattr(b, "new_text", ""),
+                section_title_old,
+                section_title_new,
+                " ".join(heading_path_old),
+                " ".join(heading_path_new),
+            )
             out.append(EvidenceRecord(
                 evidence_id=f"BLK-{i + 1}",
                 alignment_level="block",
@@ -163,20 +232,57 @@ class DiffEvidenceIndex:
                 new_id="|".join(getattr(b, "new_block_ids", []) or []),
                 old_text=_norm(getattr(b, "old_text", "")),
                 new_text=_norm(getattr(b, "new_text", "")),
+                section_title_old=section_title_old,
+                section_title_new=section_title_new,
+                heading_path_old=heading_path_old,
+                heading_path_new=heading_path_new,
                 block_span_old=getattr(b, "order_span_old", None),
                 block_span_new=getattr(b, "order_span_new", None),
-                keywords=_extract_keywords(getattr(b, "old_text", ""), getattr(b, "new_text", "")),
+                explicit_refs=explicit_refs,
+                keywords=_extract_keywords(
+                    getattr(b, "old_text", ""),
+                    getattr(b, "new_text", ""),
+                    section_title_old,
+                    section_title_new,
+                    " ".join(heading_path_old),
+                    " ".join(heading_path_new),
+                ),
                 notes=list(getattr(b, "notes", []) or []),
-                raw_details=dict(getattr(b, "score_breakdown", {}) or {}),
+                raw_details={
+                    **dict(getattr(b, "score_breakdown", {}) or {}),
+                    "section_old_id": old_section_id,
+                    "section_new_id": new_section_id,
+                },
             ))
         return out
 
     @classmethod
-    def _from_span_matches(cls, items: Sequence[object]) -> List[EvidenceRecord]:
+    def _from_span_matches(
+        cls,
+        items: Sequence[object],
+        old_section_ctx: Dict[str, Dict[str, object]],
+        new_section_ctx: Dict[str, Dict[str, object]],
+    ) -> List[EvidenceRecord]:
         out: List[EvidenceRecord] = []
         for i, sp in enumerate(items or []):
             edit_op = _as_str_enum(getattr(sp, "edit_type", "rewrite"), "rewrite")
             score = float(getattr(sp, "score", 0.0) or 0.0)
+            old_section_id = getattr(sp, "parent_old_section_id", None)
+            new_section_id = getattr(sp, "parent_new_section_id", None)
+            old_ctx = old_section_ctx.get(old_section_id or "", {})
+            new_ctx = new_section_ctx.get(new_section_id or "", {})
+            section_title_old = _norm(old_ctx.get("section_title", ""))
+            section_title_new = _norm(new_ctx.get("section_title", ""))
+            heading_path_old = _split_path(old_ctx.get("heading_path", []))
+            heading_path_new = _split_path(new_ctx.get("heading_path", []))
+            explicit_refs = _extract_explicit_refs(
+                getattr(sp, "old_text", ""),
+                getattr(sp, "new_text", ""),
+                section_title_old,
+                section_title_new,
+                " ".join(heading_path_old),
+                " ".join(heading_path_new),
+            )
             out.append(EvidenceRecord(
                 evidence_id=f"SPN-{i + 1}",
                 alignment_level="span",
@@ -189,11 +295,27 @@ class DiffEvidenceIndex:
                 new_id="|".join(getattr(sp, "new_span_ids", []) or []),
                 old_text=_norm(getattr(sp, "old_text", "")),
                 new_text=_norm(getattr(sp, "new_text", "")),
+                section_title_old=section_title_old,
+                section_title_new=section_title_new,
+                heading_path_old=heading_path_old,
+                heading_path_new=heading_path_new,
                 block_span_old=getattr(sp, "local_span_old", None),
                 block_span_new=getattr(sp, "local_span_new", None),
-                keywords=_extract_keywords(getattr(sp, "old_text", ""), getattr(sp, "new_text", "")),
+                explicit_refs=explicit_refs,
+                keywords=_extract_keywords(
+                    getattr(sp, "old_text", ""),
+                    getattr(sp, "new_text", ""),
+                    section_title_old,
+                    section_title_new,
+                    " ".join(heading_path_old),
+                    " ".join(heading_path_new),
+                ),
                 notes=list(getattr(sp, "notes", []) or []),
-                raw_details=dict(getattr(sp, "score_breakdown", {}) or {}),
+                raw_details={
+                    **dict(getattr(sp, "score_breakdown", {}) or {}),
+                    "parent_old_section_id": old_section_id,
+                    "parent_new_section_id": new_section_id,
+                },
             ))
         return out
 

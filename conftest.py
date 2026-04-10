@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parent
 EXTRA_PATHS = [
     ROOT,
     ROOT / "model_revision_align",
-    ROOT / "model_request_schema_v3_diff_aware" / "request_unit_final",
+    ROOT / "model_request_unit",
+    ROOT / "model_request_unit" / "request_unit_final",
 ]
 
 for path in EXTRA_PATHS:

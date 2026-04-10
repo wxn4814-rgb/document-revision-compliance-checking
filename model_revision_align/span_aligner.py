@@ -1043,6 +1043,8 @@ def format_span_matches(matches: Sequence[SpanMatch]) -> str:
     lines: List[str] = []
     lines.append('[Span Alignment]')
     for m in matches:
+        if m.edit_type == SpanEditType.MATCH:
+            continue
         lines.append(
             f"- {m.edit_type.value.upper():8s} | "
             f"old={m.old_span_ids or '-'} -> new={m.new_span_ids or '-'} | "

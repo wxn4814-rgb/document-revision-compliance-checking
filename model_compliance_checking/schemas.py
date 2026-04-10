@@ -18,6 +18,8 @@ ObligationType = Literal[
     "edit_intent",
     "modality_expectation",
     "semantic_aspect",
+    "phrase_change",
+    "citation_signal",
 ]
 
 
@@ -102,6 +104,9 @@ class CoverageResult:
     global_score: float = 0.0
     structural_only: bool = False
     contradictory: bool = False
+    joint_target_edit: bool = False
+    local_phrase_edit: bool = False
+    citation_change: bool = False
     notes: List[str] = field(default_factory=list)
 
 

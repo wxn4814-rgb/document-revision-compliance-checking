@@ -599,6 +599,8 @@ def format_block_matches(matches: Sequence[BlockMatch]) -> str:
     lines: List[str] = []
     lines.append("[Block Alignment]")
     for m in matches:
+        if m.edit_type == BlockEditType.MATCH:
+            continue
         lines.append(
             f"- {m.edit_type.value.upper():8s} | "
             f"old={m.old_block_ids or '-'} -> new={m.new_block_ids or '-'} | "
