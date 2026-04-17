@@ -1,8 +1,7 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from model_request_extract_llm import (
     BaseRequestExtractLLM,
-    CoreRequestUnit,
     OpenAIRequestExtractLLM,
     RequestAction,
     RequestExtractLLMConfig,
@@ -17,6 +16,7 @@ from model_request_extract_llm.llm import (
     RequestUnitExtractionBatch,
     RequestUnitExtractionPayload,
 )
+from model_request_extract_llm.models import CoreRequestUnit
 
 
 class StaticRequestExtractLLM(BaseRequestExtractLLM):
@@ -32,15 +32,31 @@ class StaticRequestExtractLLM(BaseRequestExtractLLM):
                 ),
                 action=RequestAction(
                     text_source="clarify",
-                    operation="rewrite",
+                    suggestion_text="please clarify",
+                    operations=["rewrite"],
                 ),
                 location=RequestLocation(
                     text_source="Figure 1",
                     location_explicit=["Figure 1"],
-                    location_resolved="Figure 1",
+                    location_resolved=["Figure 1"],
                 ),
             )
         ]
+
+
+class FakeResponsesClient:
+    def __init__(self, batch):
+        self.batch = batch
+        self.calls = []
+
+    def parse(self, **kwargs):
+        self.calls.append(kwargs)
+        return type("FakeResponse", (), {"output_parsed": self.batch})()
+
+
+class FakeOpenAIClient:
+    def __init__(self, batch):
+        self.responses = FakeResponsesClient(batch)
 
 
 def test_request_extract_llm_pipeline_without_backend_returns_only_trace_when_no_llm_output():
@@ -67,46 +83,35 @@ def test_request_extract_llm_pipeline_normalizes_llm_output():
 
     request_unit = request_units[0]
     assert request_unit.request_text == "Please clarify what Figure 1 means."
-    assert request_unit.action.operation == "rewrite"
+    assert request_unit.action.operations == ["rewrite"]
+    assert request_unit.action.suggestion_text == "please clarify"
     assert request_unit.target.target_explicit == "Figure 1"
+    assert request_unit.target.target_resolved is None
     assert request_unit.target.aspect_text == "legend"
     assert request_unit.location.location_explicit == ["Figure 1"]
-
-
-class FakeResponsesClient:
-    def __init__(self, batch):
-        self.batch = batch
-        self.calls = []
-
-    def parse(self, **kwargs):
-        self.calls.append(kwargs)
-        return type("FakeResponse", (), {"output_parsed": self.batch})()
-
-
-class FakeOpenAIClient:
-    def __init__(self, batch):
-        self.responses = FakeResponsesClient(batch)
+    assert request_unit.location.location_resolved == ["Figure 1"]
 
 
 def test_openai_request_extract_llm_maps_structured_output():
     batch = RequestUnitExtractionBatch(
         request_units=[
             RequestUnitExtractionPayload(
-                request_text="请补充图1的图例说明",
+                request_text="Please add a legend for Figure 1.",
                 target=RequestTargetPayload(
-                    text_source="图1的图例说明",
-                    target_explicit="图1",
-                    target_resolved="图1",
-                    aspect_text="图例说明",
+                    text_source="Figure 1 legend",
+                    target_explicit="Figure 1",
+                    target_resolved=None,
+                    aspect_text="legend",
                 ),
                 action=RequestActionPayload(
-                    text_source="请补充",
-                    operation="add",
+                    text_source="Please add",
+                    suggestion_text="Please add",
+                    operations=["add", "rewrite"],
                 ),
                 location=RequestLocationPayload(
-                    text_source="图1",
-                    location_explicit=["图1"],
-                    location_resolved="图1",
+                    text_source="Figure 1",
+                    location_explicit=["Figure 1"],
+                    location_resolved=["Figure 1"],
                 ),
             )
         ]
@@ -118,13 +123,17 @@ def test_openai_request_extract_llm_maps_structured_output():
 
     assert len(request_units) == 1
     request_unit = request_units[0]
-    assert request_unit.request_text == "请补充图1的图例说明"
-    assert request_unit.action.operation == "add"
-    assert request_unit.target.target_resolved == "图1"
-    assert request_unit.location.location_explicit == ["图1"]
+    assert request_unit.request_text == "Please add a legend for Figure 1."
+    assert request_unit.action.operations == ["add", "rewrite"]
+    assert request_unit.action.suggestion_text == "Please add"
+    assert request_unit.target.target_explicit == "Figure 1"
+    assert request_unit.target.target_resolved is None
+    assert request_unit.location.location_explicit == ["Figure 1"]
+    assert request_unit.location.location_resolved == ["Figure 1"]
     assert client.responses.calls
 
-def test_request_extract_llm_pipeline_preserves_llm_action_type():
+
+def test_request_extract_llm_pipeline_preserves_llm_action_candidates():
     class RewriteLLM(BaseRequestExtractLLM):
         def extract_request_units(self, raw_text: str):
             return [
@@ -138,12 +147,13 @@ def test_request_extract_llm_pipeline_preserves_llm_action_type():
                     ),
                     action=RequestAction(
                         text_source="clarify",
-                        operation="rewrite",
+                        suggestion_text=None,
+                        operations=["rewrite", "add"],
                     ),
                     location=RequestLocation(
                         text_source="Figure 1",
                         location_explicit=["Figure 1"],
-                        location_resolved="Figure 1",
+                        location_resolved=["Figure 1"],
                     ),
                 )
             ]
@@ -152,7 +162,7 @@ def test_request_extract_llm_pipeline_preserves_llm_action_type():
 
     assert spans == []
     assert len(request_units) == 1
-    assert request_units[0].action.operation == "rewrite"
+    assert request_units[0].action.operations == ["rewrite", "add"]
     assert request_units[0].location.location_explicit == ["Figure 1"]
 
 
@@ -165,17 +175,18 @@ def test_openai_request_extract_llm_filters_empty_payloads_and_sets_temperature(
                 target=RequestTargetPayload(
                     text_source="Figure 1 legend",
                     target_explicit="Figure 1",
-                    target_resolved="Figure 1",
+                    target_resolved=None,
                     aspect_text="legend",
                 ),
                 action=RequestActionPayload(
                     text_source="Please add",
-                    operation="add",
+                    suggestion_text="Please add",
+                    operations=["add"],
                 ),
                 location=RequestLocationPayload(
                     text_source="Figure 1",
                     location_explicit=["Figure 1"],
-                    location_resolved="Figure 1",
+                    location_resolved=["Figure 1"],
                 ),
             ),
         ]
@@ -186,5 +197,5 @@ def test_openai_request_extract_llm_filters_empty_payloads_and_sets_temperature(
     request_units = llm.extract_request_units("ignored")
 
     assert len(request_units) == 1
-    assert request_units[0].action.operation == "add"
+    assert request_units[0].action.operations == ["add"]
     assert client.responses.calls[0]["temperature"] == 0.0

@@ -71,27 +71,30 @@ def main(
         # The JSON branch mirrors the internal schema so downstream scripts can pipe it directly.
         print(
             json.dumps(
-                [
-                    {
-                        "request_text": request_unit.request_text,
-                        "target": {
-                            "text_source": request_unit.target.text_source,
-                            "target_explicit": request_unit.target.target_explicit,
-                            "target_resolved": request_unit.target.target_resolved,
-                            "aspect_text": request_unit.target.aspect_text,
-                        },
-                        "action": {
-                            "text_source": request_unit.action.text_source,
-                            "operation": request_unit.action.operation,
-                        },
-                        "location": {
-                            "text_source": request_unit.location.text_source,
-                            "location_explicit": request_unit.location.location_explicit,
-                            "location_resolved": request_unit.location.location_resolved,
-                        },
-                    }
-                    for request_unit in request_units
-                ],
+                {
+                    "request_units": [
+                        {
+                            "request_text": request_unit.request_text,
+                            "target": {
+                                "text_source": request_unit.target.text_source,
+                                "target_explicit": request_unit.target.target_explicit,
+                                "target_resolved": request_unit.target.target_resolved,
+                                "aspect_text": request_unit.target.aspect_text,
+                            },
+                            "action": {
+                                "text_source": request_unit.action.text_source,
+                                "suggestion_text": request_unit.action.suggestion_text,
+                                "operations": request_unit.action.operations,
+                            },
+                            "location": {
+                                "text_source": request_unit.location.text_source,
+                                "location_explicit": request_unit.location.location_explicit,
+                                "location_resolved": request_unit.location.location_resolved,
+                            },
+                        }
+                        for request_unit in request_units
+                    ]
+                },
                 ensure_ascii=False,
                 indent=2,
             )
@@ -105,7 +108,12 @@ def main(
     for request_unit in request_units:
         print("=" * 100)
         print(f"request_text: {request_unit.request_text}")
-        print(f"action: {request_unit.action.operation} | source={request_unit.action.text_source or '-'}")
+        print(
+            "action: "
+            f"operations={request_unit.action.operations} | "
+            f"source={request_unit.action.text_source or '-'} | "
+            f"suggestion={request_unit.action.suggestion_text or '-'}"
+        )
         print(
             "target: "
             f"source={request_unit.target.text_source or '-'} | "

@@ -1,10 +1,10 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import os
 import re
-from abc import ABC
-from dataclasses import dataclass
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -15,7 +15,7 @@ from .models import CoreRequestUnit, RequestAction, RequestLocation, RequestTarg
 OperationLabel = Literal["add", "rewrite", "delete", "move", "other"]
 RequestExtractProvider = Literal["qwen_chat", "openai_responses", "openai_compatible_chat"]
 
-# Few-shot examples are the main place where we teach the model the fact-oriented schema.
+
 REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
     {
         "input": "请澄清图3的图注，目前读者很难看出三条曲线分别对应什么含义。",
@@ -26,14 +26,18 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "图3的图注",
                         "target_explicit": "图3",
-                        "target_resolved": "图3",
+                        "target_resolved": None,
                         "aspect_text": "图注",
                     },
-                    "action": {"text_source": "请澄清", "operation": "rewrite"},
+                    "action": {
+                        "text_source": "请澄清",
+                        "suggestion_text": "请澄清",
+                        "operations": ["rewrite"],
+                    },
                     "location": {
                         "text_source": "图3",
                         "location_explicit": ["图3"],
-                        "location_resolved": "图3",
+                        "location_resolved": ["图3"],
                     },
                 }
             ]
@@ -48,14 +52,18 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "对变量x的定义",
                         "target_explicit": "变量x",
-                        "target_resolved": "变量x",
+                        "target_resolved": None,
                         "aspect_text": "定义",
                     },
-                    "action": {"text_source": "建议补充", "operation": "add"},
+                    "action": {
+                        "text_source": "建议补充",
+                        "suggestion_text": "建议补充",
+                        "operations": ["add", "rewrite"],
+                    },
                     "location": {
                         "text_source": "第3.2节",
                         "location_explicit": ["第3.2节"],
-                        "location_resolved": "第3.2节",
+                        "location_resolved": ["第3.2节"],
                     },
                 }
             ]
@@ -70,14 +78,18 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "相关工作这一部分",
                         "target_explicit": "相关工作",
-                        "target_resolved": "相关工作部分",
+                        "target_resolved": None,
                         "aspect_text": "完整性",
                     },
-                    "action": {"text_source": "显得有些单薄", "operation": "add"},
+                    "action": {
+                        "text_source": "显得有些单薄",
+                        "suggestion_text": None,
+                        "operations": ["add", "rewrite"],
+                    },
                     "location": {
                         "text_source": "相关工作这一部分",
                         "location_explicit": None,
-                        "location_resolved": "相关工作部分",
+                        "location_resolved": ["相关工作部分"],
                     },
                 },
                 {
@@ -88,13 +100,17 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "target_resolved": "与本文最接近的相关工作",
                         "aspect_text": "讨论",
                     },
-                    "action": {"text_source": "没有被充分讨论", "operation": "add"},
+                    "action": {
+                        "text_source": "没有被充分讨论",
+                        "suggestion_text": None,
+                        "operations": ["add", "rewrite"],
+                    },
                     "location": {
                         "text_source": "相关工作这一部分",
                         "location_explicit": None,
-                        "location_resolved": "相关工作部分",
+                        "location_resolved": ["相关工作部分"],
                     },
-                }
+                },
             ]
         },
     },
@@ -107,14 +123,18 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "对x和y的区别",
                         "target_explicit": "x和y",
-                        "target_resolved": "x和y",
+                        "target_resolved": None,
                         "aspect_text": "区别",
                     },
-                    "action": {"text_source": "仍然不够清楚", "operation": "rewrite"},
+                    "action": {
+                        "text_source": "仍然不够清楚",
+                        "suggestion_text": None,
+                        "operations": ["rewrite"],
+                    },
                     "location": {
                         "text_source": "在方法假设那一段",
                         "location_explicit": None,
-                        "location_resolved": "方法假设相关段落",
+                        "location_resolved": ["方法假设相关段落"],
                     },
                 }
             ]
@@ -129,14 +149,18 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "局限性讨论",
                         "target_explicit": "局限性讨论",
-                        "target_resolved": "局限性讨论",
+                        "target_resolved": None,
                         "aspect_text": "位置安排",
                     },
-                    "action": {"text_source": "移到结论之前，并单独成段", "operation": "move"},
+                    "action": {
+                        "text_source": "移到结论之前，并单独成段",
+                        "suggestion_text": "建议",
+                        "operations": ["move", "rewrite"],
+                    },
                     "location": {
                         "text_source": "结论之前",
                         "location_explicit": None,
-                        "location_resolved": "结论之前",
+                        "location_resolved": ["结论之前"],
                     },
                 }
             ]
@@ -151,10 +175,14 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "x的定义",
                         "target_explicit": "x",
-                        "target_resolved": "x",
+                        "target_resolved": None,
                         "aspect_text": "定义",
                     },
-                    "action": {"text_source": "补充", "operation": "add"},
+                    "action": {
+                        "text_source": "补充",
+                        "suggestion_text": "请",
+                        "operations": ["add", "rewrite"],
+                    },
                     "location": {
                         "text_source": None,
                         "location_explicit": None,
@@ -166,144 +194,84 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "target": {
                         "text_source": "图3",
                         "target_explicit": "图3",
-                        "target_resolved": "图3",
+                        "target_resolved": None,
                         "aspect_text": "位置安排",
                     },
-                    "action": {"text_source": "移到", "operation": "move"},
+                    "action": {
+                        "text_source": "移到",
+                        "suggestion_text": None,
+                        "operations": ["move"],
+                    },
                     "location": {
                         "text_source": "实验部分后面",
                         "location_explicit": None,
-                        "location_resolved": "实验部分后面",
+                        "location_resolved": ["实验部分后面"],
                     },
-                }
+                },
             ]
         },
     },
 ]
 
-# Keep the contract as a standalone constant so prompt updates do not affect parsing code.
+
 REQUEST_UNIT_JSON_CONTRACT: dict[str, Any] = {
     "request_units": [
         {
             "request_text": "string",
             "target": {
-                "text_source": "string|null",
-                "target_explicit": "string|null",
-                "target_resolved": "string|null",
-                "aspect_text": "string|null",
+                "text_source": "string | null",
+                "target_explicit": "string | null",
+                "target_resolved": "string | null",
+                "aspect_text": "string | null",
             },
             "action": {
-                "text_source": "string|null",
-                "operation": "add|rewrite|delete|move|other",
+                "text_source": "string | null",
+                "suggestion_text": "string | null",
+                "operations": ["add | rewrite | delete | move | other"],
             },
             "location": {
-                "text_source": "string|null",
-                "location_explicit": ["string"],
-                "location_resolved": "string|null",
+                "text_source": "string | null",
+                "location_explicit": ["string"] ,
+                "location_resolved": ["string"],
             },
         }
     ]
 }
 
 REQUEST_EXTRACTION_TASK_LINES = [
-    "你是一个“审稿意见 -> RequestUnit”抽取器。",
-    "请把审稿意见抽取为一个或多个 RequestUnit，每个 RequestUnit 必须表示一个“最小可独立核验的修改意图”。",
+    "你是一个‘审稿意见 -> RequestUnit’抽取器。",
+    "给定一条或一段审稿意见，抽取一个或多个 RequestUnit。",
+    "每个 RequestUnit 必须表示一个最小可独立核验的修改意图。",
     "如果一条评论中包含多个独立动作、多个独立目标、或多个可分别核验的要求，必须拆成多个 RequestUnit。",
 ]
 
 REQUEST_EXTRACTION_HARD_RULES = [
-    "request_text 必填，不得为空，且必须是原评论中的最小可核验请求片段。",
-    "target.target_explicit 和 target.target_resolved 至少一个非空。",
-    "action.operation 必填，只能取 add | rewrite | delete | move | other。",
-    "target.text_source、action.text_source、location.text_source 用来保留对应字段的原文来源片段。",
-    "aspect_text 若存在，必须是短名词短语，不能写成长句解释。",
-    "location.location_explicit 只能放显式锚点，如“图3”“第3.2节”“第45-52行”。",
-    "target.target_resolved 和 location.location_resolved 只能是短语，不能写成长句推理。",
-    "一个 RequestUnit 只能有一个主 operation；否则必须拆分。",
-    "target 和 location 允许相同，但 aspect_text 不能和它们混淆。",
+    "request_text 必填，必须是原评论中的最小可核验请求片段。",
+    "完整 target = (target_explicit 或 target_resolved) + aspect_text。",
+    "target_explicit 和 target_resolved 互斥，至少一个非空。",
+    "action.operations 必填，必须是非空列表，只能取 add、rewrite、delete、move、other。",
+    "operations 按优先级排序，并去重；通常不超过 3 个。",
+    "suggestion_text 只保留建议内容本身，如‘建议补一句说明’‘最好明确写出’，不要标注语气强弱。",
+    "location_explicit 只能放显式锚点，如‘图3’‘第3.2节’‘第45-52行’。",
+    "location_resolved 是根据语义补出的软位置，必须是短语列表，不允许长句推理。",
+    "location_explicit 和 location_resolved 可以共存。",
+    "不要输出解释，只输出 JSON。",
 ]
 
-REQUEST_EXTRACTION_OPERATION_GUIDE = (
-    "operation 判定原则：补充/新增/缺失内容 -> add；修改/澄清/统一/改写/修正表述 -> rewrite；"
-    "删除/去掉 -> delete；调整顺序/挪动位置/重组结构 -> move；其余不稳定情况 -> other。"
-)
+REQUEST_EXTRACTION_OPERATION_GUIDE = [
+    "add：补充、新增、增加、加入缺失内容。",
+    "rewrite：修改、澄清、统一、改写、重写、修正表述。",
+    "delete：删除、去掉、移除已有内容。",
+    "move：调整顺序、挪动位置、重组结构、前移后移。",
+    "other：无法稳定归类时使用。",
+]
 
 REQUEST_EXTRACTION_OUTPUT_RULES = [
-    "请尽量保留原文措辞，不要过度改写。",
-    "若某字段缺失，请输出 null；若 location_explicit 不存在，请输出 null，不要伪造锚点。",
-    "只返回一个 JSON 对象，不要输出 markdown，不要输出解释。",
+    "尽量保留原文措辞，不要过度改写。",
+    "text_source 尽量截取直接支撑该字段判断的原文片段。",
+    "aspect_text 必须是短名词短语，不能写成整句解释。",
+    "如果 target 已显式出现，就不要再填写 target_resolved。",
 ]
-
-USER_PROMPT_TEMPLATE = "请从下面的审稿意见中抽取 RequestUnit。\n\n{raw_text}"
-
-
-def _render_few_shot_examples() -> str:
-    blocks: list[str] = []
-    for idx, example in enumerate(REQUEST_UNIT_FEW_SHOT_EXAMPLES, start=1):
-        blocks.append(
-            f"示例 {idx}\n输入：\n{example['input']}\n输出：\n"
-            f"{json.dumps(example['output'], ensure_ascii=False, indent=2)}"
-        )
-    return "\n\n".join(blocks)
-
-
-def _build_system_prompt(max_request_units: int) -> str:
-    sections = [
-        "\n".join(REQUEST_EXTRACTION_TASK_LINES),
-        f"最多返回 {max_request_units} 个 RequestUnit。",
-        "\n".join(REQUEST_EXTRACTION_HARD_RULES),
-        REQUEST_EXTRACTION_OPERATION_GUIDE,
-        "\n".join(REQUEST_EXTRACTION_OUTPUT_RULES),
-        f"JSON contract:\n{json.dumps(REQUEST_UNIT_JSON_CONTRACT, ensure_ascii=False, indent=2)}",
-        _render_few_shot_examples(),
-    ]
-    return "\n".join(section for section in sections if section)
-
-
-@dataclass
-class RequestExtractLLMConfig:
-    fail_open: bool = True
-    use_parser_fallback: bool = True
-    normalize_output: bool = True
-
-
-@dataclass
-class OpenAIRequestExtractLLMConfig:
-    model: str = "gpt-5.4"
-    api_key_env_var: str = "OPENAI_API_KEY"
-    base_url: str = ""
-    base_url_env_var: str = "OPENAI_BASE_URL"
-    timeout: float = 60.0
-    temperature: float = 0.0
-    max_request_units: int = 32
-
-
-@dataclass
-class OpenAICompatibleChatRequestExtractLLMConfig:
-    model: str = "qwen-plus"
-    api_key_env_var: str = "LLM_API_KEY"
-    base_url: str = ""
-    timeout: float = 60.0
-    temperature: float = 0.0
-    max_request_units: int = 32
-
-
-@dataclass
-class QwenChatRequestExtractLLMConfig(OpenAICompatibleChatRequestExtractLLMConfig):
-    model: str = "qwen-plus"
-    api_key_env_var: str = "DASHSCOPE_API_KEY"
-    base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-
-
-@dataclass
-class RequestExtractLLMProviderConfig:
-    provider: RequestExtractProvider = "qwen_chat"
-    model: str | None = None
-    api_key_env_var: str | None = None
-    base_url: str | None = None
-    timeout: float = 60.0
-    temperature: float = 0.0
-    max_request_units: int = 32
 
 
 class RequestTargetPayload(BaseModel):
@@ -315,13 +283,14 @@ class RequestTargetPayload(BaseModel):
 
 class RequestActionPayload(BaseModel):
     text_source: str | None = None
-    operation: OperationLabel = "other"
+    suggestion_text: str | None = None
+    operations: list[OperationLabel] = Field(default_factory=lambda: ["other"])
 
 
 class RequestLocationPayload(BaseModel):
     text_source: str | None = None
     location_explicit: list[str] | None = None
-    location_resolved: str | None = None
+    location_resolved: list[str] | None = None
 
 
 class RequestUnitExtractionPayload(BaseModel):
@@ -335,219 +304,272 @@ class RequestUnitExtractionBatch(BaseModel):
     request_units: list[RequestUnitExtractionPayload] = Field(default_factory=list)
 
 
+@dataclass
+class RequestExtractLLMConfig:
+    use_parser_fallback: bool = True
+    fail_open: bool = True
+
+
+@dataclass
+class OpenAIRequestExtractLLMConfig:
+    model: str = "gpt-5.4"
+    api_key_env_var: str = "OPENAI_API_KEY"
+    base_url: str | None = None
+    temperature: float = 0.0
+
+
+@dataclass
+class OpenAICompatibleChatRequestExtractLLMConfig:
+    model: str = "gpt-5.4"
+    api_key_env_var: str = "OPENAI_API_KEY"
+    base_url: str | None = None
+    temperature: float = 0.0
+
+
+@dataclass
+class QwenChatRequestExtractLLMConfig:
+    model: str = "qwen-plus"
+    api_key_env_var: str = "DASHSCOPE_API_KEY"
+    base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    temperature: float = 0.0
+
+
+@dataclass
+class RequestExtractLLMProviderConfig:
+    provider: RequestExtractProvider = "openai_responses"
+    model: str | None = None
+    api_key_env_var: str | None = None
+    base_url: str | None = None
+    temperature: float = 0.0
+
+
+def _render_few_shot_examples() -> str:
+    blocks: list[str] = []
+    for index, example in enumerate(REQUEST_UNIT_FEW_SHOT_EXAMPLES, start=1):
+        blocks.append(
+            "\n".join(
+                [
+                    f"示例 {index}",
+                    "输入：",
+                    str(example["input"]),
+                    "输出：",
+                    json.dumps(example["output"], ensure_ascii=False, indent=2),
+                ]
+            )
+        )
+    return "\n\n".join(blocks)
+
+
+def _build_system_prompt() -> str:
+    sections = [
+        "\n".join(REQUEST_EXTRACTION_TASK_LINES),
+        "输出格式：\n" + json.dumps(REQUEST_UNIT_JSON_CONTRACT, ensure_ascii=False, indent=2),
+        "硬规则：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_HARD_RULES),
+        "operation 判定：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_OPERATION_GUIDE),
+        "输出要求：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_OUTPUT_RULES),
+        _render_few_shot_examples(),
+    ]
+    return "\n\n".join(section for section in sections if section).strip()
+
+
+def _extract_json_block(text: str) -> str:
+    fenced_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.DOTALL)
+    if fenced_match:
+        return fenced_match.group(1)
+
+    start = text.find("{")
+    end = text.rfind("}")
+    if start >= 0 and end > start:
+        return text[start : end + 1]
+    return text
+
+
+def _coerce_batch(payload: Any) -> RequestUnitExtractionBatch:
+    if payload is None:
+        return RequestUnitExtractionBatch()
+    if isinstance(payload, RequestUnitExtractionBatch):
+        return payload
+    if isinstance(payload, BaseModel):
+        return RequestUnitExtractionBatch.model_validate(payload.model_dump())
+    if isinstance(payload, dict):
+        return RequestUnitExtractionBatch.model_validate(payload)
+    raise TypeError(f"Unsupported extraction payload type: {type(payload)!r}")
+
+
+def _is_meaningful_payload(payload: RequestUnitExtractionPayload) -> bool:
+    return any(
+        [
+            payload.request_text,
+            payload.target.target_explicit,
+            payload.target.target_resolved,
+            payload.target.aspect_text,
+            payload.action.text_source,
+            payload.action.suggestion_text,
+            payload.location.text_source,
+            payload.location.location_explicit,
+            payload.location.location_resolved,
+        ]
+    )
+
+
+def _payload_to_request_unit(payload: RequestUnitExtractionPayload) -> CoreRequestUnit:
+    return CoreRequestUnit(
+        request_text=payload.request_text,
+        target=RequestTarget(
+            text_source=payload.target.text_source,
+            target_explicit=payload.target.target_explicit,
+            target_resolved=payload.target.target_resolved,
+            aspect_text=payload.target.aspect_text,
+        ),
+        action=RequestAction(
+            text_source=payload.action.text_source,
+            suggestion_text=payload.action.suggestion_text,
+            operations=list(payload.action.operations),
+        ),
+        location=RequestLocation(
+            text_source=payload.location.text_source,
+            location_explicit=list(payload.location.location_explicit) if payload.location.location_explicit else None,
+            location_resolved=list(payload.location.location_resolved) if payload.location.location_resolved else None,
+        ),
+    )
+
+
+def _payloads_to_request_units(batch: RequestUnitExtractionBatch) -> list[CoreRequestUnit]:
+    units: list[CoreRequestUnit] = []
+    for payload in batch.request_units:
+        if _is_meaningful_payload(payload):
+            units.append(_payload_to_request_unit(payload))
+    return units
+
+
 class BaseRequestExtractLLM(ABC):
+    @abstractmethod
+    def extract_request_units(self, raw_text: str) -> list[CoreRequestUnit]:
+        raise NotImplementedError
+
+    def _system_prompt(self) -> str:
+        return _build_system_prompt()
+
+
+class NullRequestExtractLLM(BaseRequestExtractLLM):
     def extract_request_units(self, raw_text: str) -> list[CoreRequestUnit]:
         return []
 
 
-class _RequestExtractionSharedMixin:
-    def _system_prompt(self, max_request_units: int) -> str:
-        # Prompt assembly is centralized so all providers share the same extraction contract.
-        return _build_system_prompt(max_request_units)
-
-    def _user_prompt(self, raw_text: str) -> str:
-        return USER_PROMPT_TEMPLATE.format(raw_text=raw_text)
-
-    def _payload_to_request_unit(self, payload: RequestUnitExtractionPayload) -> CoreRequestUnit:
-        # Convert raw model output into the normalized internal dataclass used everywhere else.
-        return CoreRequestUnit(
-            request_text=(payload.request_text or "").strip(),
-            target=RequestTarget(
-                text_source=payload.target.text_source,
-                target_explicit=payload.target.target_explicit,
-                target_resolved=payload.target.target_resolved,
-                aspect_text=payload.target.aspect_text,
-            ),
-            action=RequestAction(
-                text_source=payload.action.text_source,
-                operation=payload.action.operation,
-            ),
-            location=RequestLocation(
-                text_source=payload.location.text_source,
-                location_explicit=list(payload.location.location_explicit or []),
-                location_resolved=payload.location.location_resolved,
-            ),
-        ).normalize()
-
-    def _is_meaningful_payload(self, payload: RequestUnitExtractionPayload) -> bool:
-        return self._payload_to_request_unit(payload).has_meaningful_content()
-
-    def _parse_batch_from_json_text(self, text: str) -> RequestUnitExtractionBatch:
-        raw = self._extract_json_text(text)
-        data = json.loads(raw)
-        return RequestUnitExtractionBatch.model_validate(data)
-
-    def _extract_json_text(self, text: str) -> str:
-        # Providers may wrap JSON in fences or extra prose; this strips down to the JSON body.
-        raw = str(text or "").strip()
-        if not raw:
-            raise RuntimeError("LLM returned empty content.")
-        fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", raw, flags=re.DOTALL | re.IGNORECASE)
-        if fenced:
-            return fenced.group(1).strip()
-        if raw.startswith("{") and raw.endswith("}"):
-            return raw
-        start = raw.find("{")
-        end = raw.rfind("}")
-        if start != -1 and end != -1 and start < end:
-            return raw[start : end + 1]
-        return raw
-
-    def _message_text(self, content: Any) -> str:
-        if isinstance(content, str):
-            return content
-        if isinstance(content, list):
-            chunks: list[str] = []
-            for item in content:
-                if isinstance(item, str):
-                    chunks.append(item)
-                elif isinstance(item, dict):
-                    text = item.get("text")
-                    if isinstance(text, str):
-                        chunks.append(text)
-            return "\n".join(chunk for chunk in chunks if chunk)
-        return str(content or "")
-
-
-class NullRequestExtractLLM(BaseRequestExtractLLM):
-    pass
-
-
+@dataclass
 class PromptReadyRequestExtractLLMStub(BaseRequestExtractLLM):
-    def __init__(self, model_name: str = "stub-llm") -> None:
-        self.model_name = model_name
-
-
-class OpenAIRequestExtractLLM(BaseRequestExtractLLM, _RequestExtractionSharedMixin):
-    def __init__(self, config: OpenAIRequestExtractLLMConfig | None = None, client=None) -> None:
-        self.config = config or OpenAIRequestExtractLLMConfig()
-        self._client = client
+    prepared_units: list[CoreRequestUnit] = field(default_factory=list)
 
     def extract_request_units(self, raw_text: str) -> list[CoreRequestUnit]:
-        if not raw_text.strip():
-            return []
-        client = self._client or self._build_client()
-        # Responses API can validate directly against the Pydantic batch schema.
-        response = client.responses.parse(
+        return [unit.normalize() for unit in self.prepared_units]
+
+
+class OpenAIRequestExtractLLM(BaseRequestExtractLLM):
+    def __init__(self, client: Any, config: OpenAIRequestExtractLLMConfig | None = None) -> None:
+        self.client = client
+        self.config = config or OpenAIRequestExtractLLMConfig()
+
+    def extract_request_units(self, raw_text: str) -> list[CoreRequestUnit]:
+        response = self.client.responses.parse(
             model=self.config.model,
             input=[
-                {"role": "system", "content": self._system_prompt(self.config.max_request_units)},
-                {"role": "user", "content": self._user_prompt(raw_text)},
+                {"role": "system", "content": self._system_prompt()},
+                {"role": "user", "content": raw_text},
             ],
-            temperature=self.config.temperature,
             text_format=RequestUnitExtractionBatch,
+            temperature=self.config.temperature,
         )
-        parsed = getattr(response, "output_parsed", None)
-        if parsed is None:
-            return []
-        return [
-            self._payload_to_request_unit(item)
-            for item in parsed.request_units
-            if self._is_meaningful_payload(item)
-        ]
-
-    def _build_client(self):
-        try:
-            from openai import OpenAI
-        except ImportError as exc:
-            raise RuntimeError("The `openai` package is not installed. Install it first, for example: `pip install openai`.") from exc
-        api_key = os.getenv(self.config.api_key_env_var)
-        if not api_key:
-            raise RuntimeError(f"Environment variable `{self.config.api_key_env_var}` is not set.")
-        kwargs = {"api_key": api_key, "timeout": self.config.timeout}
-        base_url = self.config.base_url or os.getenv(self.config.base_url_env_var)
-        if base_url:
-            kwargs["base_url"] = base_url
-        return OpenAI(**kwargs)
+        batch = _coerce_batch(getattr(response, "output_parsed", None))
+        return _payloads_to_request_units(batch)
 
 
-class OpenAICompatibleChatRequestExtractLLM(BaseRequestExtractLLM, _RequestExtractionSharedMixin):
-    def __init__(self, config: OpenAICompatibleChatRequestExtractLLMConfig | None = None, client=None) -> None:
+class OpenAICompatibleChatRequestExtractLLM(BaseRequestExtractLLM):
+    def __init__(
+        self,
+        client: Any,
+        config: OpenAICompatibleChatRequestExtractLLMConfig | None = None,
+    ) -> None:
+        self.client = client
         self.config = config or OpenAICompatibleChatRequestExtractLLMConfig()
-        self._client = client
 
     def extract_request_units(self, raw_text: str) -> list[CoreRequestUnit]:
-        if not raw_text.strip():
-            return []
-        client = self._client or self._build_client()
-        # Chat-compatible backends return plain JSON text, so we parse and validate it ourselves.
-        response = client.chat.completions.create(
+        response = self.client.chat.completions.create(
             model=self.config.model,
             messages=[
-                {"role": "system", "content": self._system_prompt(self.config.max_request_units)},
-                {"role": "user", "content": self._user_prompt(raw_text)},
+                {"role": "system", "content": self._system_prompt()},
+                {"role": "user", "content": raw_text},
             ],
             temperature=self.config.temperature,
             response_format={"type": "json_object"},
         )
-        message = response.choices[0].message if getattr(response, "choices", None) else None
-        content = self._message_text(getattr(message, "content", ""))
-        batch = self._parse_batch_from_json_text(content)
-        return [
-            self._payload_to_request_unit(item)
-            for item in batch.request_units
-            if self._is_meaningful_payload(item)
-        ]
-
-    def _build_client(self):
-        try:
-            from openai import OpenAI
-        except ImportError as exc:
-            raise RuntimeError("The `openai` package is not installed. Install it first, for example: `pip install openai`.") from exc
-        api_key = os.getenv(self.config.api_key_env_var)
-        if not api_key:
-            raise RuntimeError(f"Environment variable `{self.config.api_key_env_var}` is not set.")
-        if not self.config.base_url:
-            raise RuntimeError("`base_url` must be set for OpenAI-compatible chat providers.")
-        return OpenAI(api_key=api_key, base_url=self.config.base_url, timeout=self.config.timeout)
+        content = response.choices[0].message.content or "{}"
+        payload = json.loads(_extract_json_block(content))
+        batch = _coerce_batch(payload)
+        return _payloads_to_request_units(batch)
 
 
 class QwenChatRequestExtractLLM(OpenAICompatibleChatRequestExtractLLM):
-    def __init__(self, config: QwenChatRequestExtractLLMConfig | None = None, client=None) -> None:
-        super().__init__(config=config or QwenChatRequestExtractLLMConfig(), client=client)
+    def __init__(self, client: Any, config: QwenChatRequestExtractLLMConfig | None = None) -> None:
+        self.client = client
+        self.config = config or QwenChatRequestExtractLLMConfig()
 
 
-def build_request_extract_llm(
-    config: RequestExtractLLMProviderConfig | None = None,
-    *,
-    client=None,
-) -> BaseRequestExtractLLM:
-    # Central factory so demos/tests can switch providers without changing pipeline code.
-    provider_config = config or RequestExtractLLMProviderConfig()
-    if provider_config.provider == "qwen_chat":
-        return QwenChatRequestExtractLLM(
-            config=QwenChatRequestExtractLLMConfig(
-                model=provider_config.model or QwenChatRequestExtractLLMConfig.model,
-                api_key_env_var=provider_config.api_key_env_var or QwenChatRequestExtractLLMConfig.api_key_env_var,
-                base_url=provider_config.base_url or QwenChatRequestExtractLLMConfig.base_url,
-                timeout=provider_config.timeout,
-                temperature=provider_config.temperature,
-                max_request_units=provider_config.max_request_units,
-            ),
-            client=client,
+def _build_openai_client(*, api_key_env_var: str, base_url: str | None) -> Any:
+    try:
+        from openai import OpenAI
+    except ImportError as exc:
+        raise ImportError("The openai package is required to use request extraction backends.") from exc
+
+    api_key = os.getenv(api_key_env_var or "")
+    if not api_key:
+        raise RuntimeError(f"Missing API key in environment variable: {api_key_env_var}")
+
+    kwargs: dict[str, Any] = {"api_key": api_key}
+    if base_url:
+        kwargs["base_url"] = base_url
+    return OpenAI(**kwargs)
+
+
+def build_request_extract_llm(config: RequestExtractLLMProviderConfig) -> BaseRequestExtractLLM:
+    provider = config.provider
+
+    if provider == "openai_responses":
+        llm_config = OpenAIRequestExtractLLMConfig(
+            model=config.model or "gpt-5.4",
+            api_key_env_var=config.api_key_env_var or "OPENAI_API_KEY",
+            base_url=config.base_url,
+            temperature=config.temperature,
         )
-    if provider_config.provider == "openai_responses":
-        return OpenAIRequestExtractLLM(
-            config=OpenAIRequestExtractLLMConfig(
-                model=provider_config.model or OpenAIRequestExtractLLMConfig.model,
-                api_key_env_var=provider_config.api_key_env_var or OpenAIRequestExtractLLMConfig.api_key_env_var,
-                base_url=provider_config.base_url or "",
-                timeout=provider_config.timeout,
-                temperature=provider_config.temperature,
-                max_request_units=provider_config.max_request_units,
-            ),
-            client=client,
+        client = _build_openai_client(
+            api_key_env_var=llm_config.api_key_env_var,
+            base_url=llm_config.base_url,
         )
-    if provider_config.provider == "openai_compatible_chat":
-        return OpenAICompatibleChatRequestExtractLLM(
-            config=OpenAICompatibleChatRequestExtractLLMConfig(
-                model=provider_config.model or OpenAICompatibleChatRequestExtractLLMConfig.model,
-                api_key_env_var=provider_config.api_key_env_var or OpenAICompatibleChatRequestExtractLLMConfig.api_key_env_var,
-                base_url=provider_config.base_url or OpenAICompatibleChatRequestExtractLLMConfig.base_url,
-                timeout=provider_config.timeout,
-                temperature=provider_config.temperature,
-                max_request_units=provider_config.max_request_units,
-            ),
-            client=client,
+        return OpenAIRequestExtractLLM(client=client, config=llm_config)
+
+    if provider == "openai_compatible_chat":
+        llm_config = OpenAICompatibleChatRequestExtractLLMConfig(
+            model=config.model or "gpt-5.4",
+            api_key_env_var=config.api_key_env_var or "OPENAI_API_KEY",
+            base_url=config.base_url,
+            temperature=config.temperature,
         )
-    raise ValueError(f"Unsupported request extract provider: {provider_config.provider}")
+        client = _build_openai_client(
+            api_key_env_var=llm_config.api_key_env_var,
+            base_url=llm_config.base_url,
+        )
+        return OpenAICompatibleChatRequestExtractLLM(client=client, config=llm_config)
+
+    if provider == "qwen_chat":
+        llm_config = QwenChatRequestExtractLLMConfig(
+            model=config.model or "qwen-plus",
+            api_key_env_var=config.api_key_env_var or "DASHSCOPE_API_KEY",
+            base_url=config.base_url or "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            temperature=config.temperature,
+        )
+        client = _build_openai_client(
+            api_key_env_var=llm_config.api_key_env_var,
+            base_url=llm_config.base_url,
+        )
+        return QwenChatRequestExtractLLM(client=client, config=llm_config)
+
+    raise ValueError(f"Unsupported request extraction provider: {provider}")

@@ -1,0 +1,96 @@
+[      _comments.txt --json;6c6dbe35-18e7-4d41-b294-970f60a91322
+  {
+    "request_text": "图2中的颜色编码没有解释清楚",
+    "target": {
+      "text_source": "图2中的颜色编码",
+      "target_explicit": "图2",
+      "target_resolved": "图2",
+      "aspect_text": "颜色编码"
+    },
+    "action": {
+      "text_source": "没有解释清楚",
+      "operation": "rewrite"
+    },
+    "location": {
+      "text_source": "图2",
+      "location_explicit": [
+        "图2"
+      ],
+      "location_resolved": "图2"
+    }
+  },
+  {
+    "request_text": "第4.1节虽然给出了损失函数，但符号 z 的来源没有交代，建议补一句说明",
+    "target": {
+      "text_source": "符号 z 的来源",
+      "target_explicit": "z",
+      "target_resolved": "z",
+      "aspect_text": "符号定义"
+    },
+    "action": {
+      "text_source": "建议补一句说明",
+      "operation": "add"
+    },
+    "location": {
+      "text_source": "第4.1节",
+      "location_explicit": [
+        "第4.1节"
+      ],
+      "location_resolved": "第4.1节"
+    }
+  },
+  {
+    "request_text": "摘要里对本文贡献的表述还是偏空泛，最好明确写出与现有方法相比新增了什么",
+    "target": {
+      "text_source": "本文贡献的表述",
+      "target_explicit": "本文贡献",
+      "target_resolved": "本文贡献",
+      "aspect_text": "贡献表述"
+    },
+    "action": {
+      "text_source": "最好明确写出与现有方法相比新增了什么",
+      "operation": "rewrite"
+    },
+    "location": {
+      "text_source": "摘要里",
+      "location_explicit": [],
+      "location_resolved": "摘要"
+    }
+  },
+  {
+    "request_text": "消融实验部分目前看不到对模块 B 的单独分析",
+    "target": {
+      "text_source": "对模块 B 的单独分析",
+      "target_explicit": "模块 B",
+      "target_resolved": "模块 B",
+      "aspect_text": "消融分析"
+    },
+    "action": {
+      "text_source": "看不到",
+      "operation": "add"
+    },
+    "location": {
+      "text_source": "消融实验部分",
+      "location_explicit": [],
+      "location_resolved": "消融实验部分"
+    }
+  },
+  {
+    "request_text": "讨论部分对失败案例的分析还不够充分，特别是高噪声场景下为什么性能下降没有说明",
+    "target": {
+      "text_source": "对失败案例的分析",
+      "target_explicit": "失败案例",
+      "target_resolved": "失败案例分析",
+      "aspect_text": "分析充分性"
+    },
+    "action": {
+      "text_source": "没有说明",
+      "operation": "add"
+    },
+    "location": {
+      "text_source": "讨论部分",
+      "location_explicit": [],
+      "location_resolved": "讨论部分"
+    }
+  }
+]

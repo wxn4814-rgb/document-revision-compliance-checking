@@ -26,6 +26,21 @@ def _norm_list(values: list[str] | None) -> list[str]:
     return out
 
 
+def _norm_optional_list(values: list[str] | None) -> list[str] | None:
+    normalized = _norm_list(values)
+    return normalized or None
+
+
+def _norm_operations(values: list[str] | None) -> list[OperationLabel]:
+    normalized = _norm_list(values)
+    operations: list[OperationLabel] = []
+    for value in normalized:
+        operation = value if value in {"add", "rewrite", "delete", "move", "other"} else "other"
+        if operation not in operations:
+            operations.append(operation)
+    return operations or ["other"]
+
+
 @dataclass
 class RequestTarget:
     text_source: str | None = None
@@ -49,26 +64,28 @@ class RequestTarget:
 @dataclass
 class RequestAction:
     text_source: str | None = None
-    operation: OperationLabel = "other"
+    suggestion_text: str | None = None
+    operations: list[OperationLabel] = field(default_factory=lambda: ["other"])
 
     def normalize(self) -> "RequestAction":
         self.text_source = _norm_text(self.text_source)
-        # Collapse unexpected operation labels into the coarse operation vocabulary.
-        self.operation = self.operation if self.operation in {"add", "rewrite", "delete", "move", "other"} else "other"
+        self.suggestion_text = _norm_text(self.suggestion_text)
+        # Preserve a ranked candidate set instead of forcing one edit type too early.
+        self.operations = _norm_operations(self.operations)
         return self
 
 
 @dataclass
 class RequestLocation:
     text_source: str | None = None
-    location_explicit: list[str] = field(default_factory=list)
-    location_resolved: str | None = None
+    location_explicit: list[str] | None = None
+    location_resolved: list[str] | None = None
 
     def normalize(self) -> "RequestLocation":
         # Explicit anchors are deduplicated because LLM outputs often repeat the same ref.
         self.text_source = _norm_text(self.text_source)
-        self.location_explicit = _norm_list(self.location_explicit)
-        self.location_resolved = _norm_text(self.location_resolved)
+        self.location_explicit = _norm_optional_list(self.location_explicit)
+        self.location_resolved = _norm_optional_list(self.location_resolved)
         return self
 
 
@@ -83,6 +100,9 @@ class CoreRequestUnit:
         # This is the single normalization gate before units enter the rest of the pipeline.
         self.request_text = (self.request_text or "").strip()
         self.target.normalize()
+        if self.target.target_explicit:
+            # Explicit and resolved targets are mutually exclusive in the current schema.
+            self.target.target_resolved = None
         self.action.normalize()
         self.location.normalize()
         return self
@@ -93,7 +113,7 @@ class CoreRequestUnit:
 
     @property
     def explicit_refs(self) -> list[str]:
-        return list(self.location.location_explicit)
+        return list(self.location.location_explicit or [])
 
     def has_meaningful_content(self) -> bool:
         # Drop empty shells so fallback/LLM noise does not leak into later stages.
@@ -104,6 +124,7 @@ class CoreRequestUnit:
                 self.target.target_resolved,
                 self.target.aspect_text,
                 self.action.text_source,
+                self.action.suggestion_text,
                 self.location.text_source,
                 self.location.location_explicit,
                 self.location.location_resolved,
