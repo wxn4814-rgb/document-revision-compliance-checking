@@ -1,0 +1,111 @@
+from __future__ import annotations
+
+from model_request_extract_llm import (
+    OpenAICompatibleChatRequestExtractLLM,
+    OpenAIRequestExtractLLM,
+    QwenChatRequestExtractLLM,
+    RequestExtractLLMProviderConfig,
+    build_request_extract_llm,
+)
+
+
+class FakeChatCompletions:
+    def __init__(self, content: str):
+        self._content = content
+        self.calls = []
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        message = type("Message", (), {"content": self._content})()
+        choice = type("Choice", (), {"message": message})()
+        return type("Response", (), {"choices": [choice]})()
+
+
+class FakeChatClient:
+    def __init__(self, content: str):
+        self.chat_completions = FakeChatCompletions(content)
+        self.chat = type("Chat", (), {"completions": self.chat_completions})()
+
+
+def test_qwen_request_extract_llm_parses_json_object_response():
+    client = FakeChatClient(
+        """
+        {
+          "request_units": [
+            {
+              "request_text": "Please clarify what Figure 1 means.",
+              "target": {
+                "text_source": "Figure 1 legend",
+                "target_explicit": "Figure 1",
+                "target_resolved": "Figure 1",
+                "aspect_text": "legend"
+              },
+              "action": {
+                "text_source": "clarify",
+                "operation": "rewrite"
+              },
+              "location": {
+                "text_source": "Figure 1",
+                "location_explicit": ["Figure 1"],
+                "location_resolved": "Figure 1"
+              }
+            }
+          ]
+        }
+        """
+    )
+    llm = QwenChatRequestExtractLLM(client=client)
+
+    request_units = llm.extract_request_units("ignored")
+
+    assert len(request_units) == 1
+    assert request_units[0].action.operation == "rewrite"
+    assert request_units[0].target.target_resolved == "Figure 1"
+    assert request_units[0].location.location_explicit == ["Figure 1"]
+    assert client.chat_completions.calls[0]["response_format"] == {"type": "json_object"}
+
+
+def test_openai_compatible_chat_request_extract_llm_handles_fenced_json():
+    client = FakeChatClient(
+        """```json
+        {
+          "request_units": [
+            {
+              "request_text": "Add references to support the claim.",
+              "target": {
+                "text_source": "robustness claim",
+                "target_explicit": null,
+                "target_resolved": "robustness claim",
+                "aspect_text": "evidence support"
+              },
+              "action": {
+                "text_source": "Add references",
+                "operation": "add"
+              },
+              "location": {
+                "text_source": "discussion section",
+                "location_explicit": null,
+                "location_resolved": "discussion section"
+              }
+            }
+          ]
+        }
+        ```"""
+    )
+    llm = OpenAICompatibleChatRequestExtractLLM(client=client)
+    llm.config.base_url = "https://example.com/v1"
+
+    request_units = llm.extract_request_units("ignored")
+
+    assert len(request_units) == 1
+    assert request_units[0].action.operation == "add"
+    assert request_units[0].target.target_resolved == "robustness claim"
+    assert request_units[0].location.location_resolved == "discussion section"
+
+
+def test_build_request_extract_llm_supports_qwen_and_openai_switching():
+    qwen_llm = build_request_extract_llm(RequestExtractLLMProviderConfig(provider="qwen_chat"))
+    openai_llm = build_request_extract_llm(RequestExtractLLMProviderConfig(provider="openai_responses"))
+
+    assert isinstance(qwen_llm, QwenChatRequestExtractLLM)
+    assert isinstance(openai_llm, OpenAIRequestExtractLLM)
