@@ -95,6 +95,7 @@ class CoreRequestUnit:
     target: RequestTarget = field(default_factory=RequestTarget)
     action: RequestAction = field(default_factory=RequestAction)
     location: RequestLocation = field(default_factory=RequestLocation)
+    reasons: list[str] | None = None
 
     def normalize(self) -> "CoreRequestUnit":
         # This is the single normalization gate before units enter the rest of the pipeline.
@@ -105,6 +106,8 @@ class CoreRequestUnit:
             self.target.target_resolved = None
         self.action.normalize()
         self.location.normalize()
+        # Reasons preserve review-relevant rationale snippets without mixing them into target/action/location.
+        self.reasons = _norm_optional_list(self.reasons)
         return self
 
     @property
@@ -128,5 +131,6 @@ class CoreRequestUnit:
                 self.location.text_source,
                 self.location.location_explicit,
                 self.location.location_resolved,
+                self.reasons,
             ]
         )

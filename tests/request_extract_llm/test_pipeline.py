@@ -40,6 +40,7 @@ class StaticRequestExtractLLM(BaseRequestExtractLLM):
                     location_explicit=["Figure 1"],
                     location_resolved=["Figure 1"],
                 ),
+                reasons=["readers cannot tell what Figure 1 means"],
             )
         ]
 
@@ -90,6 +91,7 @@ def test_request_extract_llm_pipeline_normalizes_llm_output():
     assert request_unit.target.aspect_text == "legend"
     assert request_unit.location.location_explicit == ["Figure 1"]
     assert request_unit.location.location_resolved == ["Figure 1"]
+    assert request_unit.reasons == ["readers cannot tell what Figure 1 means"]
 
 
 def test_openai_request_extract_llm_maps_structured_output():
@@ -113,6 +115,7 @@ def test_openai_request_extract_llm_maps_structured_output():
                     location_explicit=["Figure 1"],
                     location_resolved=["Figure 1"],
                 ),
+                reasons=["readers need the missing legend"],
             )
         ]
     )
@@ -130,6 +133,7 @@ def test_openai_request_extract_llm_maps_structured_output():
     assert request_unit.target.target_resolved is None
     assert request_unit.location.location_explicit == ["Figure 1"]
     assert request_unit.location.location_resolved == ["Figure 1"]
+    assert request_unit.reasons == ["readers need the missing legend"]
     assert client.responses.calls
 
 
@@ -150,13 +154,14 @@ def test_request_extract_llm_pipeline_preserves_llm_action_candidates():
                         suggestion_text=None,
                         operations=["rewrite", "add"],
                     ),
-                    location=RequestLocation(
-                        text_source="Figure 1",
-                        location_explicit=["Figure 1"],
-                        location_resolved=["Figure 1"],
-                    ),
-                )
-            ]
+                location=RequestLocation(
+                    text_source="Figure 1",
+                    location_explicit=["Figure 1"],
+                    location_resolved=["Figure 1"],
+                ),
+                reasons=["readers still cannot interpret the legend"],
+            )
+        ]
 
     spans, request_units = RequestExtractLLMPipeline(llm_client=RewriteLLM()).run_with_trace("ignored")
 
@@ -164,6 +169,7 @@ def test_request_extract_llm_pipeline_preserves_llm_action_candidates():
     assert len(request_units) == 1
     assert request_units[0].action.operations == ["rewrite", "add"]
     assert request_units[0].location.location_explicit == ["Figure 1"]
+    assert request_units[0].reasons == ["readers still cannot interpret the legend"]
 
 
 def test_openai_request_extract_llm_filters_empty_payloads_and_sets_temperature():
@@ -188,6 +194,7 @@ def test_openai_request_extract_llm_filters_empty_payloads_and_sets_temperature(
                     location_explicit=["Figure 1"],
                     location_resolved=["Figure 1"],
                 ),
+                reasons=["the legend is missing"],
             ),
         ]
     )

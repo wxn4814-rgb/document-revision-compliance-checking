@@ -39,6 +39,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": ["图3"],
                         "location_resolved": ["图3"],
                     },
+                    "reasons": ["目前读者很难看出三条曲线分别对应什么含义"],
                 }
             ]
         },
@@ -65,6 +66,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": ["第3.2节"],
                         "location_resolved": ["第3.2节"],
                     },
+                    "reasons": ["变量x的定义不够明确"],
                 }
             ]
         },
@@ -91,6 +93,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": None,
                         "location_resolved": ["相关工作部分"],
                     },
+                    "reasons": ["相关工作这一部分还是显得有些单薄"],
                 },
                 {
                     "request_text": "和本文最接近的几篇工作没有被充分讨论",
@@ -110,6 +113,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": None,
                         "location_resolved": ["相关工作部分"],
                     },
+                    "reasons": ["和本文最接近的几篇工作没有被充分讨论"],
                 },
             ]
         },
@@ -136,6 +140,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": None,
                         "location_resolved": ["方法假设相关段落"],
                     },
+                    "reasons": ["读者不容易理解二者各自适用的前提"],
                 }
             ]
         },
@@ -162,6 +167,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": None,
                         "location_resolved": ["结论之前"],
                     },
+                    "reasons": None,
                 }
             ]
         },
@@ -180,7 +186,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     },
                     "action": {
                         "text_source": "补充",
-                        "suggestion_text": "请",
+                        "suggestion_text": "请补充x的定义",
                         "operations": ["add", "rewrite"],
                     },
                     "location": {
@@ -188,6 +194,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": None,
                         "location_resolved": None,
                     },
+                    "reasons": ["x的定义缺失"],
                 },
                 {
                     "request_text": "把图3移到实验部分后面",
@@ -207,6 +214,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "location_explicit": None,
                         "location_resolved": ["实验部分后面"],
                     },
+                    "reasons": None,
                 },
             ]
         },
@@ -231,9 +239,10 @@ REQUEST_UNIT_JSON_CONTRACT: dict[str, Any] = {
             },
             "location": {
                 "text_source": "string | null",
-                "location_explicit": ["string"] ,
+                "location_explicit": ["string"],
                 "location_resolved": ["string"],
             },
+            "reasons": ["string"],
         }
     ]
 }
@@ -252,7 +261,8 @@ REQUEST_EXTRACTION_HARD_RULES = [
     "action.operations 必填，必须是非空列表，只能取 add、rewrite、delete、move、other。",
     "operations 按优先级排序，并去重；通常不超过 3 个。",
     "不要为了追求唯一答案而强行只保留一个 operation；只要证据既可能来自新增也可能来自改写，就应同时保留 add 和 rewrite。",
-    "suggestion_text 只保留建议内容本身，如‘建议补一句说明’‘最好明确写出’，不要标注语气强弱。",
+    "suggestion_text 只保留建议内容本身，如‘建议补一句说明’‘最好明确写出’‘请补充x的定义’，不要只保留‘请’‘建议’这类空泛语气词，也不要标注语气强弱。",
+    "reasons 只保留对审核判定有意义的理由短句列表，优先保留原文片段，不要过度改写或长句推理。",
     "location_explicit 只能放显式锚点，如‘图3’‘第3.2节’‘第45-52行’。",
     "location_resolved 是根据语义补出的软位置，必须是短语列表，不允许长句推理。",
     "location_explicit 和 location_resolved 可以共存。",
@@ -273,6 +283,7 @@ REQUEST_EXTRACTION_OUTPUT_RULES = [
     "text_source 尽量截取直接支撑该字段判断的原文片段。",
     "aspect_text 必须是短名词短语，不能写成整句解释。",
     "如果 target 已显式出现，就不要再填写 target_resolved。",
+    "reasons 是‘为什么要改/不改会有什么问题’，不属于 target、action、location 任何一层。",
 ]
 
 
@@ -300,6 +311,7 @@ class RequestUnitExtractionPayload(BaseModel):
     target: RequestTargetPayload = Field(default_factory=RequestTargetPayload)
     action: RequestActionPayload = Field(default_factory=RequestActionPayload)
     location: RequestLocationPayload = Field(default_factory=RequestLocationPayload)
+    reasons: list[str] | None = None
 
 
 class RequestUnitExtractionBatch(BaseModel):
@@ -410,6 +422,7 @@ def _is_meaningful_payload(payload: RequestUnitExtractionPayload) -> bool:
             payload.location.text_source,
             payload.location.location_explicit,
             payload.location.location_resolved,
+            payload.reasons,
         ]
     )
 
@@ -433,6 +446,7 @@ def _payload_to_request_unit(payload: RequestUnitExtractionPayload) -> CoreReque
             location_explicit=list(payload.location.location_explicit) if payload.location.location_explicit else None,
             location_resolved=list(payload.location.location_resolved) if payload.location.location_resolved else None,
         ),
+        reasons=list(payload.reasons) if payload.reasons else None,
     )
 
 

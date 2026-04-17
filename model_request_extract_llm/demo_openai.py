@@ -91,6 +91,7 @@ def main(
                                 "location_explicit": request_unit.location.location_explicit,
                                 "location_resolved": request_unit.location.location_resolved,
                             },
+                            "reasons": request_unit.reasons,
                         }
                         for request_unit in request_units
                     ]
@@ -127,6 +128,7 @@ def main(
             f"explicit={request_unit.location.location_explicit or '-'} | "
             f"resolved={request_unit.location.location_resolved or '-'}"
         )
+        print(f"reasons: {request_unit.reasons or '-'}")
 
 
 if __name__ == "__main__":

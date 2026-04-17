@@ -50,7 +50,8 @@ def test_qwen_request_extract_llm_parses_json_object_response():
                 "text_source": "Figure 1",
                 "location_explicit": ["Figure 1"],
                 "location_resolved": ["Figure 1"]
-              }
+              },
+              "reasons": ["readers cannot understand the legend"]
             }
           ]
         }
@@ -67,6 +68,7 @@ def test_qwen_request_extract_llm_parses_json_object_response():
     assert request_units[0].target.target_resolved is None
     assert request_units[0].location.location_explicit == ["Figure 1"]
     assert request_units[0].location.location_resolved == ["Figure 1"]
+    assert request_units[0].reasons == ["readers cannot understand the legend"]
     assert client.chat_completions.calls[0]["response_format"] == {"type": "json_object"}
 
 
@@ -92,7 +94,8 @@ def test_openai_compatible_chat_request_extract_llm_handles_fenced_json():
                 "text_source": "discussion section",
                 "location_explicit": null,
                 "location_resolved": ["discussion section"]
-              }
+              },
+              "reasons": ["the claim currently lacks direct support"]
             }
           ]
         }
@@ -107,6 +110,7 @@ def test_openai_compatible_chat_request_extract_llm_handles_fenced_json():
     assert request_units[0].action.operations == ["add", "rewrite"]
     assert request_units[0].target.target_resolved == "robustness claim"
     assert request_units[0].location.location_resolved == ["discussion section"]
+    assert request_units[0].reasons == ["the claim currently lacks direct support"]
 
 
 def test_build_request_extract_llm_supports_qwen_and_openai_switching(monkeypatch):
