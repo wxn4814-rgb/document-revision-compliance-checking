@@ -32,7 +32,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "action": {
                         "text_source": "请澄清",
                         "suggestion_text": "请澄清",
-                        "operations": ["rewrite"],
+                        "operations": ["rewrite", "add"],
                     },
                     "location": {
                         "text_source": "图3",
@@ -129,7 +129,7 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "action": {
                         "text_source": "仍然不够清楚",
                         "suggestion_text": None,
-                        "operations": ["rewrite"],
+                        "operations": ["rewrite", "add"],
                     },
                     "location": {
                         "text_source": "在方法假设那一段",
@@ -251,6 +251,7 @@ REQUEST_EXTRACTION_HARD_RULES = [
     "target_explicit 和 target_resolved 互斥，至少一个非空。",
     "action.operations 必填，必须是非空列表，只能取 add、rewrite、delete、move、other。",
     "operations 按优先级排序，并去重；通常不超过 3 个。",
+    "不要为了追求唯一答案而强行只保留一个 operation；只要证据既可能来自新增也可能来自改写，就应同时保留 add 和 rewrite。",
     "suggestion_text 只保留建议内容本身，如‘建议补一句说明’‘最好明确写出’，不要标注语气强弱。",
     "location_explicit 只能放显式锚点，如‘图3’‘第3.2节’‘第45-52行’。",
     "location_resolved 是根据语义补出的软位置，必须是短语列表，不允许长句推理。",
@@ -264,6 +265,7 @@ REQUEST_EXTRACTION_OPERATION_GUIDE = [
     "delete：删除、去掉、移除已有内容。",
     "move：调整顺序、挪动位置、重组结构、前移后移。",
     "other：无法稳定归类时使用。",
+    "如果评论说‘不清楚’‘没有说明’‘看不到分析’这类内容，而响应既可能通过补一段新内容实现，也可能通过重写已有内容实现，通常输出 [\"rewrite\", \"add\"] 或 [\"add\", \"rewrite\"]。",
 ]
 
 REQUEST_EXTRACTION_OUTPUT_RULES = [
