@@ -54,11 +54,31 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                         "text_source": "对变量x的定义",
                         "target_explicit": "变量x",
                         "target_resolved": None,
-                        "aspect_text": "数学含义和物理意义",
+                        "aspect_text": "数学含义",
                     },
                     "action": {
                         "text_source": "建议补充",
-                        "suggestion_text": "建议补充其数学含义和物理意义",
+                        "suggestion_text": "建议补充其数学含义",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "第3.2节",
+                        "location_explicit": ["第3.2节"],
+                        "location_resolved": ["第3.2节"],
+                    },
+                    "reasons": ["变量x的定义不够明确"],
+                },
+                {
+                    "request_text": "第3.2节中对变量x的定义不够明确，建议补充其数学含义和物理意义",
+                    "target": {
+                        "text_source": "对变量x的定义",
+                        "target_explicit": "变量x",
+                        "target_resolved": None,
+                        "aspect_text": "物理意义",
+                    },
+                    "action": {
+                        "text_source": "建议补充",
+                        "suggestion_text": "建议补充其物理意义",
                         "operations": ["add", "rewrite"],
                     },
                     "location": {
@@ -68,6 +88,120 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     },
                     "reasons": ["变量x的定义不够明确"],
                 }
+            ]
+        },
+    },
+    {
+        "input": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
+                    "target": {
+                        "text_source": "子任务指标（如目标边界F1、极性分类准确率）",
+                        "target_explicit": "子任务指标",
+                        "target_resolved": None,
+                        "aspect_text": "目标边界F1",
+                    },
+                    "action": {
+                        "text_source": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
+                        "suggestion_text": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
+                        "operations": ["add"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": ["评估部分"],
+                    },
+                    "reasons": ["当前只报告了整体F1", "缺少细粒度分析"],
+                },
+                {
+                    "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
+                    "target": {
+                        "text_source": "子任务指标（如目标边界F1、极性分类准确率）",
+                        "target_explicit": "子任务指标",
+                        "target_resolved": None,
+                        "aspect_text": "极性分类准确率",
+                    },
+                    "action": {
+                        "text_source": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
+                        "suggestion_text": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
+                        "operations": ["add"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": ["评估部分"],
+                    },
+                    "reasons": ["当前只报告了整体F1", "缺少细粒度分析"],
+                },
+                {
+                    "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
+                    "target": {
+                        "text_source": "错误类型",
+                        "target_explicit": "错误类型",
+                        "target_resolved": None,
+                        "aspect_text": "错误类型",
+                    },
+                    "action": {
+                        "text_source": "分析错误类型",
+                        "suggestion_text": "分析错误类型",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": ["评估部分"],
+                    },
+                    "reasons": ["当前只报告了整体F1", "缺少细粒度分析"],
+                },
+            ]
+        },
+    },
+    {
+        "input": "图3（意见词分布图）坐标轴未标注单位。横轴写“频次”，但实际是归一化比例；纵轴未注明是词例（token）还是词型（type）。建议重新绘制并添加明确的轴标签和图注。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "图3（意见词分布图）坐标轴未标注单位。横轴写“频次”，但实际是归一化比例；建议重新绘制并添加明确的轴标签和图注",
+                    "target": {
+                        "text_source": "横轴",
+                        "target_explicit": "图3",
+                        "target_resolved": None,
+                        "aspect_text": "横轴",
+                    },
+                    "action": {
+                        "text_source": "建议重新绘制",
+                        "suggestion_text": "建议重新绘制",
+                        "operations": ["rewrite"],
+                    },
+                    "location": {
+                        "text_source": "图3",
+                        "location_explicit": ["图3"],
+                        "location_resolved": ["图3"],
+                    },
+                    "reasons": ["横轴写“频次”，但实际是归一化比例"],
+                },
+                {
+                    "request_text": "图3（意见词分布图）坐标轴未标注单位。纵轴未注明是词例（token）还是词型（type）。建议重新绘制并添加明确的轴标签和图注",
+                    "target": {
+                        "text_source": "纵轴",
+                        "target_explicit": "图3",
+                        "target_resolved": None,
+                        "aspect_text": "纵轴",
+                    },
+                    "action": {
+                        "text_source": "添加明确的轴标签",
+                        "suggestion_text": "添加明确的轴标签",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "图3",
+                        "location_explicit": ["图3"],
+                        "location_resolved": ["图3"],
+                    },
+                    "reasons": ["纵轴未注明是词例（token）还是词型（type）"],
+                },
             ]
         },
     },
@@ -106,8 +240,8 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     "request_text": "这里对x和y的区别仍然不够清楚，尤其是在方法假设那一段，读者不容易理解二者各自适用的前提",
                     "target": {
                         "text_source": "对x和y的区别",
-                        "target_explicit": "x和y",
-                        "target_resolved": None,
+                        "target_explicit": None,
+                        "target_resolved": "x和y的区别",
                         "aspect_text": "区别",
                     },
                     "action": {
@@ -247,59 +381,63 @@ REQUEST_UNIT_JSON_CONTRACT: dict[str, Any] = {
     ]
 }
 
-REQUEST_EXTRACTION_TASK_LINES = [
+REQUEST_EXTRACTION_MAINLINE = [
     "你是一个‘审稿意见 -> RequestUnit’抽取器。",
-    "给定一条或一段审稿意见，抽取一个或多个 RequestUnit。",
-    "每个 RequestUnit 必须表示一个最小可独立核验的修改意图。",
-    "如果一条评论中包含多个独立动作、多个独立目标、或多个可分别核验的要求，必须拆成多个 RequestUnit；即使目标相同，只要动作可以分别核验，也必须拆分。",
-    "可以把一个完整的 RequestUnit 理解为：主语默认省略为‘修改人’，谓语由 action 填充，宾语由 target 填充，地点状语由 location 补充，解释说明语句由 reasons 填充。",
+    "核心主线：先拆分最小可核验修改点，再按主谓宾结构填槽。",
+    "主语默认是修改人，不输出；谓语填 action；宾语填 target；地点状语填 location；原因/后果填 reasons。",
+    "一个 RequestUnit 只能有一个核心 target、一个 aspect_text、一个 action.text_source。",
+    "每个 RequestUnit 只能保留一个核心 target。",
+    "凡是可以分别检查是否完成的 aspect 或 action，都必须拆成不同 RequestUnit。",
 ]
 
-REQUEST_EXTRACTION_HARD_RULES = [
-    "request_text 必填，必须是与当前 RequestUnit 对应的最小完整原文表达。",
-    "如果同一句中的原因、后果或解释分句仍然服务于同一个 RequestUnit，则这些内容应保留在 request_text 中，不要为了精简而删掉。",
-    "完整 target = (target_explicit 或 target_resolved) + aspect_text。",
-    "target_explicit 和 target_resolved 互斥，至少一个非空。",
-    "action.operations 必填，必须是非空列表，只能取 add、rewrite、delete、move、other。",
-    "operations 按优先级排序，并去重；通常不超过 3 个。",
-    "不要为了追求唯一答案而强行只保留一个 operation；只要证据既可能来自新增也可能来自改写，就应同时保留 add 和 rewrite。",
-    "suggestion_text 只保留原评论中对修改者如何操作的最小完整方案片段，不要只保留‘请’‘建议’这类空泛语气词，也不要标注语气强弱。",
-    "reasons 只保留对审核判定有意义的理由短句列表，优先保留原文片段，不要过度改写或长句推理。",
-    "location_explicit 只能放显式锚点，如‘图3’‘第3.2节’‘第45-52行’。",
-    "location_resolved 是根据语义补出的软位置，必须是短语列表，不允许长句推理。",
-    "location_explicit 和 location_resolved 可以共存。",
-    "不要输出解释，只输出 JSON。",
+REQUEST_EXTRACTION_SCHEMA_RULES = [
+    "request_text：当前 RequestUnit 对应的最小完整原文表达；同一请求的原因/后果分句也应保留在其中。",
+    "target.text_source：原文中支撑 target 判断的片段。",
+    "target_explicit：原文中准确、单一、直接点名的修改对象。",
+    "target_resolved：原文没有稳定单一对象表达时，归纳出的单一对象；与 target_explicit 互斥。",
+    "aspect_text：target 的一个可核验方面；必须是单值短语。",
+    "action.text_source：原文中的一个动作或问题触发片段。",
+    "suggestion_text：原文中说明‘如何修改’的最小完整方案片段；没有明确方案则为 null。",
+    "operations：action 可能对应的修改类型列表，只能取 add、rewrite、delete、move、other。",
+    "location_explicit：原文显式位置锚点，如‘图3’‘第3.2节’‘表3’。",
+    "location_resolved：语义补出的软位置短语列表，可与 location_explicit 共存。",
+    "reasons：为什么要改/不改会有什么问题；不属于 target、action、location。",
 ]
 
-REQUEST_EXTRACTION_OPERATION_GUIDE = [
-    "add：补充、新增、增加、加入缺失内容。",
-    "rewrite：修改、澄清、统一、改写、重写、修正表述。",
+REQUEST_EXTRACTION_ATOMICITY_RULES = [
+    "先拆分，再填字段；不要先概括成一个大 target 后再塞多个 aspect。",
+    "同一句中出现多个可核验方面也要拆分，例如‘数学含义和物理意义’拆成两个 RequestUnit。",
+    "同一句中出现多个可核验动作也要拆分，例如‘移到结论之前，并单独成段’拆成两个 RequestUnit。",
+    "多个指标、多个轴、多个定义项、多个建议动作都不能压进一个 RequestUnit。",
+    "如果多个并列短语只是例子、背景或括号补充，不要把它们当成多个 target。",
+]
+
+REQUEST_EXTRACTION_TARGET_RULES = [
+    "target 回答‘改什么对象’，不是‘缺什么内容’，也不是‘为什么要改’。",
+    "优先使用原文中的单一对象短语；只有原文没有稳定单一对象时才使用 target_resolved。",
+    "target_explicit 不能填多对象组合，例如不要填 ‘x和y’；若请求核是关系对象，填 target_resolved='x和y的区别'。",
+    "章节名、部分名、图表编号通常进入 location；只有图/表/节本身就是被修改对象时，才可进入 target。",
+    "对象属性、缺失项、判断标准放入 aspect_text、reasons 或 request_text，不要塞进 target。",
+    "aspect_text 必须是单值短语；如果有多个可分别核验的 aspect，必须拆成多个 RequestUnit。",
+    "aspect_text 不能写成泛化标签。错误：细粒度指标、坐标轴标注。正确：目标边界F1、极性分类准确率、错误类型、横轴、纵轴。",
+]
+
+REQUEST_EXTRACTION_ACTION_RULES = [
+    "action.text_source 只对应当前 RequestUnit 的一个动作或问题触发片段。",
+    "operations 是该动作可能对应的修改类型集合，可以多值；不要为了唯一答案强行单选。",
+    "add：补充、新增、加入缺失内容。",
+    "rewrite：修改、澄清、统一、改写、修正已有内容。",
     "delete：删除、去掉、移除已有内容。",
-    "move：调整顺序、挪动位置、重组结构、前移后移。",
+    "move：调整位置、顺序或结构。",
     "other：无法稳定归类时使用。",
-    "如果评论说‘不清楚’‘没有说明’‘看不到分析’这类内容，而响应既可能通过补一段新内容实现，也可能通过重写已有内容实现，通常输出 [\"rewrite\", \"add\"] 或 [\"add\", \"rewrite\"]。",
-]
-
-REQUEST_EXTRACTION_SUGGESTION_GUIDE = [
-    "suggestion_text 用于保留原评论中‘如何修改’的最小完整方案片段。",
-    "判断标准不是是否出现‘请’‘建议’‘最好’等词，而是语义上是否明确告知修改者该怎么做。",
-    "下面这些都应抽为 suggestion_text：‘请补充x的定义’、‘建议补一句说明’、‘把图3移到实验部分后面’、‘最好明确写出与现有方法相比新增了什么’。",
-    "错误示例：suggestion_text='建议'。正确示例：suggestion_text='建议将局限性讨论移到结论之前，并单独成段'。",
-    "错误示例：suggestion_text='请'。正确示例：suggestion_text='请补充x的定义'。",
-    "错误示例：suggestion_text=null（针对‘把图3移到实验部分后面’）。正确示例：suggestion_text='把图3移到实验部分后面'。",
-    "不要只保留空泛语气词；不要把建议内容截断成残缺片段。",
-    "如果原文只指出问题、后果或原因，而没有给出具体修改方案，则 suggestion_text = null。",
+    "不清楚、没有说明、分析不足这类请求，若证据可能来自新增或改写，通常输出 ['add', 'rewrite'] 或 ['rewrite', 'add']。",
 ]
 
 REQUEST_EXTRACTION_OUTPUT_RULES = [
-    "尽量保留原文措辞，不要过度改写。",
-    "request_text 优先保留与当前 unit 对应的完整原句或完整分句；单独的原因分句可以进入 reasons，但只要它仍属于同一请求表达，也应保留在 request_text 中。",
-    "text_source 尽量截取直接支撑该字段判断的原文片段。",
-    "aspect_text 必须是短名词短语，不能写成整句解释。",
-    "如果 target 已显式出现，就不要再填写 target_resolved。",
-    "reasons 是‘为什么要改/不改会有什么问题’，不属于 target、action、location 任何一层。",
-    "抽取时要把谓语和宾语分清楚：动作放进 action，被修改或被讨论的对象放进 target，不要把原因句误拆成单独 RequestUnit。",
-    "不要把多个可独立核验的动作合并到同一个 action.text_source 里，例如‘移到结论之前，并单独成段’应拆成两个 RequestUnit。",
+    "在保证准确的前提下，target_explicit、aspect_text、action.text_source、location 优先使用原文短语。",
+    "原文没有稳定表达时，才使用 target_resolved 或 location_resolved 做保守归纳。",
+    "不要过度推理，不要脑补原文没有表达的请求。",
+    "只输出 JSON，不要输出解释、markdown 或额外文字。",
 ]
 
 
@@ -392,11 +530,12 @@ def _render_few_shot_examples() -> str:
 
 def _build_system_prompt() -> str:
     sections = [
-        "\n".join(REQUEST_EXTRACTION_TASK_LINES),
+        "\n".join(REQUEST_EXTRACTION_MAINLINE),
         "输出格式：\n" + json.dumps(REQUEST_UNIT_JSON_CONTRACT, ensure_ascii=False, indent=2),
-        "硬规则：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_HARD_RULES),
-        "operation 判定：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_OPERATION_GUIDE),
-        "suggestion_text 抽取：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_SUGGESTION_GUIDE),
+        "字段边界：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_SCHEMA_RULES),
+        "原子性与拆分：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_ATOMICITY_RULES),
+        "target 与 aspect：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_TARGET_RULES),
+        "action 与 operations：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_ACTION_RULES),
         "输出要求：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_OUTPUT_RULES),
         _render_few_shot_examples(),
     ]

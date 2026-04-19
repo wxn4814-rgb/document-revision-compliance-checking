@@ -8,8 +8,13 @@ from .llm import (
     PromptReadyRequestExtractLLMStub,
     QwenChatRequestExtractLLM,
     QwenChatRequestExtractLLMConfig,
+    RequestActionPayload,
     RequestExtractLLMConfig,
     RequestExtractLLMProviderConfig,
+    RequestLocationPayload,
+    RequestTargetPayload,
+    RequestUnitExtractionBatch,
+    RequestUnitExtractionPayload,
     build_request_extract_llm,
 )
 from .models import CoreRequestUnit, RequestAction, RequestLocation, RequestTarget

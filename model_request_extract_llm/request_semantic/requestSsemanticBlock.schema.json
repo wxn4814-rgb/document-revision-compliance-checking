@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requestSsemanticBlock.schema.json",
+  "title": "requestSsemanticBlockEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requestSsemanticBlock"],
+  "properties": {
+    "requestSsemanticBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantic_units"],
+      "properties": {
+        "semantic_units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text_source", "actions", "targets", "locations", "reasons", "others"],
+            "properties": {
+              "text_source": {
+                "type": ["string", "null"]
+              },
+              "actions": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "targets": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "locations": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reasons": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "others": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

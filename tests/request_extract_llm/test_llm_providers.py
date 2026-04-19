@@ -1,13 +1,13 @@
 ﻿from __future__ import annotations
 
-from model_request_extract_llm import (
+from model_request_extract_llm.request_unit import (
     OpenAICompatibleChatRequestExtractLLM,
     OpenAIRequestExtractLLM,
     QwenChatRequestExtractLLM,
     RequestExtractLLMProviderConfig,
     build_request_extract_llm,
 )
-import model_request_extract_llm.llm as llm_module
+import model_request_extract_llm.request_unit.llm as llm_module
 
 
 class FakeChatCompletions:
@@ -120,3 +120,14 @@ def test_build_request_extract_llm_supports_qwen_and_openai_switching(monkeypatc
 
     assert isinstance(qwen_llm, QwenChatRequestExtractLLM)
     assert isinstance(openai_llm, OpenAIRequestExtractLLM)
+
+
+def test_request_unit_system_prompt_contains_target_atomicity_rules():
+    prompt = llm_module._build_system_prompt()
+
+    assert "每个 RequestUnit 只能保留一个核心 target" in prompt
+    assert "aspect_text 必须是单值" in prompt
+    assert "target 与 aspect" in prompt
+    assert "核心主线" in prompt
+    assert "先拆分，再填字段" in prompt
+    assert "错误：细粒度指标、坐标轴标注" in prompt

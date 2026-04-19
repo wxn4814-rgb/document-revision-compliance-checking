@@ -5,18 +5,18 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from model_request_extract_llm import (
+from model_request_extract_llm.request_unit import (
     RequestExtractLLMProviderConfig,
     RequestExtractLLMPipeline,
     build_request_extract_llm,
 )
 
 
-DEFAULT_INPUT = ROOT / "model_request_extract_llm" / "sample_request_comments.txt"
+DEFAULT_INPUT = Path(__file__).resolve().with_name("sample_request_comments.txt")
 
 
 def parse_args(

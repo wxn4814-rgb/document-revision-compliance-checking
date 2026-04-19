@@ -1,0 +1,307 @@
+{
+  "request_units": [
+    {
+      "request_text": "文中多次使用“意见文本”“意见句”等术语，但未明确界定什么是“意见”（opinion）——是否包含隐性意见（如讽刺、对比隐含的情感）？建议在2.1节补充明确的定义与排除标准，并给出正反例。",
+      "target": {
+        "text_source": "意见",
+        "target_explicit": "意见",
+        "target_resolved": null,
+        "aspect_text": "定义、排除标准与正反例"
+      },
+      "action": {
+        "text_source": "建议在2.1节补充明确的定义与排除标准，并给出正反例",
+        "suggestion_text": "建议在2.1节补充明确的定义与排除标准，并给出正反例",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1节",
+        "location_explicit": [
+          "2.1节"
+        ],
+        "location_resolved": [
+          "2.1节"
+        ]
+      },
+      "reasons": [
+        "文中多次使用“意见文本”“意见句”等术语，但未明确界定什么是“意见”（opinion）",
+        "是否包含隐性意见（如讽刺、对比隐含的情感）？"
+      ]
+    },
+    {
+      "request_text": "3.2节提到使用了某电商评论数据，但未说明数据爬取的时间范围、去重方式、过滤规则（如长度<5字的评论如何处理）。建议补充预处理流程表，确保可复现性。",
+      "target": {
+        "text_source": "电商评论数据的预处理流程",
+        "target_explicit": null,
+        "target_resolved": "电商评论数据预处理流程",
+        "aspect_text": "时间范围、去重方式、过滤规则、可复现性"
+      },
+      "action": {
+        "text_source": "建议补充预处理流程表",
+        "suggestion_text": "建议补充预处理流程表",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "3.2节",
+        "location_explicit": [
+          "3.2节"
+        ],
+        "location_resolved": [
+          "3.2节"
+        ]
+      },
+      "reasons": [
+        "未说明数据爬取的时间范围、去重方式、过滤规则（如长度<5字的评论如何处理）",
+        "确保可复现性"
+      ]
+    },
+    {
+      "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型。",
+      "target": {
+        "text_source": "评估指标",
+        "target_explicit": null,
+        "target_resolved": "意见提取子任务评估指标",
+        "aspect_text": "目标边界F1、极性分类准确率、错误类型分析"
+      },
+      "action": {
+        "text_source": "建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
+        "suggestion_text": "建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "评估部分"
+        ]
+      },
+      "reasons": [
+        "当前只报告了整体F1",
+        "意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率"
+      ]
+    },
+    {
+      "request_text": "对比的基线为2018年的BiLSTM-CRF和2020年的BERT-base。建议补充2022-2024年的模型（如LLaMA-2微调、生成式意见抽取）作为对照，以体现工作的先进性。",
+      "target": {
+        "text_source": "基线模型",
+        "target_explicit": null,
+        "target_resolved": "基线模型",
+        "aspect_text": "时效性与先进性"
+      },
+      "action": {
+        "text_source": "建议补充2022-2024年的模型（如LLaMA-2微调、生成式意见抽取）作为对照",
+        "suggestion_text": "建议补充2022-2024年的模型（如LLaMA-2微调、生成式意见抽取）作为对照",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "基线实验部分"
+        ]
+      },
+      "reasons": [
+        "对比的基线为2018年的BiLSTM-CRF和2020年的BERT-base",
+        "以体现工作的先进性"
+      ]
+    },
+    {
+      "request_text": "表3显示所提模型比基线高1.2%，但未给出p值或置信区间。建议对所有主要对比进行McNemar检验或bootstrap重采样，验证提升是否显著。",
+      "target": {
+        "text_source": "表3中的性能对比结果",
+        "target_explicit": "表3",
+        "target_resolved": null,
+        "aspect_text": "统计显著性验证"
+      },
+      "action": {
+        "text_source": "建议对所有主要对比进行McNemar检验或bootstrap重采样，验证提升是否显著",
+        "suggestion_text": "建议对所有主要对比进行McNemar检验或bootstrap重采样，验证提升是否显著",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "表3",
+        "location_explicit": [
+          "表3"
+        ],
+        "location_resolved": [
+          "表3"
+        ]
+      },
+      "reasons": [
+        "未给出p值或置信区间",
+        "所提模型比基线高1.2%"
+      ]
+    },
+    {
+      "request_text": "例如“通过分析发现，相比之前有明显提升” —— 谁发现？提升的是什么？建议改为“本文方法在测试集上相比BiLSTM-CRF在F1值上绝对提升2.3%”。",
+      "target": {
+        "text_source": "“通过分析发现，相比之前有明显提升”",
+        "target_explicit": null,
+        "target_resolved": "含糊表述",
+        "aspect_text": "表述明确性"
+      },
+      "action": {
+        "text_source": "建议改为“本文方法在测试集上相比BiLSTM-CRF在F1值上绝对提升2.3%”",
+        "suggestion_text": "建议改为“本文方法在测试集上相比BiLSTM-CRF在F1值上绝对提升2.3%”",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "全文"
+        ]
+      },
+      "reasons": [
+        "谁发现？提升的是什么？"
+      ]
+    },
+    {
+      "request_text": "全文检查并修改类似含糊表述。",
+      "target": {
+        "text_source": "类似含糊表述",
+        "target_explicit": null,
+        "target_resolved": "全文中其他含糊表述",
+        "aspect_text": "表述明确性"
+      },
+      "action": {
+        "text_source": "全文检查并修改类似含糊表述",
+        "suggestion_text": "全文检查并修改类似含糊表述",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "全文"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "横轴写“频次”，但实际是归一化比例；纵轴未注明是词例（token）还是词型（type）。建议重新绘制并添加明确的轴标签和图注。",
+      "target": {
+        "text_source": "横轴与纵轴标注",
+        "target_explicit": null,
+        "target_resolved": "图表坐标轴",
+        "aspect_text": "轴标签准确性与图注完整性"
+      },
+      "action": {
+        "text_source": "建议重新绘制并添加明确的轴标签和图注",
+        "suggestion_text": "建议重新绘制并添加明确的轴标签和图注",
+        "operations": [
+          "rewrite",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "相关图表"
+        ]
+      },
+      "reasons": [
+        "横轴写“频次”，但实际是归一化比例",
+        "纵轴未注明是词例（token）还是词型（type）"
+      ]
+    },
+    {
+      "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，列举2-3个案例并讨论原因。",
+      "target": {
+        "text_source": "典型错误分析",
+        "target_explicit": null,
+        "target_resolved": "意见提取典型错误",
+        "aspect_text": "嵌套意见目标失效分析、案例与归因"
+      },
+      "action": {
+        "text_source": "建议增加一节“错误分析”，列举2-3个案例并讨论原因",
+        "suggestion_text": "建议增加一节“错误分析”，列举2-3个案例并讨论原因",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "讨论或分析部分"
+        ]
+      },
+      "reasons": [
+        "只报告了性能数字，没有分析典型错误",
+        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？"
+      ]
+    },
+    {
+      "request_text": "文中只讨论了英文与中文的单语工作，但近年有研究利用跨语言迁移（如XLM-R）提升低资源意见提取。建议补充至少2篇该方向的论文并说明本文与它们的异同。",
+      "target": {
+        "text_source": "跨语言意见提取相关文献",
+        "target_explicit": null,
+        "target_resolved": "跨语言意见提取研究",
+        "aspect_text": "文献覆盖广度与对比分析"
+      },
+      "action": {
+        "text_source": "建议补充至少2篇该方向的论文并说明本文与它们的异同",
+        "suggestion_text": "建议补充至少2篇该方向的论文并说明本文与它们的异同",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "相关工作部分"
+        ]
+      },
+      "reasons": [
+        "文中只讨论了英文与中文的单语工作",
+        "近年有研究利用跨语言迁移（如XLM-R）提升低资源意见提取"
+      ]
+    },
+    {
+      "request_text": "原文写“未来将探索更多深度学习模型”——没有具体方向。建议改为“未来将尝试：(1) 少样本场景下的提示调优；(2) 融合句法依存路径的图神经网络；(3) 针对长评论的摘要式意见提取”。",
+      "target": {
+        "text_source": "“未来将探索更多深度学习模型”",
+        "target_explicit": null,
+        "target_resolved": "未来工作表述",
+        "aspect_text": "具体性与可行性"
+      },
+      "action": {
+        "text_source": "建议改为“未来将尝试：(1) 少样本场景下的提示调优；(2) 融合句法依存路径的图神经网络；(3) 针对长评论的摘要式意见提取”",
+        "suggestion_text": "建议改为“未来将尝试：(1) 少样本场景下的提示调优；(2) 融合句法依存路径的图神经网络；(3) 针对长评论的摘要式意见提取”",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "未来工作部分"
+        ]
+      },
+      "reasons": [
+        "没有具体方向"
+      ]
+    }
+  ]
+}

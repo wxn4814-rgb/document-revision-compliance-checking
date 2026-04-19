@@ -1,6 +1,6 @@
 ﻿from __future__ import annotations
 
-from model_request_extract_llm import (
+from model_request_extract_llm.request_unit import (
     BaseRequestExtractLLM,
     OpenAIRequestExtractLLM,
     RequestAction,
@@ -9,14 +9,14 @@ from model_request_extract_llm import (
     RequestLocation,
     RequestTarget,
 )
-from model_request_extract_llm.llm import (
+from model_request_extract_llm.request_unit.llm import (
     RequestActionPayload,
     RequestLocationPayload,
     RequestTargetPayload,
     RequestUnitExtractionBatch,
     RequestUnitExtractionPayload,
 )
-from model_request_extract_llm.models import CoreRequestUnit
+from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
 
 class StaticRequestExtractLLM(BaseRequestExtractLLM):
