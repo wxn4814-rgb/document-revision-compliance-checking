@@ -126,8 +126,9 @@ def test_request_unit_system_prompt_contains_target_atomicity_rules():
     prompt = llm_module._build_system_prompt()
 
     assert "每个 RequestUnit 只能保留一个核心 target" in prompt
-    assert "aspect_text 必须是单值" in prompt
-    assert "target 与 aspect" in prompt
     assert "核心主线" in prompt
-    assert "先拆分，再填字段" in prompt
-    assert "错误：细粒度指标、坐标轴标注" in prompt
+    assert "字段边界" in prompt
+    assert "原子性与拆分" in prompt
+    assert "增加一节X，列举Y并讨论Z" in prompt
+    assert "action 与 operations" in prompt
+    assert "target 与 aspect" not in prompt

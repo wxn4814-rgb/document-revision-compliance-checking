@@ -1,5 +1,10 @@
 ﻿from __future__ import annotations
 
+import shutil
+import uuid
+from datetime import datetime
+from pathlib import Path
+
 from model_request_extract_llm.request_unit import (
     BaseRequestExtractLLM,
     OpenAIRequestExtractLLM,
@@ -17,6 +22,17 @@ from model_request_extract_llm.request_unit.llm import (
     RequestUnitExtractionPayload,
 )
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
+from model_request_extract_llm.request_unit.demo_openai import (
+    build_result_path,
+    request_units_to_payload,
+    save_result_payload,
+)
+
+
+def _workspace_result_test_dir() -> Path:
+    path = Path("tests/request_extract_llm/.tmp_results") / uuid.uuid4().hex
+    path.mkdir(parents=True, exist_ok=False)
+    return path
 
 
 class StaticRequestExtractLLM(BaseRequestExtractLLM):
@@ -206,3 +222,42 @@ def test_openai_request_extract_llm_filters_empty_payloads_and_sets_temperature(
     assert len(request_units) == 1
     assert request_units[0].action.operations == ["add"]
     assert client.responses.calls[0]["temperature"] == 0.0
+
+
+def test_request_unit_demo_saves_timestamped_result_file():
+    result_dir = _workspace_result_test_dir()
+    payload = request_units_to_payload(
+        [
+            CoreRequestUnit(
+                request_text="Please add a legend for Figure 1.",
+                target=RequestTarget(target_explicit="Figure 1", aspect_text="legend"),
+                action=RequestAction(text_source="Please add", operations=["add"]),
+                location=RequestLocation(location_explicit=["Figure 1"]),
+            ).normalize()
+        ]
+    )
+
+    try:
+        result_path = save_result_payload(payload, result_dir)
+
+        assert result_path.parent == result_dir
+        assert result_path.name.startswith("result-")
+        assert result_path.suffix == ".txt"
+        assert '"request_units"' in result_path.read_text(encoding="utf-8")
+    finally:
+        shutil.rmtree(result_dir, ignore_errors=True)
+
+
+def test_request_unit_demo_result_path_avoids_collisions():
+    result_dir = _workspace_result_test_dir()
+    fixed_now = datetime(2026, 4, 19, 12, 35, 0)
+    try:
+        first = build_result_path(result_dir, now=fixed_now)
+        first.write_text("existing", encoding="utf-8")
+
+        second = build_result_path(result_dir, now=fixed_now)
+
+        assert second != first
+        assert second.name == "result-20260419-123500-2.txt"
+    finally:
+        shutil.rmtree(result_dir, ignore_errors=True)

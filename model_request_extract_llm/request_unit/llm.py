@@ -206,6 +206,82 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
         },
     },
     {
+        "input": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，列举2-3个案例并讨论原因。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”",
+                    "target": {
+                        "text_source": "一节“错误分析”",
+                        "target_explicit": "错误分析",
+                        "target_resolved": None,
+                        "aspect_text": "章节增设",
+                    },
+                    "action": {
+                        "text_source": "建议增加一节“错误分析”",
+                        "suggestion_text": "建议增加一节“错误分析”",
+                        "operations": ["add"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": ["结果分析部分"],
+                    },
+                    "reasons": [
+                        "只报告了性能数字，没有分析典型错误",
+                        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效未知",
+                    ],
+                },
+                {
+                    "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，列举2-3个案例",
+                    "target": {
+                        "text_source": "2-3个案例",
+                        "target_explicit": None,
+                        "target_resolved": "典型错误案例",
+                        "aspect_text": "案例列举",
+                    },
+                    "action": {
+                        "text_source": "列举2-3个案例",
+                        "suggestion_text": "列举2-3个案例",
+                        "operations": ["add"],
+                    },
+                    "location": {
+                        "text_source": "一节“错误分析”",
+                        "location_explicit": None,
+                        "location_resolved": ["错误分析小节"],
+                    },
+                    "reasons": [
+                        "只报告了性能数字，没有分析典型错误",
+                        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效未知",
+                    ],
+                },
+                {
+                    "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，讨论原因",
+                    "target": {
+                        "text_source": "原因",
+                        "target_explicit": None,
+                        "target_resolved": "典型错误原因",
+                        "aspect_text": "原因讨论",
+                    },
+                    "action": {
+                        "text_source": "讨论原因",
+                        "suggestion_text": "讨论原因",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "一节“错误分析”",
+                        "location_explicit": None,
+                        "location_resolved": ["错误分析小节"],
+                    },
+                    "reasons": [
+                        "只报告了性能数字，没有分析典型错误",
+                        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效未知",
+                    ],
+                },
+            ]
+        },
+    },
+    {
         "input": "相关工作这一部分还是显得有些单薄，和本文最接近的几篇工作没有被充分讨论。",
         "output": {
             "request_units": [
@@ -387,7 +463,7 @@ REQUEST_EXTRACTION_MAINLINE = [
     "主语默认是修改人，不输出；谓语填 action；宾语填 target；地点状语填 location；原因/后果填 reasons。",
     "一个 RequestUnit 只能有一个核心 target、一个 aspect_text、一个 action.text_source。",
     "每个 RequestUnit 只能保留一个核心 target。",
-    "凡是可以分别检查是否完成的 aspect 或 action，都必须拆成不同 RequestUnit。",
+    "凡是可以分别检查是否完成的 target 或 aspect_text 或 action，都必须拆成不同 RequestUnit。",
 ]
 
 REQUEST_EXTRACTION_SCHEMA_RULES = [
@@ -395,9 +471,9 @@ REQUEST_EXTRACTION_SCHEMA_RULES = [
     "target.text_source：原文中支撑 target 判断的片段。",
     "target_explicit：原文中准确、单一、直接点名的修改对象。",
     "target_resolved：原文没有稳定单一对象表达时，归纳出的单一对象；与 target_explicit 互斥。",
-    "aspect_text：target 的一个可核验方面；必须是单值短语。",
+    "aspect_text：target 的一个可核验方面；必须是单值短语。在保证准确性的情况下，优先使用原文填充，其次使用归纳、推理字段填充。",
     "action.text_source：原文中的一个动作或问题触发片段。",
-    "suggestion_text：原文中说明‘如何修改’的最小完整方案片段；没有明确方案则为 null。",
+    "suggestion_text：原文中的指示性片段（显示或隐式的提出了修改意见），若无指示性片段则为 null。",
     "operations：action 可能对应的修改类型列表，只能取 add、rewrite、delete、move、other。",
     "location_explicit：原文显式位置锚点，如‘图3’‘第3.2节’‘表3’。",
     "location_resolved：语义补出的软位置短语列表，可与 location_explicit 共存。",
@@ -405,25 +481,17 @@ REQUEST_EXTRACTION_SCHEMA_RULES = [
 ]
 
 REQUEST_EXTRACTION_ATOMICITY_RULES = [
-    "先拆分，再填字段；不要先概括成一个大 target 后再塞多个 aspect。",
-    "同一句中出现多个可核验方面也要拆分，例如‘数学含义和物理意义’拆成两个 RequestUnit。",
-    "同一句中出现多个可核验动作也要拆分，例如‘移到结论之前，并单独成段’拆成两个 RequestUnit。",
-    "多个指标、多个轴、多个定义项、多个建议动作都不能压进一个 RequestUnit。",
-    "如果多个并列短语只是例子、背景或括号补充，不要把它们当成多个 target。",
+    "RequestUnit 的原子性体现为：一个主 target（target_explicit / target_resolved + aspect_text）和一个原文 action；operations 可以是多值映射。",
+    "第一步应根据语义、指示意图和原子性，将文本拆成一个或多个独立的“谓语+宾语”指示结构；第二步再填字段。",
+    "若 suggestion_text 包含动作链，如“增加一节X，列举Y并讨论Z”，不能整体塞入一个 RequestUnit；按可独立核验的动作拆成多个 RequestUnit。",
+    "拆分后的 unit 可以共享同一段原因、同一软位置或同一原文上下文，但 target.aspect_text 和 action.text_source 必须分别保持单一。",
 ]
 
 REQUEST_EXTRACTION_TARGET_RULES = [
-    "target 回答‘改什么对象’，不是‘缺什么内容’，也不是‘为什么要改’。",
-    "优先使用原文中的单一对象短语；只有原文没有稳定单一对象时才使用 target_resolved。",
-    "target_explicit 不能填多对象组合，例如不要填 ‘x和y’；若请求核是关系对象，填 target_resolved='x和y的区别'。",
-    "章节名、部分名、图表编号通常进入 location；只有图/表/节本身就是被修改对象时，才可进入 target。",
-    "对象属性、缺失项、判断标准放入 aspect_text、reasons 或 request_text，不要塞进 target。",
-    "aspect_text 必须是单值短语；如果有多个可分别核验的 aspect，必须拆成多个 RequestUnit。",
-    "aspect_text 不能写成泛化标签。错误：细粒度指标、坐标轴标注。正确：目标边界F1、极性分类准确率、错误类型、横轴、纵轴。",
+   
 ]
 
 REQUEST_EXTRACTION_ACTION_RULES = [
-    "action.text_source 只对应当前 RequestUnit 的一个动作或问题触发片段。",
     "operations 是该动作可能对应的修改类型集合，可以多值；不要为了唯一答案强行单选。",
     "add：补充、新增、加入缺失内容。",
     "rewrite：修改、澄清、统一、改写、修正已有内容。",
@@ -534,7 +602,11 @@ def _build_system_prompt() -> str:
         "输出格式：\n" + json.dumps(REQUEST_UNIT_JSON_CONTRACT, ensure_ascii=False, indent=2),
         "字段边界：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_SCHEMA_RULES),
         "原子性与拆分：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_ATOMICITY_RULES),
-        "target 与 aspect：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_TARGET_RULES),
+        (
+            "target 与 aspect：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_TARGET_RULES)
+            if REQUEST_EXTRACTION_TARGET_RULES
+            else ""
+        ),
         "action 与 operations：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_ACTION_RULES),
         "输出要求：\n" + "\n".join(f"- {line}" for line in REQUEST_EXTRACTION_OUTPUT_RULES),
         _render_few_shot_examples(),
