@@ -1,0 +1,629 @@
+{
+  "request_units": [
+    {
+      "request_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑。当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够。",
+      "target": {
+        "text_source": "“高质量田间观测数据获取成本高昂且周期漫长”",
+        "target_explicit": "高质量田间观测数据获取成本高昂且周期漫长",
+        "target_resolved": null,
+        "aspect_text": "文献支撑"
+      },
+      "action": {
+        "text_source": "补充直接文献支撑",
+        "suggestion_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "引言中",
+        "location_explicit": null,
+        "location_resolved": [
+          "引言"
+        ]
+      },
+      "reasons": [
+        "当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够"
+      ]
+    },
+    {
+      "request_text": "请将第 2 节标题中的“待定”去除。“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿。",
+      "target": {
+        "text_source": "“待定”",
+        "target_explicit": "待定",
+        "target_resolved": null,
+        "aspect_text": "占位词"
+      },
+      "action": {
+        "text_source": "去除",
+        "suggestion_text": "请将第 2 节标题中的“待定”去除",
+        "operations": [
+          "delete"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节标题",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节标题"
+        ]
+      },
+      "reasons": [
+        "“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿"
+      ]
+    },
+    {
+      "request_text": "给出最终、正式的章节标题。",
+      "target": {
+        "text_source": "章节标题",
+        "target_explicit": "第2节标题",
+        "target_resolved": null,
+        "aspect_text": "最终、正式的章节标题"
+      },
+      "action": {
+        "text_source": "给出",
+        "suggestion_text": "给出最终、正式的章节标题",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节标题",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节标题"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请统一第 2 节总述段与图 1 caption 的语言和表述风格，并清理残留英文词。目前存在中英文混杂、caption 偏口语化，以及句末残留 “framework” 等问题，建议整体改成规范、精炼的学术表述。",
+      "target": {
+        "text_source": "第 2 节总述段",
+        "target_explicit": "第2节总述段",
+        "target_resolved": null,
+        "aspect_text": "语言和表述风格"
+      },
+      "action": {
+        "text_source": "统一",
+        "suggestion_text": "请统一第 2 节总述段的语言和表述风格",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节总述段"
+        ]
+      },
+      "reasons": [
+        "目前存在中英文混杂"
+      ]
+    },
+    {
+      "request_text": "请统一图 1 caption 的语言和表述风格，并清理残留英文词。目前存在中英文混杂、caption 偏口语化，以及句末残留 “framework” 等问题，建议整体改成规范、精炼的学术表述。",
+      "target": {
+        "text_source": "图 1 caption",
+        "target_explicit": "图1 caption",
+        "target_resolved": null,
+        "aspect_text": "语言和表述风格"
+      },
+      "action": {
+        "text_source": "统一",
+        "suggestion_text": "请统一图 1 caption 的语言和表述风格",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "图 1",
+        "location_explicit": [
+          "图1"
+        ],
+        "location_resolved": [
+          "图1 caption"
+        ]
+      },
+      "reasons": [
+        "caption 偏口语化"
+      ]
+    },
+    {
+      "request_text": "清理残留英文词。目前存在中英文混杂、caption 偏口语化，以及句末残留 “framework” 等问题，建议整体改成规范、精炼的学术表述。",
+      "target": {
+        "text_source": "残留英文词",
+        "target_explicit": "残留英文词",
+        "target_resolved": null,
+        "aspect_text": "framework"
+      },
+      "action": {
+        "text_source": "清理",
+        "suggestion_text": "清理残留英文词",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "句末残留 “framework” 等问题"
+      ]
+    },
+    {
+      "request_text": "请明确给出 ε₂ 的正式定义，当前这部分虽然在解释“完美误差”，但读者仍难以准确把握 ε₂ 的数学含义与可观测性来源。",
+      "target": {
+        "text_source": "ε₂ 的正式定义",
+        "target_explicit": "ε₂",
+        "target_resolved": null,
+        "aspect_text": "正式定义"
+      },
+      "action": {
+        "text_source": "明确给出",
+        "suggestion_text": "请明确给出 ε₂ 的正式定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "读者仍难以准确把握 ε₂ 的数学含义"
+      ]
+    },
+    {
+      "request_text": "并与 ε₁、y₀、y₁、y₂ 的符号关系保持一致。",
+      "target": {
+        "text_source": "ε₁、y₀、y₁、y₂ 的符号关系",
+        "target_explicit": "ε₁、y₀、y₁、y₂",
+        "target_resolved": null,
+        "aspect_text": "符号关系"
+      },
+      "action": {
+        "text_source": "保持一致",
+        "suggestion_text": "与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "读者仍难以准确把握 ε₂ 的可观测性来源。",
+      "target": {
+        "text_source": "ε₂ 的可观测性来源",
+        "target_explicit": "ε₂",
+        "target_resolved": null,
+        "aspect_text": "可观测性来源"
+      },
+      "action": {
+        "text_source": "难以准确把握",
+        "suggestion_text": null,
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "读者仍难以准确把握 ε₂ 的可观测性来源"
+      ]
+    },
+    {
+      "request_text": "请进一步规范 MRLB 相关公式的符号与中英文记号，避免定义层面出现不一致。尤其是下界符号、期望记号及 “LBmech / MRLB” 的对应关系，建议统一写法并在首次出现时一次性解释清楚。",
+      "target": {
+        "text_source": "MRLB 相关公式的符号与中英文记号",
+        "target_explicit": "MRLB 相关公式",
+        "target_resolved": null,
+        "aspect_text": "符号与中英文记号"
+      },
+      "action": {
+        "text_source": "规范",
+        "suggestion_text": "请进一步规范 MRLB 相关公式的符号与中英文记号",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "避免定义层面出现不一致"
+      ]
+    },
+    {
+      "request_text": "尤其是下界符号、期望记号及 “LBmech / MRLB” 的对应关系，建议统一写法并在首次出现时一次性解释清楚。",
+      "target": {
+        "text_source": "下界符号、期望记号及 “LBmech / MRLB” 的对应关系",
+        "target_explicit": "下界符号、期望记号、LBmech / MRLB",
+        "target_resolved": null,
+        "aspect_text": "对应关系"
+      },
+      "action": {
+        "text_source": "统一写法并在首次出现时一次性解释清楚",
+        "suggestion_text": "建议统一写法并在首次出现时一次性解释清楚",
+        "operations": [
+          "rewrite",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请在 2.2 节开头先交代“为什么要做偏差分解”，再展开具体分解方式。现在“采取多种分解手段”这一表述略显突兀，建议先明确目标是“识别实现侧偏差的稳定模式并支撑后续纠偏”。",
+      "target": {
+        "text_source": "“为什么要做偏差分解”",
+        "target_explicit": "为什么要做偏差分解",
+        "target_resolved": null,
+        "aspect_text": "前置说明"
+      },
+      "action": {
+        "text_source": "先交代",
+        "suggestion_text": "请在 2.2 节开头先交代“为什么要做偏差分解”",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节开头",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节开头"
+        ]
+      },
+      "reasons": [
+        "“采取多种分解手段”这一表述略显突兀"
+      ]
+    },
+    {
+      "request_text": "再展开具体分解方式。",
+      "target": {
+        "text_source": "具体分解方式",
+        "target_explicit": "具体分解方式",
+        "target_resolved": null,
+        "aspect_text": "展开说明"
+      },
+      "action": {
+        "text_source": "展开",
+        "suggestion_text": "再展开具体分解方式",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节开头",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节开头之后"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "建议先明确目标是“识别实现侧偏差的稳定模式并支撑后续纠偏”。",
+      "target": {
+        "text_source": "“识别实现侧偏差的稳定模式并支撑后续纠偏”",
+        "target_explicit": "识别实现侧偏差的稳定模式并支撑后续纠偏",
+        "target_resolved": null,
+        "aspect_text": "目标陈述"
+      },
+      "action": {
+        "text_source": "明确目标",
+        "suggestion_text": "建议先明确目标是“识别实现侧偏差的稳定模式并支撑后续纠偏”",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节开头",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节开头"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系。目前读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件。建议先给总框架，再定义各 gate 的作用。",
+      "target": {
+        "text_source": "Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系",
+        "target_explicit": "Stage 1 / Stage 2 与 Gate-A / B / C",
+        "target_resolved": null,
+        "aspect_text": "层级关系"
+      },
+      "action": {
+        "text_source": "梳理",
+        "suggestion_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系",
+        "operations": [
+          "rewrite",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "2.2.2 中",
+        "location_explicit": [
+          "2.2.2"
+        ],
+        "location_resolved": [
+          "2.2.2节"
+        ]
+      },
+      "reasons": [
+        "读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件"
+      ]
+    },
+    {
+      "request_text": "建议先给总框架。",
+      "target": {
+        "text_source": "总框架",
+        "target_explicit": "总框架",
+        "target_resolved": null,
+        "aspect_text": null
+      },
+      "action": {
+        "text_source": "给",
+        "suggestion_text": "建议先给总框架",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "2.2.2 中",
+        "location_explicit": [
+          "2.2.2"
+        ],
+        "location_resolved": [
+          "2.2.2节"
+        ]
+      },
+      "reasons": [
+        "读者不容易看清层级关系"
+      ]
+    },
+    {
+      "request_text": "再定义各 gate 的作用。",
+      "target": {
+        "text_source": "各 gate 的作用",
+        "target_explicit": "各 gate",
+        "target_resolved": null,
+        "aspect_text": "作用"
+      },
+      "action": {
+        "text_source": "定义",
+        "suggestion_text": "再定义各 gate 的作用",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.2.2 中",
+        "location_explicit": [
+          "2.2.2"
+        ],
+        "location_resolved": [
+          "2.2.2节"
+        ]
+      },
+      "reasons": [
+        "读者不容易看清各 gate 的作用"
+      ]
+    },
+    {
+      "request_text": "请删除正文中的测试性残留语句。例如 “测试一下能不能识别出该条新增内容” 这类内容显然不是论文正式表述，必须在最终版本中清除。",
+      "target": {
+        "text_source": "测试性残留语句",
+        "target_explicit": "测试性残留语句",
+        "target_resolved": null,
+        "aspect_text": "非正式表述"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "请删除正文中的测试性残留语句",
+        "operations": [
+          "delete"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "例如 “测试一下能不能识别出该条新增内容” 这类内容显然不是论文正式表述，必须在最终版本中清除"
+      ]
+    },
+    {
+      "request_text": "请补充实验部分中缩写与基线的完整定义，并修正个别英文拼写错误。例如 MAE、MRE、RMSE、R² 应在首次出现处解释；5.5 节中各基线方法也应逐一明确，否则实验对比不够自洽。",
+      "target": {
+        "text_source": "MAE",
+        "target_explicit": "MAE",
+        "target_resolved": null,
+        "aspect_text": "完整定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "请补充实验部分中缩写与基线的完整定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "实验部分",
+        "location_explicit": null,
+        "location_resolved": [
+          "实验部分"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请补充实验部分中 MRE 的完整定义。",
+      "target": {
+        "text_source": "MRE",
+        "target_explicit": "MRE",
+        "target_resolved": null,
+        "aspect_text": "完整定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "请补充实验部分中 MRE 的完整定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "实验部分",
+        "location_explicit": null,
+        "location_resolved": [
+          "实验部分"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请补充实验部分中 RMSE 的完整定义。",
+      "target": {
+        "text_source": "RMSE",
+        "target_explicit": "RMSE",
+        "target_resolved": null,
+        "aspect_text": "完整定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "请补充实验部分中 RMSE 的完整定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "实验部分",
+        "location_explicit": null,
+        "location_resolved": [
+          "实验部分"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请补充实验部分中 R² 的完整定义。",
+      "target": {
+        "text_source": "R²",
+        "target_explicit": "R²",
+        "target_resolved": null,
+        "aspect_text": "完整定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "请补充实验部分中 R² 的完整定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "实验部分",
+        "location_explicit": null,
+        "location_resolved": [
+          "实验部分"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "5.5 节中各基线方法也应逐一明确，否则实验对比不够自洽。",
+      "target": {
+        "text_source": "5.5 节中各基线方法",
+        "target_explicit": "5.5节基线方法",
+        "target_resolved": null,
+        "aspect_text": "逐一明确"
+      },
+      "action": {
+        "text_source": "逐一明确",
+        "suggestion_text": "5.5 节中各基线方法也应逐一明确",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "5.5 节",
+        "location_explicit": [
+          "5.5节"
+        ],
+        "location_resolved": [
+          "5.5节"
+        ]
+      },
+      "reasons": [
+        "实验对比不够自洽"
+      ]
+    },
+    {
+      "request_text": "修正个别英文拼写错误。",
+      "target": {
+        "text_source": "个别英文拼写错误",
+        "target_explicit": "英文拼写错误",
+        "target_resolved": null,
+        "aspect_text": null
+      },
+      "action": {
+        "text_source": "修正",
+        "suggestion_text": "修正个别英文拼写错误",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": null
+    }
+  ]
+}

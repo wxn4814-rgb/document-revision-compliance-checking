@@ -31,13 +31,8 @@ class RevisionDiffBundle:
 
 
 @dataclass
-class EvidenceRecord:
-    """
-    Normalized, searchable evidence unit derived from revision alignment output.
-
-    The schema intentionally keeps raw alignment metadata but exposes stable retrieval fields:
-    alignment type, modality type, edit type, old/new text, paths, refs, and keywords.
-    """
+class EvidenceUnit:
+    """Normalized evidence unit used for retrieval and traceability."""
 
     evidence_id: str
     alignment_type: str
@@ -45,8 +40,6 @@ class EvidenceRecord:
     edit_type: str
 
     score: float = 0.0
-    confidence: float = 1.0
-    strength: str = "weak"
 
     old_id: str | None = None
     new_id: str | None = None
@@ -56,9 +49,6 @@ class EvidenceRecord:
     old_path: list[str] = field(default_factory=list)
     new_path: list[str] = field(default_factory=list)
 
-    explicit_refs: list[str] = field(default_factory=list)
-    keywords: list[str] = field(default_factory=list)
-    notes: list[str] = field(default_factory=list)
     raw_details: dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -74,21 +64,19 @@ class EvidenceRecord:
         return self.edit_type
 
     def text_for_fields(self, fields: Sequence[str] | None = None) -> str:
-        fields = list(fields or ["new_text", "old_text", "path", "refs", "keywords", "notes"])
+        fields = list(fields or ["new_text", "old_text", "path"])
         chunks: list[str] = []
         if "new_text" in fields:
             chunks.append(self.new_text)
         if "old_text" in fields:
             chunks.append(self.old_text)
+        if "new_path" in fields:
+            chunks.extend(self.new_path)
+        if "old_path" in fields:
+            chunks.extend(self.old_path)
         if "path" in fields or "headings" in fields:
             chunks.extend(self.old_path)
             chunks.extend(self.new_path)
-        if "refs" in fields:
-            chunks.extend(self.explicit_refs)
-        if "keywords" in fields:
-            chunks.extend(self.keywords)
-        if "notes" in fields:
-            chunks.extend(self.notes)
         return " ".join(chunk for chunk in chunks if compact_text(chunk)).strip()
 
     def to_dict(self) -> dict[str, Any]:
@@ -96,32 +84,64 @@ class EvidenceRecord:
 
 
 @dataclass
-class RetrievalCandidate:
-    evidence: EvidenceRecord
+class EvidenceRetrievalHit:
+    evidence_unit: EvidenceUnit
     score: float
-    component_scores: dict[str, float] = field(default_factory=dict)
-    matched_queries: list[str] = field(default_factory=list)
-    matched_criteria: list[str] = field(default_factory=list)
+    channel: str
+    covered_slots: list[str] = field(default_factory=list)
+    slot_scores: dict[str, float] = field(default_factory=dict)
+    channel_scores: dict[str, float] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "score": self.score,
-            "component_scores": dict(self.component_scores),
-            "matched_queries": list(self.matched_queries),
-            "matched_criteria": list(self.matched_criteria),
+            "channel": self.channel,
+            "covered_slots": list(self.covered_slots),
+            "slot_scores": dict(self.slot_scores),
+            "channel_scores": dict(self.channel_scores),
             "notes": list(self.notes),
-            "evidence": self.evidence.to_dict(),
+            "evidence_unit": self.evidence_unit.to_dict(),
         }
 
 
 @dataclass
-class RetrievalResult:
-    plan_id: str
-    candidates: list[RetrievalCandidate] = field(default_factory=list)
+class EvidenceProofCandidate:
+    evidence_unit: EvidenceUnit
+    score: float
+    covered_slots: list[str] = field(default_factory=list)
+    missing_slots: list[str] = field(default_factory=list)
+    slot_scores: dict[str, float] = field(default_factory=dict)
+    channel_scores: dict[str, float] = field(default_factory=dict)
+    notes: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "plan_id": self.plan_id,
+            "score": self.score,
+            "covered_slots": list(self.covered_slots),
+            "missing_slots": list(self.missing_slots),
+            "slot_scores": dict(self.slot_scores),
+            "channel_scores": dict(self.channel_scores),
+            "notes": list(self.notes),
+            "evidence_unit": self.evidence_unit.to_dict(),
+        }
+
+
+@dataclass
+class EvidenceProofSet:
+    request_id: str
+    request_text: str
+    candidates: list[EvidenceProofCandidate] = field(default_factory=list)
+    coverage: dict[str, bool] = field(default_factory=dict)
+    missing_slots: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "request_id": self.request_id,
+            "request_text": self.request_text,
+            "coverage": dict(self.coverage),
+            "missing_slots": list(self.missing_slots),
+            "notes": list(self.notes),
             "candidates": [candidate.to_dict() for candidate in self.candidates],
         }

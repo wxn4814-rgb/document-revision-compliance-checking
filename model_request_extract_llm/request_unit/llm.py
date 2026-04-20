@@ -18,6 +18,435 @@ RequestExtractProvider = Literal["qwen_chat", "openai_responses", "openai_compat
 
 REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
     {
+        "input": "请在 2.2 节开头先交代“为什么要做偏差分解”，再展开具体分解方式。现在“采取多种分解手段”这一表述略显突兀。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "请在 2.2 节开头先交代“为什么要做偏差分解”，现在“采取多种分解手段”这一表述略显突兀",
+                    "target": {
+                        "text_source": "“为什么要做偏差分解”",
+                        "target_explicit": "为什么要做偏差分解",
+                        "target_resolved": None,
+                        "aspect_text": "前置说明",
+                    },
+                    "action": {
+                        "text_source": "先交代",
+                        "suggestion_text": "请在 2.2 节开头先交代“为什么要做偏差分解”",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "2.2 节开头",
+                        "location_explicit": ["2.2节"],
+                        "location_resolved": ["2.2节开头"],
+                    },
+                    "reasons": ["“采取多种分解手段”这一表述略显突兀"],
+                },
+                {
+                    "request_text": "再展开具体分解方式",
+                    "target": {
+                        "text_source": "具体分解方式",
+                        "target_explicit": "具体分解方式",
+                        "target_resolved": None,
+                        "aspect_text": "展开说明",
+                    },
+                    "action": {
+                        "text_source": "展开",
+                        "suggestion_text": "再展开具体分解方式",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "2.2 节开头",
+                        "location_explicit": ["2.2节"],
+                        "location_resolved": ["2.2节开头之后"],
+                    },
+                    "reasons": None,
+                },
+            ]
+        },
+    },
+    {
+        "input": "请将第 2 节标题中的“待定”去除，并给出最终、正式的章节标题。“研究问题与总体框架（待定）” 不应出现在投稿版本中。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "请将第 2 节标题中的“待定”去除。“研究问题与总体框架（待定）” 不应出现在投稿版本中",
+                    "target": {
+                        "text_source": "“待定”",
+                        "target_explicit": "待定",
+                        "target_resolved": None,
+                        "aspect_text": "占位词",
+                    },
+                    "action": {
+                        "text_source": "去除",
+                        "suggestion_text": "请将第 2 节标题中的“待定”去除",
+                        "operations": ["delete"],
+                    },
+                    "location": {
+                        "text_source": "第 2 节标题",
+                        "location_explicit": ["第2节"],
+                        "location_resolved": ["第2节标题"],
+                    },
+                    "reasons": ["“研究问题与总体框架（待定）” 不应出现在投稿版本中"],
+                },
+                {
+                    "request_text": "给出最终、正式的章节标题",
+                    "target": {
+                        "text_source": "章节标题",
+                        "target_explicit": "第2节标题",
+                        "target_resolved": None,
+                        "aspect_text": "最终、正式的章节标题",
+                    },
+                    "action": {
+                        "text_source": "给出",
+                        "suggestion_text": "给出最终、正式的章节标题",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "第 2 节标题",
+                        "location_explicit": ["第2节"],
+                        "location_resolved": ["第2节标题"],
+                    },
+                    "reasons": None,
+                },
+            ]
+        },
+    },
+    {
+        "input": "请统一第 2 节总述段与图 1 caption 的语言和表述风格，并清理残留英文词。目前存在中英文混杂、caption 偏口语化，以及句末残留 “framework” 等问题。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "请统一第 2 节总述段的语言和表述风格，目前存在中英文混杂",
+                    "target": {
+                        "text_source": "第 2 节总述段",
+                        "target_explicit": "第2节总述段",
+                        "target_resolved": None,
+                        "aspect_text": "语言和表述风格",
+                    },
+                    "action": {
+                        "text_source": "统一",
+                        "suggestion_text": "请统一第 2 节总述段的语言和表述风格",
+                        "operations": ["rewrite"],
+                    },
+                    "location": {
+                        "text_source": "第 2 节",
+                        "location_explicit": ["第2节"],
+                        "location_resolved": ["第2节总述段"],
+                    },
+                    "reasons": ["目前存在中英文混杂"],
+                },
+                {
+                    "request_text": "请统一图 1 caption 的语言和表述风格，目前 caption 偏口语化",
+                    "target": {
+                        "text_source": "图 1 caption",
+                        "target_explicit": "图1 caption",
+                        "target_resolved": None,
+                        "aspect_text": "语言和表述风格",
+                    },
+                    "action": {
+                        "text_source": "统一",
+                        "suggestion_text": "请统一图 1 caption 的语言和表述风格",
+                        "operations": ["rewrite"],
+                    },
+                    "location": {
+                        "text_source": "图 1",
+                        "location_explicit": ["图1"],
+                        "location_resolved": ["图1 caption"],
+                    },
+                    "reasons": ["caption 偏口语化"],
+                },
+                {
+                    "request_text": "清理残留英文词，句末残留 “framework” 等问题",
+                    "target": {
+                        "text_source": "残留英文词",
+                        "target_explicit": "残留英文词",
+                        "target_resolved": None,
+                        "aspect_text": "framework",
+                    },
+                    "action": {
+                        "text_source": "清理",
+                        "suggestion_text": "清理残留英文词",
+                        "operations": ["delete", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": None,
+                    },
+                    "reasons": ["句末残留 “framework” 等问题"],
+                },
+            ]
+        },
+    },
+    {
+        "input": "请明确给出 ε₂ 的正式定义，并与 ε₁、y₀、y₁、y₂ 的符号关系保持一致。读者仍难以准确把握 ε₂ 的数学含义与可观测性来源。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "请明确给出 ε₂ 的正式定义，读者仍难以准确把握 ε₂ 的数学含义",
+                    "target": {
+                        "text_source": "ε₂ 的正式定义",
+                        "target_explicit": "ε₂",
+                        "target_resolved": None,
+                        "aspect_text": "正式定义",
+                    },
+                    "action": {
+                        "text_source": "明确给出",
+                        "suggestion_text": "请明确给出 ε₂ 的正式定义",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": None,
+                    },
+                    "reasons": ["读者仍难以准确把握 ε₂ 的数学含义"],
+                },
+                {
+                    "request_text": "并与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+                    "target": {
+                        "text_source": "ε₁、y₀、y₁、y₂ 的符号关系",
+                        "target_explicit": "ε₁、y₀、y₁、y₂",
+                        "target_resolved": None,
+                        "aspect_text": "符号关系",
+                    },
+                    "action": {
+                        "text_source": "保持一致",
+                        "suggestion_text": "与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+                        "operations": ["rewrite"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": None,
+                    },
+                    "reasons": None,
+                },
+                {
+                    "request_text": "读者仍难以准确把握 ε₂ 的可观测性来源",
+                    "target": {
+                        "text_source": "ε₂ 的可观测性来源",
+                        "target_explicit": "ε₂",
+                        "target_resolved": None,
+                        "aspect_text": "可观测性来源",
+                    },
+                    "action": {
+                        "text_source": "难以准确把握",
+                        "suggestion_text": None,
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": None,
+                    },
+                    "reasons": ["读者仍难以准确把握 ε₂ 的可观测性来源"],
+                },
+            ]
+        },
+    },
+    {
+        "input": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系。目前读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件。建议先给总框架，再定义各 gate 的作用。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系。目前读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件",
+                    "target": {
+                        "text_source": "Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系",
+                        "target_explicit": "Stage 1 / Stage 2 与 Gate-A / B / C",
+                        "target_resolved": None,
+                        "aspect_text": "层级关系",
+                    },
+                    "action": {
+                        "text_source": "梳理",
+                        "suggestion_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系",
+                        "operations": ["rewrite", "add"],
+                    },
+                    "location": {
+                        "text_source": "2.2.2 中",
+                        "location_explicit": ["2.2.2"],
+                        "location_resolved": ["2.2.2节"],
+                    },
+                    "reasons": ["读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件"],
+                },
+                {
+                    "request_text": "建议先给总框架",
+                    "target": {
+                        "text_source": "总框架",
+                        "target_explicit": "总框架",
+                        "target_resolved": None,
+                        "aspect_text": None,
+                    },
+                    "action": {
+                        "text_source": "给",
+                        "suggestion_text": "建议先给总框架",
+                        "operations": ["add"],
+                    },
+                    "location": {
+                        "text_source": "2.2.2 中",
+                        "location_explicit": ["2.2.2"],
+                        "location_resolved": ["2.2.2节"],
+                    },
+                    "reasons": ["读者不容易看清层级关系"],
+                },
+                {
+                    "request_text": "再定义各 gate 的作用",
+                    "target": {
+                        "text_source": "各 gate 的作用",
+                        "target_explicit": "各 gate",
+                        "target_resolved": None,
+                        "aspect_text": "作用",
+                    },
+                    "action": {
+                        "text_source": "定义",
+                        "suggestion_text": "再定义各 gate 的作用",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "2.2.2 中",
+                        "location_explicit": ["2.2.2"],
+                        "location_resolved": ["2.2.2节"],
+                    },
+                    "reasons": ["读者不容易看清各 gate 的作用"],
+                },
+            ]
+        },
+    },
+    {
+        "input": "请补充实验部分中 MAE、MRE、RMSE、R² 的完整定义，并修正个别英文拼写错误。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "请补充实验部分中 MAE 的完整定义",
+                    "target": {
+                        "text_source": "MAE",
+                        "target_explicit": "MAE",
+                        "target_resolved": None,
+                        "aspect_text": "完整定义",
+                    },
+                    "action": {
+                        "text_source": "补充",
+                        "suggestion_text": "请补充实验部分中 MAE 的完整定义",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "实验部分",
+                        "location_explicit": None,
+                        "location_resolved": ["实验部分"],
+                    },
+                    "reasons": None,
+                },
+                {
+                    "request_text": "请补充实验部分中 MRE 的完整定义",
+                    "target": {
+                        "text_source": "MRE",
+                        "target_explicit": "MRE",
+                        "target_resolved": None,
+                        "aspect_text": "完整定义",
+                    },
+                    "action": {
+                        "text_source": "补充",
+                        "suggestion_text": "请补充实验部分中 MRE 的完整定义",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "实验部分",
+                        "location_explicit": None,
+                        "location_resolved": ["实验部分"],
+                    },
+                    "reasons": None,
+                },
+                {
+                    "request_text": "请补充实验部分中 RMSE 的完整定义",
+                    "target": {
+                        "text_source": "RMSE",
+                        "target_explicit": "RMSE",
+                        "target_resolved": None,
+                        "aspect_text": "完整定义",
+                    },
+                    "action": {
+                        "text_source": "补充",
+                        "suggestion_text": "请补充实验部分中 RMSE 的完整定义",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "实验部分",
+                        "location_explicit": None,
+                        "location_resolved": ["实验部分"],
+                    },
+                    "reasons": None,
+                },
+                {
+                    "request_text": "请补充实验部分中 R² 的完整定义",
+                    "target": {
+                        "text_source": "R²",
+                        "target_explicit": "R²",
+                        "target_resolved": None,
+                        "aspect_text": "完整定义",
+                    },
+                    "action": {
+                        "text_source": "补充",
+                        "suggestion_text": "请补充实验部分中 R² 的完整定义",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "实验部分",
+                        "location_explicit": None,
+                        "location_resolved": ["实验部分"],
+                    },
+                    "reasons": None,
+                },
+                {
+                    "request_text": "修正个别英文拼写错误",
+                    "target": {
+                        "text_source": "个别英文拼写错误",
+                        "target_explicit": "英文拼写错误",
+                        "target_resolved": None,
+                        "aspect_text": None,
+                    },
+                    "action": {
+                        "text_source": "修正",
+                        "suggestion_text": "修正个别英文拼写错误",
+                        "operations": ["rewrite"],
+                    },
+                    "location": {
+                        "text_source": None,
+                        "location_explicit": None,
+                        "location_resolved": None,
+                    },
+                    "reasons": None,
+                },
+            ]
+        },
+    },
+    {
+        "input": "相关工作这一部分还是显得有些单薄，和本文最接近的几篇工作没有被充分讨论。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "相关工作这一部分还是显得有些单薄，和本文最接近的几篇工作没有被充分讨论",
+                    "target": {
+                        "text_source": "和本文最接近的几篇工作",
+                        "target_explicit": None,
+                        "target_resolved": "与本文最接近的几篇工作",
+                        "aspect_text": "充分讨论",
+                    },
+                    "action": {
+                        "text_source": "没有被充分讨论",
+                        "suggestion_text": None,
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "相关工作这一部分",
+                        "location_explicit": None,
+                        "location_resolved": ["相关工作部分"],
+                    },
+                    "reasons": ["相关工作这一部分还是显得有些单薄"],
+                }
+            ]
+        },
+    },
+    {
         "input": "请澄清图3的图注，目前读者很难看出三条曲线分别对应什么含义。",
         "output": {
             "request_units": [
@@ -41,391 +470,6 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     },
                     "reasons": ["目前读者很难看出三条曲线分别对应什么含义"],
                 }
-            ]
-        },
-    },
-    {
-        "input": "第3.2节中对变量x的定义不够明确，建议补充其数学含义和物理意义。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "第3.2节中对变量x的定义不够明确，建议补充其数学含义和物理意义",
-                    "target": {
-                        "text_source": "对变量x的定义",
-                        "target_explicit": "变量x",
-                        "target_resolved": None,
-                        "aspect_text": "数学含义",
-                    },
-                    "action": {
-                        "text_source": "建议补充",
-                        "suggestion_text": "建议补充其数学含义",
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": "第3.2节",
-                        "location_explicit": ["第3.2节"],
-                        "location_resolved": ["第3.2节"],
-                    },
-                    "reasons": ["变量x的定义不够明确"],
-                },
-                {
-                    "request_text": "第3.2节中对变量x的定义不够明确，建议补充其数学含义和物理意义",
-                    "target": {
-                        "text_source": "对变量x的定义",
-                        "target_explicit": "变量x",
-                        "target_resolved": None,
-                        "aspect_text": "物理意义",
-                    },
-                    "action": {
-                        "text_source": "建议补充",
-                        "suggestion_text": "建议补充其物理意义",
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": "第3.2节",
-                        "location_explicit": ["第3.2节"],
-                        "location_resolved": ["第3.2节"],
-                    },
-                    "reasons": ["变量x的定义不够明确"],
-                }
-            ]
-        },
-    },
-    {
-        "input": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
-                    "target": {
-                        "text_source": "子任务指标（如目标边界F1、极性分类准确率）",
-                        "target_explicit": "子任务指标",
-                        "target_resolved": None,
-                        "aspect_text": "目标边界F1",
-                    },
-                    "action": {
-                        "text_source": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
-                        "suggestion_text": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
-                        "operations": ["add"],
-                    },
-                    "location": {
-                        "text_source": None,
-                        "location_explicit": None,
-                        "location_resolved": ["评估部分"],
-                    },
-                    "reasons": ["当前只报告了整体F1", "缺少细粒度分析"],
-                },
-                {
-                    "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
-                    "target": {
-                        "text_source": "子任务指标（如目标边界F1、极性分类准确率）",
-                        "target_explicit": "子任务指标",
-                        "target_resolved": None,
-                        "aspect_text": "极性分类准确率",
-                    },
-                    "action": {
-                        "text_source": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
-                        "suggestion_text": "建议增加子任务指标（如目标边界F1、极性分类准确率）",
-                        "operations": ["add"],
-                    },
-                    "location": {
-                        "text_source": None,
-                        "location_explicit": None,
-                        "location_resolved": ["评估部分"],
-                    },
-                    "reasons": ["当前只报告了整体F1", "缺少细粒度分析"],
-                },
-                {
-                    "request_text": "当前只报告了整体F1，但意见提取任务常需区分“意见目标-意见词对”的边界准确率与情感极性准确率。建议增加子任务指标（如目标边界F1、极性分类准确率），并分析错误类型",
-                    "target": {
-                        "text_source": "错误类型",
-                        "target_explicit": "错误类型",
-                        "target_resolved": None,
-                        "aspect_text": "错误类型",
-                    },
-                    "action": {
-                        "text_source": "分析错误类型",
-                        "suggestion_text": "分析错误类型",
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": None,
-                        "location_explicit": None,
-                        "location_resolved": ["评估部分"],
-                    },
-                    "reasons": ["当前只报告了整体F1", "缺少细粒度分析"],
-                },
-            ]
-        },
-    },
-    {
-        "input": "图3（意见词分布图）坐标轴未标注单位。横轴写“频次”，但实际是归一化比例；纵轴未注明是词例（token）还是词型（type）。建议重新绘制并添加明确的轴标签和图注。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "图3（意见词分布图）坐标轴未标注单位。横轴写“频次”，但实际是归一化比例；建议重新绘制并添加明确的轴标签和图注",
-                    "target": {
-                        "text_source": "横轴",
-                        "target_explicit": "图3",
-                        "target_resolved": None,
-                        "aspect_text": "横轴",
-                    },
-                    "action": {
-                        "text_source": "建议重新绘制",
-                        "suggestion_text": "建议重新绘制",
-                        "operations": ["rewrite"],
-                    },
-                    "location": {
-                        "text_source": "图3",
-                        "location_explicit": ["图3"],
-                        "location_resolved": ["图3"],
-                    },
-                    "reasons": ["横轴写“频次”，但实际是归一化比例"],
-                },
-                {
-                    "request_text": "图3（意见词分布图）坐标轴未标注单位。纵轴未注明是词例（token）还是词型（type）。建议重新绘制并添加明确的轴标签和图注",
-                    "target": {
-                        "text_source": "纵轴",
-                        "target_explicit": "图3",
-                        "target_resolved": None,
-                        "aspect_text": "纵轴",
-                    },
-                    "action": {
-                        "text_source": "添加明确的轴标签",
-                        "suggestion_text": "添加明确的轴标签",
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": "图3",
-                        "location_explicit": ["图3"],
-                        "location_resolved": ["图3"],
-                    },
-                    "reasons": ["纵轴未注明是词例（token）还是词型（type）"],
-                },
-            ]
-        },
-    },
-    {
-        "input": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，列举2-3个案例并讨论原因。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”",
-                    "target": {
-                        "text_source": "一节“错误分析”",
-                        "target_explicit": "错误分析",
-                        "target_resolved": None,
-                        "aspect_text": "章节增设",
-                    },
-                    "action": {
-                        "text_source": "建议增加一节“错误分析”",
-                        "suggestion_text": "建议增加一节“错误分析”",
-                        "operations": ["add"],
-                    },
-                    "location": {
-                        "text_source": None,
-                        "location_explicit": None,
-                        "location_resolved": ["结果分析部分"],
-                    },
-                    "reasons": [
-                        "只报告了性能数字，没有分析典型错误",
-                        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效未知",
-                    ],
-                },
-                {
-                    "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，列举2-3个案例",
-                    "target": {
-                        "text_source": "2-3个案例",
-                        "target_explicit": None,
-                        "target_resolved": "典型错误案例",
-                        "aspect_text": "案例列举",
-                    },
-                    "action": {
-                        "text_source": "列举2-3个案例",
-                        "suggestion_text": "列举2-3个案例",
-                        "operations": ["add"],
-                    },
-                    "location": {
-                        "text_source": "一节“错误分析”",
-                        "location_explicit": None,
-                        "location_resolved": ["错误分析小节"],
-                    },
-                    "reasons": [
-                        "只报告了性能数字，没有分析典型错误",
-                        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效未知",
-                    ],
-                },
-                {
-                    "request_text": "只报告了性能数字，没有分析典型错误：模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效？建议增加一节“错误分析”，讨论原因",
-                    "target": {
-                        "text_source": "原因",
-                        "target_explicit": None,
-                        "target_resolved": "典型错误原因",
-                        "aspect_text": "原因讨论",
-                    },
-                    "action": {
-                        "text_source": "讨论原因",
-                        "suggestion_text": "讨论原因",
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": "一节“错误分析”",
-                        "location_explicit": None,
-                        "location_resolved": ["错误分析小节"],
-                    },
-                    "reasons": [
-                        "只报告了性能数字，没有分析典型错误",
-                        "模型在嵌套意见目标（如“屏幕色彩不错但电池很差”）上是否失效未知",
-                    ],
-                },
-            ]
-        },
-    },
-    {
-        "input": "相关工作这一部分还是显得有些单薄，和本文最接近的几篇工作没有被充分讨论。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "相关工作这一部分还是显得有些单薄，和本文最接近的几篇工作没有被充分讨论",
-                    "target": {
-                        "text_source": "和本文最接近的几篇工作",
-                        "target_explicit": None,
-                        "target_resolved": "与本文最接近的相关工作",
-                        "aspect_text": "讨论充分性",
-                    },
-                    "action": {
-                        "text_source": "没有被充分讨论",
-                        "suggestion_text": None,
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": "相关工作这一部分",
-                        "location_explicit": None,
-                        "location_resolved": ["相关工作部分"],
-                    },
-                    "reasons": ["相关工作这一部分还是显得有些单薄"],
-                },
-            ]
-        },
-    },
-    {
-        "input": "这里对x和y的区别仍然不够清楚，尤其是在方法假设那一段，读者不容易理解二者各自适用的前提。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "这里对x和y的区别仍然不够清楚，尤其是在方法假设那一段，读者不容易理解二者各自适用的前提",
-                    "target": {
-                        "text_source": "对x和y的区别",
-                        "target_explicit": None,
-                        "target_resolved": "x和y的区别",
-                        "aspect_text": "区别",
-                    },
-                    "action": {
-                        "text_source": "仍然不够清楚",
-                        "suggestion_text": None,
-                        "operations": ["rewrite", "add"],
-                    },
-                    "location": {
-                        "text_source": "在方法假设那一段",
-                        "location_explicit": None,
-                        "location_resolved": ["方法假设相关段落"],
-                    },
-                    "reasons": ["读者不容易理解二者各自适用的前提"],
-                }
-            ]
-        },
-    },
-    {
-        "input": "建议将局限性讨论移到结论之前，并单独成段。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "将局限性讨论移到结论之前",
-                    "target": {
-                        "text_source": "局限性讨论",
-                        "target_explicit": "局限性讨论",
-                        "target_resolved": None,
-                        "aspect_text": "位置安排",
-                    },
-                    "action": {
-                        "text_source": "移到结论之前",
-                        "suggestion_text": "建议将局限性讨论移到结论之前",
-                        "operations": ["move"],
-                    },
-                    "location": {
-                        "text_source": "结论之前",
-                        "location_explicit": None,
-                        "location_resolved": ["结论之前"],
-                    },
-                    "reasons": None,
-                },
-                {
-                    "request_text": "将局限性讨论单独成段",
-                    "target": {
-                        "text_source": "局限性讨论",
-                        "target_explicit": "局限性讨论",
-                        "target_resolved": None,
-                        "aspect_text": "段落组织",
-                    },
-                    "action": {
-                        "text_source": "单独成段",
-                        "suggestion_text": "建议将局限性讨论单独成段",
-                        "operations": ["rewrite"],
-                    },
-                    "location": {
-                        "text_source": None,
-                        "location_explicit": None,
-                        "location_resolved": None,
-                    },
-                    "reasons": None,
-                }
-            ]
-        },
-    },
-    {
-        "input": "请补充x的定义，并把图3移到实验部分后面。",
-        "output": {
-            "request_units": [
-                {
-                    "request_text": "请补充x的定义",
-                    "target": {
-                        "text_source": "x的定义",
-                        "target_explicit": "x",
-                        "target_resolved": None,
-                        "aspect_text": "定义",
-                    },
-                    "action": {
-                        "text_source": "补充",
-                        "suggestion_text": "请补充x的定义",
-                        "operations": ["add", "rewrite"],
-                    },
-                    "location": {
-                        "text_source": None,
-                        "location_explicit": None,
-                        "location_resolved": None,
-                    },
-                    "reasons": ["x的定义缺失"],
-                },
-                {
-                    "request_text": "把图3移到实验部分后面",
-                    "target": {
-                        "text_source": "图3",
-                        "target_explicit": "图3",
-                        "target_resolved": None,
-                        "aspect_text": "位置安排",
-                    },
-                    "action": {
-                        "text_source": "移到",
-                        "suggestion_text": "把图3移到实验部分后面",
-                        "operations": ["move"],
-                    },
-                    "location": {
-                        "text_source": "实验部分后面",
-                        "location_explicit": None,
-                        "location_resolved": ["实验部分后面"],
-                    },
-                    "reasons": None,
-                },
             ]
         },
     },
@@ -460,7 +504,8 @@ REQUEST_UNIT_JSON_CONTRACT: dict[str, Any] = {
 REQUEST_EXTRACTION_MAINLINE = [
     "你是一个‘审稿意见 -> RequestUnit’抽取器。",
     "核心主线：先拆分最小可核验修改点，再按主谓宾结构填槽。",
-    "主语默认是修改人，不输出；谓语填 action；宾语填 target；地点状语填 location；原因/后果填 reasons。",
+    "主语默认是修改人，不输出；谓语填 action；谓语支配的宾语填 target；地点状语填 location；原因/后果填 reasons。",
+    "抽取顺序固定为：先找 action，再找 action 的宾语作为 target，再找地点状语作为 location，最后找 target 上的具体 aspect。",
     "一个 RequestUnit 只能有一个核心 target、一个 aspect_text、一个 action.text_source。",
     "每个 RequestUnit 只能保留一个核心 target。",
     "凡是可以分别检查是否完成的 target 或 aspect_text 或 action，都必须拆成不同 RequestUnit。",
@@ -472,6 +517,11 @@ REQUEST_EXTRACTION_SCHEMA_RULES = [
     "target_explicit：原文中准确、单一、直接点名的修改对象。",
     "target_resolved：原文没有稳定单一对象表达时，归纳出的单一对象；与 target_explicit 互斥。",
     "aspect_text：target 的一个可核验方面；必须是单值短语。在保证准确性的情况下，优先使用原文填充，其次使用归纳、推理字段填充。",
+    "target 是被补充、删除、修改、移动、统一、解释、定义、分析的内容本体；location 是修改发生的位置。",
+    "章节号、图号、表号默认是 location；只有评论明确要求修改章节标题、图本身、表本身、图注或表注时，才可进入 target。",
+    "target_explicit 优先填原文中被 action 直接支配的宾语，不要用‘第X节’‘实验部分’这类位置词替代真正 target。",
+    "aspect_text 优先使用原文中的可核验短语，如‘数学含义’‘物理意义’‘层级关系’‘完整定义’‘文献支撑’‘拼写错误’。",
+    "不要把 aspect_text 改写成‘清晰性、完整性、一致性、规范性、充分性’这类抽象评价标签，除非原文没有更具体的 aspect。",
     "action.text_source：原文中的一个动作或问题触发片段。",
     "suggestion_text：原文中的指示性片段（显示或隐式的提出了修改意见），若无指示性片段则为 null。",
     "operations：action 可能对应的修改类型列表，只能取 add、rewrite、delete、move、other。",
@@ -484,11 +534,12 @@ REQUEST_EXTRACTION_ATOMICITY_RULES = [
     "RequestUnit 的原子性体现为：一个主 target（target_explicit / target_resolved + aspect_text）和一个原文 action；operations 可以是多值映射。",
     "第一步应根据语义、指示意图和原子性，将文本拆成一个或多个独立的“谓语+宾语”指示结构；第二步再填字段。",
     "若 suggestion_text 包含动作链，如“增加一节X，列举Y并讨论Z”，不能整体塞入一个 RequestUnit；按可独立核验的动作拆成多个 RequestUnit。",
+    "若 action.text_source 中出现‘并、以及、与、和、同时、尤其、例如A、B、C’，必须检查并列项是否能分别检索证据；能分别检查就必须拆分。",
+    "章节号、图号、表号、段落名同时出现多个时，通常说明存在多个 target 或多个 location；不要硬合并成一个 target。",
     "拆分后的 unit 可以共享同一段原因、同一软位置或同一原文上下文，但 target.aspect_text 和 action.text_source 必须分别保持单一。",
 ]
 
 REQUEST_EXTRACTION_TARGET_RULES = [
-   
 ]
 
 REQUEST_EXTRACTION_ACTION_RULES = [

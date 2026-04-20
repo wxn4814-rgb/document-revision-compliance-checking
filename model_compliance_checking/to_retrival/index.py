@@ -1,18 +1,37 @@
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
-from typing import Iterable, Sequence
+from pathlib import Path
+from typing import Any, Iterable, Sequence
 
-from .normalizer import RevisionEvidenceNormalizer
-from .schemas import EvidenceRecord
+from .evidence_unit_generate import EvidenceUnitGenerate, coerce_revision_bundle
+from .schemas import EvidenceUnit
 from .text import BM25Scorer, normalize_text, term_coverage, token_overlap, unique_keep_order
+
+
+def evidence_unit_from_payload(payload: dict[str, Any]) -> EvidenceUnit:
+    return EvidenceUnit(
+        evidence_id=payload["evidence_id"],
+        alignment_type=payload.get("alignment_type") or payload.get("alignment_level", ""),
+        modality_type=payload.get("modality_type") or payload.get("modality", ""),
+        edit_type=payload.get("edit_type") or payload.get("edit_op", ""),
+        score=float(payload.get("score", 0.0) or 0.0),
+        old_id=payload.get("old_id"),
+        new_id=payload.get("new_id"),
+        old_text=payload.get("old_text", ""),
+        new_text=payload.get("new_text", ""),
+        old_path=list(payload.get("old_path") or payload.get("heading_path_old", []) or []),
+        new_path=list(payload.get("new_path") or payload.get("heading_path_new", []) or []),
+        raw_details=dict(payload.get("raw_details", {}) or {}),
+    )
 
 
 @dataclass
 class EvidenceIndex:
-    """In-memory searchable index over normalized revision evidences."""
+    """In-memory searchable index over normalized revision evidence units."""
 
-    evidences: list[EvidenceRecord] = field(default_factory=list)
+    evidence_units: list[EvidenceUnit] = field(default_factory=list)
     _documents: list[str] = field(init=False, default_factory=list)
     _positions: dict[str, int] = field(init=False, default_factory=dict)
     _bm25: BM25Scorer = field(init=False)
@@ -22,41 +41,64 @@ class EvidenceIndex:
 
     @classmethod
     def from_revision_bundle(cls, revision_bundle: object) -> "EvidenceIndex":
-        return cls(RevisionEvidenceNormalizer().normalize(revision_bundle))
+        return cls(EvidenceUnitGenerate().normalize(revision_bundle))
+
+    @classmethod
+    def from_payload(cls, payload: dict[str, Any]) -> "EvidenceIndex":
+        if "evidence_units" in payload:
+            return cls([evidence_unit_from_payload(item) for item in payload["evidence_units"]])
+        if "evidences" in payload:
+            return cls([evidence_unit_from_payload(item) for item in payload["evidences"]])
+        return cls.from_revision_bundle(coerce_revision_bundle(payload))
+
+    @classmethod
+    def from_json_file(cls, path: str | Path) -> "EvidenceIndex":
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        return cls.from_payload(payload)
 
     def rebuild(self) -> None:
-        self._documents = [evidence.text_for_fields() for evidence in self.evidences]
-        self._positions = {evidence.evidence_id: index for index, evidence in enumerate(self.evidences)}
+        self._documents = [evidence_unit.text_for_fields() for evidence_unit in self.evidence_units]
+        self._positions = {evidence_unit.evidence_id: index for index, evidence_unit in enumerate(self.evidence_units)}
         self._bm25 = BM25Scorer(self._documents)
 
-    def add(self, evidence: EvidenceRecord) -> None:
-        self.evidences.append(evidence)
+    @property
+    def evidences(self) -> list[EvidenceUnit]:
+        return self.evidence_units
+
+    def add(self, evidence_unit: EvidenceUnit) -> None:
+        self.evidence_units.append(evidence_unit)
         self.rebuild()
 
-    def extend(self, evidences: Iterable[EvidenceRecord]) -> None:
-        self.evidences.extend(evidences)
+    def extend(self, evidence_units: Iterable[EvidenceUnit]) -> None:
+        self.evidence_units.extend(evidence_units)
         self.rebuild()
 
     def filter(
         self,
         *,
+        alignment_types: Sequence[str] | None = None,
+        modality_types: Sequence[str] | None = None,
+        edit_types: Sequence[str] | None = None,
         alignment_levels: Sequence[str] | None = None,
         modalities: Sequence[str] | None = None,
         edit_ops: Sequence[str] | None = None,
-    ) -> list[EvidenceRecord]:
-        out = list(self.evidences)
-        if alignment_levels:
-            allowed = {normalize_text(item).lower() for item in alignment_levels if normalize_text(item)}
-            out = [item for item in out if item.alignment_level.lower() in allowed]
-        if modalities:
-            allowed = {normalize_text(item).lower() for item in modalities if normalize_text(item)}
-            out = [item for item in out if item.modality.lower() in allowed]
-        if edit_ops:
-            allowed = {normalize_text(item).lower() for item in edit_ops if normalize_text(item)}
-            out = [item for item in out if item.edit_op.lower() in allowed]
+    ) -> list[EvidenceUnit]:
+        out = list(self.evidence_units)
+        alignment_types = alignment_types or alignment_levels
+        modality_types = modality_types or modalities
+        edit_types = edit_types or edit_ops
+        if alignment_types:
+            allowed = {normalize_text(item).lower() for item in alignment_types if normalize_text(item)}
+            out = [item for item in out if item.alignment_type.lower() in allowed]
+        if modality_types:
+            allowed = {normalize_text(item).lower() for item in modality_types if normalize_text(item)}
+            out = [item for item in out if item.modality_type.lower() in allowed]
+        if edit_types:
+            allowed = {normalize_text(item).lower() for item in edit_types if normalize_text(item)}
+            out = [item for item in out if item.edit_type.lower() in allowed]
         return out
 
-    def score_text(self, query_text: str, evidence: EvidenceRecord, fields: Sequence[str] | None = None) -> float:
+    def score_text(self, query_text: str, evidence: EvidenceUnit, fields: Sequence[str] | None = None) -> float:
         if not query_text:
             return 0.0
         idx = self._positions.get(evidence.evidence_id)
@@ -68,8 +110,8 @@ class EvidenceIndex:
         overlap = token_overlap(query_text, field_text)
         return max(bm25, 0.75 * coverage + 0.25 * overlap)
 
-    def coverage(self, terms: Sequence[str], evidence: EvidenceRecord, fields: Sequence[str] | None = None) -> float:
+    def coverage(self, terms: Sequence[str], evidence: EvidenceUnit, fields: Sequence[str] | None = None) -> float:
         return term_coverage(evidence.text_for_fields(fields), unique_keep_order(terms))
 
     def to_dict(self) -> dict:
-        return {"evidences": [evidence.to_dict() for evidence in self.evidences]}
+        return {"evidence_units": [evidence_unit.to_dict() for evidence_unit in self.evidence_units]}
