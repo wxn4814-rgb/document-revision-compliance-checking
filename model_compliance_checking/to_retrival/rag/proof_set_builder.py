@@ -5,6 +5,7 @@ from typing import Sequence
 
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
+from .link_verifier import COUNTER_EVIDENCE, IRRELEVANT, POSITIVE_CHANGE
 from .request_utils import requested_slots
 from ..schemas import EvidenceProofCandidate, EvidenceProofSet, EvidenceRetrievalHit
 
@@ -40,9 +41,17 @@ class EvidenceProofSetBuilder:
     ) -> EvidenceProofSet:
         limit = limit or self.config.max_candidates
         request_slots = requested_slots(request_unit)
-        candidates = [hit for hit in hits if hit.score >= self.config.min_candidate_score]
+        candidates = [
+            hit
+            for hit in hits
+            if hit.score >= self.config.min_candidate_score and hit.relation != IRRELEVANT
+        ]
         selected = self._select_minimal_cover(candidates, request_slots, limit)
-        covered = {slot for candidate in selected for slot in candidate.covered_slots}
+        covered = {
+            slot
+            for candidate in selected
+            for slot in candidate.covered_slots
+        }
         coverage = {slot: slot in covered for slot in request_slots}
         missing_slots = [slot for slot in request_slots if slot not in covered]
         return EvidenceProofSet(
@@ -57,7 +66,7 @@ class EvidenceProofSetBuilder:
             notes=[
                 f"requested_slots={','.join(request_slots)}",
                 "retrieval_boundary=evidence_preparation_only",
-                "selection=ranked_minimal_slot_cover_with_ranked_tail",
+                "selection=ranked_minimal_slot_cover",
             ],
         )
 
@@ -98,7 +107,17 @@ class EvidenceProofSetBuilder:
                     continue
                 new_weight = self._slot_weight(new_slots)
                 best_weight = self._slot_weight(best_new_slots)
-                if best is None or (new_weight, len(new_slots), hit.score) > (best_weight, len(best_new_slots), best.score):
+                if best is None or (
+                    self._relation_weight(hit.relation),
+                    new_weight,
+                    len(new_slots),
+                    hit.score,
+                ) > (
+                    self._relation_weight(best.relation),
+                    best_weight,
+                    len(best_new_slots),
+                    best.score,
+                ):
                     best = hit
                     best_new_slots = new_slots
             if best is None:
@@ -119,6 +138,14 @@ class EvidenceProofSetBuilder:
     def _slot_weight(self, slots: set[str]) -> float:
         return sum(self.slot_weights.get(slot, 1.0) for slot in slots)
 
+    def _relation_weight(self, relation: str) -> float:
+        return {
+            POSITIVE_CHANGE: 3.0,
+            COUNTER_EVIDENCE: 2.5,
+            "unverified": 1.0,
+            "context_only": 0.8,
+        }.get(relation, 0.0)
+
     def _tail_candidates(
         self,
         hits: Sequence[EvidenceRetrievalHit],
@@ -133,6 +160,8 @@ class EvidenceProofSetBuilder:
         out: list[EvidenceRetrievalHit] = []
         for hit in hits:
             if hit.evidence_unit.evidence_id in selected_ids:
+                continue
+            if hit.relation not in {POSITIVE_CHANGE, COUNTER_EVIDENCE, "context_only", "unverified"}:
                 continue
             hit_slots = set(hit.covered_slots)
             new_slots = hit_slots - covered_slots
@@ -158,4 +187,6 @@ class EvidenceProofSetBuilder:
             slot_scores=dict(hit.slot_scores),
             channel_scores=dict(hit.channel_scores),
             notes=sorted(set(notes)),
+            relation=hit.relation,
+            verifier_scores=dict(hit.verifier_scores),
         )

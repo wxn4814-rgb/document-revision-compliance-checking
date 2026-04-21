@@ -212,9 +212,17 @@ def _latest_reusable_qwen_run() -> tuple[Path, Path] | None:
     for run_dir in sorted((item for item in REPORT_ROOT.iterdir() if item.is_dir()), key=lambda item: item.stat().st_mtime, reverse=True):
         evidence_output = run_dir / "evidence_units.json"
         request_output = run_dir / "request_units.json"
-        if evidence_output.exists() and request_output.exists():
+        if evidence_output.exists() and request_output.exists() and _has_non_empty_items(evidence_output, "evidence_units") and _has_non_empty_items(request_output, "request_units"):
             return evidence_output, request_output
     return None
+
+
+def _has_non_empty_items(path: Path, key: str) -> bool:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(payload.get(key))
 
 
 def _build_rag_retriever() -> HybridEvidenceRagRetriever:
@@ -326,6 +334,39 @@ def _write_rag_outputs(
         },
     )
 
+    recall_candidate_pool_output = output_dir / "recall_candidate_pool.json"
+    _write_json(
+        recall_candidate_pool_output,
+        {
+            "source": {
+                "evidence_units_file": str(evidence_output),
+                "request_units_file": str(request_output),
+                "retrieved_evidence_units_file": str(retrieval_output),
+                "diagnostics_file": str(diagnostics_output),
+            },
+            "note": "Recall-first candidate pool. Label relevant_evidence_ids for each request_id, then pass the labeled file through RAG_GOLD_RELEVANCE_FILE.",
+            "items": [_recall_candidate_pool_item(trace) for trace in traces],
+        },
+    )
+
+    gold_relevance_template_output = output_dir / "gold_relevance_template.json"
+    _write_json(
+        gold_relevance_template_output,
+        {
+            "source": {
+                "candidate_pool_file": str(recall_candidate_pool_output),
+            },
+            "items": [
+                {
+                    "request_id": trace.request_id,
+                    "request_text": trace.request_text,
+                    "relevant_evidence_ids": [],
+                }
+                for trace in traces
+            ],
+        },
+    )
+
     request_unit_evidence_output = output_dir / "request_unit_evidence_units.json"
     _write_json(
         request_unit_evidence_output,
@@ -347,6 +388,42 @@ def _write_rag_outputs(
     return retrieval_output, request_unit_evidence_output
 
 
+def _recall_candidate_pool_item(trace: object) -> dict:
+    fused_hits = list(trace.fused_hits)
+    proof_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.candidates}
+    return {
+        "request_id": trace.request_id,
+        "request_text": trace.request_text,
+        "proof_evidence_ids": sorted(proof_ids),
+        "candidate_count": len(fused_hits),
+        "candidates": [
+            _compact_hit_payload(hit, rank, evidence_id in proof_ids)
+            for rank, hit in enumerate(fused_hits, start=1)
+            for evidence_id in [hit.evidence_unit.evidence_id]
+        ],
+    }
+
+
+def _compact_hit_payload(hit: object, rank: int, in_proof: bool) -> dict:
+    evidence_unit = hit.evidence_unit
+    return {
+        "rank": rank,
+        "evidence_id": evidence_unit.evidence_id,
+        "score": hit.score,
+        "relation": hit.relation,
+        "in_proof": in_proof,
+        "covered_slots": list(hit.covered_slots),
+        "slot_scores": dict(hit.slot_scores),
+        "verifier_scores": dict(hit.verifier_scores),
+        "edit_type": evidence_unit.edit_type,
+        "alignment_type": evidence_unit.alignment_type,
+        "old_text": evidence_unit.old_text,
+        "new_text": evidence_unit.new_text,
+        "old_path": list(evidence_unit.old_path),
+        "new_path": list(evidence_unit.new_path),
+    }
+
+
 def _unique_retrieved_evidence_units(proof_sets: list[EvidenceProofSet]) -> list[dict]:
     seen: set[str] = set()
     out: list[dict] = []
@@ -358,8 +435,10 @@ def _unique_retrieved_evidence_units(proof_sets: list[EvidenceProofSet]) -> list
             seen.add(evidence_id)
             payload = candidate.evidence_unit.to_dict()
             payload["best_candidate_score"] = candidate.score
+            payload["relation"] = candidate.relation
             payload["covered_slots"] = list(candidate.covered_slots)
             payload["missing_slots"] = list(candidate.missing_slots)
+            payload["verifier_scores"] = dict(candidate.verifier_scores)
             out.append(payload)
     return out
 
@@ -372,10 +451,12 @@ def _request_evidence_units(proof_sets: list[EvidenceProofSet]) -> list[dict]:
             evidence_payload = candidate.evidence_unit.to_dict()
             evidence_payload["rank"] = rank
             evidence_payload["candidate_score"] = candidate.score
+            evidence_payload["relation"] = candidate.relation
             evidence_payload["covered_slots"] = list(candidate.covered_slots)
             evidence_payload["missing_slots"] = list(candidate.missing_slots)
             evidence_payload["slot_scores"] = dict(candidate.slot_scores)
             evidence_payload["channel_scores"] = dict(candidate.channel_scores)
+            evidence_payload["verifier_scores"] = dict(candidate.verifier_scores)
             evidence_payload["notes"] = list(candidate.notes)
             evidence_items.append(evidence_payload)
 
@@ -423,8 +504,10 @@ def _compact_evidence_payload(candidate: object, rank: int) -> dict:
         "edit_type": evidence_unit.edit_type,
         "alignment_type": evidence_unit.alignment_type,
         "candidate_score": candidate.score,
+        "relation": candidate.relation,
         "covered_slots": list(candidate.covered_slots),
         "missing_slots": list(candidate.missing_slots),
+        "verifier_scores": dict(candidate.verifier_scores),
         "old_text": evidence_unit.old_text,
         "new_text": evidence_unit.new_text,
     }
@@ -443,6 +526,10 @@ def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] |
     empty_fused = [trace for trace in traces if not trace.fused_hits]
     proof_counts = [len(trace.proof_set.candidates) for trace in traces]
     fused_counts = [len(trace.fused_hits) for trace in traces]
+    relation_counts: dict[str, int] = {}
+    for trace in traces:
+        for candidate in trace.proof_set.candidates:
+            relation_counts[candidate.relation] = relation_counts.get(candidate.relation, 0) + 1
     missing_target = [
         trace
         for trace in traces
@@ -467,6 +554,7 @@ def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] |
         "empty_fused_candidate_rate": round(len(empty_fused) / total, 6),
         "avg_proof_candidates": round(sum(proof_counts) / total, 6),
         "avg_fused_candidates": round(sum(fused_counts) / total, 6),
+        "proof_relation_counts": relation_counts,
         "missing_target_in_proof": len(missing_target),
         "missing_location_in_proof": len(missing_location),
         "missing_operation_in_proof": len(missing_operation),

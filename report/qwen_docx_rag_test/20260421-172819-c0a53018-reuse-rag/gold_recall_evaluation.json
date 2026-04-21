@@ -1,0 +1,270 @@
+{
+  "gold_items": 10,
+  "gold_evidence_ids": 17,
+  "missing_gold_evidence_ids_in_evidence_units": {},
+  "macro_candidate_recall": 0.0,
+  "macro_candidate_recall_at_20": 0.0,
+  "macro_candidate_recall_at_50": 0.0,
+  "macro_proof_recall": 0.0,
+  "macro_proof_plus_group_recall": 0.0,
+  "per_request": [
+    {
+      "request_id": "C01-RU01",
+      "gold": [
+        "SPN-18"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "SPN-18"
+      ],
+      "missed_by_proof": [
+        "SPN-18"
+      ],
+      "missed_by_proof_plus_group": [
+        "SPN-18"
+      ]
+    },
+    {
+      "request_id": "C02-RU01",
+      "gold": [
+        "SEC-3"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "SEC-3"
+      ],
+      "missed_by_proof": [
+        "SEC-3"
+      ],
+      "missed_by_proof_plus_group": [
+        "SEC-3"
+      ]
+    },
+    {
+      "request_id": "C03-RU01",
+      "gold": [
+        "BLK-1",
+        "SPN-76"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-1",
+        "SPN-76"
+      ],
+      "missed_by_proof": [
+        "BLK-1",
+        "SPN-76"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-1",
+        "SPN-76"
+      ]
+    },
+    {
+      "request_id": "C04-RU01",
+      "gold": [
+        "BLK-64",
+        "SPN-131"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-64",
+        "SPN-131"
+      ],
+      "missed_by_proof": [
+        "BLK-64",
+        "SPN-131"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-64",
+        "SPN-131"
+      ]
+    },
+    {
+      "request_id": "C04-RU02",
+      "gold": [
+        "BLK-64",
+        "SPN-131"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-64",
+        "SPN-131"
+      ],
+      "missed_by_proof": [
+        "BLK-64",
+        "SPN-131"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-64",
+        "SPN-131"
+      ]
+    },
+    {
+      "request_id": "C05-RU01",
+      "gold": [
+        "BLK-71"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-71"
+      ],
+      "missed_by_proof": [
+        "BLK-71"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-71"
+      ]
+    },
+    {
+      "request_id": "C07-RU01",
+      "gold": [
+        "BLK-73",
+        "SPN-154"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-73",
+        "SPN-154"
+      ],
+      "missed_by_proof": [
+        "BLK-73",
+        "SPN-154"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-73",
+        "SPN-154"
+      ]
+    },
+    {
+      "request_id": "C07-RU02",
+      "gold": [
+        "BLK-71",
+        "SPN-146"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-71",
+        "SPN-146"
+      ],
+      "missed_by_proof": [
+        "BLK-71",
+        "SPN-146"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-71",
+        "SPN-146"
+      ]
+    },
+    {
+      "request_id": "C07-RU03",
+      "gold": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "missed_by_proof": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-64",
+        "SPN-130"
+      ]
+    },
+    {
+      "request_id": "C07-RU04",
+      "gold": [
+        "BLK-62",
+        "SPN-127"
+      ],
+      "candidate_count": 0,
+      "proof_count": 0,
+      "group_count": 0,
+      "candidate_recall": 0.0,
+      "candidate_recall_at_20": 0.0,
+      "candidate_recall_at_50": 0.0,
+      "proof_recall": 0.0,
+      "proof_plus_group_recall": 0.0,
+      "missed_by_candidates": [
+        "BLK-62",
+        "SPN-127"
+      ],
+      "missed_by_proof": [
+        "BLK-62",
+        "SPN-127"
+      ],
+      "missed_by_proof_plus_group": [
+        "BLK-62",
+        "SPN-127"
+      ]
+    }
+  ]
+}

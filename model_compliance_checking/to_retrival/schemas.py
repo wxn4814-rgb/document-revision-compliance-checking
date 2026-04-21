@@ -92,6 +92,8 @@ class EvidenceRetrievalHit:
     slot_scores: dict[str, float] = field(default_factory=dict)
     channel_scores: dict[str, float] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    relation: str = "unverified"
+    verifier_scores: dict[str, float] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -101,6 +103,8 @@ class EvidenceRetrievalHit:
             "slot_scores": dict(self.slot_scores),
             "channel_scores": dict(self.channel_scores),
             "notes": list(self.notes),
+            "relation": self.relation,
+            "verifier_scores": dict(self.verifier_scores),
             "evidence_unit": self.evidence_unit.to_dict(),
         }
 
@@ -114,6 +118,8 @@ class EvidenceProofCandidate:
     slot_scores: dict[str, float] = field(default_factory=dict)
     channel_scores: dict[str, float] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    relation: str = "unverified"
+    verifier_scores: dict[str, float] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -123,6 +129,8 @@ class EvidenceProofCandidate:
             "slot_scores": dict(self.slot_scores),
             "channel_scores": dict(self.channel_scores),
             "notes": list(self.notes),
+            "relation": self.relation,
+            "verifier_scores": dict(self.verifier_scores),
             "evidence_unit": self.evidence_unit.to_dict(),
         }
 

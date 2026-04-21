@@ -1,0 +1,261 @@
+{
+  "request_units": [
+    {
+      "request_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑。当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够。",
+      "target": {
+        "text_source": "“高质量田间观测数据获取成本高昂且周期漫长”",
+        "target_explicit": "高质量田间观测数据获取成本高昂且周期漫长",
+        "target_resolved": null,
+        "aspect_text": "文献支撑"
+      },
+      "action": {
+        "text_source": "补充直接文献支撑",
+        "suggestion_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑",
+        "operations": [
+          "add","rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言中",
+        "location_explicit": null,
+        "location_resolved": [
+          "引言"
+        ]
+      },
+      "reasons": [
+        "当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够"
+      ]
+    },
+    {
+      "request_text": "请将第 2 节标题中的“待定”去除。“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿。",
+      "target": {
+        "text_source": "“待定”",
+        "target_explicit": "待定",
+        "target_resolved": null,
+        "aspect_text": "占位词"
+      },
+      "action": {
+        "text_source": "去除",
+        "suggestion_text": "请将第 2 节标题中的“待定”去除",
+        "operations": [
+          "delete","rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节标题",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节标题"
+        ]
+      },
+      "reasons": [
+        "“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿"
+      ]
+    },
+     {
+      "request_text": "给出最终、正式的章节标题。",
+      "target": {
+        "text_source": "章节标题",
+        "target_explicit": "第2节标题",
+        "target_resolved": null,
+        "aspect_text": "最终、正式的章节标题"
+      },
+      "action": {
+        "text_source": "给出",
+        "suggestion_text": "给出最终、正式的章节标题",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节标题",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节标题"
+        ]
+      },
+      "reasons": null
+    },
+     {
+      "request_text": "请统一第 2 节总述段的语言和表述风格，目前存在中英文混杂",
+      "target": {
+        "text_source": "第 2 节总述段",
+        "target_explicit": "第2节总述段",
+        "target_resolved": null,
+        "aspect_text": "语言和表述风格"
+      },
+      "action": {
+        "text_source": "统一",
+        "suggestion_text": "请统一第 2 节总述段的语言和表述风格",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节总述段"
+        ]
+      },
+      "reasons": [
+        "目前存在中英文混杂"
+      ]
+    },
+    {
+      "request_text": "请统一图 1 caption 的语言和表述风格，目前 caption 偏口语化",
+      "target": {
+        "text_source": "图 1 caption",
+        "target_explicit": "图1 caption",
+        "target_resolved": null,
+        "aspect_text": "语言和表述风格"
+      },
+      "action": {
+        "text_source": "统一",
+        "suggestion_text": "请统一图 1 caption 的语言和表述风格",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "图 1",
+        "location_explicit": [
+          "图1"
+        ],
+        "location_resolved": [
+          "图1 caption"
+        ]
+      },
+      "reasons": [
+        "caption 偏口语化"
+      ]
+    },
+    {
+      "request_text": "清理残留英文词，句末残留 “framework” 等问题，建议整体改成规范、精炼的学术表述。",
+      "target": {
+        "text_source": "残留英文词",
+        "target_explicit": "残留英文词",
+        "target_resolved": null,
+        "aspect_text": "framework"
+      },
+      "action": {
+        "text_source": "清理",
+        "suggestion_text": "清理残留英文词",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "句末残留 “framework” 等问题",
+        "建议整体改成规范、精炼的学术表述"
+      ]
+    },
+    {
+      "request_text": "请明确给出 ε₂ 的正式定义",
+      "target": {
+        "text_source": "ε₂ 的正式定义",
+        "target_explicit": "ε₂",
+        "target_resolved": null,
+        "aspect_text": "正式定义"
+      },
+      "action": {
+        "text_source": "明确给出",
+        "suggestion_text": "请明确给出 ε₂ 的正式定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "请明确给出 ε₂ 的正式定义，并与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+      "target": {
+        "text_source": "ε₂ 与 ε₁、y₀、y₁、y₂ 的符号关系",
+        "target_explicit": "ε₁、y₀、y₁、y₂",
+        "target_resolved": null,
+        "aspect_text": "符号关系"
+      },
+      "action": {
+        "text_source": "保持一致",
+        "suggestion_text": "与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "读者仍难以准确把握 ε₂ 的可观测性来源",
+      "target": {
+        "text_source": "ε₂ 的可观测性来源",
+        "target_explicit": "ε₂",
+        "target_resolved": null,
+        "aspect_text": "可观测性来源"
+      },
+      "action": {
+        "text_source": "难以准确把握",
+        "suggestion_text": null,
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "读者仍难以准确把握 ε₂ 的可观测性来源"
+      ]
+    },
+    {
+      "request_text": "读者仍难以准确把握 ε₂ 的数学含义",
+      "target": {
+        "text_source": "ε₂ 的数学含义",
+        "target_explicit": "ε₂",
+        "target_resolved": null,
+        "aspect_text": "数学含义"
+      },
+      "action": {
+        "text_source": "难以准确把握",
+        "suggestion_text": null,
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "读者仍难以准确把握 ε₂ 的数学含义"
+      ]
+    },
+  }

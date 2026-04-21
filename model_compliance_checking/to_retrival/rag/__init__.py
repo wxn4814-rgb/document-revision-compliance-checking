@@ -5,6 +5,7 @@ from .embedding import (
 )
 from .fusion import ReciprocalRankFusion, ReciprocalRankFusionConfig
 from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieverConfig, LayeredRetrievalResult
+from .link_verifier import EvidenceLinkVerifier, EvidenceLinkVerifierConfig
 from .proof_set_builder import EvidenceProofSetBuilder, EvidenceProofSetBuilderConfig
 from .rag_retriever import (
     EvidenceRagRetriever,
@@ -22,6 +23,8 @@ __all__ = [
     "DenseEvidenceRetrieverConfig",
     "EvidenceProofSetBuilder",
     "EvidenceProofSetBuilderConfig",
+    "EvidenceLinkVerifier",
+    "EvidenceLinkVerifierConfig",
     "EvidenceRagRetriever",
     "EvidenceRagRetrieverConfig",
     "HybridEvidenceRagRetriever",

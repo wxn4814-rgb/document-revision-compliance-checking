@@ -1,0 +1,50 @@
+多模态对比报告
+========================================================================================
+
+[一、表格对比结果]
+- MATCH | table_2 | score=1.000
+  位置: Results & Discussion > 3.4 纠偏有效性与安慰剂对照
+- MODIFIED | 表1 两次校准在20组校准集上的总体表现情况 | 中度修改 | 数值修改 | score=0.960
+  位置: Results & Discussion > 3.1完美校准收敛情况
+  变更单元格数: 2 | 变更比例: 0.100
+  - cell(r=1, c=1): '766.3467' -> '766.3'
+  - cell(r=3, c=2): '65.50%' -> '65.50'
+- REMOVED | 表2 二次校准与初次校准的误差期望值及改善情况（横着放）
+  位置: Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果
+
+[二、图片对比结果]
+统计：added=1, removed=1, modified=1, moved=0, match=3
+- MATCH | /word/media/image1.png | score=1.000
+  位置: 研究问题与总体框架（待定）
+- MATCH | /word/media/image3.png -> /word/media/image4.png | score=1.000
+  位置: Results & Discussion > 3.4 纠偏有效性与安慰剂对照
+- MATCH | /word/media/image2.png -> /word/media/image3.png | score=1.000
+  位置: Results & Discussion > 3.3 偏差模式
+- MODIFIED | /word/media/image4.png -> /word/media/image5.png | score=0.711
+  位置: Results & Discussion > 5.5 迁移性能对比
+- REMOVED | /word/media/image5.png
+  位置: Results & Discussion > 5.6 产量预测案例化展示
+- ADDED | /word/media/image2.png
+  位置: 研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验
+
+[三、公式对比结果]
+- MOVED | score=1.000
+  OLD: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+  NEW: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+  OLD位置: 研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）
+  NEW位置: 研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）
+- MOVED | score=1.000
+  OLD: [FORMULA_1: y_2≈a_t^→+b_t^→y_1,]
+  NEW: [FORMULA_1: y_2≈a_t^→+b_t^→y_1,]
+  OLD位置: 研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+  NEW位置: 研究问题与总体框架（待定） > 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+- REMOVED | [FORMULA_1: y_1^(g)(x)=M(x;θ_1^(g)),]
+  位置: 研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1 偏差对象与统计显著性的统一定义
+- REMOVED | [FORMULA_1: y_2^(g)(x)=M(x;θ_2^(g)),]
+  位置: 研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1 偏差对象与统计显著性的统一定义
+- REMOVED | [FORMULA_1: b^(g)(x)=y_2^(g)(x)−y_1^(g)(x), r^(g)(x)=(b^(g)(x))/(y_1^(g)(x)+ϵ),]
+  位置: 研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1 偏差对象与统计显著性的统一定义
+- ADDED | [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]
+  位置: 研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验
+- ADDED | [FORMULA_1: b_t=(1)/(b_t^→), a_t=−(a_t^→)/(b_t^→).]
+  位置: 研究问题与总体框架（待定） > 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏

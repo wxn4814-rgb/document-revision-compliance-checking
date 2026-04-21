@@ -1,0 +1,10 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-171811-d82fd27d\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-171811-d82fd27d\\request_units.json",
+    "retrieved_evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-171811-d82fd27d\\retrieved_evidence_units.json",
+    "diagnostics_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-171811-d82fd27d\\retrieval_diagnostics.json"
+  },
+  "note": "Recall-first candidate pool. Label relevant_evidence_ids for each request_id, then pass the labeled file through RAG_GOLD_RELEVANCE_FILE.",
+  "items": []
+}

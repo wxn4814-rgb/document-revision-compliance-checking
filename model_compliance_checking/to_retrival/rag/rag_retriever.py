@@ -6,6 +6,7 @@ from typing import Iterable
 from .dense_retriever import DenseEvidenceRetriever, DenseEvidenceRetrieverConfig, EmbeddingModel
 from .fusion import ReciprocalRankFusion, ReciprocalRankFusionConfig
 from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieverConfig
+from .link_verifier import EvidenceLinkVerifier, EvidenceLinkVerifierConfig
 from ..index import EvidenceIndex
 from .proof_set_builder import EvidenceProofSetBuilder, EvidenceProofSetBuilderConfig
 from .request_utils import as_request_unit
@@ -22,6 +23,7 @@ class HybridEvidenceRagRetrieverConfig:
     fusion: ReciprocalRankFusionConfig | None = None
     proof_set: EvidenceProofSetBuilderConfig | None = None
     layered: LayeredEvidenceRetrieverConfig | None = None
+    link_verifier: EvidenceLinkVerifierConfig | None = None
     retrieval_strategy: str = "layered"
 
 
@@ -77,6 +79,7 @@ class HybridEvidenceRagRetriever:
         self.structure = StructureEvidenceRetriever(self.config.structure)
         self.fusion = ReciprocalRankFusion(self.config.fusion)
         self.layered = LayeredEvidenceRetriever(self.config.layered, embedding_model=self.dense.embedding_model)
+        self.link_verifier = EvidenceLinkVerifier(self.config.link_verifier)
         self.proof_set_builder = EvidenceProofSetBuilder(self.config.proof_set)
 
     def retrieve(self, request_unit: object, evidence_index: EvidenceIndex, limit: int = 8, request_id: str | None = None) -> EvidenceProofSet:
@@ -92,14 +95,16 @@ class HybridEvidenceRagRetriever:
         unit = as_request_unit(request_unit)
         if self.config.retrieval_strategy == "layered":
             layered_result = self.layered.retrieve(unit, evidence_index)
-            proof_set = self.proof_set_builder.build(unit, layered_result.ranked_hits, request_id=request_id, limit=limit)
+            verified_hits = self.link_verifier.verify_hits(unit, layered_result.ranked_hits)
+            proof_set = self.proof_set_builder.build(unit, verified_hits, request_id=request_id, limit=limit)
             proof_set.notes.extend(
                 [
-                    "rag_pipeline=layered_scope_target_operation_semantic+proof_set",
+                    "rag_pipeline=layered_recall+pairwise_link_verification+proof_set",
                     f"scope_hits={len(layered_result.scope_hits)}",
                     f"lexical_hits={len(layered_result.lexical_hits)}",
                     f"semantic_hits={len(layered_result.semantic_hits)}",
                     f"ranked_hits={len(layered_result.ranked_hits)}",
+                    f"verified_hits={len(verified_hits)}",
                 ]
             )
             return HybridEvidenceRetrievalTrace(
@@ -108,7 +113,7 @@ class HybridEvidenceRagRetriever:
                 sparse_hits=layered_result.lexical_hits,
                 dense_hits=layered_result.semantic_hits,
                 structure_hits=layered_result.scope_hits,
-                fused_hits=layered_result.ranked_hits,
+                fused_hits=verified_hits,
                 proof_set=proof_set,
             )
 
@@ -116,14 +121,16 @@ class HybridEvidenceRagRetriever:
         dense_hits = self.dense.retrieve(unit, evidence_index)
         structure_hits = self.structure.retrieve(unit, evidence_index)
         fused_hits = self.fusion.fuse([sparse_hits, dense_hits, structure_hits])
-        proof_set = self.proof_set_builder.build(unit, fused_hits, request_id=request_id, limit=limit)
+        verified_hits = self.link_verifier.verify_hits(unit, fused_hits)
+        proof_set = self.proof_set_builder.build(unit, verified_hits, request_id=request_id, limit=limit)
         proof_set.notes.extend(
             [
-                "rag_pipeline=sparse+dense+structure+rrf+proof_set",
+                "rag_pipeline=sparse+dense+structure+rrf+pairwise_link_verification+proof_set",
                 f"sparse_hits={len(sparse_hits)}",
                 f"dense_hits={len(dense_hits)}",
                 f"structure_hits={len(structure_hits)}",
                 f"fused_hits={len(fused_hits)}",
+                f"verified_hits={len(verified_hits)}",
             ]
         )
         return HybridEvidenceRetrievalTrace(
@@ -132,7 +139,7 @@ class HybridEvidenceRagRetriever:
             sparse_hits=sparse_hits,
             dense_hits=dense_hits,
             structure_hits=structure_hits,
-            fused_hits=fused_hits,
+            fused_hits=verified_hits,
             proof_set=proof_set,
         )
 
@@ -186,6 +193,9 @@ def _hit_to_compact_dict(hit: EvidenceRetrievalHit, rank: int) -> dict:
         "covered_slots": list(hit.covered_slots),
         "slot_scores": dict(hit.slot_scores),
         "channel_scores": dict(hit.channel_scores),
+        "relation": hit.relation,
+        "verifier_scores": dict(hit.verifier_scores),
+        "notes": list(hit.notes),
         "edit_type": evidence_unit.edit_type,
         "alignment_type": evidence_unit.alignment_type,
         "old_text": evidence_unit.old_text,

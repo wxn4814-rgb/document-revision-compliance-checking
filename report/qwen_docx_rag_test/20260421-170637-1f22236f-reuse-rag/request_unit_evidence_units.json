@@ -1,0 +1,1974 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-130917-0f49fac9\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-130917-0f49fac9\\request_units.json",
+    "retrieved_evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-170637-1f22236f-reuse-rag\\retrieved_evidence_units.json"
+  },
+  "counts": {
+    "request_units": 23,
+    "proof_sets": 23
+  },
+  "request_unit_evidence_units": [
+    {
+      "request_id": "RU-1",
+      "request_unit": {
+        "request_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑。当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够。",
+        "target": {
+          "text_source": "“高质量田间观测数据获取成本高昂且周期漫长”",
+          "target_explicit": "高质量田间观测数据获取成本高昂且周期漫长",
+          "target_resolved": null,
+          "aspect_text": "文献支撑"
+        },
+        "action": {
+          "text_source": "补充直接文献支撑",
+          "suggestion_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑",
+          "operations": [
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": "引言中",
+          "location_explicit": null,
+          "location_resolved": [
+            "引言"
+          ]
+        },
+        "reasons": [
+          "当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够"
+        ]
+      },
+      "request_text": "请为引言中“高质量田间观测数据获取成本高昂且周期漫长”这一判断补充直接文献支撑。当前这句话承担了问题动机，但若无明确引用，论证力度仍然不够。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    },
+    {
+      "request_id": "RU-2",
+      "request_unit": {
+        "request_text": "请将第 2 节标题中的“待定”去除。“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿。",
+        "target": {
+          "text_source": "“待定”",
+          "target_explicit": "待定",
+          "target_resolved": null,
+          "aspect_text": "占位词"
+        },
+        "action": {
+          "text_source": "去除",
+          "suggestion_text": "请将第 2 节标题中的“待定”去除",
+          "operations": [
+            "delete"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节标题",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节标题"
+          ]
+        },
+        "reasons": [
+          "“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿"
+        ]
+      },
+      "request_text": "请将第 2 节标题中的“待定”去除。“研究问题与总体框架（待定）” 不应出现在投稿版本中，这会让人感觉文章结构尚未定稿。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.742967,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.999999,
+            "positive_score": 0.0,
+            "counter_score": 1.0,
+            "context_score": 1.0
+          },
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-3",
+      "request_unit": {
+        "request_text": "给出最终、正式的章节标题。",
+        "target": {
+          "text_source": "章节标题",
+          "target_explicit": "第2节标题",
+          "target_resolved": null,
+          "aspect_text": "最终、正式的章节标题"
+        },
+        "action": {
+          "text_source": "给出",
+          "suggestion_text": "给出最终、正式的章节标题",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节标题",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节标题"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "给出最终、正式的章节标题。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target",
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-25",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.698868,
+          "relation": "positive_change",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.99629,
+            "positive_score": 0.659555,
+            "counter_score": 0.0,
+            "context_score": 0.599258
+          },
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法："
+        }
+      ]
+    },
+    {
+      "request_id": "RU-4",
+      "request_unit": {
+        "request_text": "请统一第 2 节总述段的语言和表述风格，目前存在中英文混杂",
+        "target": {
+          "text_source": "第 2 节总述段",
+          "target_explicit": "第2节总述段",
+          "target_resolved": null,
+          "aspect_text": "语言和表述风格"
+        },
+        "action": {
+          "text_source": "统一",
+          "suggestion_text": "请统一第 2 节总述段的语言和表述风格",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节总述段"
+          ]
+        },
+        "reasons": [
+          "目前存在中英文混杂"
+        ]
+      },
+      "request_text": "请统一第 2 节总述段的语言和表述风格，目前存在中英文混杂",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target",
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-65",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.698925,
+          "relation": "positive_change",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.983615,
+            "positive_score": 0.658034,
+            "counter_score": 0.0,
+            "context_score": 0.596723
+          },
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-5",
+      "request_unit": {
+        "request_text": "请统一图 1 caption 的语言和表述风格，目前 caption 偏口语化",
+        "target": {
+          "text_source": "图 1 caption",
+          "target_explicit": "图1 caption",
+          "target_resolved": null,
+          "aspect_text": "语言和表述风格"
+        },
+        "action": {
+          "text_source": "统一",
+          "suggestion_text": "请统一图 1 caption 的语言和表述风格",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "图 1",
+          "location_explicit": [
+            "图1"
+          ],
+          "location_resolved": [
+            "图1 caption"
+          ]
+        },
+        "reasons": [
+          "caption 偏口语化"
+        ]
+      },
+      "request_text": "请统一图 1 caption 的语言和表述风格，目前 caption 偏口语化",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.688729,
+          "relation": "positive_change",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.95529,
+            "positive_score": 0.654635,
+            "counter_score": 0.0,
+            "context_score": 0.591058
+          },
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-50",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.734599,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.926849,
+            "positive_score": 0.0,
+            "counter_score": 0.98537,
+            "context_score": 0.98537
+          },
+          "old_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "new_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-6",
+      "request_unit": {
+        "request_text": "清理残留英文词，句末残留 “framework” 等问题，建议整体改成规范、精炼的学术表述。",
+        "target": {
+          "text_source": "残留英文词",
+          "target_explicit": "残留英文词",
+          "target_resolved": null,
+          "aspect_text": "framework"
+        },
+        "action": {
+          "text_source": "清理",
+          "suggestion_text": "清理残留英文词",
+          "operations": [
+            "delete",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": [
+          "句末残留 “framework” 等问题",
+          "建议整体改成规范、精炼的学术表述"
+        ]
+      },
+      "request_text": "清理残留英文词，句末残留 “framework” 等问题，建议整体改成规范、精炼的学术表述。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "operation"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-50",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.675047,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "aspect"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.971625,
+            "positive_score": 0.0,
+            "counter_score": 1.0,
+            "context_score": 0.594325
+          },
+          "old_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "new_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-7",
+      "request_unit": {
+        "request_text": "请明确给出 ε₂ 的正式定义，当前这部分虽然在解释“完美误差”，但读者仍难以准确把握 ε₂ 的数学含义",
+        "target": {
+          "text_source": "ε₂ 的正式定义",
+          "target_explicit": "ε₂",
+          "target_resolved": null,
+          "aspect_text": "正式定义"
+        },
+        "action": {
+          "text_source": "明确给出",
+          "suggestion_text": "请明确给出 ε₂ 的正式定义",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": [
+          "读者仍难以准确把握 ε₂ 的数学含义"
+        ]
+      },
+      "request_text": "请明确给出 ε₂ 的正式定义，当前这部分虽然在解释“完美误差”，但读者仍难以准确把握 ε₂ 的数学含义",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-131",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.791587,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.999855,
+            "positive_score": 0.699983,
+            "counter_score": 0.0,
+            "context_score": 0.599971
+          },
+          "old_text": "结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-8",
+      "request_unit": {
+        "request_text": "并与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+        "target": {
+          "text_source": "ε₁、y₀、y₁、y₂ 的符号关系",
+          "target_explicit": "ε₁、y₀、y₁、y₂",
+          "target_resolved": null,
+          "aspect_text": "符号关系"
+        },
+        "action": {
+          "text_source": "保持一致",
+          "suggestion_text": "与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": null
+      },
+      "request_text": "并与 ε₁、y₀、y₁、y₂ 的符号关系保持一致",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-57",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.790056,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.994698,
+            "positive_score": 0.699364,
+            "counter_score": 0.0,
+            "context_score": 0.59894
+          },
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣] 其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-9",
+      "request_unit": {
+        "request_text": "读者仍难以准确把握 ε₂ 的可观测性来源",
+        "target": {
+          "text_source": "ε₂ 的可观测性来源",
+          "target_explicit": "ε₂",
+          "target_resolved": null,
+          "aspect_text": "可观测性来源"
+        },
+        "action": {
+          "text_source": "难以准确把握",
+          "suggestion_text": null,
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": [
+          "读者仍难以准确把握 ε₂ 的可观测性来源"
+        ]
+      },
+      "request_text": "读者仍难以准确把握 ε₂ 的可观测性来源",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-13",
+          "edit_type": "split",
+          "alignment_type": "block",
+          "candidate_score": 0.789891,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.99778,
+            "positive_score": 0.699734,
+            "counter_score": 0.0,
+            "context_score": 0.599556
+          },
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣] 其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括："
+        }
+      ]
+    },
+    {
+      "request_id": "RU-10",
+      "request_unit": {
+        "request_text": "请进一步规范 MRLB 相关公式的符号与中英文记号，避免定义层面出现不一致。",
+        "target": {
+          "text_source": "MRLB 相关公式的符号与中英文记号",
+          "target_explicit": "MRLB 相关公式",
+          "target_resolved": null,
+          "aspect_text": "符号与中英文记号"
+        },
+        "action": {
+          "text_source": "规范",
+          "suggestion_text": "请进一步规范 MRLB 相关公式的符号与中英文记号",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": [
+          "避免定义层面出现不一致"
+        ]
+      },
+      "request_text": "请进一步规范 MRLB 相关公式的符号与中英文记号，避免定义层面出现不一致。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-134",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.790203,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.992863,
+            "positive_score": 0.699144,
+            "counter_score": 0.0,
+            "context_score": 0.598573
+          },
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-11",
+      "request_unit": {
+        "request_text": "尤其是下界符号、期望记号及 “LBmech / MRLB” 的对应关系，建议统一写法并在首次出现时一次性解释清楚。",
+        "target": {
+          "text_source": "下界符号、期望记号及 “LBmech / MRLB” 的对应关系",
+          "target_explicit": "下界符号、期望记号、LBmech / MRLB",
+          "target_resolved": null,
+          "aspect_text": "对应关系"
+        },
+        "action": {
+          "text_source": "统一写法并在首次出现时一次性解释清楚",
+          "suggestion_text": "建议统一写法并在首次出现时一次性解释清楚",
+          "operations": [
+            "rewrite",
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": [
+          "尤其是下界符号、期望记号及 “LBmech / MRLB” 的对应关系"
+        ]
+      },
+      "request_text": "尤其是下界符号、期望记号及 “LBmech / MRLB” 的对应关系，建议统一写法并在首次出现时一次性解释清楚。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-134",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.791854,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.999992,
+            "positive_score": 0.699999,
+            "counter_score": 0.0,
+            "context_score": 0.599998
+          },
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-12",
+      "request_unit": {
+        "request_text": "请在 2.2 节开头先交代“为什么要做偏差分解”，现在“采取多种分解手段”这一表述略显突兀，建议先明确目标是“识别实现侧偏差的稳定模式并支撑后续纠偏”。",
+        "target": {
+          "text_source": "“为什么要做偏差分解”",
+          "target_explicit": "为什么要做偏差分解",
+          "target_resolved": null,
+          "aspect_text": "前置说明"
+        },
+        "action": {
+          "text_source": "先交代",
+          "suggestion_text": "请在 2.2 节开头先交代“为什么要做偏差分解”",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "2.2 节开头",
+          "location_explicit": [
+            "2.2节"
+          ],
+          "location_resolved": [
+            "2.2节开头"
+          ]
+        },
+        "reasons": [
+          "“采取多种分解手段”这一表述略显突兀",
+          "建议先明确目标是“识别实现侧偏差的稳定模式并支撑后续纠偏”"
+        ]
+      },
+      "request_text": "请在 2.2 节开头先交代“为什么要做偏差分解”，现在“采取多种分解手段”这一表述略显突兀，建议先明确目标是“识别实现侧偏差的稳定模式并支撑后续纠偏”。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target",
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-104",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.702388,
+          "relation": "positive_change",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.998723,
+            "positive_score": 0.659847,
+            "counter_score": 0.0,
+            "context_score": 0.599745
+          },
+          "old_text": "其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求其在 N×P邻域中形成连通块（避免孤立点触发）。",
+          "new_text": "其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求候选集在 N×P邻域中形成连通块（避免孤立点触发）。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-13",
+      "request_unit": {
+        "request_text": "再展开具体分解方式。",
+        "target": {
+          "text_source": "具体分解方式",
+          "target_explicit": "具体分解方式",
+          "target_resolved": null,
+          "aspect_text": "展开说明"
+        },
+        "action": {
+          "text_source": "展开",
+          "suggestion_text": "再展开具体分解方式",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "2.2 节开头",
+          "location_explicit": [
+            "2.2节"
+          ],
+          "location_resolved": [
+            "2.2节开头之后"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "再展开具体分解方式。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target",
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-24",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.697265,
+          "relation": "positive_change",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.979373,
+            "positive_score": 0.657525,
+            "counter_score": 0.0,
+            "context_score": 0.595875
+          },
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-14",
+      "request_unit": {
+        "request_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系。目前读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件。",
+        "target": {
+          "text_source": "Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系",
+          "target_explicit": "Stage 1 / Stage 2 与 Gate-A / B / C",
+          "target_resolved": null,
+          "aspect_text": "层级关系"
+        },
+        "action": {
+          "text_source": "梳理",
+          "suggestion_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系",
+          "operations": [
+            "rewrite",
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": "2.2.2 中",
+          "location_explicit": [
+            "2.2.2"
+          ],
+          "location_resolved": [
+            "2.2.2节"
+          ]
+        },
+        "reasons": [
+          "读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件"
+        ]
+      },
+      "request_text": "请梳理 2.2.2 中 Stage 1 / Stage 2 与 Gate-A / B / C 的层级关系。目前读者不容易看清：哪些是纠偏阶段，哪些是门控指标，哪些又是触发条件。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-93",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.999884,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.997449,
+            "positive_score": 0.999694,
+            "counter_score": 0.0,
+            "context_score": 0.99949
+          },
+          "old_text": "Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:",
+          "new_text": "Gate-A：符号一致性（Sign Consistency） 定义格点符号一致比例SC为"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-15",
+      "request_unit": {
+        "request_text": "建议先给总框架。",
+        "target": {
+          "text_source": "总框架",
+          "target_explicit": "总框架",
+          "target_resolved": null,
+          "aspect_text": null
+        },
+        "action": {
+          "text_source": "给",
+          "suggestion_text": "建议先给总框架",
+          "operations": [
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": "2.2.2 中",
+          "location_explicit": [
+            "2.2.2"
+          ],
+          "location_resolved": [
+            "2.2.2节"
+          ]
+        },
+        "reasons": [
+          "读者不容易看清层级关系"
+        ]
+      },
+      "request_text": "建议先给总框架。",
+      "coverage": {
+        "target": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "operation"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-25",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.422545,
+          "relation": "context_only",
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.984102,
+            "positive_score": 0.0,
+            "counter_score": 0.0,
+            "context_score": 0.59682
+          },
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法："
+        }
+      ]
+    },
+    {
+      "request_id": "RU-16",
+      "request_unit": {
+        "request_text": "再定义各 gate 的作用。",
+        "target": {
+          "text_source": "各 gate 的作用",
+          "target_explicit": "各 gate",
+          "target_resolved": null,
+          "aspect_text": "作用"
+        },
+        "action": {
+          "text_source": "定义",
+          "suggestion_text": "再定义各 gate 的作用",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "2.2.2 中",
+          "location_explicit": [
+            "2.2.2"
+          ],
+          "location_resolved": [
+            "2.2.2节"
+          ]
+        },
+        "reasons": [
+          "读者不容易看清各 gate 的作用"
+        ]
+      },
+      "request_text": "再定义各 gate 的作用。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-93",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.997296,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.940699,
+            "positive_score": 0.992884,
+            "counter_score": 0.0,
+            "context_score": 0.98814
+          },
+          "old_text": "Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:",
+          "new_text": "Gate-A：符号一致性（Sign Consistency） 定义格点符号一致比例SC为"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-17",
+      "request_unit": {
+        "request_text": "请删除正文中的测试性残留语句。例如 “测试一下能不能识别出该条新增内容” 这类内容显然不是论文正式表述，必须在最终版本中清除。",
+        "target": {
+          "text_source": "测试性残留语句",
+          "target_explicit": "测试性残留语句",
+          "target_resolved": null,
+          "aspect_text": "测试性残留语句"
+        },
+        "action": {
+          "text_source": "删除",
+          "suggestion_text": "请删除正文中的测试性残留语句",
+          "operations": [
+            "delete"
+          ]
+        },
+        "location": {
+          "text_source": "正文中",
+          "location_explicit": null,
+          "location_resolved": [
+            "正文"
+          ]
+        },
+        "reasons": [
+          "例如 “测试一下能不能识别出该条新增内容” 这类内容显然不是论文正式表述，必须在最终版本中清除"
+        ]
+      },
+      "request_text": "请删除正文中的测试性残留语句。例如 “测试一下能不能识别出该条新增内容” 这类内容显然不是论文正式表述，必须在最终版本中清除。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-64",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.739843,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 0.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 1.0,
+            "positive_score": 0.0,
+            "counter_score": 1.0,
+            "context_score": 0.6
+          },
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-132",
+          "edit_type": "add",
+          "alignment_type": "span",
+          "candidate_score": 0.726064,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 0.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 1.0,
+            "positive_score": 0.0,
+            "counter_score": 1.0,
+            "context_score": 0.6
+          },
+          "old_text": "",
+          "new_text": "测试一下能不能识别出该条新增内容。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-18",
+      "request_unit": {
+        "request_text": "请补充实验部分中缩写与基线的完整定义，并修正个别英文拼写错误。例如 MAE、MRE、RMSE、R² 应在首次出现处解释；5.5 节中各基线方法也应逐一明确，否则实验对比不够自洽。",
+        "target": {
+          "text_source": "MAE",
+          "target_explicit": "MAE",
+          "target_resolved": null,
+          "aspect_text": "完整定义"
+        },
+        "action": {
+          "text_source": "补充",
+          "suggestion_text": "请补充实验部分中缩写与基线的完整定义",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "实验部分",
+          "location_explicit": null,
+          "location_resolved": [
+            "实验部分"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "请补充实验部分中缩写与基线的完整定义，并修正个别英文拼写错误。例如 MAE、MRE、RMSE、R² 应在首次出现处解释；5.5 节中各基线方法也应逐一明确，否则实验对比不够自洽。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect",
+        "location"
+      ],
+      "evidence_count": 4,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-71",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.790766,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 1.0,
+            "positive_score": 0.7,
+            "counter_score": 0.0,
+            "context_score": 0.6
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-146",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.788596,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 1.0,
+            "positive_score": 0.7,
+            "counter_score": 0.0,
+            "context_score": 0.6
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-70",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.523254,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.999993,
+            "positive_score": 0.0,
+            "counter_score": 0.619999,
+            "context_score": 0.599999
+          },
+          "old_text": "结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。",
+          "new_text": "结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。"
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-74",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.523208,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 0.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.999766,
+            "positive_score": 0.0,
+            "counter_score": 0.619953,
+            "context_score": 0.599953
+          },
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-19",
+      "request_unit": {
+        "request_text": "请补充实验部分中 MRE 的完整定义",
+        "target": {
+          "text_source": "MRE",
+          "target_explicit": "MRE",
+          "target_resolved": null,
+          "aspect_text": "完整定义"
+        },
+        "action": {
+          "text_source": "补充",
+          "suggestion_text": "请补充实验部分中 MRE 的完整定义",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "实验部分",
+          "location_explicit": null,
+          "location_resolved": [
+            "实验部分"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "请补充实验部分中 MRE 的完整定义",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect",
+        "location"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-146",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.767917,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.910712,
+            "positive_score": 0.689285,
+            "counter_score": 0.0,
+            "context_score": 0.582142
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-71",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.756748,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.853117,
+            "positive_score": 0.682374,
+            "counter_score": 0.0,
+            "context_score": 0.570623
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-20",
+      "request_unit": {
+        "request_text": "请补充实验部分中 RMSE 的完整定义",
+        "target": {
+          "text_source": "RMSE",
+          "target_explicit": "RMSE",
+          "target_resolved": null,
+          "aspect_text": "完整定义"
+        },
+        "action": {
+          "text_source": "补充",
+          "suggestion_text": "请补充实验部分中 RMSE 的完整定义",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "实验部分",
+          "location_explicit": null,
+          "location_resolved": [
+            "实验部分"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "请补充实验部分中 RMSE 的完整定义",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect",
+        "location"
+      ],
+      "evidence_count": 4,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-130",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.789384,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.991509,
+            "positive_score": 0.698981,
+            "counter_score": 0.0,
+            "context_score": 0.598302
+          },
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-64",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.786545,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.987775,
+            "positive_score": 0.698533,
+            "counter_score": 0.0,
+            "context_score": 0.597555
+          },
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-146",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.763713,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.892564,
+            "positive_score": 0.687108,
+            "counter_score": 0.0,
+            "context_score": 0.578513
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；"
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-71",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.751644,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.831078,
+            "positive_score": 0.679729,
+            "counter_score": 0.0,
+            "context_score": 0.566216
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-21",
+      "request_unit": {
+        "request_text": "请补充实验部分中 R² 的完整定义",
+        "target": {
+          "text_source": "R²",
+          "target_explicit": "R²",
+          "target_resolved": null,
+          "aspect_text": "完整定义"
+        },
+        "action": {
+          "text_source": "补充",
+          "suggestion_text": "请补充实验部分中 R² 的完整定义",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "实验部分",
+          "location_explicit": null,
+          "location_resolved": [
+            "实验部分"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "请补充实验部分中 R² 的完整定义",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect",
+        "location"
+      ],
+      "evidence_count": 4,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-62",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.788827,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.987922,
+            "positive_score": 0.698551,
+            "counter_score": 0.0,
+            "context_score": 0.597584
+          },
+          "old_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "new_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-127",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.785284,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.978642,
+            "positive_score": 0.697437,
+            "counter_score": 0.0,
+            "context_score": 0.595728
+          },
+          "old_text": "结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。",
+          "new_text": "从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-146",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.697679,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.607441,
+            "positive_score": 0.652893,
+            "counter_score": 0.0,
+            "context_score": 0.521488
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；"
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-71",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.686629,
+          "relation": "positive_change",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 0.0,
+            "target_compatible": 1.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 1.0,
+            "target_in_new": 1.0,
+            "content_signal": 1.0,
+            "grounded_semantic": 0.550357,
+            "positive_score": 0.646043,
+            "counter_score": 0.0,
+            "context_score": 0.510071
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-22",
+      "request_unit": {
+        "request_text": "5.5 节中各基线方法也应逐一明确，否则实验对比不够自洽。",
+        "target": {
+          "text_source": "5.5 节中各基线方法",
+          "target_explicit": "5.5节各基线方法",
+          "target_resolved": null,
+          "aspect_text": "逐一明确"
+        },
+        "action": {
+          "text_source": "逐一明确",
+          "suggestion_text": "5.5 节中各基线方法也应逐一明确",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "5.5 节",
+          "location_explicit": [
+            "5.5节"
+          ],
+          "location_resolved": [
+            "5.5节"
+          ]
+        },
+        "reasons": [
+          "否则实验对比不够自洽"
+        ]
+      },
+      "request_text": "5.5 节中各基线方法也应逐一明确，否则实验对比不够自洽。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target",
+        "aspect"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-71",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.701165,
+          "relation": "positive_change",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "scope_compatible": 1.0,
+            "target_compatible": 0.0,
+            "operation_compatible": 1.0,
+            "target_in_old": 0.0,
+            "target_in_new": 0.0,
+            "content_signal": 0.0,
+            "grounded_semantic": 0.999996,
+            "positive_score": 0.66,
+            "counter_score": 0.0,
+            "context_score": 0.599999
+          },
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-23",
+      "request_unit": {
+        "request_text": "修正个别英文拼写错误",
+        "target": {
+          "text_source": "个别英文拼写错误",
+          "target_explicit": "英文拼写错误",
+          "target_resolved": null,
+          "aspect_text": null
+        },
+        "action": {
+          "text_source": "修正",
+          "suggestion_text": "修正个别英文拼写错误",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": null,
+          "location_explicit": null,
+          "location_resolved": null
+        },
+        "reasons": null
+      },
+      "request_text": "修正个别英文拼写错误",
+      "coverage": {
+        "target": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    }
+  ]
+}
