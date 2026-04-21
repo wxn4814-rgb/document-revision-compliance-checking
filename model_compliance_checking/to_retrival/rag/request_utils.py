@@ -37,6 +37,21 @@ SECTION_WITH_SUFFIX_RE = re.compile(r"(?:第\s*)?([0-9]+(?:\.[0-9]+)*)\s*节")
 SECTION_NUMBER_ONLY_RE = re.compile(r"(?<![A-Za-z0-9_])([0-9]+(?:\.[0-9]+){1,3})(?![A-Za-z0-9_])")
 QUOTED_TEXT_RE = re.compile(r"[“\"'‘]([^”\"'’]{2,100})[”\"'’]")
 SUBSCRIPT_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+LOW_VALUE_TERMS = {
+    "标题",
+    "章节标题",
+    "内容",
+    "正文",
+    "问题",
+    "方式",
+    "作用",
+    "说明",
+    "表述",
+    "给出",
+    "补充",
+    "修改",
+    "修正",
+}
 
 
 def request_unit_from_payload(payload: dict) -> CoreRequestUnit:
@@ -137,7 +152,7 @@ def expand_retrieval_terms(terms: Iterable[object]) -> list[str]:
         expanded.extend(_split_parallel_terms(term))
         expanded.extend(_aliases_for_term(term))
         expanded.extend(_symbol_variants(term))
-    return unique_keep_order(expanded)
+    return [term for term in unique_keep_order(expanded) if _is_high_value_retrieval_term(term)]
 
 
 def _split_parallel_terms(term: str) -> list[str]:
@@ -182,10 +197,19 @@ def _is_useful_subterm(term: str) -> bool:
     if not term:
         return False
     if re.fullmatch(r"[A-Za-z][A-Za-z0-9_\-]*", term):
-        return True
+        return len(term) > 1
     if re.search(r"[εθμδλρτ][₀₁₂₃₄₅₆₇₈₉0-9_]*", term):
         return True
     return len(term.replace(" ", "")) >= 2
+
+
+def _is_high_value_retrieval_term(term: str) -> bool:
+    text = normalize_text(term).strip(" “”\"'（）()[]【】")
+    if not text:
+        return False
+    if text in LOW_VALUE_TERMS:
+        return False
+    return True
 
 
 def _aliases_for_term(term: str) -> list[str]:
@@ -228,17 +252,18 @@ def section_title_aliases_from_index(terms: Iterable[object], evidence_units: It
 
     aliases: list[str] = []
     for evidence_unit in evidence_units:
-        if str(getattr(evidence_unit, "alignment_type", "")).lower() != "section":
-            continue
         old_id = str(getattr(evidence_unit, "old_id", "") or "")
         new_id = str(getattr(evidence_unit, "new_id", "") or "")
         old_text = normalize_text(getattr(evidence_unit, "old_text", ""))
         new_text = normalize_text(getattr(evidence_unit, "new_text", ""))
         for number in section_numbers:
-            if _section_id_matches(old_id, number) or _section_id_matches(new_id, number):
-                aliases.extend([old_text, new_text])
-            elif _section_title_matches(old_text, number) or _section_title_matches(new_text, number):
-                aliases.extend([old_text, new_text])
+            if str(getattr(evidence_unit, "alignment_type", "")).lower() == "section":
+                if _section_id_matches(old_id, number) or _section_id_matches(new_id, number):
+                    aliases.extend([old_text, new_text])
+                elif _section_title_matches(old_text, number) or _section_title_matches(new_text, number):
+                    aliases.extend([old_text, new_text])
+            aliases.extend(_section_path_aliases(getattr(evidence_unit, "old_path", []) or [], number))
+            aliases.extend(_section_path_aliases(getattr(evidence_unit, "new_path", []) or [], number))
     return unique_keep_order(aliases)
 
 
@@ -267,6 +292,23 @@ def _section_title_matches(title: str, number: str) -> bool:
     return bool(re.match(rf"^{re.escape(number)}(?:[^\d.]|$)", compact))
 
 
+def _section_path_aliases(path: Iterable[object], number: str) -> list[str]:
+    items = [normalize_text(item) for item in path if normalize_text(item)]
+    aliases: list[str] = []
+    for title in items:
+        if _section_title_matches(title, number) or _is_descendant_section_title(title, number):
+            # The matched section title is a scope anchor. Ancestor headings are
+            # intentionally excluded because they over-expand precise locators
+            # such as "5.5" to the whole parent chapter.
+            aliases.append(title)
+    return aliases
+
+
+def _is_descendant_section_title(title: str, number: str) -> bool:
+    compact = title.replace(" ", "")
+    return compact.startswith(f"{number}.")
+
+
 def requested_slots(unit: CoreRequestUnit) -> list[str]:
     terms = slot_terms(unit)
     slots = [slot for slot in PROOF_SLOTS if slot != "operation" and terms.get(slot)]
@@ -286,7 +328,9 @@ def query_text(unit: CoreRequestUnit) -> str:
 def evidence_anchor_fields(slot: str) -> list[str]:
     if slot == "location":
         return ["new_path", "old_path", "new_text", "old_text"]
-    return ["new_text", "old_text", "new_path", "old_path"]
+    if slot in {"target", "aspect"}:
+        return ["new_text", "old_text"]
+    return ["new_text", "old_text"]
 
 
 def operation_edit_terms(operations: Sequence[str]) -> list[str]:
@@ -326,9 +370,20 @@ def text_fields_for_operations(operations: Sequence[str]) -> list[str]:
     return ["new_text", "old_text", "new_path", "old_path"]
 
 
+def content_fields_for_operations(operations: Sequence[str]) -> list[str]:
+    ops = {normalize_text(item).lower() for item in operations}
+    if "delete" in ops and not ({"add", "rewrite"} & ops):
+        return ["old_text"]
+    if "add" in ops and not ({"delete", "rewrite"} & ops):
+        return ["new_text"]
+    return ["new_text", "old_text"]
+
+
 def fields_for_slot(slot: str, operations: Sequence[str]) -> list[str]:
     if slot == "location":
         return ["new_path", "old_path", "new_text", "old_text"]
     if slot == "full_request":
-        return ["new_text", "old_text", "new_path", "old_path"]
+        return ["new_text", "old_text"]
+    if slot in {"target", "aspect", "action", "reason"}:
+        return content_fields_for_operations(operations)
     return text_fields_for_operations(operations)

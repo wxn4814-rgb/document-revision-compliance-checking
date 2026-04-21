@@ -181,6 +181,31 @@ def _load_request_units(path: Path) -> list[object]:
     return [request_unit_from_payload(item) for item in payload.get("request_units", [])]
 
 
+def _load_gold_relevance() -> dict[str, set[str]]:
+    path_text = os.getenv("RAG_GOLD_RELEVANCE_FILE", "").strip().strip('"')
+    if not path_text:
+        return {}
+    path = Path(path_text).resolve()
+    if not path.exists():
+        pytest.fail(f"Gold relevance file does not exist: {path}")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict) and "items" in payload:
+        return {
+            str(item.get("request_id")): {str(eid) for eid in item.get("relevant_evidence_ids", []) if str(eid)}
+            for item in payload.get("items", [])
+        }
+    if isinstance(payload, dict) and "gold" in payload:
+        payload = payload["gold"]
+    if isinstance(payload, dict):
+        return {
+            str(request_id): {str(eid) for eid in evidence_ids if str(eid)}
+            for request_id, evidence_ids in payload.items()
+            if isinstance(evidence_ids, list)
+        }
+    pytest.fail(f"Unsupported gold relevance file format: {path}")
+    return {}
+
+
 def _latest_reusable_qwen_run() -> tuple[Path, Path] | None:
     if not REPORT_ROOT.exists():
         return None
@@ -193,18 +218,63 @@ def _latest_reusable_qwen_run() -> tuple[Path, Path] | None:
 
 
 def _build_rag_retriever() -> HybridEvidenceRagRetriever:
+    embedding_backend = "qwen"
     return HybridEvidenceRagRetriever(
         config=HybridEvidenceRagRetrieverConfig(
             dense=DenseEvidenceRetrieverConfig(
-                embedding_backend="qwen",
+                embedding_backend=embedding_backend,
                 qwen_model=os.getenv("RAG_QWEN_EMBEDDING_MODEL", "text-embedding-v4"),
                 qwen_api_key_env_var=RAG_API_KEY_ENV,
                 qwen_cache_path=os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
-                fallback_to_hashing=False,
                 min_score=float(os.getenv("RAG_DENSE_MIN_SCORE", "0.18")),
             )
         )
     )
+
+
+def _build_real_qwen_intermediate_outputs(output_dir: Path) -> tuple[list[EvidenceUnit], list[object], Path, Path]:
+    old_docx, new_docx, request_comment_path = _require_real_qwen_inputs()
+
+    request_comment = _read_request_comment(request_comment_path)
+    assert request_comment, f"Empty request comment document: {request_comment_path}"
+
+    evidence_units = _build_revision_evidence_units(old_docx, new_docx)
+    evidence_payload = {
+        "source": {
+            "old_docx": str(old_docx),
+            "new_docx": str(new_docx),
+        },
+        "counts": {
+            "total": len(evidence_units),
+            "section": sum(1 for unit in evidence_units if unit.alignment_type == "section"),
+            "block": sum(1 for unit in evidence_units if unit.alignment_type == "block"),
+            "span": sum(1 for unit in evidence_units if unit.alignment_type == "span"),
+            "multimodal": sum(1 for unit in evidence_units if unit.alignment_type == "multimodal"),
+        },
+        "evidence_units": [unit.to_dict() for unit in evidence_units],
+    }
+    evidence_output = output_dir / "evidence_units.json"
+    _write_json(evidence_output, evidence_payload)
+
+    request_llm = build_request_extract_llm(
+        RequestExtractLLMProviderConfig(
+            provider="qwen_chat",
+            model=os.getenv("REQUEST_UNIT_QWEN_MODEL", "qwen-plus"),
+            api_key_env_var=REQUEST_UNIT_API_KEY_ENV,
+            temperature=0.0,
+        )
+    )
+    request_units = RequestExtractLLMPipeline(llm_client=request_llm).run(request_comment)
+    request_payload = {
+        "source": {
+            "request_comment_path": str(request_comment_path),
+        },
+        **request_units_to_payload(request_units),
+    }
+    request_output = output_dir / "request_units.json"
+    _write_json(request_output, request_payload)
+
+    return evidence_units, request_units, evidence_output, request_output
 
 
 def _write_rag_outputs(
@@ -216,11 +286,12 @@ def _write_rag_outputs(
     request_output: Path,
 ) -> tuple[Path, Path]:
     evidence_index = EvidenceIndex(evidence_units)
-    proof_sets = _build_rag_retriever().retrieve_batch(
+    traces = _build_rag_retriever().retrieve_batch_traces(
         request_units,
         evidence_index,
         limit=int(os.getenv("RAG_PROOF_LIMIT", "8")),
     )
+    proof_sets = [trace.proof_set for trace in traces]
     retrieval_payload = {
         "source": {
             "evidence_units_file": str(evidence_output),
@@ -239,6 +310,21 @@ def _write_rag_outputs(
     }
     retrieval_output = output_dir / "retrieved_evidence_units.json"
     _write_json(retrieval_output, retrieval_payload)
+
+    diagnostics_output = output_dir / "retrieval_diagnostics.json"
+    _write_json(
+        diagnostics_output,
+        {
+            "source": {
+                "evidence_units_file": str(evidence_output),
+                "request_units_file": str(request_output),
+                "retrieved_evidence_units_file": str(retrieval_output),
+                "gold_relevance_file": os.getenv("RAG_GOLD_RELEVANCE_FILE", "").strip(),
+            },
+            "summary": _retrieval_quality_summary(traces, _load_gold_relevance()),
+            "traces": [trace.to_dict(top_per_stage=int(os.getenv("RAG_DIAGNOSTIC_TOP_N", "20"))) for trace in traces],
+        },
+    )
 
     request_unit_evidence_output = output_dir / "request_unit_evidence_units.json"
     _write_json(
@@ -344,49 +430,99 @@ def _compact_evidence_payload(candidate: object, rank: int) -> dict:
     }
 
 
+def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] | None = None) -> dict:
+    total = len(traces)
+    if total <= 0:
+        return {
+            "note": "No traces available. This is not a recall estimate because no gold labels were provided.",
+            "request_units": 0,
+        }
+    gold = gold or {}
+
+    empty_proof = [trace for trace in traces if not trace.proof_set.candidates]
+    empty_fused = [trace for trace in traces if not trace.fused_hits]
+    proof_counts = [len(trace.proof_set.candidates) for trace in traces]
+    fused_counts = [len(trace.fused_hits) for trace in traces]
+    missing_target = [
+        trace
+        for trace in traces
+        if "target" in set(trace.proof_set.missing_slots)
+    ]
+    missing_location = [
+        trace
+        for trace in traces
+        if "location" in set(trace.proof_set.missing_slots)
+    ]
+    missing_operation = [
+        trace
+        for trace in traces
+        if "operation" in set(trace.proof_set.missing_slots)
+    ]
+    summary = {
+        "note": "These are retrieval health metrics, not true recall. True recall requires a gold RU-EU relevance file.",
+        "request_units": total,
+        "empty_proof_sets": len(empty_proof),
+        "empty_proof_set_rate": round(len(empty_proof) / total, 6),
+        "empty_fused_candidate_sets": len(empty_fused),
+        "empty_fused_candidate_rate": round(len(empty_fused) / total, 6),
+        "avg_proof_candidates": round(sum(proof_counts) / total, 6),
+        "avg_fused_candidates": round(sum(fused_counts) / total, 6),
+        "missing_target_in_proof": len(missing_target),
+        "missing_location_in_proof": len(missing_location),
+        "missing_operation_in_proof": len(missing_operation),
+        "empty_request_ids": [trace.request_id for trace in empty_proof],
+        "missing_target_request_ids": [trace.request_id for trace in missing_target],
+        "missing_location_request_ids": [trace.request_id for trace in missing_location],
+        "missing_operation_request_ids": [trace.request_id for trace in missing_operation],
+    }
+    if gold:
+        summary["gold_evaluation"] = _gold_recall_summary(traces, gold)
+        summary["note"] = "Gold recall is computed from RAG_GOLD_RELEVANCE_FILE. Health metrics remain diagnostic only."
+    return summary
+
+
+def _gold_recall_summary(traces: list[object], gold: dict[str, set[str]]) -> dict:
+    evaluated = [trace for trace in traces if gold.get(trace.request_id)]
+    if not evaluated:
+        return {
+            "gold_request_units": 0,
+            "note": "Gold file loaded, but no request_id matched the current traces.",
+        }
+
+    def recall(retrieved: set[str], relevant: set[str]) -> float:
+        return len(retrieved & relevant) / max(1, len(relevant))
+
+    per_request = []
+    for trace in evaluated:
+        relevant = gold[trace.request_id]
+        proof_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.candidates}
+        fused20_ids = {hit.evidence_unit.evidence_id for hit in trace.fused_hits[:20]}
+        fused50_ids = {hit.evidence_unit.evidence_id for hit in trace.fused_hits[:50]}
+        per_request.append(
+            {
+                "request_id": trace.request_id,
+                "gold_relevant_count": len(relevant),
+                "proof_recall": round(recall(proof_ids, relevant), 6),
+                "fused_recall_at_20": round(recall(fused20_ids, relevant), 6),
+                "fused_recall_at_50": round(recall(fused50_ids, relevant), 6),
+                "missed_by_proof": sorted(relevant - proof_ids),
+                "missed_by_fused_at_50": sorted(relevant - fused50_ids),
+            }
+        )
+
+    return {
+        "gold_request_units": len(evaluated),
+        "macro_proof_recall": round(sum(item["proof_recall"] for item in per_request) / len(per_request), 6),
+        "macro_fused_recall_at_20": round(sum(item["fused_recall_at_20"] for item in per_request) / len(per_request), 6),
+        "macro_fused_recall_at_50": round(sum(item["fused_recall_at_50"] for item in per_request) / len(per_request), 6),
+        "per_request": per_request,
+    }
+
+
 class TestRealQwenDocxRagPipeline:
     def test_real_qwen_docx_to_request_unit_evidence_unit_and_rag_outputs(self):
-        old_docx, new_docx, request_comment_path = _require_real_qwen_inputs()
         output_dir = REPORT_ROOT / _run_id()
-
-        request_comment = _read_request_comment(request_comment_path)
-        assert request_comment, f"Empty request comment document: {request_comment_path}"
-
-        evidence_units = _build_revision_evidence_units(old_docx, new_docx)
-        evidence_payload = {
-            "source": {
-                "old_docx": str(old_docx),
-                "new_docx": str(new_docx),
-            },
-            "counts": {
-                "total": len(evidence_units),
-                "section": sum(1 for unit in evidence_units if unit.alignment_type == "section"),
-                "block": sum(1 for unit in evidence_units if unit.alignment_type == "block"),
-                "span": sum(1 for unit in evidence_units if unit.alignment_type == "span"),
-                "multimodal": sum(1 for unit in evidence_units if unit.alignment_type == "multimodal"),
-            },
-            "evidence_units": [unit.to_dict() for unit in evidence_units],
-        }
-        evidence_output = output_dir / "evidence_units.json"
-        _write_json(evidence_output, evidence_payload)
-
-        request_llm = build_request_extract_llm(
-            RequestExtractLLMProviderConfig(
-                provider="qwen_chat",
-                model=os.getenv("REQUEST_UNIT_QWEN_MODEL", "qwen-plus"),
-                api_key_env_var=REQUEST_UNIT_API_KEY_ENV,
-                temperature=0.0,
-            )
-        )
-        request_units = RequestExtractLLMPipeline(llm_client=request_llm).run(request_comment)
-        request_payload = {
-            "source": {
-                "request_comment_path": str(request_comment_path),
-            },
-            **request_units_to_payload(request_units),
-        }
-        request_output = output_dir / "request_units.json"
-        _write_json(request_output, request_payload)
+        evidence_units, request_units, evidence_output, request_output = _build_real_qwen_intermediate_outputs(output_dir)
 
         retrieval_output, request_unit_evidence_output = _write_rag_outputs(
             output_dir=output_dir,
@@ -408,11 +544,29 @@ class TestRealQwenDocxRagPipeline:
         _load_local_qwen_config()
         evidence_output = _env_path("RAG_REUSE_EVIDENCE_UNITS", "reuse_evidence_units")
         request_output = _env_path("RAG_REUSE_REQUEST_UNITS", "reuse_request_units")
+        output_dir = REPORT_ROOT / f"{_run_id()}-reuse-rag"
         if evidence_output is None or request_output is None:
             reusable_run = _latest_reusable_qwen_run()
-            if reusable_run is None:
-                pytest.skip("Missing RAG_REUSE_EVIDENCE_UNITS/RAG_REUSE_REQUEST_UNITS and no reusable qwen_docx_rag_test run found.")
-            evidence_output, request_output = reusable_run
+            if reusable_run is not None:
+                evidence_output, request_output = reusable_run
+            else:
+                output_dir = REPORT_ROOT / _run_id()
+                evidence_units, request_units, evidence_output, request_output = _build_real_qwen_intermediate_outputs(output_dir)
+                retrieval_output, request_unit_evidence_output = _write_rag_outputs(
+                    output_dir=output_dir,
+                    evidence_units=evidence_units,
+                    request_units=request_units,
+                    evidence_output=evidence_output,
+                    request_output=request_output,
+                )
+                print("\nNo reusable RU/EU artifacts found; ran full real Qwen pipeline.")
+                print(f"EvidenceUnit output: {evidence_output}")
+                print(f"RequestUnit output: {request_output}")
+                print(f"RAG retrieved EvidenceUnit output: {retrieval_output}")
+                print(f"RequestUnit -> EvidenceUnit output: {request_unit_evidence_output}")
+                assert evidence_units, "EvidenceUnit generation produced no units."
+                assert request_units, "RequestUnit extraction produced no units."
+                return
         if not os.getenv(RAG_API_KEY_ENV, "").strip():
             pytest.skip(f"Missing Qwen API key env var: {RAG_API_KEY_ENV}")
         if not evidence_output.exists():
@@ -420,7 +574,6 @@ class TestRealQwenDocxRagPipeline:
         if not request_output.exists():
             pytest.fail(f"RequestUnit file does not exist: {request_output}")
 
-        output_dir = REPORT_ROOT / f"{_run_id()}-reuse-rag"
         evidence_units = _load_evidence_units(evidence_output)
         request_units = _load_request_units(request_output)
         assert evidence_units, f"No evidence units in {evidence_output}"

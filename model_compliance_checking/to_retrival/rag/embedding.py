@@ -1,41 +1,19 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 import os
+import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Protocol
 
-from ..text import normalize_text, tokenize
+from ..text import normalize_text
 
 
 class EmbeddingModel(Protocol):
     def embed(self, text: str) -> list[float]:
         ...
-
-
-@dataclass
-class HashingEmbeddingModel:
-    """
-    Offline deterministic embedding fallback.
-
-    It keeps retrieval executable without network access. Production retrieval should
-    use QwenEmbeddingModel or another real embedding model through the same interface.
-    """
-
-    dimensions: int = 384
-
-    def embed(self, text: str) -> list[float]:
-        vector = [0.0] * self.dimensions
-        for token in tokenize(text):
-            digest = hashlib.blake2b(token.encode("utf-8"), digest_size=8).digest()
-            value = int.from_bytes(digest, "big")
-            index = value % self.dimensions
-            sign = 1.0 if (value >> 1) & 1 else -1.0
-            vector[index] += sign
-        return _normalize_vector(vector)
 
 
 @dataclass
@@ -141,20 +119,6 @@ class QwenEmbeddingModel:
 
         self.client = OpenAI(api_key=api_key, base_url=self.base_url)
         return self.client
-
-
-@dataclass
-class FallbackEmbeddingModel:
-    """Use primary embedding model, fall back to local hashing when primary fails."""
-
-    primary: EmbeddingModel
-    fallback: EmbeddingModel = field(default_factory=HashingEmbeddingModel)
-
-    def embed(self, text: str) -> list[float]:
-        try:
-            return self.primary.embed(text)
-        except Exception:
-            return self.fallback.embed(text)
 
 
 def cosine_similarity(left: Iterable[float], right: Iterable[float]) -> float:

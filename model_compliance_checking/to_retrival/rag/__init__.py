@@ -1,17 +1,17 @@
 from .dense_retriever import DenseEvidenceRetriever, DenseEvidenceRetrieverConfig
 from .embedding import (
-    FallbackEmbeddingModel,
-    HashingEmbeddingModel,
     JsonEmbeddingCache,
     QwenEmbeddingModel,
 )
 from .fusion import ReciprocalRankFusion, ReciprocalRankFusionConfig
+from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieverConfig, LayeredRetrievalResult
 from .proof_set_builder import EvidenceProofSetBuilder, EvidenceProofSetBuilderConfig
 from .rag_retriever import (
     EvidenceRagRetriever,
     EvidenceRagRetrieverConfig,
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
+    HybridEvidenceRetrievalTrace,
     RevisionRagRetrievalSystem,
 )
 from .sparse_retriever import SparseEvidenceRetriever, SparseEvidenceRetrieverConfig
@@ -24,11 +24,13 @@ __all__ = [
     "EvidenceProofSetBuilderConfig",
     "EvidenceRagRetriever",
     "EvidenceRagRetrieverConfig",
-    "FallbackEmbeddingModel",
-    "HashingEmbeddingModel",
     "HybridEvidenceRagRetriever",
     "HybridEvidenceRagRetrieverConfig",
+    "HybridEvidenceRetrievalTrace",
     "JsonEmbeddingCache",
+    "LayeredEvidenceRetriever",
+    "LayeredEvidenceRetrieverConfig",
+    "LayeredRetrievalResult",
     "QwenEmbeddingModel",
     "ReciprocalRankFusion",
     "ReciprocalRankFusionConfig",

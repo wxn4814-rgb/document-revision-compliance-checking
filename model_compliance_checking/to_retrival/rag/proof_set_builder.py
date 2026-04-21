@@ -14,7 +14,8 @@ class EvidenceProofSetBuilderConfig:
     min_candidate_score: float = 0.06
     max_candidates: int = 8
     anchor_slots: tuple[str, ...] = ("target", "location")
-    max_tail_candidates: int = 2
+    max_tail_candidates: int = 3
+    strong_semantic_fallback_threshold: float = 0.75
     slot_weights: dict[str, float] | None = None
 
 
@@ -40,7 +41,6 @@ class EvidenceProofSetBuilder:
         limit = limit or self.config.max_candidates
         request_slots = requested_slots(request_unit)
         candidates = [hit for hit in hits if hit.score >= self.config.min_candidate_score]
-        candidates = self._prefer_anchor_candidates(candidates, request_slots)
         selected = self._select_minimal_cover(candidates, request_slots, limit)
         covered = {slot for candidate in selected for slot in candidate.covered_slots}
         coverage = {slot: slot in covered for slot in request_slots}
@@ -57,25 +57,9 @@ class EvidenceProofSetBuilder:
             notes=[
                 f"requested_slots={','.join(request_slots)}",
                 "retrieval_boundary=evidence_preparation_only",
-                "selection=anchor_first_minimal_slot_cover_then_score",
+                "selection=ranked_minimal_slot_cover_with_ranked_tail",
             ],
         )
-
-    def _prefer_anchor_candidates(
-        self,
-        candidates: Sequence[EvidenceRetrievalHit],
-        requested_slots: Sequence[str],
-    ) -> list[EvidenceRetrievalHit]:
-        requested = set(requested_slots)
-        if "target" in requested:
-            target_hits = [hit for hit in candidates if "target" in set(hit.covered_slots)]
-            if target_hits:
-                return target_hits
-        if "location" in requested:
-            location_hits = [hit for hit in candidates if "location" in set(hit.covered_slots)]
-            if location_hits:
-                return location_hits
-        return list(candidates)
 
     def _select_minimal_cover(
         self,
@@ -100,10 +84,17 @@ class EvidenceProofSetBuilder:
             for hit in hits:
                 if hit.evidence_unit.evidence_id in selected_ids:
                     continue
-                if "target" in requested and not target_available and "target" not in set(hit.covered_slots):
-                    continue
+                if "target" in requested and not target_available:
+                    fallback_slots = set(hit.covered_slots) & {"aspect", "location", "operation"}
+                    has_content_signal = "aspect" in fallback_slots or hit.slot_scores.get(
+                        "semantic", 0.0
+                    ) >= self.config.strong_semantic_fallback_threshold
+                    if not fallback_slots and not has_content_signal:
+                        continue
                 new_slots = set(hit.covered_slots) - covered
                 if not new_slots:
+                    continue
+                if new_slots <= {"operation"} and not (set(hit.covered_slots) & {"target", "aspect"}):
                     continue
                 new_weight = self._slot_weight(new_slots)
                 best_weight = self._slot_weight(best_new_slots)
@@ -116,12 +107,11 @@ class EvidenceProofSetBuilder:
             selected_ids.add(best.evidence_unit.evidence_id)
             covered.update(best.covered_slots)
 
-        tail_hits = self._tail_candidates(hits, requested, covered)
+        tail_hits = self._tail_candidates(hits, selected_ids, requested, covered)
         for hit in tail_hits:
-            if len(selected) >= limit:
+            tail_target = min(limit, max(1, len(selected)) + self.config.max_tail_candidates)
+            if len(selected) >= tail_target:
                 break
-            if hit.evidence_unit.evidence_id in selected_ids:
-                continue
             selected.append(hit)
             selected_ids.add(hit.evidence_unit.evidence_id)
         return selected
@@ -132,27 +122,26 @@ class EvidenceProofSetBuilder:
     def _tail_candidates(
         self,
         hits: Sequence[EvidenceRetrievalHit],
+        selected_ids: set[str],
         requested_slots: set[str],
         covered_slots: set[str],
     ) -> list[EvidenceRetrievalHit]:
-        missing_slots = requested_slots - covered_slots
-        if requested_slots and (not missing_slots or missing_slots <= {"aspect"}):
+        hard_slots = requested_slots & {"target", "location"}
+        if hard_slots and hard_slots <= covered_slots:
             return []
 
-        if "target" in requested_slots and not any("target" in set(hit.covered_slots) for hit in hits):
-            return []
-
-        anchor_slots = set(self.config.anchor_slots) & requested_slots
-        if anchor_slots:
-            anchor_hits = [hit for hit in hits if set(hit.covered_slots) & anchor_slots]
-            if anchor_hits:
-                return anchor_hits
-
-        if missing_slots:
-            missing_hits = [hit for hit in hits if set(hit.covered_slots) & missing_slots]
-            return missing_hits[: self.config.max_tail_candidates]
-
-        return []
+        out: list[EvidenceRetrievalHit] = []
+        for hit in hits:
+            if hit.evidence_unit.evidence_id in selected_ids:
+                continue
+            hit_slots = set(hit.covered_slots)
+            new_slots = hit_slots - covered_slots
+            if not (hit_slots & {"target", "aspect"}) and new_slots <= {"operation"}:
+                continue
+            out.append(hit)
+            if len(out) >= self.config.max_tail_candidates:
+                break
+        return out
 
     def _to_proof_candidate(self, hit: EvidenceRetrievalHit, requested_slots: Sequence[str]) -> EvidenceProofCandidate:
         missing_slots = [slot for slot in requested_slots if slot not in set(hit.covered_slots)]

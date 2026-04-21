@@ -34,9 +34,23 @@ class StructureEvidenceRetriever:
         self.config = config or StructureEvidenceRetrieverConfig()
 
     def retrieve(self, request_unit: CoreRequestUnit, evidence_index: EvidenceIndex) -> list[EvidenceRetrievalHit]:
+        terms_by_slot = expanded_slot_terms(request_unit)
+        terms_by_slot["location"] = unique_keep_order(
+            [
+                *terms_by_slot.get("location", []),
+                *section_title_aliases_from_index(terms_by_slot.get("location", []), evidence_index.evidence_units),
+            ]
+        )
+        edit_terms = operation_edit_terms(request_unit.action.operations)
         hits: list[EvidenceRetrievalHit] = []
         for evidence_unit in self._candidate_pool(evidence_index):
-            hit = self._score(request_unit, evidence_index, evidence_unit)
+            hit = self._score(
+                request_unit,
+                evidence_index,
+                evidence_unit,
+                terms_by_slot=terms_by_slot,
+                edit_terms=edit_terms,
+            )
             if hit.score >= self.config.min_score:
                 hits.append(hit)
         hits.sort(key=lambda item: (item.score, item.evidence_unit.score), reverse=True)
@@ -50,16 +64,25 @@ class StructureEvidenceRetriever:
                 units = non_match
         return units
 
-    def _score(self, request_unit: CoreRequestUnit, evidence_index: EvidenceIndex, evidence_unit: EvidenceUnit) -> EvidenceRetrievalHit:
-        terms_by_slot = expanded_slot_terms(request_unit)
-        terms_by_slot["location"] = unique_keep_order(
+    def _score(
+        self,
+        request_unit: CoreRequestUnit,
+        evidence_index: EvidenceIndex,
+        evidence_unit: EvidenceUnit,
+        *,
+        terms_by_slot: dict[str, list[str]] | None = None,
+        edit_terms: list[str] | None = None,
+    ) -> EvidenceRetrievalHit:
+        terms_by_slot = terms_by_slot or expanded_slot_terms(request_unit)
+        edit_terms = edit_terms if edit_terms is not None else operation_edit_terms(request_unit.action.operations)
+        location_terms = terms_by_slot.get("location", [])
+        section_title_request = _is_section_title_request(
             [
+                *terms_by_slot.get("target", []),
+                *terms_by_slot.get("aspect", []),
                 *terms_by_slot.get("location", []),
-                *section_title_aliases_from_index(terms_by_slot.get("location", []), evidence_index.evidence_units),
             ]
         )
-        edit_terms = operation_edit_terms(request_unit.action.operations)
-        location_terms = terms_by_slot.get("location", [])
         location_score = max(
             (evidence_index.coverage([term], evidence_unit, evidence_anchor_fields("location")) for term in location_terms),
             default=0.0,
@@ -67,12 +90,25 @@ class StructureEvidenceRetriever:
         operation_score = edit_similarity(evidence_unit.edit_type, edit_terms) if edit_terms else 0.0
         granularity_score = _granularity_score(evidence_unit)
         source_score = max(0.0, min(1.0, evidence_unit.score))
-        score = min(1.0, 0.45 * operation_score + 0.30 * location_score + 0.15 * granularity_score + 0.10 * source_score)
+
+        if section_title_request:
+            if evidence_unit.alignment_type.lower() == "section":
+                granularity_score = 1.0
+            else:
+                granularity_score *= 0.25
+                operation_score *= 0.25
+
+        # Structure recall should be driven by structural scope. Edit type alone
+        # is too common (e.g. many rewrites) and creates unstable candidates.
+        if location_terms and location_score >= self.config.location_match_threshold:
+            score = min(1.0, 0.52 * location_score + 0.24 * operation_score + 0.14 * granularity_score + 0.10 * source_score)
+        else:
+            score = 0.0
 
         covered_slots = []
         if location_score >= self.config.location_match_threshold:
             covered_slots.append("location")
-        if operation_score >= self.config.operation_match_threshold:
+        if covered_slots and operation_score >= self.config.operation_match_threshold:
             covered_slots.append("operation")
 
         return EvidenceRetrievalHit(
@@ -99,3 +135,7 @@ def _granularity_score(evidence_unit: EvidenceUnit) -> float:
         "section": 0.58,
     }
     return scores.get(evidence_unit.alignment_type.lower(), 0.5)
+
+
+def _is_section_title_request(terms: list[str]) -> bool:
+    return any("标题" in term or "章节标题" in term for term in terms)

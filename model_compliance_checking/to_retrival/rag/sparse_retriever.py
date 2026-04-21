@@ -38,9 +38,25 @@ class SparseEvidenceRetriever:
         self.config = config or SparseEvidenceRetrieverConfig()
 
     def retrieve(self, request_unit: CoreRequestUnit, evidence_index: EvidenceIndex) -> list[EvidenceRetrievalHit]:
+        terms_by_slot = expanded_slot_terms(request_unit)
+        terms_by_slot["location"] = unique_keep_order(
+            [
+                *terms_by_slot.get("location", []),
+                *section_title_aliases_from_index(terms_by_slot.get("location", []), evidence_index.evidence_units),
+            ]
+        )
+        request_slots = requested_slots(request_unit)
+        edit_terms = operation_edit_terms(request_unit.action.operations)
         hits: list[EvidenceRetrievalHit] = []
         for evidence_unit in self._candidate_pool(evidence_index):
-            hit = self._score(request_unit, evidence_index, evidence_unit)
+            hit = self._score(
+                request_unit,
+                evidence_index,
+                evidence_unit,
+                terms_by_slot=terms_by_slot,
+                request_slots=request_slots,
+                edit_terms=edit_terms,
+            )
             if hit.score >= self.config.min_score:
                 hits.append(hit)
         hits.sort(key=lambda item: (item.score, item.evidence_unit.score), reverse=True)
@@ -54,16 +70,19 @@ class SparseEvidenceRetriever:
                 units = non_match
         return units
 
-    def _score(self, request_unit: CoreRequestUnit, evidence_index: EvidenceIndex, evidence_unit: EvidenceUnit) -> EvidenceRetrievalHit:
-        terms_by_slot = expanded_slot_terms(request_unit)
-        terms_by_slot["location"] = unique_keep_order(
-            [
-                *terms_by_slot.get("location", []),
-                *section_title_aliases_from_index(terms_by_slot.get("location", []), evidence_index.evidence_units),
-            ]
-        )
-        request_slots = requested_slots(request_unit)
-        edit_terms = operation_edit_terms(request_unit.action.operations)
+    def _score(
+        self,
+        request_unit: CoreRequestUnit,
+        evidence_index: EvidenceIndex,
+        evidence_unit: EvidenceUnit,
+        *,
+        terms_by_slot: dict[str, list[str]] | None = None,
+        request_slots: list[str] | None = None,
+        edit_terms: list[str] | None = None,
+    ) -> EvidenceRetrievalHit:
+        terms_by_slot = terms_by_slot or expanded_slot_terms(request_unit)
+        request_slots = request_slots or requested_slots(request_unit)
+        edit_terms = edit_terms if edit_terms is not None else operation_edit_terms(request_unit.action.operations)
         slot_scores: dict[str, float] = {}
         for slot, terms in terms_by_slot.items():
             slot_scores[slot] = self._slot_score(
@@ -128,10 +147,7 @@ class SparseEvidenceRetriever:
         if slot == "location":
             return self._anchor_score(evidence_index, evidence_unit, terms, evidence_anchor_fields(slot))
         if slot == "aspect":
-            return max(
-                self._anchor_score(evidence_index, evidence_unit, terms, fields),
-                0.55 * self._term_score(evidence_index, evidence_unit, terms, fields),
-            )
+            return self._anchor_score(evidence_index, evidence_unit, terms, fields)
         return self._term_score(evidence_index, evidence_unit, terms, fields)
 
     def _anchor_score(self, evidence_index: EvidenceIndex, evidence_unit: EvidenceUnit, terms: list[str], fields: list[str]) -> float:

@@ -52,29 +52,25 @@ def test_qwen_embedding_model_uses_local_json_cache():
         shutil.rmtree(cache_dir, ignore_errors=True)
 
 
-def test_dense_retriever_can_build_qwen_backend_with_fallback():
+def test_dense_retriever_builds_qwen_backend():
     cache_dir = _workspace_cache_dir()
     config = DenseEvidenceRetrieverConfig(
         embedding_backend="qwen",
         qwen_cache_path=str(cache_dir / "qwen_embeddings.json"),
-        fallback_to_hashing=True,
     )
 
     try:
         retriever = DenseEvidenceRetriever(config=config)
 
-        assert retriever.embedding_model is not None
+        assert isinstance(retriever.embedding_model, QwenEmbeddingModel)
     finally:
         shutil.rmtree(cache_dir, ignore_errors=True)
 
 
-def test_dense_retriever_config_defaults_to_required_qwen_backend(monkeypatch):
-    monkeypatch.setenv("RAG_EMBEDDING_BACKEND", "hashing")
-    monkeypatch.setenv("RAG_QWEN_FALLBACK_TO_HASHING", "1")
+def test_dense_retriever_config_defaults_to_required_qwen_backend():
     config = DenseEvidenceRetrieverConfig()
 
     assert config.embedding_backend == "qwen"
-    assert config.fallback_to_hashing is False
 
 
 def test_request_evidence_units_groups_candidates_by_request():

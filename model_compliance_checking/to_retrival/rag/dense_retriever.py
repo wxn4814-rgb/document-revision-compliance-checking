@@ -10,8 +10,6 @@ from model_request_extract_llm.request_unit.models import CoreRequestUnit
 from ..index import EvidenceIndex
 from .embedding import (
     EmbeddingModel,
-    FallbackEmbeddingModel,
-    HashingEmbeddingModel,
     JsonEmbeddingCache,
     QwenEmbeddingModel,
     cosine_similarity,
@@ -23,7 +21,7 @@ from ..text import normalize_text
 
 @dataclass
 class DenseEvidenceRetrieverConfig:
-    embedding_backend: Literal["hashing", "qwen", "auto"] = "qwen"
+    embedding_backend: Literal["qwen"] = "qwen"
     max_candidates: int = 120
     min_score: float = 0.08
     slot_match_threshold: float = 0.16
@@ -39,7 +37,6 @@ class DenseEvidenceRetrieverConfig:
     qwen_cache_path: str = field(
         default_factory=lambda: os.getenv("RAG_QWEN_EMBEDDING_CACHE", "report/rag_embedding_cache/qwen_embeddings.json")
     )
-    fallback_to_hashing: bool = False
 
 
 class DenseEvidenceRetriever:
@@ -118,16 +115,11 @@ class DenseEvidenceRetriever:
 
     def _build_embedding_model(self) -> EmbeddingModel:
         backend = self.config.embedding_backend
-        if backend == "auto":
-            backend = "qwen"
         if backend == "qwen":
-            qwen_model = QwenEmbeddingModel(
+            return QwenEmbeddingModel(
                 model=self.config.qwen_model,
                 api_key_env_var=self.config.qwen_api_key_env_var,
                 base_url=self.config.qwen_base_url,
                 cache=JsonEmbeddingCache(Path(self.config.qwen_cache_path)),
             )
-            if self.config.fallback_to_hashing:
-                return FallbackEmbeddingModel(primary=qwen_model)
-            return qwen_model
-        return HashingEmbeddingModel()
+        raise ValueError(f"Unsupported embedding backend for RAG retrieval: {backend!r}")
