@@ -15,6 +15,7 @@ from model_compliance_checking.to_retrival.rag import (
     DenseEvidenceRetrieverConfig,
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
+    PairwiseEvidenceVerifierConfig,
 )
 from model_compliance_checking.to_retrival.schemas import EvidenceProofSet, EvidenceUnit, RevisionDiffBundle
 from model_compliance_checking.to_retrival.index import evidence_unit_from_payload
@@ -31,6 +32,7 @@ from model_revision_align.span_aligner import SpanAligner
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_ROOT = ROOT / "report" / "qwen_docx_rag_test"
 GLOBAL_RAG_CACHE_PATH = ROOT / "report" / "rag_embedding_cache" / "qwen_embeddings.json"
+GLOBAL_RAG_LLM_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_pairwise_decisions.json"
 LOCAL_QWEN_KEYS_FILE = ROOT / "config" / "local_qwen_keys.json"
 REQUEST_UNIT_API_KEY_ENV = "REQUEST_UNIT_DASHSCOPE_API_KEY"
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
@@ -235,6 +237,13 @@ def _build_rag_retriever() -> HybridEvidenceRagRetriever:
                 qwen_api_key_env_var=RAG_API_KEY_ENV,
                 qwen_cache_path=os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
                 min_score=float(os.getenv("RAG_DENSE_MIN_SCORE", "0.18")),
+            ),
+            pairwise_verifier=PairwiseEvidenceVerifierConfig(
+                qwen_model=os.getenv("RAG_PAIRWISE_QWEN_MODEL", "qwen-plus"),
+                qwen_api_key_env_var=RAG_API_KEY_ENV,
+                qwen_cache_path=os.getenv("RAG_PAIRWISE_QWEN_CACHE", str(GLOBAL_RAG_LLM_CACHE_PATH)),
+                qwen_max_candidates=int(os.getenv("RAG_PAIRWISE_MAX_CANDIDATES", "120")),
+                qwen_batch_size=int(os.getenv("RAG_PAIRWISE_BATCH_SIZE", "12")),
             )
         )
     )
@@ -297,7 +306,7 @@ def _write_rag_outputs(
     traces = _build_rag_retriever().retrieve_batch_traces(
         request_units,
         evidence_index,
-        limit=int(os.getenv("RAG_PROOF_LIMIT", "8")),
+        limit=int(os.getenv("RAG_PROOF_LIMIT", "4")),
     )
     proof_sets = [trace.proof_set for trace in traces]
     retrieval_payload = {
@@ -307,13 +316,14 @@ def _write_rag_outputs(
             "embedding_backend": "qwen",
             "embedding_cache_file": os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
         },
+        "note": "Retrieved evidence uses Qwen-verified hits. Compact proof sets are included separately for downstream compliance checking.",
         "counts": {
             "request_units": len(request_units),
             "proof_sets": len(proof_sets),
-            "unique_retrieved_evidence_units": len(_unique_retrieved_evidence_units(proof_sets)),
+            "unique_retrieved_evidence_units": len(_unique_verified_evidence_units(traces)),
         },
-        "request_evidence_units": _request_evidence_units(proof_sets),
-        "retrieved_evidence_units": _unique_retrieved_evidence_units(proof_sets),
+        "request_evidence_units": _request_verified_evidence_units(traces),
+        "retrieved_evidence_units": _unique_verified_evidence_units(traces),
         "evidence_proof_sets": [proof_set.to_dict() for proof_set in proof_sets],
     }
     retrieval_output = output_dir / "retrieved_evidence_units.json"
@@ -380,7 +390,7 @@ def _write_rag_outputs(
                 "request_units": len(request_units),
                 "proof_sets": len(proof_sets),
             },
-            "request_unit_evidence_units": _request_unit_evidence_units(request_units, proof_sets),
+            "request_unit_evidence_units": _request_unit_verified_evidence_units(request_units, traces),
         },
     )
 
@@ -389,16 +399,16 @@ def _write_rag_outputs(
 
 
 def _recall_candidate_pool_item(trace: object) -> dict:
-    fused_hits = list(trace.fused_hits)
+    verified_hits = list(trace.verified_hits)
     proof_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.candidates}
     return {
         "request_id": trace.request_id,
         "request_text": trace.request_text,
         "proof_evidence_ids": sorted(proof_ids),
-        "candidate_count": len(fused_hits),
+        "candidate_count": len(verified_hits),
         "candidates": [
             _compact_hit_payload(hit, rank, evidence_id in proof_ids)
-            for rank, hit in enumerate(fused_hits, start=1)
+            for rank, hit in enumerate(verified_hits, start=1)
             for evidence_id in [hit.evidence_unit.evidence_id]
         ],
     }
@@ -443,6 +453,24 @@ def _unique_retrieved_evidence_units(proof_sets: list[EvidenceProofSet]) -> list
     return out
 
 
+def _unique_verified_evidence_units(traces: list[object]) -> list[dict]:
+    seen: set[str] = set()
+    out: list[dict] = []
+    for trace in traces:
+        for hit in trace.verified_hits:
+            evidence_id = hit.evidence_unit.evidence_id
+            if evidence_id in seen:
+                continue
+            seen.add(evidence_id)
+            payload = hit.evidence_unit.to_dict()
+            payload["best_retrieval_score"] = hit.score
+            payload["relation"] = hit.relation
+            payload["covered_slots"] = list(hit.covered_slots)
+            payload["verifier_scores"] = dict(hit.verifier_scores)
+            out.append(payload)
+    return out
+
+
 def _request_evidence_units(proof_sets: list[EvidenceProofSet]) -> list[dict]:
     request_items: list[dict] = []
     for proof_set in proof_sets:
@@ -473,6 +501,25 @@ def _request_evidence_units(proof_sets: list[EvidenceProofSet]) -> list[dict]:
     return request_items
 
 
+def _request_verified_evidence_units(traces: list[object]) -> list[dict]:
+    request_items: list[dict] = []
+    for trace in traces:
+        evidence_items = [
+            _compact_verified_payload(hit, rank)
+            for rank, hit in enumerate(trace.verified_hits, start=1)
+        ]
+        request_items.append(
+            {
+                "request_id": trace.request_id,
+                "request_text": trace.request_text,
+                "retrieved_evidence_count": len(evidence_items),
+                "compact_proof_count": len(trace.proof_set.candidates),
+                "evidence_units": evidence_items,
+            }
+        )
+    return request_items
+
+
 def _request_unit_evidence_units(request_units: list[object], proof_sets: list[EvidenceProofSet]) -> list[dict]:
     request_payloads = request_units_to_payload(request_units).get("request_units", [])
     request_items: list[dict] = []
@@ -496,6 +543,28 @@ def _request_unit_evidence_units(request_units: list[object], proof_sets: list[E
     return request_items
 
 
+def _request_unit_verified_evidence_units(request_units: list[object], traces: list[object]) -> list[dict]:
+    request_payloads = request_units_to_payload(request_units).get("request_units", [])
+    request_items: list[dict] = []
+    for index, trace in enumerate(traces):
+        request_unit_payload = request_payloads[index] if index < len(request_payloads) else {}
+        evidence_items = [
+            _compact_verified_payload(hit, rank)
+            for rank, hit in enumerate(trace.verified_hits, start=1)
+        ]
+        request_items.append(
+            {
+                "request_id": trace.request_id,
+                "request_unit": request_unit_payload,
+                "request_text": trace.request_text,
+                "retrieved_evidence_count": len(evidence_items),
+                "compact_proof_count": len(trace.proof_set.candidates),
+                "evidence_units": evidence_items,
+            }
+        )
+    return request_items
+
+
 def _compact_evidence_payload(candidate: object, rank: int) -> dict:
     evidence_unit = candidate.evidence_unit
     return {
@@ -513,6 +582,23 @@ def _compact_evidence_payload(candidate: object, rank: int) -> dict:
     }
 
 
+def _compact_verified_payload(hit: object, rank: int) -> dict:
+    evidence_unit = hit.evidence_unit
+    return {
+        "rank": rank,
+        "evidence_id": evidence_unit.evidence_id,
+        "edit_type": evidence_unit.edit_type,
+        "alignment_type": evidence_unit.alignment_type,
+        "retrieval_score": hit.score,
+        "relation": hit.relation,
+        "covered_slots": list(hit.covered_slots),
+        "slot_scores": dict(hit.slot_scores),
+        "verifier_scores": dict(hit.verifier_scores),
+        "old_text": evidence_unit.old_text,
+        "new_text": evidence_unit.new_text,
+    }
+
+
 def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] | None = None) -> dict:
     total = len(traces)
     if total <= 0:
@@ -523,9 +609,9 @@ def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] |
     gold = gold or {}
 
     empty_proof = [trace for trace in traces if not trace.proof_set.candidates]
-    empty_fused = [trace for trace in traces if not trace.fused_hits]
+    empty_verified = [trace for trace in traces if not trace.verified_hits]
     proof_counts = [len(trace.proof_set.candidates) for trace in traces]
-    fused_counts = [len(trace.fused_hits) for trace in traces]
+    verified_counts = [len(trace.verified_hits) for trace in traces]
     relation_counts: dict[str, int] = {}
     for trace in traces:
         for candidate in trace.proof_set.candidates:
@@ -550,10 +636,10 @@ def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] |
         "request_units": total,
         "empty_proof_sets": len(empty_proof),
         "empty_proof_set_rate": round(len(empty_proof) / total, 6),
-        "empty_fused_candidate_sets": len(empty_fused),
-        "empty_fused_candidate_rate": round(len(empty_fused) / total, 6),
+        "empty_verified_candidate_sets": len(empty_verified),
+        "empty_verified_candidate_rate": round(len(empty_verified) / total, 6),
         "avg_proof_candidates": round(sum(proof_counts) / total, 6),
-        "avg_fused_candidates": round(sum(fused_counts) / total, 6),
+        "avg_verified_candidates": round(sum(verified_counts) / total, 6),
         "proof_relation_counts": relation_counts,
         "missing_target_in_proof": len(missing_target),
         "missing_location_in_proof": len(missing_location),
@@ -584,25 +670,25 @@ def _gold_recall_summary(traces: list[object], gold: dict[str, set[str]]) -> dic
     for trace in evaluated:
         relevant = gold[trace.request_id]
         proof_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.candidates}
-        fused20_ids = {hit.evidence_unit.evidence_id for hit in trace.fused_hits[:20]}
-        fused50_ids = {hit.evidence_unit.evidence_id for hit in trace.fused_hits[:50]}
+        verified20_ids = {hit.evidence_unit.evidence_id for hit in trace.verified_hits[:20]}
+        verified50_ids = {hit.evidence_unit.evidence_id for hit in trace.verified_hits[:50]}
         per_request.append(
             {
                 "request_id": trace.request_id,
                 "gold_relevant_count": len(relevant),
                 "proof_recall": round(recall(proof_ids, relevant), 6),
-                "fused_recall_at_20": round(recall(fused20_ids, relevant), 6),
-                "fused_recall_at_50": round(recall(fused50_ids, relevant), 6),
+                "verified_recall_at_20": round(recall(verified20_ids, relevant), 6),
+                "verified_recall_at_50": round(recall(verified50_ids, relevant), 6),
                 "missed_by_proof": sorted(relevant - proof_ids),
-                "missed_by_fused_at_50": sorted(relevant - fused50_ids),
+                "missed_by_verified_at_50": sorted(relevant - verified50_ids),
             }
         )
 
     return {
         "gold_request_units": len(evaluated),
         "macro_proof_recall": round(sum(item["proof_recall"] for item in per_request) / len(per_request), 6),
-        "macro_fused_recall_at_20": round(sum(item["fused_recall_at_20"] for item in per_request) / len(per_request), 6),
-        "macro_fused_recall_at_50": round(sum(item["fused_recall_at_50"] for item in per_request) / len(per_request), 6),
+        "macro_verified_recall_at_20": round(sum(item["verified_recall_at_20"] for item in per_request) / len(per_request), 6),
+        "macro_verified_recall_at_50": round(sum(item["verified_recall_at_50"] for item in per_request) / len(per_request), 6),
         "per_request": per_request,
     }
 

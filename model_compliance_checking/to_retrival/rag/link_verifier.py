@@ -21,11 +21,11 @@ UNVERIFIED = "unverified"
 class EvidenceLinkVerifierConfig:
     """Thresholds for RU-EU link validity, not final compliance judgement."""
 
-    min_positive_score: float = 0.58
+    min_positive_score: float = 0.50
     min_counter_score: float = 0.50
-    min_context_score: float = 0.38
-    strong_semantic_threshold: float = 0.72
-    weak_semantic_threshold: float = 0.48
+    min_context_score: float = 0.30
+    strong_semantic_threshold: float = 0.68
+    weak_semantic_threshold: float = 0.42
 
 
 class EvidenceLinkVerifier:
@@ -50,7 +50,7 @@ class EvidenceLinkVerifier:
         requested = set(requested_slots(request_unit))
         slots = set(hit.covered_slots)
         scores = hit.slot_scores
-        edit_type = normalize_text(hit.evidence_unit.edit_type).lower()
+        edit_type = self._observable_edit_type(hit)
         operations = {normalize_text(item).lower() for item in request_unit.action.operations}
         delete_requested = "delete" in operations
         operation_expected = bool(operation_edit_terms(request_unit.action.operations))
@@ -63,15 +63,18 @@ class EvidenceLinkVerifier:
         target_score = self._slot_score(scores, "target")
         aspect_score = self._slot_score(scores, "aspect")
         operation_score = self._slot_score(scores, "operation")
-        semantic_score = self._slot_score(scores, "semantic")
+        semantic_score = max(
+            self._slot_score(scores, "semantic"),
+            0.85 * self._slot_score(scores, "semantic_recall"),
+        )
 
         scope_required = "location" in requested
         target_required = "target" in requested
         content_signal = max(target_score, aspect_score)
-        scope_compatible = (not scope_required) or ("location" in slots) or scope_score >= 0.45
-        target_compatible = (not target_required) or ("target" in slots) or target_score >= 0.45
+        scope_compatible = (not scope_required) or ("location" in slots) or scope_score >= 0.30
+        target_compatible = (not target_required) or ("target" in slots) or target_score >= 0.40
         operation_compatible = (not operation_expected) or ("operation" in slots) or operation_score >= 0.70
-        grounded_semantic = semantic_score if max(content_signal, scope_score) > 0.0 else 0.0
+        grounded_semantic = semantic_score if max(content_signal, scope_score, operation_score) > 0.0 else min(semantic_score, 0.35)
 
         positive_score = self._positive_score(
             scope_compatible=scope_compatible,
@@ -89,12 +92,18 @@ class EvidenceLinkVerifier:
             operation_expected=operation_expected,
             delete_requested=delete_requested,
             target_in_new=target_in_new,
+            scope_required=scope_required,
             scope_compatible=scope_compatible,
             target_compatible=target_compatible,
             scope_score=scope_score,
             content_signal=content_signal,
             semantic_score=grounded_semantic,
         )
+        if self._is_section_heading_only(hit) and not carrier_target and content_signal <= 0.0:
+            # A section title alignment can locate a requested section, but it
+            # should not be treated as the positive content change for requests
+            # asking to add/rewrite explanatory content.
+            positive_score = min(positive_score, self.config.min_positive_score - 0.01)
         context_score = self._context_score(
             scope_score=scope_score,
             content_signal=content_signal,
@@ -165,11 +174,15 @@ class EvidenceLinkVerifier:
             return 0.0
         if (delete_requested or carrier_target) and not target_compatible:
             return 0.0
-        base = 0.30 * scope_score + 0.34 * content_signal + 0.24 * operation_score + 0.12 * semantic_score
+        base = 0.26 * scope_score + 0.30 * content_signal + 0.20 * operation_score + 0.24 * semantic_score
         if scope_compatible and target_compatible and semantic_score >= self.config.weak_semantic_threshold:
-            base = max(base, 0.58)
+            base = max(base, 0.52)
         if scope_compatible and operation_compatible and semantic_score >= self.config.strong_semantic_threshold:
-            base = max(base, 0.62)
+            base = max(base, 0.58)
+        if target_compatible and operation_compatible and semantic_score >= self.config.weak_semantic_threshold:
+            base = max(base, 0.52)
+        if operation_compatible and semantic_score >= self.config.strong_semantic_threshold:
+            base = max(base, 0.52)
         return min(1.0, base)
 
     def _counter_score(
@@ -179,6 +192,7 @@ class EvidenceLinkVerifier:
         operation_expected: bool,
         delete_requested: bool,
         target_in_new: bool,
+        scope_required: bool,
         scope_compatible: bool,
         target_compatible: bool,
         scope_score: float,
@@ -194,12 +208,16 @@ class EvidenceLinkVerifier:
         base = 0.38 * scope_score + 0.42 * content_signal + 0.20 * semantic_score
         if scope_compatible and target_compatible:
             base = max(base, 0.62)
+        if scope_required and not scope_compatible:
+            base = min(base, self.config.min_counter_score - 0.01)
         return min(1.0, base)
 
     def _context_score(self, *, scope_score: float, content_signal: float, semantic_score: float, slots: set[str]) -> float:
-        base = 0.40 * scope_score + 0.40 * content_signal + 0.20 * semantic_score
+        base = 0.34 * scope_score + 0.34 * content_signal + 0.32 * semantic_score
         if slots & {"target", "location", "aspect"}:
             base = max(base, 0.40)
+        if semantic_score >= self.config.strong_semantic_threshold and slots & {"operation", "location", "aspect", "target"}:
+            base = max(base, 0.42)
         return min(1.0, base)
 
     def _adjust_score(
@@ -239,6 +257,13 @@ class EvidenceLinkVerifier:
         return False
 
     @staticmethod
+    def _observable_edit_type(hit: EvidenceRetrievalHit) -> str:
+        edit_type = normalize_text(hit.evidence_unit.edit_type).lower()
+        if edit_type in {"match", "matched"} and normalize_text(hit.evidence_unit.old_text) != normalize_text(hit.evidence_unit.new_text):
+            return "rewrite"
+        return edit_type
+
+    @staticmethod
     def _is_carrier_target(terms: Sequence[str]) -> bool:
         carrier_markers = (
             "图",
@@ -253,3 +278,11 @@ class EvidenceLinkVerifier:
             "heading",
         )
         return any(any(marker in normalize_text(term).lower() for marker in carrier_markers) for term in terms)
+
+    @staticmethod
+    def _is_section_heading_only(hit: EvidenceRetrievalHit) -> bool:
+        unit = hit.evidence_unit
+        if normalize_text(unit.alignment_type).lower() != "section":
+            return False
+        text = normalize_text(unit.new_text or unit.old_text)
+        return len(text) <= 80

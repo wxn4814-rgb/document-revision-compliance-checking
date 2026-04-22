@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Iterable
 
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
@@ -32,6 +33,8 @@ class LayeredEvidenceRetrieverConfig:
     aspect_match_threshold: float = 0.30
     operation_match_threshold: float = 0.70
     semantic_match_threshold: float = 0.18
+    semantic_recall_threshold: float = 0.26
+    strong_semantic_recall_threshold: float = 0.50
     min_score: float = 0.10
     include_match_evidence: bool = True
     use_embedding_semantic: bool = True
@@ -47,13 +50,13 @@ class LayeredRetrievalResult:
 
 class LayeredEvidenceRetriever:
     """
-    Location-first candidate generator.
+    High-recall candidate generator.
 
     The retriever does not create a new semantic object from RequestUnit. It
     treats RequestUnit as the query context and scores each EvidenceUnit through
     four generic signals: structural scope, target anchor, edit operation, and
-    semantic similarity. Explicit location narrows the candidate pool when it is
-    observable; otherwise retrieval falls back to full-document scoring.
+    semantic similarity. Explicit location is a soft scope signal: it boosts
+    in-scope evidence but never removes global target/semantic candidates.
     """
 
     def __init__(
@@ -70,9 +73,13 @@ class LayeredEvidenceRetriever:
         all_units = self._candidate_pool(evidence_index)
 
         scope_hits = self._scope_hits(request_unit, evidence_index, all_units, terms_by_slot, edit_terms)
-        scoped_units = [hit.evidence_unit for hit in scope_hits if hit.slot_scores.get("location", 0.0) >= self.config.scope_match_threshold]
+        boundary_scores = self._location_boundary_scores(request_unit, evidence_index, all_units, terms_by_slot)
+        scoped_units = [
+            hit.evidence_unit
+            for hit in scope_hits
+            if hit.slot_scores.get("location", 0.0) >= self.config.scope_match_threshold
+        ]
         has_explicit_scope = bool(request_unit.location.location_explicit)
-        candidate_units = scoped_units if has_explicit_scope and scoped_units else all_units
         scoped_ids = {unit.evidence_id for unit in scoped_units}
 
         lexical_hits: list[EvidenceRetrievalHit] = []
@@ -80,7 +87,7 @@ class LayeredEvidenceRetriever:
         ranked_hits: list[EvidenceRetrievalHit] = []
         semantic_queries = self._semantic_queries(request_unit, terms_by_slot)
 
-        for evidence_unit in candidate_units:
+        for evidence_unit in all_units:
             hit = self._score_candidate(
                 request_unit=request_unit,
                 evidence_index=evidence_index,
@@ -90,12 +97,15 @@ class LayeredEvidenceRetriever:
                 semantic_queries=semantic_queries,
                 within_scope=evidence_unit.evidence_id in scoped_ids,
                 scope_is_explicit=has_explicit_scope,
+                boundary_score=boundary_scores.get(evidence_unit.evidence_id, 0.0),
             )
-            if hit.slot_scores.get("target", 0.0) >= self.config.target_match_threshold or hit.slot_scores.get(
-                "operation", 0.0
-            ) >= self.config.operation_match_threshold:
+            if (
+                hit.slot_scores.get("target", 0.0) >= self.config.target_match_threshold
+                or hit.slot_scores.get("aspect", 0.0) >= self.config.aspect_match_threshold
+                or hit.slot_scores.get("operation", 0.0) >= self.config.operation_match_threshold
+            ):
                 lexical_hits.append(hit)
-            if hit.slot_scores.get("semantic", 0.0) >= self.config.semantic_match_threshold:
+            if hit.slot_scores.get("semantic_recall", hit.slot_scores.get("semantic", 0.0)) >= self.config.semantic_recall_threshold:
                 semantic_hits.append(hit)
             if hit.score >= self.config.min_score and self._has_enough_evidence_signal(hit, has_explicit_scope):
                 ranked_hits.append(hit)
@@ -141,6 +151,7 @@ class LayeredEvidenceRetriever:
             return []
         hits: list[EvidenceRetrievalHit] = []
         for evidence_unit in evidence_units:
+            observable_edit_type = self._observable_edit_type(evidence_unit)
             location_score = self._anchor_score(
                 evidence_index,
                 evidence_unit,
@@ -149,7 +160,7 @@ class LayeredEvidenceRetriever:
             )
             if location_score < self.config.scope_match_threshold:
                 continue
-            operation_score = edit_similarity(evidence_unit.edit_type, edit_terms) if edit_terms else 0.0
+            operation_score = edit_similarity(observable_edit_type, edit_terms) if edit_terms else 0.0
             source_score = max(0.0, min(1.0, evidence_unit.score))
             score = min(1.0, 0.72 * location_score + 0.18 * operation_score + 0.10 * source_score)
             covered_slots = ["location"]
@@ -183,6 +194,7 @@ class LayeredEvidenceRetriever:
         semantic_queries: list[str],
         within_scope: bool,
         scope_is_explicit: bool,
+        boundary_score: float = 0.0,
     ) -> EvidenceRetrievalHit:
         target_score = self._anchor_score(
             evidence_index,
@@ -196,32 +208,45 @@ class LayeredEvidenceRetriever:
             terms_by_slot.get("aspect", []),
             fields_for_slot("aspect", request_unit.action.operations),
         )
-        location_score = self._anchor_score(
+        raw_location_score = self._anchor_score(
             evidence_index,
             evidence_unit,
             terms_by_slot.get("location", []),
             evidence_anchor_fields("location"),
         )
-        operation_score = edit_similarity(evidence_unit.edit_type, edit_terms) if edit_terms else 0.0
-        semantic_score = self._semantic_score(
+        location_score = raw_location_score
+        if boundary_score > 0.0:
+            # Boundary phrases such as "section start" narrow a section-level
+            # locator to the early part of the matched section. This prevents
+            # a precise "2.2 section start" request from over-matching every
+            # descendant block under 2.2.
+            location_score = max(boundary_score, 0.25 * raw_location_score)
+        observable_edit_type = self._observable_edit_type(evidence_unit)
+        operation_score = edit_similarity(observable_edit_type, edit_terms) if edit_terms else 0.0
+        semantic_recall_score, semantic_rank_score = self._semantic_scores(
             evidence_index,
             evidence_unit,
             semantic_queries,
             request_unit.action.operations,
-            grounding_score=max(target_score, aspect_score),
+            target_score=target_score,
+            aspect_score=aspect_score,
+            location_score=location_score,
         )
         source_score = max(0.0, min(1.0, evidence_unit.score))
         notes = [
             "layered_location_target_operation_semantic",
             "within_explicit_scope" if within_scope and scope_is_explicit else "full_document_or_soft_scope",
+            "location_is_soft_scope",
         ]
+        if boundary_score > 0.0:
+            notes.append("section_boundary_scope")
 
-        if scope_is_explicit:
+        if scope_is_explicit and within_scope:
             score = min(
                 1.0,
                 0.30 * location_score
                 + 0.30 * target_score
-                + 0.18 * semantic_score
+                + 0.18 * semantic_rank_score
                 + 0.14 * operation_score
                 + 0.05 * aspect_score
                 + 0.03 * source_score,
@@ -230,7 +255,7 @@ class LayeredEvidenceRetriever:
             score = min(
                 1.0,
                 0.36 * target_score
-                + 0.30 * semantic_score
+                + 0.30 * semantic_rank_score
                 + 0.16 * operation_score
                 + 0.10 * location_score
                 + 0.05 * aspect_score
@@ -239,7 +264,7 @@ class LayeredEvidenceRetriever:
         if within_scope:
             score = min(1.0, score + 0.08)
 
-        if edit_terms and evidence_unit.edit_type.lower() in {"match", "matched"}:
+        if edit_terms and observable_edit_type in {"match", "matched"}:
             # A matched EU can be relevant as counter-evidence ("this requested
             # part still did not change"), but it should not outrank observable
             # add/rewrite/delete/move evidence for a change request.
@@ -265,68 +290,215 @@ class LayeredEvidenceRetriever:
                 "target": round(target_score, 6),
                 "aspect": round(aspect_score, 6),
                 "location": round(location_score, 6),
+                "location_raw": round(raw_location_score, 6),
+                "location_boundary": round(boundary_score, 6),
                 "operation": round(operation_score, 6),
-                "semantic": round(semantic_score, 6),
+                "semantic": round(semantic_rank_score, 6),
+                "semantic_recall": round(semantic_recall_score, 6),
+                "semantic_rank": round(semantic_rank_score, 6),
                 "source_score": round(source_score, 6),
             },
-            channel_scores={"layered_rank": round(score, 6)},
+            channel_scores={
+                "layered_rank": round(score, 6),
+                "semantic_recall": round(semantic_recall_score, 6),
+                "semantic_rank": round(semantic_rank_score, 6),
+            },
             notes=notes,
         )
 
     def _has_enough_evidence_signal(self, hit: EvidenceRetrievalHit, scope_is_explicit: bool) -> bool:
         slots = set(hit.covered_slots)
-        semantic_score = hit.slot_scores.get("semantic", 0.0)
-        if hit.evidence_unit.edit_type.lower() in {"match", "matched"}:
+        semantic_recall_score = hit.slot_scores.get("semantic_recall", hit.slot_scores.get("semantic", 0.0))
+        if self._observable_edit_type(hit.evidence_unit) in {"match", "matched"}:
             return "target" in slots
         if slots == {"operation"}:
-            return semantic_score >= 0.70
+            return semantic_recall_score >= 0.62
         if scope_is_explicit and "location" in slots:
-            return bool(slots & {"target", "aspect"}) or semantic_score >= self.config.semantic_match_threshold
+            return bool(slots & {"target", "aspect"}) or semantic_recall_score >= self.config.semantic_recall_threshold
         if "target" in slots:
             return True
-        if semantic_score >= self.config.semantic_match_threshold and slots & {"operation", "aspect", "location"}:
+        if semantic_recall_score >= self.config.semantic_recall_threshold and slots & {"operation", "aspect", "location"}:
+            return True
+        if semantic_recall_score >= self.config.strong_semantic_recall_threshold:
             return True
         return len(slots & {"aspect", "location", "operation"}) >= 2
 
     def _semantic_queries(self, request_unit: CoreRequestUnit, terms_by_slot: dict[str, list[str]]) -> list[str]:
+        target = " ".join(terms_by_slot.get("target", []))
+        aspect = " ".join(terms_by_slot.get("aspect", []))
+        location = " ".join(terms_by_slot.get("location", []))
+        suggestion = normalize_text(request_unit.action.suggestion_text)
+        source = normalize_text(request_unit.action.text_source)
         queries: list[str] = [
             request_unit.request_text,
-            " ".join([*terms_by_slot.get("target", []), *terms_by_slot.get("aspect", [])]),
-            request_unit.action.suggestion_text,
-            request_unit.action.text_source,
-            *(request_unit.reasons or []),
             query_text(request_unit),
+            suggestion,
+            source,
+            *(request_unit.reasons or []),
         ]
+        if target and aspect:
+            queries.append(f"{target} {aspect}")
+        if target and suggestion:
+            queries.append(f"{target} {suggestion}")
+        if target and source:
+            queries.append(f"{target} {source}")
+        if target and location:
+            queries.append(f"{location} {target}")
+        if aspect and suggestion:
+            queries.append(f"{aspect} {suggestion}")
         return [query for query in unique_keep_order(queries) if normalize_text(query)]
 
-    def _semantic_score(
+    def _location_boundary_scores(
+        self,
+        request_unit: CoreRequestUnit,
+        evidence_index: EvidenceIndex,
+        evidence_units: Iterable[EvidenceUnit],
+        terms_by_slot: dict[str, list[str]],
+    ) -> dict[str, float]:
+        boundary = self._location_boundary(request_unit)
+        if boundary is None or not terms_by_slot.get("location"):
+            return {}
+
+        scoped: list[tuple[float, int, EvidenceUnit]] = []
+        section_scoped: list[EvidenceUnit] = []
+        for index, evidence_unit in enumerate(evidence_units):
+            location_score = self._anchor_score(
+                evidence_index,
+                evidence_unit,
+                terms_by_slot.get("location", []),
+                evidence_anchor_fields("location"),
+            )
+            if location_score < self.config.scope_match_threshold:
+                continue
+            if normalize_text(evidence_unit.alignment_type).lower() == "section":
+                section_scoped.append(evidence_unit)
+                continue
+            scoped.append((self._document_position(evidence_unit, fallback=index), index, evidence_unit))
+        if not scoped:
+            scoped = [
+                (self._document_position(evidence_unit, fallback=index), index, evidence_unit)
+                for index, evidence_unit in enumerate(section_scoped)
+            ]
+        if not scoped:
+            return {}
+
+        reverse = boundary == "end"
+        scoped.sort(key=lambda item: (item[0], item[1]), reverse=reverse)
+        size = max(1, len(scoped))
+        scores: dict[str, float] = {}
+        for rank, (_, _, evidence_unit) in enumerate(scoped):
+            # Use a smooth rank prior instead of a hard first-N filter. The
+            # first units remain strongly in scope; deeper descendants still
+            # can survive through target/semantic evidence, but no longer get
+            # the same location credit as the section opening.
+            score = 1.0 / (1.0 + rank)
+            if rank >= max(4, size // 6):
+                score *= 0.35
+            scores[evidence_unit.evidence_id] = score
+        for evidence_unit in section_scoped:
+            scores.setdefault(evidence_unit.evidence_id, 0.12)
+        return scores
+
+    @staticmethod
+    def _location_boundary(request_unit: CoreRequestUnit) -> str | None:
+        text = normalize_text(
+            " ".join(
+                [
+                    request_unit.location.text_source or "",
+                    *(request_unit.location.location_explicit or []),
+                    *(request_unit.location.location_resolved or []),
+                    request_unit.request_text or "",
+                ]
+            )
+        ).lower()
+        if not text:
+            return None
+        start_markers = (
+            "一开始",
+            "开头",
+            "开篇",
+            "起始",
+            "开始部分",
+            "首次出现",
+            "first appearance",
+            "first occurrence",
+            "beginning",
+            "opening",
+            "at the start",
+        )
+        end_markers = (
+            "结尾",
+            "末尾",
+            "最后",
+            "尾部",
+            "结束处",
+            "conclusion",
+            "ending",
+            "at the end",
+        )
+        if any(marker in text for marker in start_markers):
+            return "start"
+        if any(marker in text for marker in end_markers):
+            return "end"
+        return None
+
+    @staticmethod
+    def _document_position(evidence_unit: EvidenceUnit, fallback: int) -> float:
+        block_values: list[float] = []
+        plain_values: list[float] = []
+        for item in [*evidence_unit.new_path, *evidence_unit.old_path]:
+            text = normalize_text(item)
+            if not text:
+                continue
+            block_match = re.search(r"(?:blk_|block_)([0-9]+)$", text, flags=re.IGNORECASE)
+            if block_match:
+                block_values.append(float(block_match.group(1)))
+                continue
+            if text.isdigit():
+                plain_values.append(float(text))
+                continue
+            match = re.search(r"(?:段落|第)([0-9]+)$", text, flags=re.IGNORECASE)
+            if match:
+                plain_values.append(float(match.group(1)))
+        if block_values:
+            return min(block_values)
+        return min(plain_values) if plain_values else float(fallback)
+
+    def _semantic_scores(
         self,
         evidence_index: EvidenceIndex,
         evidence_unit: EvidenceUnit,
         queries: list[str],
         operations: list[str],
-        grounding_score: float = 0.0,
-    ) -> float:
+        target_score: float = 0.0,
+        aspect_score: float = 0.0,
+        location_score: float = 0.0,
+    ) -> tuple[float, float]:
         if not queries:
-            return 0.0
-        fields = ["new_text", "old_text"]
-        doc_text = evidence_unit.text_for_fields(fields)
-        lexical_score = max((evidence_index.score_text(query, evidence_unit, fields) for query in queries), default=0.0)
+            return 0.0, 0.0
+        lexical_fields = ["new_text", "old_text", "path"]
+        embedding_fields = ["new_text", "old_text"]
+        doc_text = evidence_unit.text_for_fields(embedding_fields)
+        lexical_score = max((evidence_index.score_text(query, evidence_unit, lexical_fields) for query in queries), default=0.0)
         if self.embedding_model is None or not self.config.use_embedding_semantic:
-            return lexical_score
+            return lexical_score, lexical_score
 
         embedding_score = max((self._embedding_similarity(query, doc_text) for query in queries), default=0.0)
         if embedding_score <= 0.0:
-            return lexical_score
+            return lexical_score, lexical_score
 
-        # Embedding similarity is useful for paraphrase recall, but raw vector
-        # scores are not calibrated across requests. Ground it with observable
-        # lexical or slot evidence so dense recall cannot dominate by itself.
-        grounding = max(0.0, min(1.0, max(lexical_score, grounding_score)))
-        if grounding <= 0.0:
-            return min(0.35, lexical_score)
-        grounded_embedding_score = embedding_score * min(1.0, 0.20 + 0.80 * grounding)
-        return max(lexical_score, grounded_embedding_score)
+        # Recall is intentionally looser than ranking. It can keep paraphrase
+        # candidates, while ranking still grounds dense similarity with
+        # observable RU-EU anchors.
+        recall_score = max(lexical_score, 0.35 * lexical_score + 0.65 * embedding_score)
+        grounding = max(
+            lexical_score,
+            0.70 * target_score + 0.30 * aspect_score,
+            0.50 * location_score,
+        )
+        rank_factor = max(0.45, min(1.0, 0.20 + 0.80 * grounding))
+        rank_score = max(lexical_score, embedding_score * rank_factor)
+        return recall_score, rank_score
 
     def _embedding_similarity(self, query: str, document: str) -> float:
         if self.embedding_model is None:
@@ -348,6 +520,13 @@ class LayeredEvidenceRetriever:
         if not clean_terms:
             return 0.0
         return max(evidence_index.coverage([term], evidence_unit, fields) for term in clean_terms)
+
+    @staticmethod
+    def _observable_edit_type(evidence_unit: EvidenceUnit) -> str:
+        edit_type = normalize_text(evidence_unit.edit_type).lower()
+        if edit_type in {"match", "matched"} and normalize_text(evidence_unit.old_text) != normalize_text(evidence_unit.new_text):
+            return "rewrite"
+        return edit_type
 
     def _term_score(self, evidence_index: EvidenceIndex, evidence_unit: EvidenceUnit, terms: list[str], fields: list[str]) -> float:
         clean_terms = unique_keep_order(terms)

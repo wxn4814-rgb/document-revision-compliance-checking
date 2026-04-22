@@ -295,12 +295,18 @@ def _section_title_matches(title: str, number: str) -> bool:
 def _section_path_aliases(path: Iterable[object], number: str) -> list[str]:
     items = [normalize_text(item) for item in path if normalize_text(item)]
     aliases: list[str] = []
-    for title in items:
+    for index, title in enumerate(items):
         if _section_title_matches(title, number) or _is_descendant_section_title(title, number):
             # The matched section title is a scope anchor. Ancestor headings are
             # intentionally excluded because they over-expand precise locators
             # such as "5.5" to the whole parent chapter.
             aliases.append(title)
+        if _is_descendant_section_title(title, number) and index > 0:
+            # Some aligners drop the numeric prefix from a parent section title
+            # while keeping numbered descendant headings. A locator such as
+            # "2.2 section start" should still resolve to the parent 2.2 path,
+            # not only to descendants such as 2.2.1/2.2.2.
+            aliases.append(items[index - 1])
     return aliases
 
 
