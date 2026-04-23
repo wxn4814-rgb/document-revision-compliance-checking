@@ -5,10 +5,10 @@ import uuid
 from pathlib import Path
 
 from model_compliance_checking.to_retrival.rag import (
-    DenseEvidenceRetriever,
-    DenseEvidenceRetrieverConfig,
     JsonEmbeddingCache,
     QwenEmbeddingModel,
+    RagEmbeddingConfig,
+    build_embedding_model,
 )
 from model_compliance_checking.to_retrival.schemas import EvidenceProofCandidate, EvidenceProofSet, EvidenceUnit
 from tests.request_extract_llm.test_real_qwen_docx_rag_pipeline import _request_evidence_units
@@ -52,25 +52,25 @@ def test_qwen_embedding_model_uses_local_json_cache():
         shutil.rmtree(cache_dir, ignore_errors=True)
 
 
-def test_dense_retriever_builds_qwen_backend():
+def test_build_embedding_model_builds_qwen_backend():
     cache_dir = _workspace_cache_dir()
-    config = DenseEvidenceRetrieverConfig(
-        embedding_backend="qwen",
+    config = RagEmbeddingConfig(
+        backend="qwen",
         qwen_cache_path=str(cache_dir / "qwen_embeddings.json"),
     )
 
     try:
-        retriever = DenseEvidenceRetriever(config=config)
+        model = build_embedding_model(config)
 
-        assert isinstance(retriever.embedding_model, QwenEmbeddingModel)
+        assert isinstance(model, QwenEmbeddingModel)
     finally:
         shutil.rmtree(cache_dir, ignore_errors=True)
 
 
-def test_dense_retriever_config_defaults_to_required_qwen_backend():
-    config = DenseEvidenceRetrieverConfig()
+def test_rag_embedding_config_defaults_to_required_qwen_backend():
+    config = RagEmbeddingConfig()
 
-    assert config.embedding_backend == "qwen"
+    assert config.backend == "qwen"
 
 
 def test_request_evidence_units_groups_candidates_by_request():

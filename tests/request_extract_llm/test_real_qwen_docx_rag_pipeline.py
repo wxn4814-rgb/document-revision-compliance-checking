@@ -12,10 +12,10 @@ import pytest
 from model_compliance_checking.to_retrival.evidence_unit_generate import EvidenceUnitGenerate
 from model_compliance_checking.to_retrival.index import EvidenceIndex
 from model_compliance_checking.to_retrival.rag import (
-    DenseEvidenceRetrieverConfig,
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
     PairwiseEvidenceVerifierConfig,
+    RagEmbeddingConfig,
 )
 from model_compliance_checking.to_retrival.schemas import EvidenceProofSet, EvidenceUnit, RevisionDiffBundle
 from model_compliance_checking.to_retrival.index import evidence_unit_from_payload
@@ -228,15 +228,13 @@ def _has_non_empty_items(path: Path, key: str) -> bool:
 
 
 def _build_rag_retriever() -> HybridEvidenceRagRetriever:
-    embedding_backend = "qwen"
     return HybridEvidenceRagRetriever(
         config=HybridEvidenceRagRetrieverConfig(
-            dense=DenseEvidenceRetrieverConfig(
-                embedding_backend=embedding_backend,
+            embedding=RagEmbeddingConfig(
+                backend="qwen",
                 qwen_model=os.getenv("RAG_QWEN_EMBEDDING_MODEL", "text-embedding-v4"),
                 qwen_api_key_env_var=RAG_API_KEY_ENV,
                 qwen_cache_path=os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
-                min_score=float(os.getenv("RAG_DENSE_MIN_SCORE", "0.18")),
             ),
             pairwise_verifier=PairwiseEvidenceVerifierConfig(
                 qwen_model=os.getenv("RAG_PAIRWISE_QWEN_MODEL", "qwen-plus"),

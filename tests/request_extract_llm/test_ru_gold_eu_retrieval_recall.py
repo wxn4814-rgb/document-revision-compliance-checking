@@ -11,10 +11,10 @@ import pytest
 
 from model_compliance_checking.to_retrival.index import EvidenceIndex, evidence_unit_from_payload
 from model_compliance_checking.to_retrival.rag import (
-    DenseEvidenceRetrieverConfig,
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
     PairwiseEvidenceVerifierConfig,
+    RagEmbeddingConfig,
 )
 from model_compliance_checking.to_retrival.rag.request_utils import request_unit_from_payload
 
@@ -88,12 +88,11 @@ def _requested_eval_ids() -> set[str]:
 def _build_rag_retriever() -> HybridEvidenceRagRetriever:
     return HybridEvidenceRagRetriever(
         config=HybridEvidenceRagRetrieverConfig(
-            dense=DenseEvidenceRetrieverConfig(
-                embedding_backend="qwen",
+            embedding=RagEmbeddingConfig(
+                backend="qwen",
                 qwen_model=os.getenv("RAG_QWEN_EMBEDDING_MODEL", "text-embedding-v4"),
                 qwen_api_key_env_var=RAG_API_KEY_ENV,
                 qwen_cache_path=os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
-                min_score=float(os.getenv("RAG_DENSE_MIN_SCORE", "0.18")),
             ),
             pairwise_verifier=PairwiseEvidenceVerifierConfig(
                 qwen_model=os.getenv("RAG_PAIRWISE_QWEN_MODEL", "qwen-plus"),

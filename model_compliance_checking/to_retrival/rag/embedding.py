@@ -6,7 +6,7 @@ import os
 import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Protocol
+from typing import Any, Iterable, Literal, Protocol
 
 from ..text import normalize_text
 
@@ -14,6 +14,24 @@ from ..text import normalize_text
 class EmbeddingModel(Protocol):
     def embed(self, text: str) -> list[float]:
         ...
+
+
+@dataclass
+class RagEmbeddingConfig:
+    """Embedding configuration used by the formal layered RAG retriever."""
+
+    backend: Literal["qwen"] = "qwen"
+    qwen_model: str = field(default_factory=lambda: os.getenv("RAG_QWEN_EMBEDDING_MODEL", "text-embedding-v4"))
+    qwen_api_key_env_var: str = field(default_factory=lambda: os.getenv("RAG_QWEN_API_KEY_ENV", "RAG_DASHSCOPE_API_KEY"))
+    qwen_base_url: str = field(
+        default_factory=lambda: os.getenv(
+            "RAG_QWEN_BASE_URL",
+            "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        )
+    )
+    qwen_cache_path: str = field(
+        default_factory=lambda: os.getenv("RAG_QWEN_EMBEDDING_CACHE", "report/rag_embedding_cache/qwen_embeddings.json")
+    )
 
 
 @dataclass
@@ -119,6 +137,18 @@ class QwenEmbeddingModel:
 
         self.client = OpenAI(api_key=api_key, base_url=self.base_url)
         return self.client
+
+
+def build_embedding_model(config: RagEmbeddingConfig | None = None) -> EmbeddingModel:
+    cfg = config or RagEmbeddingConfig()
+    if cfg.backend == "qwen":
+        return QwenEmbeddingModel(
+            model=cfg.qwen_model,
+            api_key_env_var=cfg.qwen_api_key_env_var,
+            base_url=cfg.qwen_base_url,
+            cache=JsonEmbeddingCache(Path(cfg.qwen_cache_path)),
+        )
+    raise ValueError(f"Unsupported embedding backend for RAG retrieval: {cfg.backend!r}")
 
 
 def cosine_similarity(left: Iterable[float], right: Iterable[float]) -> float:

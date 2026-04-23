@@ -9,7 +9,7 @@ from model_request_extract_llm.request_unit.models import CoreRequestUnit
 from ..index import EvidenceIndex
 from ..schemas import EvidenceRetrievalHit, EvidenceUnit
 from ..text import normalize_text, unique_keep_order
-from .dense_retriever import EmbeddingModel
+from .embedding import EmbeddingModel
 from .embedding import cosine_similarity
 from .request_utils import (
     edit_similarity,

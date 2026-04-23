@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
-from .dense_retriever import DenseEvidenceRetriever, DenseEvidenceRetrieverConfig, EmbeddingModel
+from .embedding import EmbeddingModel, RagEmbeddingConfig, build_embedding_model
 from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieverConfig
 from .link_verifier import EvidenceLinkVerifier, EvidenceLinkVerifierConfig
 from .pairwise_verifier import PairwiseEvidenceVerifier, PairwiseEvidenceVerifierConfig
@@ -15,7 +15,7 @@ from ..schemas import EvidenceProofSet, EvidenceRetrievalHit
 
 @dataclass
 class HybridEvidenceRagRetrieverConfig:
-    dense: DenseEvidenceRetrieverConfig | None = None
+    embedding: RagEmbeddingConfig | None = None
     proof_set: EvidenceProofSetBuilderConfig | None = None
     layered: LayeredEvidenceRetrieverConfig | None = None
     link_verifier: EvidenceLinkVerifierConfig | None = None
@@ -70,8 +70,8 @@ class HybridEvidenceRagRetriever:
         embedding_model: EmbeddingModel | None = None,
     ) -> None:
         self.config = config or HybridEvidenceRagRetrieverConfig()
-        self.dense = DenseEvidenceRetriever(embedding_model=embedding_model, config=self.config.dense)
-        self.layered = LayeredEvidenceRetriever(self.config.layered, embedding_model=self.dense.embedding_model)
+        embedding_model = embedding_model or build_embedding_model(self.config.embedding)
+        self.layered = LayeredEvidenceRetriever(self.config.layered, embedding_model=embedding_model)
         self.link_verifier = EvidenceLinkVerifier(self.config.link_verifier)
         self.pairwise_verifier = PairwiseEvidenceVerifier(self.config.pairwise_verifier)
         self.proof_set_builder = EvidenceProofSetBuilder(self.config.proof_set)
@@ -128,28 +128,6 @@ class HybridEvidenceRagRetriever:
             self.retrieve_trace(unit, evidence_index, limit=limit, request_id=f"RU-{index}")
             for index, unit in enumerate(request_units, start=1)
         ]
-
-
-class RevisionRagRetrievalSystem:
-    """Facade: revision diff outputs -> EvidenceIndex -> hybrid RAG evidence proof sets."""
-
-    def __init__(self, evidence_index: EvidenceIndex, retriever: HybridEvidenceRagRetriever | None = None) -> None:
-        self.evidence_index = evidence_index
-        self.retriever = retriever or HybridEvidenceRagRetriever()
-
-    @classmethod
-    def from_revision_bundle(cls, revision_bundle: object) -> "RevisionRagRetrievalSystem":
-        return cls(EvidenceIndex.from_revision_bundle(revision_bundle))
-
-    def retrieve(self, request_unit: object, limit: int = 12) -> EvidenceProofSet:
-        return self.retriever.retrieve(request_unit, self.evidence_index, limit=limit)
-
-    def retrieve_batch(self, request_units: Iterable[object], limit: int = 12) -> list[EvidenceProofSet]:
-        return self.retriever.retrieve_batch(request_units, self.evidence_index, limit=limit)
-
-
-EvidenceRagRetriever = HybridEvidenceRagRetriever
-EvidenceRagRetrieverConfig = HybridEvidenceRagRetrieverConfig
 
 
 def _hit_to_compact_dict(hit: EvidenceRetrievalHit, rank: int) -> dict:
