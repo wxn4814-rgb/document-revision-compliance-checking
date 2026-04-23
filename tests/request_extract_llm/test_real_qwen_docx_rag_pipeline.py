@@ -17,11 +17,11 @@ from model_compliance_checking.to_retrival.rag import (
     PairwiseEvidenceVerifierConfig,
     RagEmbeddingConfig,
 )
-from model_compliance_checking.to_retrival.schemas import EvidenceProofSet, EvidenceUnit, RevisionDiffBundle
+from model_compliance_checking.to_retrival.schemas import EvidenceUnit, RelevantEvidenceSet, RevisionDiffBundle
 from model_compliance_checking.to_retrival.index import evidence_unit_from_payload
 from model_compliance_checking.to_retrival.rag.request_utils import request_unit_from_payload
 from model_request_extract_llm.request_unit import RequestExtractLLMProviderConfig, RequestExtractLLMPipeline, build_request_extract_llm
-from model_request_extract_llm.request_unit.demo_openai import request_units_to_payload
+from model_request_extract_llm.request_unit.serialization import request_units_to_payload
 from model_revision_align.block_aligner import BlockAligner
 from model_revision_align.document_tree_builder import build_document_tree
 from model_revision_align.multimodal_aligner import align_multimodal
@@ -306,7 +306,7 @@ def _write_rag_outputs(
         evidence_index,
         limit=int(os.getenv("RAG_PROOF_LIMIT", "12")),
     )
-    proof_sets = [trace.proof_set for trace in traces]
+    relevant_sets = [trace.relevant_evidence_set for trace in traces]
     retrieval_payload = {
         "source": {
             "evidence_units_file": str(evidence_output),
@@ -314,15 +314,13 @@ def _write_rag_outputs(
             "embedding_backend": "qwen",
             "embedding_cache_file": os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
         },
-        "note": "Retrieved evidence uses Qwen-verified hits. Compact proof sets are included separately for downstream compliance checking.",
+        "note": "Retrieved evidence is the final relevant EvidenceUnit set after Qwen pairwise verification and relevant-evidence selection. Recall-first candidates are written to recall_candidate_pool.json.",
         "counts": {
             "request_units": len(request_units),
-            "proof_sets": len(proof_sets),
-            "unique_retrieved_evidence_units": len(_unique_verified_evidence_units(traces)),
+            "relevant_evidence_sets": len(relevant_sets),
+            "unique_relevant_evidence_units": len(_unique_relevant_evidence_units(relevant_sets)),
         },
-        "request_evidence_units": _request_verified_evidence_units(traces),
-        "retrieved_evidence_units": _unique_verified_evidence_units(traces),
-        "evidence_proof_sets": [proof_set.to_dict() for proof_set in proof_sets],
+        "request_relevant_evidence_units": _request_relevant_evidence_units(relevant_sets),
     }
     retrieval_output = output_dir / "retrieved_evidence_units.json"
     _write_json(retrieval_output, retrieval_payload)
@@ -386,40 +384,40 @@ def _write_rag_outputs(
             },
             "counts": {
                 "request_units": len(request_units),
-                "proof_sets": len(proof_sets),
+                "relevant_evidence_sets": len(relevant_sets),
             },
-            "request_unit_evidence_units": _request_unit_verified_evidence_units(request_units, traces),
+            "request_unit_evidence_units": _request_unit_evidence_units(request_units, relevant_sets),
         },
     )
 
-    assert proof_sets and len(proof_sets) == len(request_units)
+    assert relevant_sets and len(relevant_sets) == len(request_units)
     return retrieval_output, request_unit_evidence_output
 
 
 def _recall_candidate_pool_item(trace: object) -> dict:
     verified_hits = list(trace.verified_hits)
-    proof_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.candidates}
+    relevant_ids = {candidate.evidence_unit.evidence_id for candidate in trace.relevant_evidence_set.relevant_evidence}
     return {
         "request_id": trace.request_id,
         "request_text": trace.request_text,
-        "proof_evidence_ids": sorted(proof_ids),
+        "relevant_evidence_ids": sorted(relevant_ids),
         "candidate_count": len(verified_hits),
         "candidates": [
-            _compact_hit_payload(hit, rank, evidence_id in proof_ids)
+            _compact_hit_payload(hit, rank, evidence_id in relevant_ids)
             for rank, hit in enumerate(verified_hits, start=1)
             for evidence_id in [hit.evidence_unit.evidence_id]
         ],
     }
 
 
-def _compact_hit_payload(hit: object, rank: int, in_proof: bool) -> dict:
+def _compact_hit_payload(hit: object, rank: int, in_relevant_set: bool) -> dict:
     evidence_unit = hit.evidence_unit
     return {
         "rank": rank,
         "evidence_id": evidence_unit.evidence_id,
         "score": hit.score,
         "relation": hit.relation,
-        "in_proof": in_proof,
+        "in_relevant_set": in_relevant_set,
         "covered_slots": list(hit.covered_slots),
         "slot_scores": dict(hit.slot_scores),
         "verifier_scores": dict(hit.verifier_scores),
@@ -432,21 +430,19 @@ def _compact_hit_payload(hit: object, rank: int, in_proof: bool) -> dict:
     }
 
 
-def _unique_retrieved_evidence_units(proof_sets: list[EvidenceProofSet]) -> list[dict]:
+def _unique_relevant_evidence_units(relevant_sets: list[RelevantEvidenceSet]) -> list[dict]:
     seen: set[str] = set()
     out: list[dict] = []
-    for proof_set in proof_sets:
-        for candidate in proof_set.candidates:
+    for relevant_set in relevant_sets:
+        for candidate in relevant_set.relevant_evidence:
             evidence_id = candidate.evidence_unit.evidence_id
             if evidence_id in seen:
                 continue
             seen.add(evidence_id)
             payload = candidate.evidence_unit.to_dict()
             payload["best_candidate_score"] = candidate.score
-            payload["relation"] = candidate.relation
             payload["covered_slots"] = list(candidate.covered_slots)
             payload["missing_slots"] = list(candidate.missing_slots)
-            payload["verifier_scores"] = dict(candidate.verifier_scores)
             out.append(payload)
     return out
 
@@ -469,46 +465,25 @@ def _unique_verified_evidence_units(traces: list[object]) -> list[dict]:
     return out
 
 
-def _request_evidence_units(proof_sets: list[EvidenceProofSet]) -> list[dict]:
+def _request_relevant_evidence_units(relevant_sets: list[RelevantEvidenceSet]) -> list[dict]:
     request_items: list[dict] = []
-    for proof_set in proof_sets:
+    for relevant_set in relevant_sets:
         evidence_items: list[dict] = []
-        for rank, candidate in enumerate(proof_set.candidates, start=1):
+        for rank, candidate in enumerate(relevant_set.relevant_evidence, start=1):
             evidence_payload = candidate.evidence_unit.to_dict()
             evidence_payload["rank"] = rank
             evidence_payload["candidate_score"] = candidate.score
-            evidence_payload["relation"] = candidate.relation
             evidence_payload["covered_slots"] = list(candidate.covered_slots)
             evidence_payload["missing_slots"] = list(candidate.missing_slots)
-            evidence_payload["slot_scores"] = dict(candidate.slot_scores)
-            evidence_payload["channel_scores"] = dict(candidate.channel_scores)
-            evidence_payload["verifier_scores"] = dict(candidate.verifier_scores)
-            evidence_payload["notes"] = list(candidate.notes)
             evidence_items.append(evidence_payload)
 
         request_items.append(
             {
-                "request_id": proof_set.request_id,
-                "request_text": proof_set.request_text,
-                "coverage": dict(proof_set.coverage),
-                "missing_slots": list(proof_set.missing_slots),
+                "request_id": relevant_set.request_id,
+                "request_text": relevant_set.request_text,
+                "coverage": dict(relevant_set.coverage),
+                "missing_slots": list(relevant_set.missing_slots),
                 "evidence_count": len(evidence_items),
-                "positive_evidence_count": len(proof_set.positive_evidence),
-                "counter_evidence_count": len(proof_set.counter_evidence),
-                "context_evidence_count": len(proof_set.context_evidence),
-                "evidence_groups": list(proof_set.evidence_groups),
-                "positive_evidence": [
-                    _compact_evidence_payload(candidate, rank)
-                    for rank, candidate in enumerate(proof_set.positive_evidence, start=1)
-                ],
-                "counter_evidence": [
-                    _compact_evidence_payload(candidate, rank)
-                    for rank, candidate in enumerate(proof_set.counter_evidence, start=1)
-                ],
-                "context_evidence": [
-                    _compact_evidence_payload(candidate, rank)
-                    for rank, candidate in enumerate(proof_set.context_evidence, start=1)
-                ],
                 "evidence_units": evidence_items,
             }
         )
@@ -527,46 +502,30 @@ def _request_verified_evidence_units(traces: list[object]) -> list[dict]:
                 "request_id": trace.request_id,
                 "request_text": trace.request_text,
                 "retrieved_evidence_count": len(evidence_items),
-                "compact_proof_count": len(trace.proof_set.candidates),
+                "relevant_evidence_count": len(trace.relevant_evidence_set.relevant_evidence),
                 "evidence_units": evidence_items,
             }
         )
     return request_items
 
 
-def _request_unit_evidence_units(request_units: list[object], proof_sets: list[EvidenceProofSet]) -> list[dict]:
+def _request_unit_evidence_units(request_units: list[object], relevant_sets: list[RelevantEvidenceSet]) -> list[dict]:
     request_payloads = request_units_to_payload(request_units).get("request_units", [])
     request_items: list[dict] = []
-    for index, proof_set in enumerate(proof_sets):
+    for index, relevant_set in enumerate(relevant_sets):
         request_unit_payload = request_payloads[index] if index < len(request_payloads) else {}
         evidence_items = [
             _compact_evidence_payload(candidate, rank)
-            for rank, candidate in enumerate(proof_set.candidates, start=1)
+            for rank, candidate in enumerate(relevant_set.relevant_evidence, start=1)
         ]
         request_items.append(
             {
-                "request_id": proof_set.request_id,
+                "request_id": relevant_set.request_id,
                 "request_unit": request_unit_payload,
-                "request_text": proof_set.request_text,
-                "coverage": dict(proof_set.coverage),
-                "missing_slots": list(proof_set.missing_slots),
+                "request_text": relevant_set.request_text,
+                "coverage": dict(relevant_set.coverage),
+                "missing_slots": list(relevant_set.missing_slots),
                 "evidence_count": len(evidence_items),
-                "positive_evidence_count": len(proof_set.positive_evidence),
-                "counter_evidence_count": len(proof_set.counter_evidence),
-                "context_evidence_count": len(proof_set.context_evidence),
-                "evidence_groups": list(proof_set.evidence_groups),
-                "positive_evidence": [
-                    _compact_evidence_payload(candidate, rank)
-                    for rank, candidate in enumerate(proof_set.positive_evidence, start=1)
-                ],
-                "counter_evidence": [
-                    _compact_evidence_payload(candidate, rank)
-                    for rank, candidate in enumerate(proof_set.counter_evidence, start=1)
-                ],
-                "context_evidence": [
-                    _compact_evidence_payload(candidate, rank)
-                    for rank, candidate in enumerate(proof_set.context_evidence, start=1)
-                ],
                 "evidence_units": evidence_items,
             }
         )
@@ -588,7 +547,7 @@ def _request_unit_verified_evidence_units(request_units: list[object], traces: l
                 "request_unit": request_unit_payload,
                 "request_text": trace.request_text,
                 "retrieved_evidence_count": len(evidence_items),
-                "compact_proof_count": len(trace.proof_set.candidates),
+                "relevant_evidence_count": len(trace.relevant_evidence_set.relevant_evidence),
                 "evidence_units": evidence_items,
             }
         )
@@ -603,10 +562,8 @@ def _compact_evidence_payload(candidate: object, rank: int) -> dict:
         "edit_type": evidence_unit.edit_type,
         "alignment_type": evidence_unit.alignment_type,
         "candidate_score": candidate.score,
-        "relation": candidate.relation,
         "covered_slots": list(candidate.covered_slots),
         "missing_slots": list(candidate.missing_slots),
-        "verifier_scores": dict(candidate.verifier_scores),
         "old_text": evidence_unit.old_text,
         "new_text": evidence_unit.new_text,
     }
@@ -638,46 +595,43 @@ def _retrieval_quality_summary(traces: list[object], gold: dict[str, set[str]] |
         }
     gold = gold or {}
 
-    empty_proof = [trace for trace in traces if not trace.proof_set.candidates]
+    empty_relevant = [trace for trace in traces if not trace.relevant_evidence_set.relevant_evidence]
     empty_verified = [trace for trace in traces if not trace.verified_hits]
-    proof_counts = [len(trace.proof_set.candidates) for trace in traces]
+    relevant_counts = [len(trace.relevant_evidence_set.relevant_evidence) for trace in traces]
     verified_counts = [len(trace.verified_hits) for trace in traces]
     relation_counts: dict[str, int] = {}
     for trace in traces:
-        for candidate in trace.proof_set.candidates:
+        for candidate in trace.relevant_evidence_set.relevant_evidence:
             relation_counts[candidate.relation] = relation_counts.get(candidate.relation, 0) + 1
     missing_target = [
         trace
         for trace in traces
-        if "target" in set(trace.proof_set.missing_slots)
+        if "target" in set(trace.relevant_evidence_set.missing_slots)
     ]
     missing_location = [
         trace
         for trace in traces
-        if "location" in set(trace.proof_set.missing_slots)
+        if "location" in set(trace.relevant_evidence_set.missing_slots)
     ]
     missing_operation = [
         trace
         for trace in traces
-        if "operation" in set(trace.proof_set.missing_slots)
+        if "operation" in set(trace.relevant_evidence_set.missing_slots)
     ]
     summary = {
         "note": "These are retrieval health metrics, not true recall. True recall requires a gold RU-EU relevance file.",
         "request_units": total,
-        "empty_proof_sets": len(empty_proof),
-        "empty_proof_set_rate": round(len(empty_proof) / total, 6),
+        "empty_relevant_evidence_sets": len(empty_relevant),
+        "empty_relevant_evidence_set_rate": round(len(empty_relevant) / total, 6),
         "empty_verified_candidate_sets": len(empty_verified),
         "empty_verified_candidate_rate": round(len(empty_verified) / total, 6),
-        "avg_proof_candidates": round(sum(proof_counts) / total, 6),
+        "avg_relevant_evidence": round(sum(relevant_counts) / total, 6),
         "avg_verified_candidates": round(sum(verified_counts) / total, 6),
-        "avg_positive_evidence": round(sum(len(trace.proof_set.positive_evidence) for trace in traces) / total, 6),
-        "avg_counter_evidence": round(sum(len(trace.proof_set.counter_evidence) for trace in traces) / total, 6),
-        "avg_context_evidence": round(sum(len(trace.proof_set.context_evidence) for trace in traces) / total, 6),
-        "proof_relation_counts": relation_counts,
-        "missing_target_in_proof": len(missing_target),
-        "missing_location_in_proof": len(missing_location),
-        "missing_operation_in_proof": len(missing_operation),
-        "empty_request_ids": [trace.request_id for trace in empty_proof],
+        "relevant_relation_counts": relation_counts,
+        "missing_target_in_relevant_set": len(missing_target),
+        "missing_location_in_relevant_set": len(missing_location),
+        "missing_operation_in_relevant_set": len(missing_operation),
+        "empty_request_ids": [trace.request_id for trace in empty_relevant],
         "missing_target_request_ids": [trace.request_id for trace in missing_target],
         "missing_location_request_ids": [trace.request_id for trace in missing_location],
         "missing_operation_request_ids": [trace.request_id for trace in missing_operation],
@@ -702,38 +656,24 @@ def _gold_recall_summary(traces: list[object], gold: dict[str, set[str]]) -> dic
     per_request = []
     for trace in evaluated:
         relevant = gold[trace.request_id]
-        proof_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.candidates}
-        positive_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.positive_evidence}
-        counter_ids = {candidate.evidence_unit.evidence_id for candidate in trace.proof_set.counter_evidence}
-        decisive_ids = positive_ids | counter_ids
-        group_ids = {
-            str(evidence_id)
-            for group in trace.proof_set.evidence_groups
-            for evidence_id in group.get("evidence_ids", [])
-        }
+        relevant_ids = {candidate.evidence_unit.evidence_id for candidate in trace.relevant_evidence_set.relevant_evidence}
         verified20_ids = {hit.evidence_unit.evidence_id for hit in trace.verified_hits[:20]}
         verified50_ids = {hit.evidence_unit.evidence_id for hit in trace.verified_hits[:50]}
         per_request.append(
             {
                 "request_id": trace.request_id,
                 "gold_relevant_count": len(relevant),
-                "proof_recall": round(recall(proof_ids, relevant), 6),
-                "decisive_proof_recall": round(recall(decisive_ids, relevant), 6),
-                "positive_proof_recall": round(recall(positive_ids, relevant), 6),
-                "group_evidence_recall": round(recall(group_ids, relevant), 6),
+                "relevant_evidence_recall": round(recall(relevant_ids, relevant), 6),
                 "verified_recall_at_20": round(recall(verified20_ids, relevant), 6),
                 "verified_recall_at_50": round(recall(verified50_ids, relevant), 6),
-                "missed_by_proof": sorted(relevant - proof_ids),
+                "missed_by_relevant_evidence": sorted(relevant - relevant_ids),
                 "missed_by_verified_at_50": sorted(relevant - verified50_ids),
             }
         )
 
     return {
         "gold_request_units": len(evaluated),
-        "macro_proof_recall": round(sum(item["proof_recall"] for item in per_request) / len(per_request), 6),
-        "macro_decisive_proof_recall": round(sum(item["decisive_proof_recall"] for item in per_request) / len(per_request), 6),
-        "macro_positive_proof_recall": round(sum(item["positive_proof_recall"] for item in per_request) / len(per_request), 6),
-        "macro_group_evidence_recall": round(sum(item["group_evidence_recall"] for item in per_request) / len(per_request), 6),
+        "macro_relevant_evidence_recall": round(sum(item["relevant_evidence_recall"] for item in per_request) / len(per_request), 6),
         "macro_verified_recall_at_20": round(sum(item["verified_recall_at_20"] for item in per_request) / len(per_request), 6),
         "macro_verified_recall_at_50": round(sum(item["verified_recall_at_50"] for item in per_request) / len(per_request), 6),
         "per_request": per_request,

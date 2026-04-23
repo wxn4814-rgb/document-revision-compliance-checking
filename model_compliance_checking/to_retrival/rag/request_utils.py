@@ -94,7 +94,7 @@ def quoted_terms(unit: CoreRequestUnit) -> list[str]:
     Review comments often cite the exact text that should be changed, while the
     LLM-normalized target may become abstract, e.g. "测试性残留语句". Keeping the
     quoted source span as a target anchor improves recall without weakening the
-    downstream target-first proof-set constraint.
+    downstream target-first relevance constraint.
     """
 
     chunks: list[object] = [

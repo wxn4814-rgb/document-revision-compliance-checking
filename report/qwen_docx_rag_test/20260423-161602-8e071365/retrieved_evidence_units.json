@@ -1,0 +1,17 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-161602-8e071365\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-161602-8e071365\\request_units.json",
+    "embedding_backend": "qwen",
+    "embedding_cache_file": "E:\\pythonProjects\\documnet_compare\\report\\rag_embedding_cache\\qwen_embeddings.json"
+  },
+  "note": "Retrieved evidence uses Qwen-verified hits. Compact proof sets are included separately for downstream compliance checking.",
+  "counts": {
+    "request_units": 0,
+    "proof_sets": 0,
+    "unique_retrieved_evidence_units": 0
+  },
+  "request_evidence_units": [],
+  "retrieved_evidence_units": [],
+  "evidence_proof_sets": []
+}

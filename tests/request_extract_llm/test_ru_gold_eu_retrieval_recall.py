@@ -25,9 +25,9 @@ LOCAL_QWEN_KEYS_FILE = ROOT / "config" / "local_qwen_keys.json"
 GLOBAL_RAG_CACHE_PATH = ROOT / "report" / "rag_embedding_cache" / "qwen_embeddings.json"
 GLOBAL_RAG_LLM_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_pairwise_decisions.json"
 
-RU_GOLD_FILE = ROOT / "model_request_extract_llm" / "request_unit" / "gold" / "request_unit_gold_sample_request_comments.json"
-EU_GOLD_FILE = ROOT / "model_compliance_checking" / "to_retrival" / "gold" / "evidence_unit_retrieval_gold_sample_request_comments.json"
-EVIDENCE_UNITS_FILE = ROOT / "report" / "qwen_docx_rag_test" / "20260421-172810-recovered-ru-eu" / "evidence_units.json"
+DEFAULT_RU_GOLD_FILE = ROOT / "data" / "request_unit" / "gold" / "request_unit_gold_sample_request_comments.json"
+DEFAULT_EU_GOLD_FILE = ROOT / "data" / "retrieval" / "gold" / "evidence_unit_retrieval_gold_sample_request_comments.json"
+DEFAULT_EVIDENCE_UNITS_FILE = ROOT / "report" / "qwen_docx_rag_test" / "20260421-172810-recovered-ru-eu" / "evidence_units.json"
 
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
 
@@ -43,6 +43,23 @@ def _load_local_qwen_config() -> None:
     rag_key = str(payload.get("rag_api_key") or "").strip()
     if rag_key:
         os.environ.setdefault(RAG_API_KEY_ENV, rag_key)
+
+
+def _env_path(name: str, default: Path) -> Path:
+    value = os.getenv(name, "").strip().strip('"')
+    return Path(value).resolve() if value else default
+
+
+def _ru_gold_file() -> Path:
+    return _env_path("RAG_RU_GOLD_FILE", DEFAULT_RU_GOLD_FILE)
+
+
+def _eu_gold_file() -> Path:
+    return _env_path("RAG_EU_GOLD_FILE", DEFAULT_EU_GOLD_FILE)
+
+
+def _evidence_units_file() -> Path:
+    return _env_path("RAG_EVIDENCE_UNITS_FILE", DEFAULT_EVIDENCE_UNITS_FILE)
 
 
 def _write_json(path: Path, payload: dict) -> None:
@@ -131,15 +148,19 @@ def _candidate_union_ids(trace: object) -> list[str]:
     return out
 
 
-def _proof_ids(proof_set: object) -> list[str]:
-    return [candidate.evidence_unit.evidence_id for candidate in proof_set.candidates]
+def _relevant_ids(relevant_set: object) -> list[str]:
+    return [candidate.evidence_unit.evidence_id for candidate in relevant_set.relevant_evidence]
 
 
-def _bucket_ids(candidates: Iterable[object]) -> list[str]:
-    return [candidate.evidence_unit.evidence_id for candidate in candidates]
-
-
-def _evaluate_traces(traces: list[object], gold: dict[str, set[str]], evidence_ids: set[str]) -> dict:
+def _evaluate_traces(
+    traces: list[object],
+    gold: dict[str, set[str]],
+    evidence_ids: set[str],
+    *,
+    ru_gold_file: Path,
+    eu_gold_file: Path,
+    evidence_units_file: Path,
+) -> dict:
     per_request: list[dict] = []
     missing_gold_evidence_ids = {
         request_id: sorted(relevant_ids - evidence_ids)
@@ -154,16 +175,7 @@ def _evaluate_traces(traces: list[object], gold: dict[str, set[str]], evidence_i
 
         candidate_ids = _candidate_union_ids(trace)
         verified_ids = _ids(trace.verified_hits)
-        proof_ids = _proof_ids(trace.proof_set)
-        positive_ids = _bucket_ids(trace.proof_set.positive_evidence)
-        counter_ids = _bucket_ids(trace.proof_set.counter_evidence)
-        context_ids = _bucket_ids(trace.proof_set.context_evidence)
-        decisive_ids = [*positive_ids, *counter_ids]
-        group_ids = {
-            str(evidence_id)
-            for group in trace.proof_set.evidence_groups
-            for evidence_id in group.get("evidence_ids", [])
-        }
+        relevant_ids = _relevant_ids(trace.relevant_evidence_set)
 
         per_request.append(
             {
@@ -172,28 +184,19 @@ def _evaluate_traces(traces: list[object], gold: dict[str, set[str]], evidence_i
                 "gold_relevant_evidence_ids": sorted(relevant),
                 "candidate_union_count": len(candidate_ids),
                 "verified_candidate_count": len(verified_ids),
-                "proof_count": len(proof_ids),
-                "positive_proof_count": len(positive_ids),
-                "counter_proof_count": len(counter_ids),
-                "context_proof_count": len(context_ids),
-                "evidence_group_count": len(trace.proof_set.evidence_groups),
+                "relevant_evidence_count": len(relevant_ids),
                 "candidate_union_recall": round(_recall(candidate_ids, relevant), 6),
                 "verified_recall": round(_recall(verified_ids, relevant), 6),
                 "verified_recall_at_20": round(_recall(verified_ids[:20], relevant), 6),
                 "verified_recall_at_50": round(_recall(verified_ids[:50], relevant), 6),
                 "verified_precision": round(_precision(verified_ids, relevant), 6),
-                "proof_recall": round(_recall(proof_ids, relevant), 6),
-                "proof_precision": round(_precision(proof_ids, relevant), 6),
-                "decisive_proof_recall": round(_recall(decisive_ids, relevant), 6),
-                "decisive_proof_precision": round(_precision(decisive_ids, relevant), 6),
-                "positive_proof_recall": round(_recall(positive_ids, relevant), 6),
-                "positive_proof_precision": round(_precision(positive_ids, relevant), 6),
-                "group_evidence_recall": round(_recall(group_ids, relevant), 6),
-                "proof_false_positive_count": len(set(proof_ids) - relevant),
-                "proof_false_positive_ids": sorted(set(proof_ids) - relevant),
+                "relevant_evidence_recall": round(_recall(relevant_ids, relevant), 6),
+                "relevant_evidence_precision": round(_precision(relevant_ids, relevant), 6),
+                "relevant_false_positive_count": len(set(relevant_ids) - relevant),
+                "relevant_false_positive_ids": sorted(set(relevant_ids) - relevant),
                 "missed_by_candidate_union": sorted(relevant - set(candidate_ids)),
                 "missed_by_verified": sorted(relevant - set(verified_ids)),
-                "missed_by_proof": sorted(relevant - set(proof_ids)),
+                "missed_by_relevant_evidence": sorted(relevant - set(relevant_ids)),
             }
         )
 
@@ -204,9 +207,9 @@ def _evaluate_traces(traces: list[object], gold: dict[str, set[str]], evidence_i
 
     return {
         "source": {
-            "ru_gold_file": str(RU_GOLD_FILE),
-            "eu_gold_file": str(EU_GOLD_FILE),
-            "evidence_units_file": str(EVIDENCE_UNITS_FILE),
+            "ru_gold_file": str(ru_gold_file),
+            "eu_gold_file": str(eu_gold_file),
+            "evidence_units_file": str(evidence_units_file),
         },
         "counts": {
             "gold_request_units": len(gold),
@@ -220,15 +223,10 @@ def _evaluate_traces(traces: list[object], gold: dict[str, set[str]], evidence_i
             "macro_verified_recall_at_20": macro("verified_recall_at_20"),
             "macro_verified_recall_at_50": macro("verified_recall_at_50"),
             "macro_verified_precision": macro("verified_precision"),
-            "macro_proof_recall": macro("proof_recall"),
-            "macro_proof_precision": macro("proof_precision"),
-            "macro_decisive_proof_recall": macro("decisive_proof_recall"),
-            "macro_decisive_proof_precision": macro("decisive_proof_precision"),
-            "macro_positive_proof_recall": macro("positive_proof_recall"),
-            "macro_positive_proof_precision": macro("positive_proof_precision"),
-            "macro_group_evidence_recall": macro("group_evidence_recall"),
-            "avg_proof_count": round(
-                sum(item["proof_count"] for item in per_request) / max(1, len(per_request)),
+            "macro_relevant_evidence_recall": macro("relevant_evidence_recall"),
+            "macro_relevant_evidence_precision": macro("relevant_evidence_precision"),
+            "avg_relevant_evidence_count": round(
+                sum(item["relevant_evidence_count"] for item in per_request) / max(1, len(per_request)),
                 6,
             ),
             "avg_verified_count": round(
@@ -236,7 +234,7 @@ def _evaluate_traces(traces: list[object], gold: dict[str, set[str]], evidence_i
                 6,
             ),
             "empty_but_should_hit_rate": round(
-                sum(1 for item in per_request if item["proof_count"] == 0 and item["gold_relevant_evidence_ids"]) / max(1, len(per_request)),
+                sum(1 for item in per_request if item["relevant_evidence_count"] == 0 and item["gold_relevant_evidence_ids"]) / max(1, len(per_request)),
                 6,
             ),
         },
@@ -253,28 +251,8 @@ def _compact_evidence_hit(candidate: object, rank: int) -> dict:
         "edit_type": evidence_unit.edit_type,
         "alignment_type": evidence_unit.alignment_type,
         "candidate_score": candidate.score,
-        "relation": candidate.relation,
         "covered_slots": list(candidate.covered_slots),
         "missing_slots": list(candidate.missing_slots),
-        "verifier_scores": dict(candidate.verifier_scores),
-        "notes": list(candidate.notes),
-        "old_text": evidence_unit.old_text,
-        "new_text": evidence_unit.new_text,
-    }
-
-
-def _compact_verified_hit(hit: object, rank: int) -> dict:
-    evidence_unit = hit.evidence_unit
-    return {
-        "rank": rank,
-        "evidence_id": evidence_unit.evidence_id,
-        "edit_type": evidence_unit.edit_type,
-        "alignment_type": evidence_unit.alignment_type,
-        "retrieval_score": hit.score,
-        "relation": hit.relation,
-        "covered_slots": list(hit.covered_slots),
-        "slot_scores": dict(hit.slot_scores),
-        "verifier_scores": dict(hit.verifier_scores),
         "old_text": evidence_unit.old_text,
         "new_text": evidence_unit.new_text,
     }
@@ -287,11 +265,13 @@ def _write_outputs(
     evidence_units: list[object],
     traces: list[object],
     evaluation: dict,
+    ru_gold_file: Path,
+    evidence_units_file: Path,
 ) -> None:
     _write_json(
         output_dir / "request_units_from_gold.json",
         {
-            "source": {"ru_gold_file": str(RU_GOLD_FILE)},
+            "source": {"ru_gold_file": str(ru_gold_file)},
             "request_units": [
                 {"request_id": request_id, **unit_payload}
                 for request_id, _, unit_payload in ru_gold_items
@@ -301,7 +281,7 @@ def _write_outputs(
     _write_json(
         output_dir / "evidence_units.json",
         {
-            "source": {"evidence_units_file": str(EVIDENCE_UNITS_FILE)},
+            "source": {"evidence_units_file": str(evidence_units_file)},
             "counts": {"evidence_units": len(evidence_units)},
             "evidence_units": [unit.to_dict() for unit in evidence_units],
         },
@@ -313,50 +293,15 @@ def _write_outputs(
                 "request_units_file": str(output_dir / "request_units_from_gold.json"),
                 "evidence_units_file": str(output_dir / "evidence_units.json"),
             },
-            "note": "This file contains all Qwen-verified retrieved EvidenceUnits for each RequestUnit. Compact proof sets are written to compact_proof_sets.json.",
+            "note": "Final relevant EvidenceUnits selected for each RequestUnit. Compliance judgement is not performed here.",
             "request_unit_evidence_units": [
                 {
                     "request_id": trace.request_id,
                     "request_text": trace.request_text,
-                    "retrieved_evidence_count": len(trace.verified_hits),
-                    "compact_proof_count": len(trace.proof_set.candidates),
-                    "evidence_units": [
-                        _compact_verified_hit(hit, rank)
-                        for rank, hit in enumerate(trace.verified_hits, start=1)
-                    ],
-                }
-                for trace in traces
-            ],
-        },
-    )
-    _write_json(
-        output_dir / "compact_proof_sets.json",
-        {
-            "note": "Compact evidence sets selected from retrieved_evidence_units. These are for downstream compliance checking, not for EU recall measurement.",
-            "request_unit_proof_sets": [
-                {
-                    "request_id": trace.request_id,
-                    "request_text": trace.request_text,
-                    "evidence_count": len(trace.proof_set.candidates),
-                    "positive_evidence_count": len(trace.proof_set.positive_evidence),
-                    "counter_evidence_count": len(trace.proof_set.counter_evidence),
-                    "context_evidence_count": len(trace.proof_set.context_evidence),
-                    "evidence_groups": list(trace.proof_set.evidence_groups),
-                    "positive_evidence": [
-                        _compact_evidence_hit(candidate, rank)
-                        for rank, candidate in enumerate(trace.proof_set.positive_evidence, start=1)
-                    ],
-                    "counter_evidence": [
-                        _compact_evidence_hit(candidate, rank)
-                        for rank, candidate in enumerate(trace.proof_set.counter_evidence, start=1)
-                    ],
-                    "context_evidence": [
-                        _compact_evidence_hit(candidate, rank)
-                        for rank, candidate in enumerate(trace.proof_set.context_evidence, start=1)
-                    ],
+                    "relevant_evidence_count": len(trace.relevant_evidence_set.relevant_evidence),
                     "evidence_units": [
                         _compact_evidence_hit(candidate, rank)
-                        for rank, candidate in enumerate(trace.proof_set.candidates, start=1)
+                        for rank, candidate in enumerate(trace.relevant_evidence_set.relevant_evidence, start=1)
                     ],
                 }
                 for trace in traces
@@ -388,22 +333,25 @@ class TestRuGoldEuRetrievalRecall:
         _load_local_qwen_config()
         if not os.getenv(RAG_API_KEY_ENV, "").strip():
             pytest.skip(f"Missing Qwen API key env var: {RAG_API_KEY_ENV}")
-        for path in [RU_GOLD_FILE, EU_GOLD_FILE, EVIDENCE_UNITS_FILE]:
+        ru_gold_file = _ru_gold_file()
+        eu_gold_file = _eu_gold_file()
+        evidence_units_file = _evidence_units_file()
+        for path in [ru_gold_file, eu_gold_file, evidence_units_file]:
             if not path.exists():
                 pytest.fail(f"Required file does not exist: {path}")
 
-        ru_gold_items = _load_ru_gold(RU_GOLD_FILE)
-        eu_gold = _load_eu_gold(EU_GOLD_FILE)
+        ru_gold_items = _load_ru_gold(ru_gold_file)
+        eu_gold = _load_eu_gold(eu_gold_file)
         requested_ids = _requested_eval_ids()
         if requested_ids:
             ru_gold_items = [item for item in ru_gold_items if item[0] in requested_ids]
             eu_gold = {request_id: relevant for request_id, relevant in eu_gold.items() if request_id in requested_ids}
-        evidence_units = _load_evidence_units(EVIDENCE_UNITS_FILE)
+        evidence_units = _load_evidence_units(evidence_units_file)
         evidence_ids = {unit.evidence_id for unit in evidence_units}
 
-        assert ru_gold_items, f"No RU gold units in {RU_GOLD_FILE}"
-        assert eu_gold, f"No EU retrieval gold labels in {EU_GOLD_FILE}"
-        assert evidence_units, f"No EvidenceUnits in {EVIDENCE_UNITS_FILE}"
+        assert ru_gold_items, f"No RU gold units in {ru_gold_file}"
+        assert eu_gold, f"No EU retrieval gold labels in {eu_gold_file}"
+        assert evidence_units, f"No EvidenceUnits in {evidence_units_file}"
 
         output_dir = REPORT_ROOT / f"{_run_id()}-ru-gold-rag"
         retriever = _build_rag_retriever()
@@ -412,13 +360,22 @@ class TestRuGoldEuRetrievalRecall:
             retriever.retrieve_trace(request_unit, evidence_index, limit=int(os.getenv("RAG_PROOF_LIMIT", "12")), request_id=request_id)
             for request_id, request_unit, _ in ru_gold_items
         ]
-        evaluation = _evaluate_traces(traces, eu_gold, evidence_ids)
+        evaluation = _evaluate_traces(
+            traces,
+            eu_gold,
+            evidence_ids,
+            ru_gold_file=ru_gold_file,
+            eu_gold_file=eu_gold_file,
+            evidence_units_file=evidence_units_file,
+        )
         _write_outputs(
             output_dir=output_dir,
             ru_gold_items=ru_gold_items,
             evidence_units=evidence_units,
             traces=traces,
             evaluation=evaluation,
+            ru_gold_file=ru_gold_file,
+            evidence_units_file=evidence_units_file,
         )
 
         print(f"\nRU gold RAG output: {output_dir}")

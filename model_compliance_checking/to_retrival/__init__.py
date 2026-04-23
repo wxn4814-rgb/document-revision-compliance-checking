@@ -5,21 +5,21 @@ from .rag import (
     HybridEvidenceRagRetrieverConfig,
 )
 from .schemas import (
-    EvidenceProofCandidate,
-    EvidenceProofSet,
     EvidenceRetrievalHit,
     EvidenceUnit,
+    RelevantEvidenceCandidate,
+    RelevantEvidenceSet,
     RevisionDiffBundle,
 )
 
 __all__ = [
     "EvidenceIndex",
-    "EvidenceProofCandidate",
-    "EvidenceProofSet",
     "EvidenceRetrievalHit",
     "EvidenceUnit",
     "HybridEvidenceRagRetriever",
     "HybridEvidenceRagRetrieverConfig",
+    "RelevantEvidenceCandidate",
+    "RelevantEvidenceSet",
     "RevisionDiffBundle",
     "EvidenceUnitGenerate",
     "coerce_revision_bundle",

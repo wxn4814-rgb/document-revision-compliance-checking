@@ -1,0 +1,32 @@
+{
+  "schema_version": "evidence-retrieval-gold-v1",
+  "source_request_gold": "data/request_unit/gold/request_target_explicit_location_explicit.json",
+  "annotation_status": "template_for_human_annotation",
+  "items": [
+    {
+      "request_id": "TEL01-RU01",
+      "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+      "relevant_evidence_ids": ["SEC-3"]
+    },
+    {
+      "request_id": "TEL02-RU01",
+      "request_text": "请在2.2 节开头补充说明“偏差分解”这一分析步骤引入的动机，当前读者不容易理解为什么这里要先做这一步。",
+      "relevant_evidence_ids": ["BLK-23", "SPN-76"]
+    },
+    {
+      "request_id": "TEL03-RU01",
+      "request_text": "引言最后一段中的英文模板句 “The reminder of this paper...” 与本文内容无关，建议删除。",
+      "relevant_evidence_ids": ["BLK-8", "SPN-46"]
+    },
+    {
+      "request_id": "TEL04-RU01",
+      "request_text": "第 2 节首段末尾的 “Detailed information refers to Sections 2.1-2.3.” 仍是英文残留，建议改成中文或删除。",
+      "relevant_evidence_ids": ["BLK-9", "SPN-49"]
+    },
+    {
+      "request_id": "TEL05-RU01",
+      "request_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法。",
+      "relevant_evidence_ids": ["SEC-7","SEC-9"]
+    }
+  ]
+}

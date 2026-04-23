@@ -1,0 +1,37 @@
+{
+  "source": {
+    "candidate_pool_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-162042-28c30a5f\\recall_candidate_pool.json"
+  },
+  "items": [
+    {
+      "request_id": "RU-1",
+      "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+      "relevant_evidence_ids": []
+    },
+    {
+      "request_id": "RU-2",
+      "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+      "relevant_evidence_ids": []
+    },
+    {
+      "request_id": "RU-3",
+      "request_text": "请在2.2 节开头补充说明“偏差分解”这一分析步骤引入的动机，当前读者不容易理解为什么这里要先做这一步。",
+      "relevant_evidence_ids": []
+    },
+    {
+      "request_id": "RU-4",
+      "request_text": "引言最后一段中的英文模板句 “The reminder of this paper...” 与本文内容无关，建议删除。",
+      "relevant_evidence_ids": []
+    },
+    {
+      "request_id": "RU-5",
+      "request_text": "第 2 节首段末尾的 “Detailed information refers to Sections 2.1-2.3.” 仍是英文残留，建议改成中文或删除。",
+      "relevant_evidence_ids": []
+    },
+    {
+      "request_id": "RU-6",
+      "request_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法。",
+      "relevant_evidence_ids": []
+    }
+  ]
+}

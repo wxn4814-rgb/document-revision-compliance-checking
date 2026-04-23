@@ -10,8 +10,8 @@ from model_compliance_checking.to_retrival.rag import (
     RagEmbeddingConfig,
     build_embedding_model,
 )
-from model_compliance_checking.to_retrival.schemas import EvidenceProofCandidate, EvidenceProofSet, EvidenceUnit
-from tests.request_extract_llm.test_real_qwen_docx_rag_pipeline import _request_evidence_units
+from model_compliance_checking.to_retrival.schemas import EvidenceUnit, RelevantEvidenceCandidate, RelevantEvidenceSet
+from tests.request_extract_llm.test_real_qwen_docx_rag_pipeline import _request_relevant_evidence_units
 
 
 class FakeEmbeddings:
@@ -42,8 +42,8 @@ def test_qwen_embedding_model_uses_local_json_cache():
     model = QwenEmbeddingModel(client=client, cache=cache)
 
     try:
-        first = model.embed("请补充文献支撑")
-        second = model.embed("请补充文献支撑")
+        first = model.embed("supplement references")
+        second = model.embed("supplement references")
 
         assert first == second
         assert len(client.embeddings.calls) == 1
@@ -73,23 +73,23 @@ def test_rag_embedding_config_defaults_to_required_qwen_backend():
     assert config.backend == "qwen"
 
 
-def test_request_evidence_units_groups_candidates_by_request():
-    evidence_a = EvidenceUnit("EV-A", "span", "text", "add", new_text="补充文献")
-    evidence_b = EvidenceUnit("EV-B", "block", "text", "rewrite", new_text="改写定义")
-    proof_sets = [
-        EvidenceProofSet(
+def test_request_relevant_evidence_units_groups_candidates_by_request():
+    evidence_a = EvidenceUnit("EV-A", "span", "text", "add", new_text="supplemented references")
+    evidence_b = EvidenceUnit("EV-B", "block", "text", "rewrite", new_text="rewritten definition")
+    relevant_sets = [
+        RelevantEvidenceSet(
             request_id="RU-1",
-            request_text="请补充文献支撑",
-            candidates=[EvidenceProofCandidate(evidence_unit=evidence_a, score=0.8, covered_slots=["target"])],
+            request_text="please supplement references",
+            relevant_evidence=[RelevantEvidenceCandidate(evidence_unit=evidence_a, score=0.8, covered_slots=["target"])],
         ),
-        EvidenceProofSet(
+        RelevantEvidenceSet(
             request_id="RU-2",
-            request_text="请改写定义",
-            candidates=[EvidenceProofCandidate(evidence_unit=evidence_b, score=0.7, covered_slots=["aspect"])],
+            request_text="please rewrite definition",
+            relevant_evidence=[RelevantEvidenceCandidate(evidence_unit=evidence_b, score=0.7, covered_slots=["aspect"])],
         ),
     ]
 
-    grouped = _request_evidence_units(proof_sets)
+    grouped = _request_relevant_evidence_units(relevant_sets)
 
     assert len(grouped) == 2
     assert grouped[0]["request_id"] == "RU-1"

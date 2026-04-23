@@ -23583,6 +23583,5401 @@
         "evidence_role": "child_detail",
         "reason": "rewrite 将‘定义两种误差’强化为‘定义了两次校准的误差’，并在公式前增加冒号与空格排版，体现对术语‘定义’的显式化与结构化处理；虽非 R² 且不在结果部分，但展示了作者对数学符号首次出现时补充定义说明的编辑模式，属 aspect-level 同类操作证据。"
       }
+    },
+    "e30c98edf0795384ef58438df75ca60c6587b6c1d95aa5fd734d94bd80e26070": {
+      "SEC-8": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "位于第2节标题层级（old_text为'2.2.1 偏差对象与统计显著性的统一定义'），属于请求指定位置'第2节标题'的同节内子标题块，虽未出现'待定'，但其删除行为发生在同一节结构中，可作为标题体系调整的上下文证据；不覆盖target，故非direct_positive"
+      },
+      "BLK-47": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "old_path含'2.2.2 门控纠偏'，属第2节子节，但不在标题层级；删除的是正文段落，与'第2节标题'中删除'待定'无结构或内容关联；location_match为false（请求明确限定为标题，非正文块）"
+      },
+      "SPN-48": {
+        "relation": "irrelevant",
+        "score": 0.92,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'研究问题与总体框架（待定）'主标题下的blk_8，属第1节内容（隐含于路径首项），与请求定位的'第2节标题'无位置匹配；删除正文段落，不涉及标题占位词修改"
+      },
+      "SPN-108": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "路径含'2.2.2 门控纠偏'，属第2节子节正文，非标题；删除的是原理性陈述，与标题中'待定'无关；location_match为false"
+      },
+      "SEC-3": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text与new_text均为'研究问题与总体框架（待定）'，明确包含target'待定'且位于第2节标题（路径首项即主标题），但未发生删除——直接表明请求的删除操作未在此处执行，构成反向证据"
+      },
+      "SPN-73": {
+        "relation": "irrelevant",
+        "score": 0.88,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'2.1机理模型校准与风险评估'（第2节子节），非标题；修改为标点微调（删多余冒号），与'待定'删除无关；location_match为false（请求限定标题，非子节内span）"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.88,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "路径含'2.2.2 门控纠偏'，属第2节子节正文；修改为标点空格调整，不涉及标题或'待定'；location_match为false"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.88,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式内空格调整，发生于第2节子节正文，与标题层级无关；不覆盖target/aspect/location/operation任一核心槽位"
+      }
+    },
+    "37ccb83541539aff166b93dbd130bfc831821f917faf802cca43582d605be51d": {
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架（待定）’节内，该节标题含‘待定’，但本span未修改标题本身，仅属同节内非目标位置的局部rewrite；提供章节级上下文，但不覆盖target‘待定’或其删除操作。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.2,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction节，与请求明确指定的‘第2节标题’无位置匹配；虽有语义相似性（如‘精准施肥’），但既不包含‘待定’、也不在第2节结构路径中，属泛化背景，无target/aspect/location/operation实质关联。"
+      },
+      "SPN-112": {
+        "relation": "context_only",
+        "score": 0.7,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "路径含‘研究问题与总体框架（待定）’，与请求target所在节标题一致，构成潜在父级上下文；但span内容为数据定义描述，未出现‘待定’，也未执行删除，仅提供该占位标题下的内容延续性背景。"
+      },
+      "BLK-20": {
+        "relation": "context_only",
+        "score": 0.72,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "路径起始于‘研究问题与总体框架（待定）’，与请求target所在节标题完全一致；块内为公式推导，虽不直接含‘待定’，但属于该占位标题下核心子节（2.1节）的内容，可辅助定位和验证标题是否被整体更新。"
+      },
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.75,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "old_path与new_path均含‘研究问题与总体框架（待定）’，且new_path中‘偏差刻画’已改为‘偏差分析’——表明该节标题正在经历系统性术语规范化；虽本block未删‘待定’，但属同一修改组（术语统一+占位词清理），具强同组上下文价值。"
+      },
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.73,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "路径同属‘研究问题与总体框架（待定）’节，且new_text将‘N×P邻域’改为‘候选集在N×P邻域’，体现表述严谨化趋势；与请求的‘正式表述’理由一致，属同一语义修改组（去口语化/去模糊化），可佐证标题‘待定’的删除动机。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.74,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "old_path含‘偏差刻画’，new_path改为‘偏差分析’，且子节标题从‘2.2.1偏差刻画’变为‘2.2.1 偏差分析’——显示第2节内部存在系统性术语升级；结合其父节标题仍为‘研究问题与总体框架（待定）’，构成对‘待定’删除请求的关键上下文证据链。"
+      },
+      "SPN-136": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’节，与‘第2节标题’无任何位置交集；虽为delete操作，但对象是‘由于篇幅限制…’句子，与‘待定’无关，不满足target/aspect/location三重约束，纯属偶然operation匹配，应剔除。"
+      }
+    },
+    "487825fcc6489441f3b47d33ccd185fac52dd805d4d50088883e734f7040c5c1": {
+      "BLK-16": {
+        "relation": "context_only",
+        "score": 0.95,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "old_path首项为'研究问题与总体框架（待定）'，含目标词'待定'且位于第2节上下文，但该block本身是正文段落而非标题；不覆盖target位置（标题），仅提供含占位词的同章父级结构背景，属必要上下文。"
+      },
+      "BLK-45": {
+        "relation": "context_only",
+        "score": 0.92,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "old_path含'研究问题与总体框架（待定）'，与request location'第2节标题'存在软范围匹配（同属第2节起始层级），但本block是子节内容，未出现在标题路径中；不包含'待定'在标题位置的直接证据，仅提供同组章节中仍保留'待定'的间接线索，属背景上下文。"
+      },
+      "SPN-125": {
+        "relation": "irrelevant",
+        "score": 0.98,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Results & Discussion'章节，与request location'第2节标题'无结构或语义关联；修改为'按...比例划分'属语言润色，与删除标题占位词'待定'完全无关；location_match仅因检索器宽松匹配，实际无实质证据关系。"
+      },
+      "BLK-61": {
+        "relation": "irrelevant",
+        "score": 0.98,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Results & Discussion'，与第2节标题无位置、目标或方面交集；修改为'按...比例划分'是正文细节优化，不涉及标题占位词删除；location_match为误匹配，应判irrelevant。"
+      },
+      "SPN-134": {
+        "relation": "irrelevant",
+        "score": 0.97,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的3.2小节，与第2节标题无任何结构、语义或目标重叠；'这与理论推导一致'→'因此，可将...'属连接词优化，与删除'待定'无关；location_match为泛化匹配，无实质证据价值。"
+      },
+      "SPN-137": {
+        "relation": "irrelevant",
+        "score": 0.97,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的3.4小节，与第2节标题无关联；删除'（见新表）'属局部删减，非标题占位词删除；location_match为宽松语义匹配，不构成证据关系。"
+      },
+      "BLK-50": {
+        "relation": "irrelevant",
+        "score": 0.96,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'研究问题与总体框架（待定）'下，但属于2.3.1数据定义子块，非标题；修改为删除'包括'属句式精简，与标题中'待定'删除无关；不覆盖target位置，仅为同章泛化背景。"
+      },
+      "SPN-129": {
+        "relation": "irrelevant",
+        "score": 0.96,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的3.2小节，与第2节标题无结构或语义联系；添加'的正确性'属语义补全，不涉及标题占位词；location_match为误匹配，无证据价值。"
+      }
+    },
+    "ec465c898144a31c7b5569ceab735bf69f2184c178e09619a68a2ac023191a60": {
+      "BLK-62": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3节，与请求明确指定的‘第2节标题’无位置匹配；old_text/new_text中未出现‘待定’或标题级修改，仅是正文语句微调，不构成目标占位词删除的证据。"
+      },
+      "SPN-131": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3.2节正文span，非标题层级；未涉及‘待定’或任何标题占位词；修改为‘可以确认’属语气弱化，与请求的删除占位词、确立正式标题无实质关联。"
+      },
+      "BLK-63": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3.2节正文block，非第2节标题；修改‘MRLB’后增补‘的正确性’属内容完善，未触及‘待定’占位词，也不在请求的目标位置或方面上。"
+      },
+      "SPN-103": {
+        "relation": "context_only",
+        "score": 0.7,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "old_path和new_path首层标题均为‘研究问题与总体框架（待定）’，该字符串完整包含请求目标‘待定’且位于第2节对应位置（即‘研究问题与总体框架’为第2节标题），但本span仅修改公式内变量t→ty，未直接删改标题中的‘（待定）’；其存在表明该标题仍含‘待定’，可作为counter_evidence的上下文支撑，故判为context_only。"
+      },
+      "BLK-37": {
+        "relation": "context_only",
+        "score": 0.8,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "所属父级路径首项为‘研究问题与总体框架（待定）’，与请求的‘第2节标题’位置一致，且明确包含‘待定’；虽本block修改的是定义句语法（‘定义…为’），未直接删除括号内占位词，但它锚定了该标题当前状态，是判断‘待定’是否被删除的关键上下文，故保留为context_only。"
+      },
+      "SPN-130": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3.2节正文，修改添加‘零误差检验’属术语补全，与第2节标题中‘待定’的删除无关；无目标、无方面、无位置匹配，纯背景信息。"
+      }
+    },
+    "88c091cc23b38a836347cfe1a21086f1230c9ffcff7d01e09d78770b6031799e": {
+      "SPN-73": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子章节内，但修改的是公式后标点（‘：：’→‘：’），未涉及第2节标题本身；不覆盖target（标题）或aspect（正式表述），仅提供同节内微小格式变更的背景，属软位置匹配下的非目标上下文。"
+      },
+      "SPN-92": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于‘偏差刻画与门控纠偏’子节（属第2节），old_path/new_path中节名从‘偏差刻画’改为‘偏差分析’，暗示第2节内部存在术语规范化动作，虽不直接修改标题，但构成同组语义修订的上下文证据，可辅助解释标题中‘待定’删除是否属于系统性术语正式化。"
+      },
+      "SPN-86": {
+        "relation": "context_only",
+        "score": 0.8,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式内空格调整（‘/(b_t^→),a_t’→‘/(b_t^→), a_t’），属第2节内技术文本排版微调；无标题层级、无‘待定’字样、无正式化语义，仅体现同节内一致性编辑习惯，为弱背景证据。"
+      },
+      "SPN-93": {
+        "relation": "partial_positive",
+        "score": 0.9,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "在第2节子节中将‘定义……SC:’改写为‘定义……SC为’，实现了从不完整句式到语法完整、更正式表达的改写（rewrite），覆盖aspect‘正式表述’且发生于第2节范围内；虽非标题本身，但属于同一节内对表述正式性的主动优化，是目标标题正式化意图的局部体现，故为partial_positive。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Introduction’（引言）而非第2节，location_explicit明确为['第2节']，该块完全脱离请求指定位置；虽有match编辑，但与‘第2节标题’无结构或语义关联，属严格无关。"
+      },
+      "SPN-112": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节‘Mechanistic-Driven Transfer Learning’子节，将‘包括管理投入……’简化为‘管理投入……’，属去冗余、提简洁的正式化倾向；虽非标题，但与SPN-92共同构成第2节内多处‘术语精炼+句式规范’的同组模式，可支撑标题正式化为系统性操作。"
+      },
+      "BLK-20": {
+        "relation": "context_only",
+        "score": 0.8,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "第2节内技术段落中‘：：’→‘：’的标点修正，属低层级格式统一行为；未触达标题层级，亦无‘待定’或正式化语义，仅为同节内编辑噪声，保留作位置锚定背景即可。"
+      },
+      "BLK-36": {
+        "relation": "partial_positive",
+        "score": 0.92,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "第2节子节中将‘是 门控强度’（含多余空格）改为‘是门控强度’，消除冗余空格、提升术语紧凑性与书面正式感；虽非标题，但属同一节内对关键术语表述的显式正式化操作，与请求aspect高度一致，且位置精准匹配，判为partial_positive。"
+      }
+    },
+    "9ac769fc58c50712a9779ac4324be3a99da1fe338ab992d1973f711281a27ff4": {
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子章节内，但修改的是技术描述中的代词‘其’→‘候选集’，未触及第2节标题本身；不覆盖target（标题）和aspect（正式表述），仅提供同节上下文。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子章节‘2.2.1偏差刻画’，修改术语‘偏差刻画’→‘偏差分析’，属同节内术语规范化，但非标题层级修改；未覆盖target（第2节标题）和aspect（删除‘待定’、改为正式表述）。"
+      },
+      "BLK-16": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子章节‘2.1.1完美校准与零误差检验’，属第2节内部段落改写；未涉及标题文本，不覆盖target或aspect，仅为同节背景证据。"
+      },
+      "BLK-45": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子章节‘2.2.2 门控纠偏’，修改‘其’→‘候选集’，属内容层术语调整；未出现在标题位置，不覆盖target（第2节标题）或aspect（正式化标题），仅为同节上下文。"
+      },
+      "SPN-125": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’章节（非第2节），location不匹配；修改为括号内补充说明，与标题‘待定’删除及正式化无关。"
+      },
+      "BLK-61": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’章节，完全脱离第2节范围；虽有rewrite行为，但与第2节标题无结构或语义关联，location不匹配。"
+      },
+      "SPN-134": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’下子节‘3.2 零误差检验...’，章节编号与语义均远离第2节；不满足location_match，与标题修改无关。"
+      },
+      "SEC-3": {
+        "relation": "counter_evidence",
+        "score": 0.85,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "直接对应‘研究问题与总体框架（待定）’——即第2节标题原文；old_text与new_text完全相同，仍含‘（待定）’，表明该标题未被修改，构成对‘删除待定’请求的反向证据。"
+      }
+    },
+    "9ecae1ffebd42d69789c3612be79780ed1ba5a200c5c495263341ec87e935f1f": {
+      "SPN-137": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3.4节，与请求明确指定的第2节标题无位置交集；未覆盖'标题'目标或'待定'删除/正式化方面；仅属泛化背景改写，不构成标题层级证据。"
+      },
+      "BLK-50": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'2.3.1数据定义'子节，非第2节标题本身；old_text/new_text为段落内句式微调，未涉及标题文本或'待定'字样；与请求目标、方面、位置均无实质对应。"
+      },
+      "SPN-129": {
+        "relation": "irrelevant",
+        "score": 0.12,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3.2节，与第2节标题无结构或位置关联；修改为'正确性'增补，不涉及标题重写或'待定'删除；未覆盖任何请求核心槽位。"
+      },
+      "BLK-62": {
+        "relation": "irrelevant",
+        "score": 0.08,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "标题从'3.1完美校准实验的校准收敛情况'简化为'3.1完美校准收敛情况'，属第3节内部标题优化，与第2节标题无关；未出现'待定'，亦未体现'正式表述'对'待定'的替换。"
+      },
+      "SPN-131": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "第3.2节内句子级润色（'确认'→'可以确认'），不涉及标题层级，未覆盖'第2节标题'目标或'待定'删除意图；纯语义微调，与请求无实质证据关系。"
+      },
+      "BLK-63": {
+        "relation": "irrelevant",
+        "score": 0.11,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "同SPN-129，属第3.2节内重复出现的段首句改写，与第2节标题无结构、位置或语义关联；未触达'待定'或标题正式化要求。"
+      },
+      "SPN-103": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式内变量符号修改（ty→t），发生于'2.2.2 门控纠偏'子节，非第2节标题；完全不涉及标题文本、'待定'字样或正式化表述，与请求目标零覆盖。"
+      },
+      "BLK-37": {
+        "relation": "irrelevant",
+        "score": 0.07,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'2.2.2 门控纠偏'子节，是段落内定义句式调整（'定义...为'），非第2节标题本身；未出现'待定'，未执行标题级重写，与请求无目标、方面、位置交集。"
+      }
+    },
+    "352357c965c2b5b9088038af10c782c808a599c8f33ea438f60c95dc935eea42": {
+      "SPN-130": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3.2节，与请求明确指定的第2节标题无位置匹配；未涉及标题文本、'待定'字样或正式表述改写；仅是同章内其他段落的语义微调，属泛化背景，不构成目标、方面、位置或操作的实质证据。"
+      },
+      "SPN-107": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "路径含'研究问题与总体框架（待定）'，该父级标题本身含'待定'，与请求目标'第2节标题中的待定需删除'存在强位置与语义关联；虽本span修改的是公式变量ty→t，非标题本身，但其所在block层级与'待定'标题同属第2节，可作为同一修改组中标题清理的上下文佐证，需保留供后续判定。"
+      },
+      "SPN-57": {
+        "relation": "context_only",
+        "score": 0.55,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于'研究问题与总体框架（待定）'下的2.1节子路径，与请求的'第2节标题'同属第2节结构层级；虽修改内容为公式描述句式，但其所在章节标题含'待定'，构成同一节内系统性去'待定'的潜在上下文，提供位置与修改意图一致性线索。"
+      },
+      "BLK-46": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "块级路径同属'研究问题与总体框架（待定）'→'2.2.2 门控纠偏'，与请求目标'第2节标题'共享'待定'父标题及第2节编号；虽修改对象为公式，但其存在强化了第2节整体正在移除'待定'标识的上下文模式，属必要同组背景。"
+      },
+      "BLK-44": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "同BLK-46，位于'研究问题与总体框架（待定）'下第2节子结构，公式中ty→t的简化与标题去'待定'同属形式规范化动作；虽非标题本身，但构成第2节内一致性的术语/符号/命名规范化证据链，应保留为同组上下文。"
+      },
+      "BLK-65": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的3.2节，与请求的第2节标题无任何位置交集；修改为句式连接词调整（'即'→'因此，'），不涉及标题、'待定'或正式性表述，纯属语言润色，与请求目标、方面、位置均无实质关系。"
+      }
+    },
+    "9449fc64551c442799d8fb2bd93a8ca1d4cded03db69d577c05034c743bbe19b": {
+      "SPN-76": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于3.1节，非2.2节开头；虽有rewrite且语义含‘偏差规律’‘分解手段’，但未明确指向‘偏差分解’的引入动机，也未说明‘为何要先做这一步’，仅提供方法性上下文，属位置邻近但目标/方面不匹配的背景证据。"
+      },
+      "SPN-77": {
+        "relation": "context_only",
+        "score": 0.78,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "位于2.2.1子节（属2.2节内），内容聚焦偏差分析的技术细节（如线性分解、单调性），属于‘偏差分解’的具体实施，但未说明其引入动机或教学意图（即‘为什么先做’），是目标操作的下游实现而非动机陈述，故为子级细节型上下文。"
+      },
+      "SPN-44": {
+        "relation": "counter_evidence",
+        "score": 0.92,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "文本中‘偏差分解模式’被提及，但位于Introduction，非2.2节开头；old_text与new_text完全一致（match），无任何补充动机性说明，表明该处未响应‘在2.2节开头补充动机’的请求，构成反向证据（未修改）。"
+      },
+      "SPN-7": {
+        "relation": "counter_evidence",
+        "score": 0.91,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Abstract中提及‘偏差分解模式’，但位置完全不符（非2.2节开头），且文本未改动（match），无动机性补充，直接表明该请求在摘要中未被执行，属位置与操作双不匹配的反向证据。"
+      },
+      "BLK-7": {
+        "relation": "counter_evidence",
+        "score": 0.93,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Introduction中完整段落复现‘偏差分解模式’，但位置错误（非2.2节开头），且全文未改动（match），未添加任何动机解释，强有力表明该请求在Introduction中亦未落实，属高置信反向证据。"
+      },
+      "BLK-1": {
+        "relation": "counter_evidence",
+        "score": 0.93,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Abstract长段落中含‘偏差分解模式’，但位置错误、无改动（match），且无动机性语言，进一步佐证2.2节开头未补充说明，属跨章节一致性反向证据。"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于2.2.2节（门控纠偏），属2.2节但非‘开头’，内容为门控强度公式说明，与‘偏差分解的引入动机’无语义关联，位置边界（section_boundary_scope）和语义均不支持，纯技术细节，应剔除。"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.62,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "同属2.2.2节，仅为公式排版微调（空格增删），无动机性、解释性或结构性变化，与‘为何先做偏差分解’完全无关，属低相关性格式修正，不构成任何实质证据。"
+      }
+    },
+    "75f09c394cf968201da4364c1ab094d1bd0556e7f9245f9dfcbc0863b294af78": {
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于2.2节子节（2.2.2）内，属请求位置‘2.2节开头’的软范围邻近上下文；文本修改为语法微调（冒号→为），未涉及‘偏差分解动机’这一目标与方面，仅提供章节局部编辑背景。"
+      },
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "块级match，无实质文本变化；位于2.2.2节，属请求位置‘2.2节开头’的宽泛结构邻近区；未覆盖目标‘偏差分解’或方面‘引入动机’，仅反映该区域整体稳定性，可作背景参考。"
+      },
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.62,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "发生在2.2.2节内部的术语替换（‘其’→‘候选集’），属局部技术表述优化；位置接近但非‘2.2节开头’，且完全不涉及‘偏差分解’目标及其动机说明，仅提供同节编辑风格线索。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.58,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "位于2.2.1节（标题已由‘偏差刻画’改为‘偏差分析’），是‘偏差分解’所属上位概念‘偏差分析’的直接子节；虽未出现‘动机’内容，但标题与节内术语演进构成‘偏差分解’被纳入分析框架的结构性上下文，对理解其引入逻辑有辅助价值。"
+      },
+      "BLK-45": {
+        "relation": "context_only",
+        "score": 0.63,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内公式前导句的微小重写（‘其’→‘候选集’），位置邻近但偏离‘节开头’核心区域；无任何关于‘为何先做偏差分解’的说明性内容，仅体现本节局部语言一致性调整。"
+      },
+      "SPN-103": {
+        "relation": "context_only",
+        "score": 0.55,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式中时间变量ty→t的修正，属技术细节勘误；发生于2.2.2节深处，远离‘2.2节开头’，且与‘偏差分解动机’无语义或结构关联，仅反映该节公式体系的维护行为。"
+      },
+      "BLK-37": {
+        "relation": "context_only",
+        "score": 0.64,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内Gate-A定义句的语法补全（加‘为’字），属表达规范化；位置不在节首，内容未提及‘偏差分解’或其教学动机，但作为该小节高频出现的‘偏差相关操作’示例，可间接支撑‘偏差分析’模块的整体存在性。"
+      },
+      "SPN-107": {
+        "relation": "context_only",
+        "score": 0.57,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式中ty→t的统一修正，与SPN-103同类；位于2.2.2节末端，纯技术性修订，不承载任何解释性、动机性或结构性说明，仅作为同组公式修订的上下文片段保留。"
+      }
+    },
+    "060e8da92b30161b7cb323bd0a983dfed753cc47abade3bbc5042cf172cc4be3": {
+      "BLK-46": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "仅是2.2.2节内公式变量符号微调（ty→t），未涉及‘偏差分解’的引入动机，也不在2.2节开头，与请求目标、方面、位置均无实质证据关系。"
+      },
+      "BLK-44": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内集合定义中ty→t的符号修正，不体现‘偏差分解’为何被引入，亦非2.2节开头的说明性文字，未覆盖target或aspect。"
+      },
+      "BLK-30": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "纯格式空格调整（逗号后加空格），无语义变化，且内容为参数定义，与‘偏差分解引入动机’完全无关。"
+      },
+      "BLK-24": {
+        "relation": "partial_positive",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "位于2.2.1节（属2.2节子节），将‘偏差刻画’重写为‘偏差分析’并补充‘结构分解’表述，隐含对‘偏差分解’方法的前置铺垫；虽非2.2节开头的动机说明，但属于同一小节内对目标概念的实质性术语与逻辑升级，可作为支撑动机的上下文证据。"
+      },
+      "BLK-23": {
+        "relation": "context_only",
+        "score": 0.75,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于3.1节（非2.2节），但改写后明确将‘多种分解手段’与‘研究偏差规律’‘实施干预’关联，呼应‘偏差分解’的功能动机；虽位置不匹配，但提供了跨节的同组修改意图背景，有助于解释为何需在2.2节开头补充动机。"
+      },
+      "BLK-25": {
+        "relation": "partial_positive",
+        "score": 0.7,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "位于2.2.2节（属2.2节），将‘2.2.1中能够识别到的偏差模式’改为‘基于2.2.1章节中的偏差分析’，强化了‘偏差分析’作为承上启下步骤的逻辑地位，间接支撑‘偏差分解’作为分析步骤的必要性；虽非开头动机句，但属同一小节内对目标概念的术语统一与逻辑锚定。"
+      },
+      "SPN-81": {
+        "relation": "partial_positive",
+        "score": 0.72,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "是BLK-25的span级细粒度对应，同样将‘识别偏差模式’升级为‘偏差分析’，语言更严谨；作为直接改写片段，虽未明说动机，但体现了对‘偏差分解/分析’这一核心步骤的术语固化和逻辑强调，可辅助证明该步骤已被赋予分析性定位。"
+      },
+      "SEC-7": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "整个二级节标题由‘偏差刻画’更名为‘偏差分析’，表明作者已系统性地将‘刻画’升维为‘分析’，构成‘偏差分解’作为分析步骤的顶层语义支撑；虽不位于2.2节‘开头’，但作为2.2节的父级节标题变更，提供了最强的结构性上下文，对理解‘为何要先做这一步’具有关键提示作用。"
+      }
+    },
+    "d4b8d027f160530bce2822749628f8bebf6fbbfe9365cbe284df7a5e0e5a8abb": {
+      "SEC-9": {
+        "relation": "context_only",
+        "score": 0.75,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "标题从'偏差刻画'改为'偏差分析'，虽未直接补充动机说明，但反映了2.2节核心概念的术语调整，可能为引入'偏差分解'动机的上下文铺垫；位置匹配'2.2节'，属请求指定位置的父级结构变更，可辅助定位后续补充内容。"
+      },
+      "BLK-16": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改位于2.1.1节（零误差检验），与请求明确指定的'2.2节开头'无位置重叠；文本涉及'误差分解'而非'偏差分解'，且未提及任何动机性说明，与target和aspect均无实质覆盖。"
+      },
+      "BLK-4": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction，与'2.2节开头'位置不匹配；内容讨论系统性误差处理范式，未出现'偏差分解'或其动机说明，未覆盖target、aspect、location三者中任一核心槽位。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction，位置不匹配；内容聚焦数据稀缺与校准挑战，未提及'偏差分解'及其引入动机，与request的target、aspect、location均无实质关联。"
+      },
+      "SPN-134": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的3.2节，远离2.2节；修改仅为连接词微调（'从而'→'因此'），不涉及'偏差分解'或其动机，完全不覆盖target、aspect、location。"
+      },
+      "SPN-137": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的3.4节，位置不匹配；内容关于纠偏门控阈值描述，删减括号注释，未涉及'偏差分解'概念或其引入动机，与request无实质证据关系。"
+      }
+    },
+    "f575457aad6a7d0e573b245dde5f806dc4a0c10a3b751e18fe8c30d8794fb99d": {
+      "SPN-46": {
+        "relation": "counter_evidence",
+        "score": 0.98,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text 与 new_text 完全相同，明确显示目标模板句未被删除，构成反向证据"
+      },
+      "BLK-8": {
+        "relation": "counter_evidence",
+        "score": 0.98,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "block 级匹配，内容与 SPN-46 一致，未发生删除，直接证伪删除请求"
+      },
+      "SPN-50": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架（待定）’节，与请求指定的‘引言最后一段’位置无关；文本为图注，非模板句，不覆盖 target/aspect/location/operation 任一槽位"
+      },
+      "BLK-10": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "同 SPN-50，属不同章节的图注 block，无语义或结构关联，不提供引言段落上下文"
+      },
+      "SPN-48": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "虽为 delete 操作且有 observable change，但 target 完全不匹配（删除的是中文研究逻辑段，非英文模板句），位置在‘研究问题与总体框架’而非‘引言’，与请求无实质证据关系"
+      },
+      "SEC-8": {
+        "relation": "irrelevant",
+        "score": 0.82,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "删除的是小节标题，位置、target、aspect 均与引言中英文模板句无关，仅 operation 匹配，不足以构成证据"
+      },
+      "BLK-25": {
+        "relation": "irrelevant",
+        "score": 0.75,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "rewrite 发生在‘偏差分析’子节，内容为术语微调（如‘两步’→‘两段式’），与引言模板句删除请求无目标、位置或操作关联"
+      },
+      "BLK-23": {
+        "relation": "irrelevant",
+        "score": 0.72,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "rewrite 发生在同一大节内，但属于对研究局限性的重写，不涉及引言、不包含目标模板句，无任何槽位覆盖"
+      }
+    },
+    "12ecc1ed096d06859d63e0478b629cd554291ce67447074cbf75bda00e681e65": {
+      "SPN-81": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘偏差分析与门控纠偏’章节，与RequestUnit指定的‘引言最后一段’位置完全不匹配；未出现目标文本‘The reminder of this paper...’或任何模板句相关表述；语义相似度高但无实质证据关系。"
+      },
+      "BLK-71": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’章节，与‘引言最后一段’位置无关；内容为实验对比描述，不含英文模板句，也不涉及引言结构或删除操作。"
+      },
+      "BLK-3": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "路径含‘Introduction’且为块级单元（blk_7），属于引言部分，是RequestUnit所指‘引言最后一段’的潜在同章上下文；虽未出现目标模板句，但提供引言主体段落位置锚点，可辅助定位目标段落，符合context_only定义。"
+      },
+      "SPN-76": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘偏差分析与门控纠偏’章节，与引言无关；未覆盖目标、方面、位置或删除操作；仅语义泛化匹配，无证据价值。"
+      },
+      "SPN-109": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Mechanistic-Driven Transfer Learning’章节，非引言；修改为‘本文采用迁移学习策略’属风格润色，与删除英文模板句无关。"
+      },
+      "BLK-4": {
+        "relation": "context_only",
+        "score": 0.7,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "路径为[‘Introduction’, ‘8’]，紧邻BLK-3（‘7’），极可能构成引言连续段落；虽未含目标模板句，但作为引言主体段落，有助于界定‘最后一段’的边界，属必要位置上下文。"
+      },
+      "BLK-48": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Mechanistic-Driven Transfer Learning’章节，与引言无关；修改属术语一致性调整，不响应删除模板句请求。"
+      },
+      "BLK-64": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’子节，与引言位置无关；新增测试语句属临时调试痕迹，与模板句删除无逻辑或结构关联。"
+      }
+    },
+    "d12012a55b353dfabf4bcd62e517b9ffd66c596a25ae818ab51db3af39aa33b1": {
+      "BLK-9": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "文本位于‘研究问题与总体框架’章节，与请求定位的‘引言最后一段’无位置匹配；未出现目标字符串‘The reminder of this paper...’，也不涉及模板句识别或删除操作；虽有删减（删除了中间段落），但属无关章节的局部重写，不构成对引言模板句的证据。"
+      },
+      "BLK-16": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘2.1机理模型校准’子节，与‘引言最后一段’位置完全不符；old_text/new_text中无任何英文模板句，亦无删除操作痕迹；语义改写仅涉及技术表述优化，与模板句无关。"
+      },
+      "BLK-24": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘偏差刻画与门控纠偏’章节，结构层级和位置均远离引言；未包含目标文本或其变体，未体现模板句识别或删除意图；属于方法描述的术语规范化改写，与请求无实质关联。"
+      },
+      "BLK-17": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘机制参考下界（MRLB）’子节，非引言部分；文本为技术性语序调整，无英文模板句踪迹，也无删除行为；与请求的target、aspect、location、operation均无覆盖。"
+      },
+      "SPN-146": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’章节的‘5.5 迁移性能对比’，与‘引言最后一段’位置无关；改写内容为中文表述优化，不含英文模板句，亦无删除操作；语义相似性高但无证据指向性。"
+      },
+      "SPN-70": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "是BLK-17的span级切分版本，位置仍属‘机制参考下界’子节，非引言；内容为同一技术句的语序微调，未涉及目标模板句，不支持删除请求。"
+      },
+      "SPN-132": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "新增测试文本，位于Results & Discussion章节，与引言无关；内容为中文占位符，无英文模板句，亦非删除操作；纯属干扰性新增，与请求无任何证据关系。"
+      },
+      "BLK-45": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘偏差刻画与门控纠偏’章节，位置不匹配；改写仅替换‘候选集’一词，无英文模板句、无删除行为、无引言上下文；属局部术语一致性调整，与请求完全无关。"
+      }
+    },
+    "6d3902219592f3960895de5f835976b60dae14f1cf70210e6f781e386492e179": {
+      "SPN-77": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "内容位于‘偏差刻画与门控纠偏’章节，与请求目标‘引言最后一段’位置完全不匹配；未出现‘The reminder of this paper...’或任何模板句；语义相似度高但无target/aspect/location/operation实质覆盖。"
+      },
+      "BLK-12": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘2.1机理模型校准’子节，与‘引言最后一段’无位置交集；文本为技术性重写，不含英文模板句或删除行为；不提供引言上下文，仅为泛化背景。"
+      },
+      "SPN-57": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘2.1.1完美校准’内部span，与引言无关；未涉及英文模板句、删除操作或引言结构；纯公式定义层改写，无target/aspect/location关联。"
+      },
+      "SPN-18": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "路径含‘Introduction’，是唯一匹配请求location‘引言’的证据；虽未出现目标模板句，但属于引言内真实段落（blk_2），可作为引言结构上下文，辅助定位‘最后一段’及判断其是否被修改/删除。"
+      },
+      "BLK-65": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’章节，与‘引言’地理位置完全分离；内容为结果讨论重写，无模板句、无删除痕迹、无引言相关上下文。"
+      }
+    },
+    "8c3b76dd30db002945554acdd385b4ce0e7715daba57b386f2f2497da2bc9f3d": {
+      "BLK-4": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "target",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "文本位于Introduction节，与请求明确指定的‘第2节首段末尾’位置无实质关联；old_text与new_text完全一致（仅末尾z字符差异属噪声），未出现目标英文句，也不含其上下文；target匹配纯靠语义泛化，不构成证据关系。"
+      },
+      "BLK-16": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘2.1.1完美校准与零误差检验’子节（第2.1节），非请求所指‘第2节首段末尾’；修改内容为中文句式微调，与目标英文残留无关；target匹配仅为语义共现（含Section 2.1），未覆盖实际目标字符串。"
+      },
+      "BLK-9": {
+        "relation": "direct_positive",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "old_text末尾明确包含目标字符串‘Detailed information refers to Sections 2.1-2.3.’，位于‘研究问题与总体框架（待定）’节（即第2节）的段落中，且该段落属于第2节首段（根据文档结构推断）；new_text中该英文句被完整删除，符合‘删除’操作；变化直接、可观测、位置与目标完全匹配。"
+      },
+      "SPN-4": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract节，与第2节无结构或位置关联；文本无目标英文句，也无任何编辑变化；仅因含‘perfect calibration’等术语而被语义召回，不构成实质证据。"
+      },
+      "SPN-40": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction节，非第2节；文本无目标英文句，无任何变化；语义匹配不等于目标覆盖，不提供位置、方面或操作证据。"
+      },
+      "SPN-25": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction节，与第2节无关；内容为对sim-to-real gap的定义，不含目标英文句，亦无编辑行为；纯语义共现，不构成证据。"
+      },
+      "SPN-2": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract节，位置不匹配；文本无目标英文句，无任何变化；语义泛化不构成证据关系。"
+      },
+      "BLK-6": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction节，非第2节；文本无目标英文句，old_text与new_text完全相同；无位置、方面、操作或可观测变化支持，纯语义召回。"
+      }
+    },
+    "d02d9368919e2847c7b9c55f350186814581369648fee1202b6bcf9ab3ecf117": {
+      "SPN-44": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "文本位于Introduction第1节，与请求定位‘第2节首段末尾’不符；内容为中文技术描述，不包含目标英文字符串，也不涉及英文残留或语言替换操作。"
+      },
+      "SPN-69": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于2.1.1子节，非‘第2节首段末尾’；文本为中文公式解释，无目标英文字符串，未体现语言修改意图。"
+      },
+      "SPN-45": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction第2节，但非‘首段末尾’；内容为长段中文方法描述，不含目标英文字符串，与英文残留整改无关。"
+      },
+      "SPN-49": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text 和 new_text 完全一致，均为 'Detailed information refers to Sections 2.1-2.3.'，明确出现在第2节（'研究问题与总体框架（待定）'下第1级标题即第2节），且位于该节首段（blk_8为该节首个块级单元），构成对‘英文残留未被处理’的直接反证。"
+      },
+      "BLK-1": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，与请求定位‘第2节’完全不符；全文为中文摘要，不含目标英文字符串，无语言整改证据。"
+      },
+      "BLK-7": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction第11节，远超‘第2节首段末尾’范围；内容为中文条目式综述，不含目标英文字符串，不构成相关证据。"
+      },
+      "SPN-73": {
+        "relation": "irrelevant",
+        "score": 0.2,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "虽发生标点删减（冒号重复去除），但位置在2.1节子章节内，非‘第2节首段末尾’；文本无目标英文字符串，不涉及语言替换或删除英文残留，操作与请求无关。"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于2.2.2节，非第2节首段；变化为中文空格调整，与英文残留整改无关；未覆盖目标字符串，不构成任何相关证据。"
+      }
+    },
+    "307d539384817facd26ca7955421852a27921be3e4b2d921039d675195408140": {
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "仅含数学公式空格微调，未涉及英文残留文本'Detailed information refers to Sections 2.1-2.3.'，与target、aspect、operation均无实质关系。"
+      },
+      "SPN-93": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改'定义...为'属中文语序优化，不涉及请求目标英文句子，未覆盖target或aspect（英文残留），位置虽在第2节但非'首段末尾'。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction（第1节），与请求明确指定的'第2节首段末尾'位置不匹配，且内容为参考文献增补，无关英文残留处理。"
+      },
+      "SPN-112": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改'包括'→删去'包括'，属中文表达精简，未出现请求目标英文字符串，不构成对英文残留的rewrite或delete证据。"
+      },
+      "BLK-20": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'2.1机理模型校准与风险评估'子节，非'第2节首段'；修改为删除多余冒号，与英文残留无关。"
+      },
+      "BLK-36": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改'门控强度'前空格，属排版微调；原文无英文残留，未覆盖target或aspect。"
+      },
+      "SPN-104": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改'其'→'候选集'，属中文术语一致性调整；未出现请求英文句子，不响应'英文残留'问题。"
+      },
+      "SPN-79": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改'格点中位偏差'→'定义中位偏差'，属中文动词补充；未涉及任何英文文本，与请求target完全无关。"
+      }
+    },
+    "0718ac75c7e4a2c3e982c7c36b5bb965a0761e9a25898164da0ec4f7e87474a3": {
+      "BLK-45": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位置路径为'2.2.2 门控纠偏'，与请求明确指定的'第2节首段末尾'无结构或章节层级匹配；未覆盖目标文本'Detailed information refers to Sections 2.1-2.3.'及其英文残留方面；修改为'候选集'替换'其'，属术语微调，与中文化/删除无关。"
+      },
+      "SPN-125": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Results & Discussion'章节，与请求定位'第2节首段末尾'完全不符；修改内容为括号内比例表述润色（添加'按...比例划分'），不涉及英文残留文本的中文化或删除；无任何语义或结构关联。"
+      },
+      "BLK-61": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "所属章节为'Results & Discussion'，与'第2节'无交集；虽含与SPN-125相同的括号内比例改写，但该span未出现在第2节、未包含目标英文字符串、未处理英文残留问题；纯属同类型润色噪声。"
+      },
+      "SPN-134": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'3.2 零误差检验...'子节，远离第2节；修改为'因此'替代'从而'，属连接词优化，与英文残留中文化/删除无关；未出现目标文本，不构成任何证据关系。"
+      },
+      "SPN-137": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'3.4 纠偏有效性...'子节，非第2节；删除'（见新表）'属局部删减，但该短语本身非英文残留目标，且上下文无'Detailed information refers to Sections 2.1-2.3.'；与请求target、aspect、location均无实质覆盖。"
+      },
+      "BLK-50": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "路径含'Mechanistic-Driven Transfer Learning'和'2.3.1数据定义'，属第2节但非'首段末尾'；修改为删除'包括'二字，属中文句式精简，不涉及英文字符串处理；目标文本未出现，英文残留方面未被触达。"
+      }
+    },
+    "89e58ee2a72279d0dfeb382c8a35d4a2d2c275caf0b266e7361b9869a0fe41a3": {
+      "BLK-25": {
+        "relation": "partial_positive",
+        "score": 0.85,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "old_text/new_text 属于 2.2.2 小节正文，其所在父级路径包含旧标题'偏差刻画与门控纠偏'和新标题'偏差分析与门控纠偏'，表明该 block 位于被重命名的节内，但自身不呈现标题变化；是目标节标题修改的上下文证据，非直接标题变更。"
+      },
+      "SPN-81": {
+        "relation": "partial_positive",
+        "score": 0.85,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "span 级 rewrite，内容位于 2.2.2 小节，其 old_path/new_path 中隐含节标题变更（'偏差刻画'→'偏差分析'），但 span 自身未出现标题文本；属于目标节内受标题语义影响的局部改写，是间接关联证据。"
+      },
+      "SEC-7": {
+        "relation": "direct_positive",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "old_text='偏差刻画与门控纠偏' → new_text='偏差分析与门控纠偏'，精确对应 RequestUnit 的 target（第2.2节标题）、aspect（标题表述）、location（2.2节）、operation（rewrite），且'偏差刻画'→'偏差分析'直接响应'不要再使用“偏差刻画”的说法'。"
+      },
+      "SEC-9": {
+        "relation": "partial_positive",
+        "score": 0.92,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "2.2.1 子节标题从'偏差刻画'改为'偏差分析'，与主节标题修改同组、同语义方向，虽非 RequestUnit 明确指定的'第2.2节标题'（即2.2一级节标题），但构成同一修改意图下的协同变更，可辅助验证标题统一策略已落地。"
+      },
+      "BLK-9": {
+        "relation": "context_only",
+        "score": 0.75,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "正文段落删减了关于'偏差分析、纠正、迁移、预测'流程的详细描述，保留了'偏差分析'一词，但未涉及标题层级；仅体现术语一致性使用背景，不指向第2.2节标题本身，无 target/location 匹配。"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "old_text 与 new_text 实质无变化（仅空格微调），且内容为公式说明，不涉及标题表述或'偏差刻画'相关语义；location 匹配仅为路径共现，无实质证据价值。"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.25,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "纯公式排版空格调整，无语义变化，不涉及标题、'偏差刻画'或任何请求相关 aspect；location 匹配属路径偶然重叠，无证据意义。"
+      },
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "对定义句式进行语法优化（'定义...为'），发生在已更名节内，体现术语'偏差分析'在正文中的一致使用，但未修改标题本身，仅提供术语落地的辅助上下文。"
+      }
+    },
+    "5b2e74bed0e5eb34a777552ff44d8a4871b2428756b82e13fd4747519358e179": {
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "old_path/new_path 中节标题层级（'偏差刻画与门控纠偏' → '偏差分析与门控纠偏'）发生变更，但该 span 本身是子节内正文，不包含标题文本；其位置在2.2节下属子节，属于同组修改的上下文证据，可辅助验证标题统一性。"
+      },
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.82,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于2.2.2节内，old/new路径显示父级节标题已从'偏差刻画'变为'偏差分析'，但本span为公式前描述性文字，未涉及标题本身；属同组重命名背景下的局部改写，提供操作一致性佐证。"
+      },
+      "SPN-79": {
+        "relation": "partial_positive",
+        "score": 0.88,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "old_path含'2.2.1偏差刻画'、new_path含'2.2.1 偏差分析'，标题文字已变更；该span位于该子节内，虽非标题本身，但其所在block的路径变化明确反映'偏差刻画'→'偏差分析'的结构性替换，是标题重命名的直接子级支撑证据。"
+      },
+      "BLK-45": {
+        "relation": "context_only",
+        "score": 0.83,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于2.2.2节，路径中父级节名已更新，但本block内容为公式前说明文字，不包含标题；其编辑行为（'其'→'候选集'）属局部语义优化，与标题重命名同属2.2节整体修订动作，具上下文关联性。"
+      },
+      "SPN-103": {
+        "relation": "context_only",
+        "score": 0.81,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "公式内部变量ty→t的修正，发生在2.2.2节，与节标题变更同路径层级；虽不涉及标题文本，但属同一节内系统性术语清理，可作为'偏差刻画'被弃用、'偏差分析'成为统一表述的旁证。"
+      },
+      "BLK-37": {
+        "relation": "context_only",
+        "score": 0.84,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于2.2.2节，old/new路径显示上级节标题已更名；本block为Gate-A定义句，其标点/动词微调（'定义...:'→'定义...为'）体现语言规范化趋势，与标题统一诉求一致，属同组修改语境。"
+      },
+      "SPN-107": {
+        "relation": "context_only",
+        "score": 0.8,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "公式中ty→t修正，发生于2.2.2节，路径中父级节名同步更新；该修改虽非标题本身，但与'偏差刻画'→'偏差分析'共同构成2.2节术语体系重构的组成部分，具协同上下文价值。"
+      },
+      "SEC-10": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "该证据对应2.2.2节标题，old_text与new_text完全相同（均为'2.2.2 门控纠偏'），未体现'第2.2节标题'这一目标的任何变化；且request明确要求修改'第2.2节标题'（即二级节标题），而此处仅为三级子节标题，位置不匹配，反而表明上层标题变更未传导至此，构成反向证据。"
+      }
+    },
+    "8fb6aa8baefc39b5ce12577e753ee81f2d7ea3080d8a3e3123127c510f82aed7": {
+      "SPN-41": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "文本中出现‘偏差分析’与‘门控纠偏’，语义关联请求目标，但位于Introduction第1节，非2.2节标题；无标题层级结构，未覆盖aspect（标题表述）或location（2.2节标题），仅提供术语共现背景。"
+      },
+      "BLK-6": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "同属Introduction章节，含‘偏差分析—门控纠偏’短语，但为正文段落而非标题，未定位到2.2节，未体现标题层面的表述变更，仅作术语上下文参考。"
+      },
+      "SPN-44": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "出现在Introduction第1节blk_6，描述‘偏差分解’与‘门控纠偏’，属内容层面术语使用，非2.2节标题本身，不满足target_resolved=‘2.2节标题’，仅提供语义背景。"
+      },
+      "BLK-1": {
+        "relation": "context_only",
+        "score": 0.55,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Abstract中多次出现‘偏差分析’，但完全脱离2.2节位置，且为摘要正文，与‘标题表述’无关；仅因术语复现被粗检召回，无位置、方面、操作匹配。"
+      },
+      "BLK-7": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Introduction第11节列举三点贡献，含‘偏差分析’等词，但属正文论述，非标题实体；未锚定2.2节，未呈现标题级rewrite行为，仅作术语分布背景。"
+      },
+      "BLK-46": {
+        "relation": "partial_positive",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "old_path含‘偏差刻画与门控纠偏’，new_path已改为‘偏差分析与门控纠偏’，表明该父级section标题已被重写；虽非2.2节标题本身（而是其上级section），但属于同一修改组（2.2.2节隶属其中），可佐证‘偏差刻画→偏差分析’的统一替换意图，是direct_positive证据的重要上下文支撑。"
+      },
+      "BLK-44": {
+        "relation": "partial_positive",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "同属‘偏差刻画与门控纠偏’→‘偏差分析与门控纠偏’的section级重命名路径，与BLK-46构成同组修改证据链，虽非2.2节标题本身，但强有力支持标题体系整体重构，应保留为same_group_context。"
+      },
+      "BLK-30": {
+        "relation": "context_only",
+        "score": 0.7,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于同一section路径下（2.2.2节内），但为公式块内部微小格式调整（空格增删），不涉及标题文字变更；其location_match源于路径含‘偏差刻画’→‘偏差分析’的section重命名上下文，属辅助性同组证据，不足以独立证明标题改写，判为context_only更稳妥。"
+      }
+    },
+    "e692d7b73c0d0f2a14dd9f8412d03fc8b17fbb0e1ba64bd497b7b39426e79257": {
+      "BLK-24": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于同一节（2.2节）下子小节‘2.2.1偏差刻画’的正文块，old_path/new_path中节标题已从‘偏差刻画与门控纠偏’变为‘偏差分析与门控纠偏’，且子节标题同步由‘偏差刻画’改为‘偏差分析’，虽非标题本身，但属同组修改的直接上下文，可辅助验证标题统一性，故为same_group_context"
+      },
+      "BLK-23": {
+        "relation": "context_only",
+        "score": 0.82,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于‘偏差刻画与门控纠偏’节主干文本，old_path/new_path显示该节标题已重写为‘偏差分析与门控纠偏’，内容中‘偏差刻画’被替换为‘偏差规律’等表述，虽非标题本身，但属于同一修改意图下的相邻块，提供语义一致性佐证，故为same_group_context"
+      },
+      "SPN-76": {
+        "relation": "context_only",
+        "score": 0.83,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "span级改写，对应BLK-23的细化版本，old_path/new_path中节标题同步变更，内容删减冗余并强化‘偏差规律’表述，未覆盖标题本身，但与请求同属2.2节标题统一修改组，具协同解释价值，故为same_group_context"
+      },
+      "SPN-77": {
+        "relation": "partial_positive",
+        "score": 0.9,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "明确位于‘2.2.1偏差刻画’→‘2.2.1 偏差分析’子节内，old_text/new_text中‘偏差刻画’被系统性替换为‘偏差分析’（如‘识别四类稳健偏差模式’→‘开展了四种结构分解与稳定性分析’），虽非2.2节主标题，但属于其直接下属结构单元的标题+内容同步改写，构成对请求目标的局部实现证据，故为child_detail"
+      },
+      "SPN-48": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "删除的是引言段落，位置在‘研究问题与总体框架（待定）’一级节下，与请求明确指定的‘第2.2节标题’无位置交集，未涉及‘偏差刻画’或‘偏差分析’术语，也不在2.2节上下文路径中，仅因语义泛化匹配‘本研究’被误检，故为irrelevant"
+      },
+      "SEC-8": {
+        "relation": "counter_evidence",
+        "score": 0.88,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "counter",
+        "reason": "删除的是‘2.2.1 偏差对象与统计显著性的统一定义’小节，其old_text为小节标题，表明原稿中存在以‘偏差’为核心词的独立小节；该删除行为未体现‘统一为偏差分析与门控纠偏’的正向改写，反而削弱了‘偏差’相关表述的体系完整性，可能反向说明标题修改未带动内容重构，构成对请求执行完整性的质疑，故为counter_evidence"
+      }
+    },
+    "95e4f97f9b739152efd88aeb54ed4c2f762e16f5473c54076a47e15f8c3de86c": {
+      "SPN-73": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节相关子节（2.1节），但修改内容为公式后标点删减，未涉及标题中的‘待定’；仅提供同节上下文，无目标文本覆盖。"
+      },
+      "SPN-92": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.2.2，修改为删除空格，未触及标题‘待定’；属同节非目标位置的微小格式调整，仅具背景参考价值。"
+      },
+      "SPN-86": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.2.2，修改为公式内空格调整，与标题‘待定’无关；属同节技术性微调，不构成目标证据。"
+      },
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.2.2，修改为‘定义……为’句式补全，未涉及标题；属同节语义润色，仅提供局部上下文。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction（第1节），与请求明确指定的‘第2节标题’无位置匹配；虽有删减操作，但完全偏离目标位置。"
+      },
+      "SPN-112": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.3.1，修改为删除‘包括’一词，属内容表述优化；未覆盖标题‘待定’，仅为同节上下文。"
+      },
+      "BLK-20": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.1，修改为删除重复冒号，属技术性标点修正；未触及标题文本，仅提供同节块级上下文。"
+      },
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.2.2，修改为删除空格，属格式微调；未覆盖标题‘待定’，仅为同节块级背景。"
+      },
+      "SEC-3": {
+        "relation": "counter_evidence",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text与new_text均为‘研究问题与总体框架（待定）’，标题中‘待定’完整保留，未删除也未重写，直接反证请求未执行。"
+      },
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.2.2，修改为‘候选集’替换‘其’，属指代明确化；未涉及标题占位词，仅为同节语义优化背景。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.2.1，修改为‘定义’替代‘格点中位偏差’，属术语引入方式调整；未覆盖标题，仅为同节上下文。"
+      },
+      "BLK-16": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节2.1.1，修改为句式重组（‘理论上应完全复现自身’→‘校准模型应能完全复现自身’），属表达优化；未触及标题‘待定’，仅为同节背景。"
+      }
+    },
+    "d7501989c235b23fcaee67ebe32bc9ded7da2194ee0831f4b5b6a914b7791ebc": {
+      "SPN-73": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子章节内，old_text/new_text中删除了重复冒号，属局部微调；但未涉及‘第2节标题’本身，也未出现‘待定’或标题重写，仅提供同节上下文，不覆盖target和aspect"
+      },
+      "SPN-92": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "发生在‘偏差刻画与门控纠偏’子节（属第2节），new_text删除空格属格式微调；但未触及第2节标题，未删除‘待定’，也不构成标题重写的直接证据"
+      },
+      "SPN-86": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式内空格调整，位置在第2节子节内，属同节技术性微改；无标题层级、无‘待定’、无正式化表述，仅具位置相关性"
+      },
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "span级rewrite（‘定义...为’补全），发生于第2节子节；虽含rewrite操作且位置匹配，但内容非标题、未处理‘待定’、未产出正式标题，仅是同节内语义补全"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction（第1节），与请求明确指定的‘第2节标题’无位置交集；location_match为false，不满足soft scope中的显式节匹配，纯属无关章节背景"
+      },
+      "SPN-112": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "发生于第2节子节‘2.3.1数据定义’，删除‘包括’属句式精简；位置在第2节内，但非标题层级，未触达target（第2节标题）及aspect（正式表述），仅作同节上下文保留"
+      },
+      "BLK-20": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "block级match，位于‘2.1机理模型校准与风险评估’（第2节子节），old_text/new_text删除重复冒号；属第2节内部技术文本微调，非标题，不覆盖target或aspect"
+      },
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "block级match，位于第2节子节‘2.2.2 门控纠偏’，空格删除属格式修正；位置匹配但层级过低，未涉及标题重写或‘待定’删除"
+      },
+      "SEC-3": {
+        "relation": "counter_evidence",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text与new_text完全相同，均为‘研究问题与总体框架（待定）’，明确显示第2节标题仍含‘待定’且未被重写；直接反证请求未执行，属counter_evidence"
+      },
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "第2节子节内rewrite（‘其’→‘候选集’），属语义优化；位置在第2节，但非标题，未处理‘待定’，不满足target/aspect，仅作同组上下文保留"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "子节标题从‘偏差刻画’改为‘偏差分析’，体现术语正式化趋势，但该修改发生在2.2.1子节标题，非第2节主标题；位置属第2节，但target不匹配，仅可作辅助背景"
+      },
+      "BLK-16": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "block级rewrite，发生于第2节子节‘2.1.1完美校准与零误差检验’，语句补全（‘理论上应完全复现自身’→‘理论上校准模型应能完全复现自身’）；属第2节内语言正式化尝试，但非标题层级，不直接响应请求"
+      }
+    },
+    "9448dd7cb69ed88cedb393dd9915c2dd28ee5aee2f840535aa4a07315cfbae7e": {
+      "SPN-76": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于3.1节（非2.2节），虽有rewrite且含'偏差'相关表述，但未覆盖'偏差分解的引入动机'这一核心target与aspect；其位置（3.1）与请求指定的'2.2节开头'不一致，仅能作为同组偏差分析背景的上下文参考。"
+      },
+      "SPN-77": {
+        "relation": "context_only",
+        "score": 0.8,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "位于2.2.1小节（属2.2节子节），内容聚焦偏差刻画/分析的技术细节，未说明'为何要在2.2节开头引入偏差分解'这一动机；属于目标节内相邻技术块，可为动机补充提供结构化上下文，但本身非动机陈述。"
+      },
+      "SPN-44": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "在Introduction中提及'偏差分解模式'，但全文未改写/新增任何关于其引入动机的说明；old_text与new_text完全相同，无动机性补充，表明该请求在目标位置（2.2节开头）未被响应，构成反向证据。"
+      },
+      "SPN-7": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Abstract中重复提及'偏差分解模式'，但未涉及动机说明；old_text与new_text完全一致，且位置（Abstract）远离2.2节开头，进一步佐证动机补充未发生，属典型反向证据。"
+      },
+      "BLK-7": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Introduction中完整段落未改动，其中虽含'偏差分解模式'，但无任何动机性解释语句；位置与操作均不匹配请求，且零变化，强有力表明2.2节开头动机补充缺失。"
+      },
+      "BLK-1": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Abstract段落完全未修改，其中'偏差分解模式'仅作为方法罗列出现，无动机阐释；位置错误且无变化，强化'请求未执行'的判断。"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于2.2.2节（门控纠偏），与请求目标'2.2节开头'存在子节层级错位；内容为门控强度定义，与'偏差分解动机'无语义或结构关联，属无关技术细节。"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "公式排版微调，位于2.2.2节，既不涉及动机说明，也不在2.2节开头；与请求target、aspect、location均无实质交集，纯格式修正，无关。"
+      },
+      "SPN-93": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内Gate-A定义的措辞微调（'定义...为'），属局部语言润色；未触及'为何引入偏差分解'这一动机问题，位置与意图均不匹配。"
+      },
+      "BLK-36": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内门控强度定义的重复片段，仅空格调整；与2.2节开头动机补充无逻辑或位置关联，属冗余块内的格式一致性维护，无关。"
+      },
+      "SPN-104": {
+        "relation": "irrelevant",
+        "score": 0.8,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内阈值定义的术语替换（'其'→'候选集'），属技术表述优化；完全不涉及动机阐释，且位置偏离请求指定的'2.2节开头'，无关。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.75,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "位于2.2.1节（2.2节子节），对偏差刻画术语进行定义式重写（'定义中位偏差'），虽非动机说明，但属于2.2节内对'偏差分解'操作的直接技术展开，可辅助理解为何需先做分解，属必要父级上下文。"
+      }
+    },
+    "91dab10749f1ca3d08132913907c8c53c04a132abfdfd71df53bd0800b341891": {
+      "SPN-46": {
+        "relation": "counter_evidence",
+        "score": 0.98,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text 和 new_text 完全相同，明确显示目标模板句 'The reminder of this paper...' 在引言最后一段中未被删除，构成反向证据"
+      },
+      "BLK-8": {
+        "relation": "counter_evidence",
+        "score": 0.98,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "block 级匹配，内容与 SPN-46 一致，位于引言最后一段（'Introduction', '12' 对应末段），未发生删除，直接反驳请求"
+      },
+      "SPN-50": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架’章节，文本为图注，与请求目标‘引言最后一段中的英文模板句’在 target、location、aspect 上均无实质关联"
+      },
+      "BLK-10": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "同 SPN-50，属无关章节的图注 block，不覆盖请求的 target、location 或 operation"
+      },
+      "BLK-25": {
+        "relation": "irrelevant",
+        "score": 0.92,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "虽有 rewrite 变化且语义匹配 operation，但位置在‘偏差分析’子节，与‘引言最后一段’无 location 关联，也不含目标模板句"
+      },
+      "BLK-23": {
+        "relation": "irrelevant",
+        "score": 0.92,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "rewrite 发生在‘偏差分析’章节，内容为方法描述优化，与引言模板句删除请求无 target/location 交集"
+      },
+      "SPN-81": {
+        "relation": "irrelevant",
+        "score": 0.92,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "span 级 rewrite，位于偏差分析子节，不涉及引言或目标模板句，仅体现 general rewrite 意图"
+      },
+      "BLK-71": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Results & Discussion 章节的 rewrite，内容为实验描述优化，与引言模板句删除完全无关"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.88,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Introduction 中段的 match+truncation（结尾省略），非最后一段，且未涉及模板句，仅是常规文本截断"
+      },
+      "SPN-76": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "偏差分析章节内的 span rewrite，语义与 operation 匹配但 location 和 target 均不相关"
+      },
+      "SPN-109": {
+        "relation": "irrelevant",
+        "score": 0.88,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Mechanistic-Driven Transfer Learning 子节中的 rewrite，与引言模板句无任何结构或语义交集"
+      },
+      "BLK-4": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Introduction 中段 block 的末尾字符 'z' 被删除，属微小编辑，非引言最后一段，且不涉及目标模板句"
+      }
+    },
+    "433e692dfffc42814b7c620f80e61e011dc70bb8bd6740f8e2e0278a62ae929d": {
+      "BLK-4": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "target",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "文本位于Introduction节，与请求定位的‘第2节首段末尾’无位置匹配；old_text/new_text完全一致，无任何修改；虽含英文短语但非目标字符串，且未体现‘英文残留’方面或删除/改写操作。"
+      },
+      "BLK-16": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘2.1.1完美校准与零误差检验’子节（第2.1节），非请求指定的‘第2节首段末尾’；修改为中文表述优化，但目标字符串‘Detailed information refers to Sections 2.1-2.3.’未出现；不覆盖target文本，仅语义泛化匹配。"
+      },
+      "BLK-9": {
+        "relation": "direct_positive",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "old_text末尾明确包含目标字符串‘Detailed information refers to Sections 2.1-2.3.’，new_text中该字符串被完整删除，符合‘建议改成中文或删除’中的delete操作；所在block位于‘研究问题与总体框架（待定）’节，对应第2节；位置为段落末尾，与请求‘第2节首段末尾’一致。"
+      },
+      "SPN-4": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，与第2节无关；文本无变化，未体现英文残留处理；仅含sim-to-real等术语，与目标字符串无字面或结构关联。"
+      },
+      "SPN-40": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；文本无变化；未出现目标字符串，仅含sim-to-real等泛化术语，不构成目标、方面、位置或操作证据。"
+      },
+      "SPN-25": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；文本无变化；仅含‘sim-to-real gap’括号英文，非请求目标字符串，亦未体现‘英文残留’方面或修改意图。"
+      },
+      "SPN-2": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，非第2节；文本无变化；仅含‘sim-to-real’短语，非目标字符串，不满足target精确匹配，亦无方面/位置/操作支持。"
+      },
+      "BLK-6": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；文本无变化；未出现目标字符串，仅语义泛化匹配，不构成实质证据。"
+      },
+      "SPN-44": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；文本无变化；未出现目标字符串，仅含sim-to-real术语，不满足target精确匹配，location仅软匹配‘Introduction’而非‘第2节首段末尾’。"
+      },
+      "SPN-69": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于‘2.1.1’子节（第2.1节），非‘第2节首段’；文本无变化；未出现目标字符串，仅上下文相关，不构成直接或上下文证据。"
+      },
+      "SPN-49": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "位于‘研究问题与总体框架（待定）’节（即第2节），且为span级精确匹配目标字符串；old_text与new_text完全一致，仍保留英文残留，表明删除或改写操作未执行，构成反向证据。"
+      },
+      "BLK-1": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，非第2节；文本无变化；未出现目标字符串，仅含sim-to-real等泛化术语，不构成目标、方面、位置或操作证据。"
+      }
+    },
+    "e1e1d87d42bde071ff5275b9facb52559865b183e79124b35c19936b0d2ad82b": {
+      "BLK-25": {
+        "relation": "partial_positive",
+        "score": 0.85,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "文本位于2.2节子块（2.2.2），old_text/new_text中‘偏差刻画’→‘偏差分析’体现用词替换，但非标题本身；属目标节内相关span的父级block，覆盖请求的target/location/operation，但未直接修改标题，故为partial_positive。"
+      },
+      "SPN-81": {
+        "relation": "partial_positive",
+        "score": 0.87,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "与BLK-25对应span级改写，‘偏差刻画’→‘偏差分析’出现在段首句，属2.2节内容中的直接术语替换，虽非标题本身，但构成对‘不再使用偏差刻画’要求的局部响应，是标题改写的语义延伸支撑，判为partial_positive。"
+      },
+      "SEC-7": {
+        "relation": "direct_positive",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "old_text=‘偏差刻画与门控纠偏’，new_text=‘偏差分析与门控纠偏’，精确对应RequestUnit所指‘第2.2节标题’，且‘偏差刻画’→‘偏差分析’直接落实‘不再使用偏差刻画’的要求，edit_type=renamed符合rewrite意图，是标题层级的直接证据。"
+      },
+      "SEC-9": {
+        "relation": "partial_positive",
+        "score": 0.92,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "2.2.1小节标题由‘偏差刻画’改为‘偏差分析’，属于2.2节内部同组术语统一修改，虽非2.2节主标题，但构成对‘统一表述’请求的直接组成部分，是同一修改意图下的子级落实，判为partial_positive。"
+      },
+      "BLK-9": {
+        "relation": "context_only",
+        "score": 0.75,
+        "covered_slots": [
+          "target",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架’节（非2.2节），删除了含‘偏差分析、纠正、迁移、预测’流程描述的冗余句，虽提及‘偏差分析’但未涉及‘偏差刻画’替换，也无位置匹配；仅提供术语使用背景，不构成标题修改的直接或间接证据，但可辅助理解术语演进，判为context_only。"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.6,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "old_text与new_text实质无变化（仅空格微调），未出现‘偏差刻画’或‘偏差分析’，也不含标题或核心术语替换；虽路径含2.2.2节，但内容为公式说明，与请求target/aspect完全无关，判为irrelevant。"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.55,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "纯公式排版微调（空格增删），无语义变化，未涉及任何‘偏差刻画/分析’术语，与标题修改请求无实质关联，位置匹配仅为路径共现，判为irrelevant。"
+      },
+      "SPN-93": {
+        "relation": "partial_positive",
+        "score": 0.78,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "位于2.2.2节内，将‘定义...SC:’改为‘定义...SC为’，属局部语言润色；虽未出现目标术语，但发生在已确认被重命名的节（SEC-7/SEC-9）内部，属同组修改上下文，可辅助佐证整体术语统一行动，判为partial_positive。"
+      },
+      "SEC-10": {
+        "relation": "counter_evidence",
+        "score": 0.9,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "2.2.2小节标题在新旧版本中完全一致（均为‘2.2.2 门控纠偏’），未按请求对‘偏差刻画’相关表述做任何调整，表明该子节标题未参与统一修改，构成对‘统一为偏差分析与门控纠偏’要求的部分未落实证据，判为counter_evidence。"
+      },
+      "SPN-41": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Introduction中技术路径列举含‘偏差分析’，但未出现‘偏差刻画’，也未发生任何变化；仅反映术语当前使用状态，无位置或操作匹配，属泛化背景信息，判为context_only。"
+      },
+      "BLK-6": {
+        "relation": "context_only",
+        "score": 0.62,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Introduction段落中重复出现‘偏差分析’，但全文本未变，且不在2.2节；仅说明术语存在，不证明标题修改，也不构成反证，属无关章节的背景陈述，判为context_only。"
+      },
+      "SPN-44": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Introduction中贡献描述含‘偏差分解’‘门控纠偏’，但未提‘偏差刻画’，也无任何变化；与2.2节标题修改无结构或语义绑定，仅为跨章节术语呼应，判为context_only。"
+      }
+    },
+    "3a7b8c04beeaeb6650950d05a11b08eb627bdbba90f0d37f764c7ca9d462bacd": {
+      "BLK-3": {
+        "relation": "partial_positive",
+        "score": 0.95,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "该block包含目标论断所在句子（'获取高质量的田间观测数据通常成本高昂且周期漫长'），且old_text→new_text新增了文献引用[4]，但引用插入位置在目标短语末尾，未覆盖完整目标字符串；因是包含目标span的父级block，且变化与请求操作（add citation）一致，判为partial_positive。"
+      },
+      "SPN-18": {
+        "relation": "direct_positive",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "aspect",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "span级证据精准覆盖request target（'获取高质量的田间观测数据通常成本高昂且周期漫长'），old_text无引用，new_text在该短语后直接添加'[4]'，满足'补充文献依据'的核心诉求，位置在引言，操作为add，变化可观测且语义匹配，判为direct_positive。"
+      },
+      "BLK-4": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于引言段落，但内容讨论模型系统性误差，与target论断无关；虽有文本微调（末尾z字符删除），但无引用添加或目标短语修改，仅提供同章节背景，不构成目标、方面或操作证据，判为context_only。"
+      },
+      "BLK-16": {
+        "relation": "irrelevant",
+        "score": 0.99,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'研究问题与总体框架'章节，非引言；修改为'理论上应完全复现自身'→'理论上校准模型应能完全复现自身'，属语言润色，与'高质量田间观测数据'论断及文献引用完全无关，location、target、aspect均不匹配，判为irrelevant。"
+      },
+      "BLK-61": {
+        "relation": "irrelevant",
+        "score": 0.99,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Results & Discussion'，位置不符；修改仅在数据划分描述中增加'比例划分'四字，属技术细节澄清，与引言中目标论断及文献引用无任何语义或结构关联，判为irrelevant。"
+      },
+      "BLK-62": {
+        "relation": "irrelevant",
+        "score": 0.99,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion章节，修改为'从表1可以看出...'，属表述优化；不涉及引言、不提及目标论断、无引用增补，与request的target/aspect/location均无实质关系，判为irrelevant。"
+      },
+      "SPN-112": {
+        "relation": "irrelevant",
+        "score": 0.99,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Mechanistic-Driven Transfer Learning'子节，位置远离引言；修改删除'包括'二字，属语法精简，与'高质量田间观测数据'论断及文献依据补充毫无关联，判为irrelevant。"
+      },
+      "SPN-57": {
+        "relation": "irrelevant",
+        "score": 0.99,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'完美校准与零误差检验'子节，非引言；修改为'定义了两次校准的误差'并调整公式排版，属技术表述微调，未涉及目标论断或引用补充，所有核心槽位均不匹配，判为irrelevant。"
+      }
+    },
+    "024abfd1dcd026b0e0711775589bb7d487e38e4ae24c5269c891f01a9a9a7ae0": {
+      "SPN-134": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion章节，与RequestUnit明确要求的'引言中'位置不匹配；文本内容为技术性论述改写，未涉及'高质量田间观测数据获取成本高昂且周期漫长'这一论断，也未出现引用增补或文献依据相关修改。"
+      },
+      "SPN-73": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'研究问题与总体框架（待定）'下MRLB子节，非'引言'；内容为数学推导中的标点修正，无目标论断、无文献依据补充痕迹，与请求的target/aspect/location均无实质关联。"
+      },
+      "BLK-50": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Mechanistic-Driven Transfer Learning'章节的数据定义部分，位置不符；修改为句式精简，未涉及引言中的目标论断，亦无引用添加或文献支撑行为。"
+      },
+      "BLK-48": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于'Mechanistic-Driven Transfer Learning'章节，非引言；修改是主语补充（'本文采用...'），属常规表述优化，未体现对'高质量田间观测数据...'论断的文献依据补充。"
+      },
+      "BLK-65": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的MRLB验证结果节，位置与'引言'不符；修改为连接词微调（'从而'→'因此'），未引入任何参考文献或支撑性文献依据。"
+      },
+      "BLK-71": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion的迁移性能对比节，非引言；虽有表述重构（如'优越性'→'可行性和有效性'），但未涉及目标论断，亦无引用增补行为，与文献依据无关。"
+      },
+      "BLK-20": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "同SPN-73，位于MRLB子节，非引言；仅为删除重复冒号，无目标论断覆盖，无文献依据补充，与请求无实质证据关系。"
+      },
+      "SPN-31": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "路径明确包含'Introduction'，位置匹配request_unit的'引言中'；但old_text='z'、new_text=''，内容为空字符删除，无法判断是否属于目标论断所在span，亦无文献依据线索；仅提供引言区域存在编辑的弱信号，属必要位置上下文，应保留供后续定位。"
+      }
+    },
+    "97b831b419c0299627f980151453f584b6b166d84a031f8321c3f605c05c8fb0": {
+      "BLK-12": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "内容位于‘2.1.1完美校准与零误差检验’，属于方法章节，与RequestUnit明确要求的‘引言中关于高质量田间观测数据获取成本高昂且周期漫长’的论断及其文献依据完全无关；未覆盖target、aspect、location，仅因语义泛化匹配operation（rewrite）被粗筛召回，应剔除。"
+      },
+      "SPN-55": {
+        "relation": "irrelevant",
+        "score": 0.12,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "是BLK-12内部span级改写，聚焦伪观测数据抽取流程细节，不涉及‘田间观测数据成本/周期’论断，也不提供任何引用或文献依据；位置、target、aspect均不匹配，纯方法描述，与引言补引请求无实质证据关系。"
+      },
+      "BLK-13": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "讨论完美校准下的误差定义，属模型评估方法，未提及‘高质量田间观测数据’及其成本/周期属性，更无文献引用行为；location（2.1.1节）与request location（引言）不一致，无target/aspect覆盖。"
+      },
+      "BLK-9": {
+        "relation": "irrelevant",
+        "score": 0.08,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架’章节末段，删除了对2.1–2.3节的说明性文字，属章节导引精简；未出现‘高质量田间观测数据获取成本高昂且周期漫长’表述，未补充/添加任何引用，与request target和aspect均无交集。"
+      },
+      "SPN-127": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Results & Discussion章节，仅将‘结果显示’改为‘从表1可以看出’，属结果呈现方式微调；内容仍围绕完美校准效果，未涉及引言中的田间数据成本论断，亦无引用增补行为，location与target双重不匹配。"
+      },
+      "BLK-24": {
+        "relation": "irrelevant",
+        "score": 0.03,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "属于‘偏差刻画’子节，描述四类偏差分析方法；全文未出现request target文本，未讨论田间观测数据获取成本/周期，未添加/修改任何参考文献；位置（2.2.1）与引言无关，纯技术细节改写。"
+      },
+      "SPN-109": {
+        "relation": "irrelevant",
+        "score": 0.02,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "在‘Mechanistic-Driven Transfer Learning’小节中将‘本节利用’改为‘本文采用迁移学习策略，利用…’，属句式强化，未涉及引言论断，未补充文献，位置与target均不相关，仅为术语显化，无证据价值。"
+      },
+      "SPN-53": {
+        "relation": "irrelevant",
+        "score": 0.01,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "BLK-12开头句的局部重写，增加‘x为输入变量（包括施肥、气象等）’，属方法描述细化；未触达‘高质量田间观测数据获取成本高昂且周期漫长’这一target，未提供任何文献依据，location（2.1.1）与request location（引言）不符。"
+      }
+    },
+    "c831d12b720fe0d7fbf4eb5d9dfcbcb40b06350512fc665f70e4ba3bf794692d": {
+      "SPN-125": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改发生在Results & Discussion章节，内容为数据划分表述优化，与引言中‘高质量田间观测数据获取成本高昂且周期漫长’的文献依据补充请求在target、aspect、location上均无实质关联。"
+      },
+      "SPN-146": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改位于Results & Discussion的‘迁移性能对比’子节，属语言润色（如‘评估’→‘验证’、句式重组），未涉及引言中的目标论断或文献引用补充，与request无target/aspect/location交集。"
+      },
+      "SPN-68": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改位于‘研究问题与总体框架（待定）’章节下的机理模型校准段落，属语法修正（冗余‘理论上’删除），与引言中关于田间观测数据成本论断及其文献依据完全无关。"
+      },
+      "BLK-69": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改在Results & Discussion的‘纠偏有效性’小节，仅增补‘不包括扰乱对照组SYs’这一技术限定，不涉及引言位置、不覆盖目标论断、不处理文献依据方面，纯属方法细节微调。"
+      },
+      "BLK-66": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "修改为句式整合（将‘由于篇幅限制，表3给出了主要结果’并入前句），位置在Results & Discussion的‘偏差模式’小节，与引言中目标论断及引用补充无任何语义或结构关联。"
+      },
+      "SPN-140": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "与BLK-69实质相同（均为安慰剂对照描述的细化），位置同属Results & Discussion，未触及引言、未覆盖目标论断、未添加/修正任何参考文献，不属于该请求的证据候选。"
+      }
+    },
+    "58408aad861f3e5490e246fbee24134d494025ca2e27961004956d7c84a2cee6": {
+      "SPN-73": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节下属子块，位置匹配请求的‘第2节标题’软范围，但修改内容为标点删减（双冒号→单冒号），未涉及‘待定’编辑痕迹；仅提供同节上下文，无目标覆盖。"
+      },
+      "SPN-92": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节内（‘2.2.2 门控纠偏’属第2节），但修改为删除空格，与‘待定’无关；属同节非目标区域的微小格式调整，仅具位置背景价值。"
+      },
+      "SPN-86": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节内公式块，修改为增加空格，不涉及‘待定’或标题层；属同节技术性微调，无目标/方面覆盖，仅作位置背景。"
+      },
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.68,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节，修改为‘定义……为’句式补全，属语言润色；未出现‘待定’，也未在标题层级；是同节内相关但非目标的rewrite行为，具上下文参考价值。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.4,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Introduction’（第1节），与请求明确指定的‘第2节标题’无位置交集；虽有删减操作，但完全脱离目标节区，不构成任何实质证据关系。"
+      },
+      "SPN-112": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节（‘2.3.1数据定义’），修改为删去‘包括’一词，属句式精简；未触及‘待定’或标题，但属第2节内同组风格统一调整的潜在上下文。"
+      },
+      "BLK-20": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "路径含‘2.1机理模型校准与风险评估’，属第2节；内容为标点修正（双冒号→单冒号），非标题层，亦无‘待定’；是第2节内可观察修改，但仅作位置与操作背景。"
+      },
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节子节‘2.2.2 门控纠偏’，修改为空格删减；与‘待定’无关，也不在标题层级；属第2节内一致性的微小格式处理，提供同节修改氛围，但非直接或部分证据。"
+      }
+    },
+    "05dd082887d341543b07856bdd99df4e5eb4d1e24a8663c21dbce3ab9b1cd226": {
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节下属子节（2.2.2），位置软匹配，但 old_text/new_text 中未出现‘待定’或编辑痕迹相关修改；仅体现局部文字润色，不涉及标题中‘待定’清理。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节内（2.2.1），位置软匹配，但修改内容为术语表述优化，未触及‘待定’这一编辑痕迹；不覆盖 target 或 aspect。"
+      },
+      "BLK-16": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节（2.1.1），位置匹配，但修改为句式微调（‘理论上应完全复现自身’→‘理论上校准模型应能完全复现自身’），未处理标题中的‘待定’。"
+      },
+      "BLK-45": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节（2.2.2），位置软匹配，但修改为‘其’→‘候选集’，属技术表述优化，与标题中‘待定’无关。"
+      },
+      "SPN-125": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’（非第2节），location 不匹配；修改为括号内表述扩展，与‘待定’编辑痕迹无关。"
+      },
+      "BLK-61": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’，完全超出 RequestUnit 指定的‘第2节标题’范围；虽有 rewrite 行为，但无 target/aspect/location 关联。"
+      },
+      "SPN-134": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘Results & Discussion’下的 3.2 节，不属于第2节；修改为连词替换（‘从而’→‘因此’），与‘待定’清理无关。"
+      },
+      "SEC-3": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text 和 new_text 均为‘研究问题与总体框架（待定）’，明确显示第2节标题中‘待定’仍完整保留，未被清理，构成对请求的直接反证。"
+      }
+    },
+    "9eb4f48f245e692c242639470d357d26d83eb6179bbca2181482b34b01020449": {
+      "SPN-137": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位置在3.4节，与请求明确指定的‘第2节标题’无结构或语义关联；未出现‘待定’或编辑痕迹相关文本；仅因章节名含数字被软匹配，不构成实质证据。"
+      },
+      "BLK-50": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": true,
+        "evidence_role": "parent_context",
+        "reason": "old_path首层为‘研究问题与总体框架（待定）’，其中‘（待定）’是RequestUnit所指的编辑痕迹，且该块位于第2节下属子节（2.3.1），属于请求目标位置‘第2节标题’的直接父级上下文；虽本span未删‘待定’，但其所在顶层block名称含目标文本，提供关键定位与反证线索。"
+      },
+      "SPN-129": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于3.2节，与‘第2节标题’无位置重合；修改为添加‘的正确性’，不涉及‘待定’或任何编辑痕迹清理；纯语义软匹配，无target/aspect覆盖。"
+      },
+      "BLK-62": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位置在3.1节，标题从‘完美校准实验的校准收敛情况’改为‘完美校准收敛情况’，属精简但非编辑痕迹清理；未出现‘待定’，也不在第2节；仅因数字‘3.1’触发软位置匹配，不满足target/aspect/location三重约束。"
+      },
+      "SPN-131": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于3.2节，修改为添加‘可以’，属语气微调；无‘待定’、无编辑痕迹特征、不在第2节；软位置匹配不可作为证据依据。"
+      },
+      "SPN-18": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction第3段，与‘第2节标题’完全无关；插入参考文献[4]不属于编辑痕迹清理；无target/aspect覆盖。"
+      },
+      "BLK-63": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "同SPN-129，位于3.2节，修改添加‘的正确性’，不涉及‘待定’或第2节标题；软位置匹配无效。"
+      },
+      "SPN-103": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架（待定）’下二级子节，虽顶层含‘（待定）’，但本span为公式内部变量ty→t的缩写修正，属技术性修订，非对标题中编辑痕迹的清理；未修改‘（待定）’本身，不构成direct或partial证据。"
+      }
+    },
+    "a902d5b24ef4b95bf24ae69df7ca300f5f205085d7cb8be35cfb5f9b83b3bbe3": {
+      "BLK-37": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第2节相关子节（2.2.2）中，路径含'研究问题与总体框架（待定）'，该标题本身含‘待定’，但本证据仅改写正文公式前文字，未触及标题或‘待定’字样；提供同节上下文，可辅助定位标题修改是否发生，但不直接证明标题清理。"
+      },
+      "SPN-130": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于第3节（Results & Discussion），与请求明确指定的‘第2节标题’无位置交集；虽有rewrite操作且语义相似，但既不覆盖target‘待定’、aspect‘编辑痕迹’，也不在location‘第2节标题’范围内，属无关章节的独立修改。"
+      },
+      "SPN-107": {
+        "relation": "context_only",
+        "score": 0.88,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节子节‘2.2.2 门控纠偏’内，属于同一软范围（第2节）；公式中ty→t等符号精简可能反映对冗余标记的清理倾向，虽未出现‘待定’，但构成同组技术性精简上下文，有助于解释标题中‘待定’是否被系统性清理。"
+      },
+      "SPN-57": {
+        "relation": "context_only",
+        "score": 0.86,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节子节‘2.1.1完美校准与零误差检验’，属第2节内部；rewritten文本增加‘了’‘两次校准的’等润色，体现正式化语言调整趋势，与‘清理编辑痕迹’意图方向一致，属同节同类型风格治理的潜在上下文证据。"
+      },
+      "BLK-46": {
+        "relation": "context_only",
+        "score": 0.87,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节子节‘2.2.2 门控纠偏’，与BLK-37、SPN-107同属该小节；公式中ty→t缩写与SPN-107一致，属同组公式规范化动作，强化第2节存在系统性‘去冗余’编辑行为的上下文线索，但仍未触及标题或‘待定’。"
+      },
+      "BLK-44": {
+        "relation": "context_only",
+        "score": 0.87,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "同属第2节‘2.2.2 门控纠偏’，公式中ty→t缩写模式重复出现，构成第2节内多处一致的符号精简行为链；虽非标题修改，但为判断‘待定’是否作为同类编辑痕迹被清除提供了强同组上下文支持。"
+      }
+    },
+    "991a296284f940495fd7b787dc59f4117339680ef8113aaa9790537f7966bb40": {
+      "SPN-73": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节子章节内，old_text/new_text中无‘待定’字样，未覆盖目标文本；但属于同一软位置范围（‘研究问题与总体框架（待定）’所在节区），且存在标点删减类rewrite行为，可能反映该节标题占位符清理的上下文组，需保留作同组修改背景参考。"
+      },
+      "SPN-92": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节‘偏差刻画与门控纠偏’子节，位置匹配request的‘第2节标题中’的宽泛结构范围；old_text→new_text删除空格属微调rewrite，不涉及‘待定’，但与标题层‘待定’删除可能存在协同编辑意图，属同组上下文证据。"
+      },
+      "SPN-86": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "同属第2节子节内容，公式文本中空格调整属rewrite操作，位置软匹配request location，但未出现‘待定’或标题层级文本；作为该节内批量格式规范化的一部分，可辅助解释标题占位符清理的整体风格。"
+      },
+      "SPN-93": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "rewrite操作（‘定义……为’补全句式）发生在第2节子节，虽非标题本身，但体现该节内术语表述正式化趋势，与request要求‘改成正式表述’存在语义方向一致性，属同组风格修正上下文。"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于Introduction节（非第2节），与request明确指定的‘第2节标题中’无位置交集；虽有rewrite（插入文献[4]、截断句尾），但完全不涉及‘待定’、标题结构或占位性内容，属无关章节背景修改。"
+      },
+      "SPN-112": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节‘Mechanistic-Driven Transfer Learning’子节，位置软匹配；‘包括’→删去‘包括’属句式精简rewrite，呼应request中‘正式表述’要求，但未触及标题或‘待定’，仅作同节语言规范化佐证。"
+      },
+      "BLK-20": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节‘2.1机理模型校准与风险评估’子节，位置匹配；old_text末尾双冒号→单冒号属标点规范rewrite，属该节内统一格式调整行为，可能与标题‘待定’清理属同批编辑动作，需保留作上下文。"
+      },
+      "BLK-36": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节‘偏差刻画与门控纠偏’子节，位置软匹配；空格删除属微调rewrite，与标题层占位符清理共享‘去冗余、促正式’编辑动因，属同组上下文证据。"
+      },
+      "SEC-3": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text与new_text均为‘研究问题与总体框架（待定）’，标题中‘待定’完整保留，未被删除或改写；直接表明request核心操作（删除‘待定’并正式化）尚未完成，构成反向证据。"
+      },
+      "SPN-104": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节子节，rewrite将‘其’改为‘候选集’，属术语精确化操作，与‘正式表述’请求方向一致；虽不直接处理‘待定’，但体现该节内系统性语言升级，属同组上下文。"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "子节标题由‘偏差刻画’→‘偏差分析’、内容中‘格点中位偏差’→‘定义中位偏差’，属术语正式化rewrite；位置在第2节，与request location一致，虽非主标题，但强化该节整体去占位、趋正式的编辑模式。"
+      },
+      "BLK-16": {
+        "relation": "context_only",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于第2节‘2.1.1完美校准与零误差检验’，位置匹配；句子结构调整（‘理论上，因……’→‘由于……，理论上……’）属句式正式化rewrite，与request‘改成正式表述’意图一致，属同节上下文证据。"
+      }
+    },
+    "2f5fc7731a65927bb3007cd650e610d869dfb0e85387a4df0e18e3835ac2754d": {
+      "SPN-76": {
+        "relation": "context_only",
+        "score": 0.65,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于3.1节，非2.2节开头；内容涉及偏差分析动机但未聚焦‘偏差分解’引入动机，属泛化背景，不覆盖target和aspect，仅提供软位置与操作线索"
+      },
+      "SPN-77": {
+        "relation": "context_only",
+        "score": 0.6,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于2.2.1子节（属2.2节内），rewrite体现术语规范化（‘偏差刻画’→‘偏差分析’）及补充分解逻辑，但未在‘2.2节开头’新增动机说明，属同组修改上下文，可辅助解释偏差分解的语义演进"
+      },
+      "SPN-44": {
+        "relation": "counter_evidence",
+        "score": 0.85,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Introduction中提及‘偏差分解模式’但无动机说明，且old_text=new_text，未新增任何动机性内容；表明该目标在非请求位置未被补充，构成反向证据"
+      },
+      "SPN-7": {
+        "relation": "counter_evidence",
+        "score": 0.85,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Abstract中重复出现‘偏差分解模式’，但无动机说明，且文本完全未变；强化了‘动机未被补充’的反向信号，尤其因Abstract属高可见位置，凸显2.2节开头缺失"
+      },
+      "BLK-7": {
+        "relation": "counter_evidence",
+        "score": 0.9,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Introduction末段完整复述‘偏差分解模式’，但未添加任何动机性语句，且全文本匹配；作为结构化条目（2）的正式陈述，其静止状态直接反证2.2节开头动机补充未发生"
+      },
+      "BLK-1": {
+        "relation": "counter_evidence",
+        "score": 0.9,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "Abstract首段详述方法流程，含‘偏差分解模式’但零动机阐释，文本完全未变；作为全文摘要，其缺失进一步佐证请求未被执行"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.4,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于2.2.2节（门控纠偏），与2.2节开头无结构包含关系；内容为公式符号微调，与‘引入动机’无关，位置、方面、操作均不匹配"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.35,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内纯公式排版微调，无语义或动机信息；位置偏离2.2节开头，不覆盖target/aspect，属无关技术细节"
+      },
+      "SPN-93": {
+        "relation": "irrelevant",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内定义句式微改（‘定义为’替代冒号），不涉及动机阐释，位置与请求严重错位，无证据价值"
+      },
+      "BLK-36": {
+        "relation": "irrelevant",
+        "score": 0.25,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内重复性公式描述块，无动机内容，位置不匹配，属冗余匹配噪声"
+      },
+      "SPN-104": {
+        "relation": "irrelevant",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "2.2.2节内阈值定义微调（‘候选集’替代‘其’），纯技术表述优化，与动机引入无关，位置不满足请求"
+      },
+      "SPN-79": {
+        "relation": "context_only",
+        "score": 0.55,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "位于2.2.1节（2.2节内），rewrite增加‘定义’动词，体现术语严谨化趋势，虽不直接提供动机，但属2.2节内偏差相关表述的系统性修订，可作为同组修改背景参考"
+      }
+    },
+    "68b5c89a4912ef1584cdf033d40cbf578d5d99551f67a9fdc591402d270fe8e0": {
+      "SPN-46": {
+        "relation": "counter_evidence",
+        "score": 0.99,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text 和 new_text 完全相同，明确显示目标英文模板句未被删除，构成反向证据"
+      },
+      "BLK-8": {
+        "relation": "counter_evidence",
+        "score": 0.99,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "与 SPN-46 内容一致且位于同一位置（引言最后一段），未发生任何变化，直接证伪删除请求"
+      },
+      "SPN-50": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于‘研究问题与总体框架’章节，与请求定位‘引言最后一段’无结构或语义关联，且文本内容无关"
+      },
+      "BLK-10": {
+        "relation": "irrelevant",
+        "score": 0.95,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "同 SPN-50，属不同章节的无关块，不覆盖目标、方面、位置或操作，仅为泛化背景"
+      },
+      "BLK-25": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "虽有 rewrite 变化且语义匹配 operation，但完全不涉及引言、英文模板句或其所在段落，无 target/location 关联"
+      },
+      "BLK-23": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "属于‘偏差分析’子节的重写，与引言中英文模板句删除请求在 target、location、aspect 上均无交集"
+      },
+      "SPN-81": {
+        "relation": "irrelevant",
+        "score": 0.9,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "同 BLK-25/BLK-23，是子 span 级重写，但位置和内容均远离引言最后一段及目标模板句"
+      },
+      "BLK-71": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "位于 Results & Discussion 章节，修改为语言润色类 rewrite，与删除英文模板句无实质证据关系"
+      },
+      "BLK-3": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Introduction 第 7 段的局部删减（如省略结尾），但非请求所指‘最后一段’，也不含目标模板句"
+      },
+      "SPN-76": {
+        "relation": "irrelevant",
+        "score": 0.85,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "属‘偏差刻画’子节的语义重写，与引言末段模板句删除请求无 target/location/aspect 重叠"
+      },
+      "SPN-109": {
+        "relation": "irrelevant",
+        "score": 0.8,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Mechanistic-Driven Transfer Learning 章节内的主语补充 rewrite，与请求无关"
+      },
+      "BLK-4": {
+        "relation": "irrelevant",
+        "score": 0.8,
+        "covered_slots": [
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "Introduction 第 8 段末尾字符 'z' 被删除，属无关 typo 修正，不涉及请求目标模板句"
+      }
+    },
+    "b5009a7215108c22e6e339073d6e2f8ac1e442944d1b24dfe74fa9ca1389741e": {
+      "BLK-4": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "文本位于Introduction节，与请求定位的‘第2节首段末尾’无结构或位置关联；old_text/new_text中未出现目标字符串，也无任何中英文切换或删除痕迹；仅因语义泛化匹配被误检，不构成实质证据。"
+      },
+      "BLK-16": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于2.1.1子节内部，非‘第2节首段’；内容为零误差检验的技术描述，未包含目标字符串，也未发生针对该字符串的rewrite/delete；位置、target、operation均不匹配。"
+      },
+      "BLK-9": {
+        "relation": "direct_positive",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "old_text末尾明确包含目标字符串‘Detailed information refers to Sections 2.1-2.3.’，new_text中该字符串被完整删除，符合请求‘改成中文或删除’中的delete操作；位置‘研究问题与总体框架（待定）’第14条属第2节范畴，且为段落末尾，满足‘第2节首段末尾’的软性定位。"
+      },
+      "SPN-4": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，与第2节无关；文本无目标字符串，无变化，仅为泛化语义匹配，不提供任何关于该英文残留是否被处理的证据。"
+      },
+      "SPN-40": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；无目标字符串，无编辑变化；仅为语义相似匹配，与请求目标无实质证据关系。"
+      },
+      "SPN-25": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；内容为sim-to-real gap定义，不含目标字符串，无任何编辑行为指向该英文残留，纯背景匹配。"
+      },
+      "SPN-2": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，与第2节无关；无目标字符串，无变化；仅为术语级语义匹配，不构成版本变化证据。"
+      },
+      "BLK-6": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction，非第2节；文本未含目标字符串，old/new完全一致，无任何rewrite或delete行为，不反映对英文残留的处理。"
+      },
+      "SPN-44": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "虽位于第2节子结构内，但内容为技术贡献陈述，不含目标字符串；无编辑变化；不满足target、aspect、operation任一核心槽位。"
+      },
+      "SPN-69": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于2.1.1子节，非‘第2节首段’；内容为校准结果判断句，不含目标字符串；old/new一致，无变化，不构成证据。"
+      },
+      "SPN-49": {
+        "relation": "counter_evidence",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "old_text和new_text均完整保留‘Detailed information refers to Sections 2.1-2.3.’，表明该英文残留未被修改或删除，直接反证请求未被执行；位置‘研究问题与总体框架（待定）’第1条属于第2节首段，满足定位要求。"
+      },
+      "BLK-1": {
+        "relation": "irrelevant",
+        "score": 0.05,
+        "covered_slots": [],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Abstract，与第2节无关；文本长且无目标字符串；old/new完全一致，无任何针对该英文残留的操作痕迹。"
+      }
+    },
+    "5d04d2004a9f5c6e76c8c86087cce70f807fc8c1b24ed3bbb68fb63b002c741c": {
+      "BLK-25": {
+        "relation": "partial_positive",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "old_text/new_text 展示了段落内表述从'偏差刻画'向'偏差分析'的改写，但该块本身不是标题，而是2.2节下的正文块；其路径和内容变化反映标题变更带来的上下文重写，属目标标题修改的子级细节证据。"
+      },
+      "SPN-81": {
+        "relation": "partial_positive",
+        "score": 0.95,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "span级改写，与BLK-25内容一致，是标题变更后对应正文的局部重述；虽非标题本身，但直接体现‘偏差刻画’→‘偏差分析’的术语替换，属同一修改意图下的子级证据。"
+      },
+      "SEC-7": {
+        "relation": "direct_positive",
+        "score": 1.0,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "direct",
+        "reason": "old_text='偏差刻画与门控纠偏（Gated Rectification）' → new_text='偏差分析与门控纠偏（Gated Rectification）'，精确匹配请求中‘第2.2节标题’的rewrite操作，且‘偏差刻画’→‘偏差分析’直接响应‘不要再使用“偏差刻画”的说法’，target/aspect/location/operation全部满足。"
+      },
+      "SEC-9": {
+        "relation": "partial_positive",
+        "score": 0.98,
+        "covered_slots": [
+          "target",
+          "location",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": true,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "same_group_context",
+        "reason": "2.2.1小节标题从‘偏差刻画’改为‘偏差分析’，属于与主标题（2.2节）同组、同语义意图的配套修改，虽非请求指定的‘第2.2节标题’本身，但构成强上下文支持，可佐证统一术语策略已落实。"
+      },
+      "BLK-9": {
+        "relation": "context_only",
+        "score": 0.85,
+        "covered_slots": [
+          "target",
+          "operation"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "background",
+        "reason": "该block位于‘研究问题与总体框架（待定）’下，删除了原含‘偏差分析、纠正、迁移、预测’流程描述后的冗余解释句，虽提及‘偏差分析’但未出现‘偏差刻画’，也未在2.2节结构内；仅提供术语使用背景，无位置匹配，属辅助性背景证据。"
+      },
+      "SPN-92": {
+        "relation": "irrelevant",
+        "score": 0.3,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "old_text与new_text实质无变化（仅空格微调），且不涉及‘偏差刻画’或‘偏差分析’术语替换，也不在标题层级；虽路径含2.2.2节，但内容为公式说明，与请求目标无关。"
+      },
+      "SPN-86": {
+        "relation": "irrelevant",
+        "score": 0.25,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "纯公式排版微调（空格增减），无语义变化，未涉及标题或‘偏差刻画/分析’术语；位置虽在2.2.2节，但完全不覆盖请求target或aspect，属无关噪声。"
+      },
+      "SPN-93": {
+        "relation": "partial_positive",
+        "score": 0.8,
+        "covered_slots": [
+          "location",
+          "operation"
+        ],
+        "target_match": false,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": true,
+        "observed_change": true,
+        "evidence_role": "child_detail",
+        "reason": "span内将‘定义...SC:’改为‘定义...SC为’，属语法润色；虽不直接替换‘偏差刻画’，但发生在已更名的‘偏差分析与门控纠偏’节内，是标题变更后连带的语言一致性调整，具弱相关性，保留为子级细节证据。"
+      },
+      "SEC-10": {
+        "relation": "counter_evidence",
+        "score": 0.9,
+        "covered_slots": [
+          "target",
+          "location"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": true,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "counter",
+        "reason": "2.2.2小节标题在新旧版本中完全一致（均为‘2.2.2 门控纠偏’），未发生任何变化，表明该子节标题未按请求进行术语统一；虽位置匹配，但缺乏requested rewrite，构成反向证据。"
+      },
+      "SPN-41": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "位于Introduction章节，仅列举技术路径中含‘偏差分析’一词，但未出现‘偏差刻画’，也未在2.2节上下文中；无位置匹配、无操作、无变化，纯泛化背景引用，与请求无实质证据关系。"
+      },
+      "BLK-6": {
+        "relation": "irrelevant",
+        "score": 0.1,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Introduction中重复出现‘偏差分析’术语，但全文未见‘偏差刻画’，且不在2.2节结构内；无位置、操作、变化支撑，仅为跨章节术语复现，不构成请求相关的证据。"
+      },
+      "SPN-44": {
+        "relation": "irrelevant",
+        "score": 0.15,
+        "covered_slots": [
+          "target"
+        ],
+        "target_match": true,
+        "aspect_match": false,
+        "location_match": false,
+        "operation_match": false,
+        "observed_change": false,
+        "evidence_role": "background",
+        "reason": "Introduction中陈述‘偏差分解模式’和‘门控纠偏程序’，未提‘偏差刻画’，也未发生任何编辑变化；位置、方面、操作均不匹配，纯背景性描述，与2.2节标题修改无证据关联。"
+      }
     }
   }
 }

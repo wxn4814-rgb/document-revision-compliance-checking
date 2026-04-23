@@ -7,7 +7,7 @@ from .embedding import (
 from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieverConfig, LayeredRetrievalResult
 from .link_verifier import EvidenceLinkVerifier, EvidenceLinkVerifierConfig
 from .pairwise_verifier import PairwiseEvidenceVerifier, PairwiseEvidenceVerifierConfig
-from .proof_set_builder import EvidenceProofSetBuilder, EvidenceProofSetBuilderConfig
+from .relevant_evidence_selector import RelevantEvidenceSelector, RelevantEvidenceSelectorConfig
 from .rag_retriever import (
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
@@ -15,8 +15,6 @@ from .rag_retriever import (
 )
 
 __all__ = [
-    "EvidenceProofSetBuilder",
-    "EvidenceProofSetBuilderConfig",
     "EvidenceLinkVerifier",
     "EvidenceLinkVerifierConfig",
     "PairwiseEvidenceVerifier",
@@ -30,5 +28,7 @@ __all__ = [
     "LayeredRetrievalResult",
     "QwenEmbeddingModel",
     "RagEmbeddingConfig",
+    "RelevantEvidenceSelector",
+    "RelevantEvidenceSelectorConfig",
     "build_embedding_model",
 ]

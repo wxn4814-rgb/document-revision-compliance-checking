@@ -1,0 +1,65 @@
+{
+  "source": {
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\request_unit\\gold\\request_unit_gold_sample_request_comments.json"
+  },
+  "request_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断缺少明确的文献依据，建议补充相应引用。",
+      "target": {
+        "text_source": "“高质量田间观测数据获取成本高昂且周期漫长”的论断",
+        "target_explicit": "高质量田间观测数据获取成本高昂且周期漫长",
+        "target_resolved": null,
+        "aspect_text": "文献依据"
+      },
+      "action": {
+        "text_source": "补充相应引用",
+        "suggestion_text": "建议作者补充相应引用",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言中",
+        "location_explicit": null,
+        "location_resolved": [
+          "引言"
+        ]
+      },
+      "reasons": [
+        "该论断目前写得比较直接，但缺少明确的文献依据"
+      ]
+    },
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "target": {
+        "text_source": "“待定”这样的编辑痕迹",
+        "target_explicit": "待定",
+        "target_resolved": null,
+        "aspect_text": "编辑痕迹"
+      },
+      "action": {
+        "text_source": "清理掉",
+        "suggestion_text": "在正式版本中清理掉“待定”这样的编辑痕迹",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节标题中",
+        "location_explicit": [
+          "第 2 节"
+        ],
+        "location_resolved": [
+          "第 2 节标题"
+        ]
+      },
+      "reasons": [
+        "“待定”属于正式版本中不应保留的编辑痕迹"
+      ]
+    }
+  ]
+}

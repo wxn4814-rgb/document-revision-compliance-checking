@@ -22,7 +22,7 @@ from model_request_extract_llm.request_unit.llm import (
     RequestUnitExtractionPayload,
 )
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
-from model_request_extract_llm.request_unit.demo_openai import (
+from model_request_extract_llm.request_unit.serialization import (
     build_result_path,
     request_units_to_payload,
     save_result_payload,

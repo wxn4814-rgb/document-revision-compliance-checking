@@ -110,7 +110,7 @@ class EvidenceRetrievalHit:
 
 
 @dataclass
-class EvidenceProofCandidate:
+class RelevantEvidenceCandidate:
     evidence_unit: EvidenceUnit
     score: float
     covered_slots: list[str] = field(default_factory=list)
@@ -136,14 +136,10 @@ class EvidenceProofCandidate:
 
 
 @dataclass
-class EvidenceProofSet:
+class RelevantEvidenceSet:
     request_id: str
     request_text: str
-    candidates: list[EvidenceProofCandidate] = field(default_factory=list)
-    positive_evidence: list[EvidenceProofCandidate] = field(default_factory=list)
-    counter_evidence: list[EvidenceProofCandidate] = field(default_factory=list)
-    context_evidence: list[EvidenceProofCandidate] = field(default_factory=list)
-    evidence_groups: list[dict[str, Any]] = field(default_factory=list)
+    relevant_evidence: list[RelevantEvidenceCandidate] = field(default_factory=list)
     coverage: dict[str, bool] = field(default_factory=dict)
     missing_slots: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
@@ -155,9 +151,5 @@ class EvidenceProofSet:
             "coverage": dict(self.coverage),
             "missing_slots": list(self.missing_slots),
             "notes": list(self.notes),
-            "positive_evidence": [candidate.to_dict() for candidate in self.positive_evidence],
-            "counter_evidence": [candidate.to_dict() for candidate in self.counter_evidence],
-            "context_evidence": [candidate.to_dict() for candidate in self.context_evidence],
-            "evidence_groups": [dict(group) for group in self.evidence_groups],
-            "candidates": [candidate.to_dict() for candidate in self.candidates],
+            "relevant_evidence": [candidate.to_dict() for candidate in self.relevant_evidence],
         }

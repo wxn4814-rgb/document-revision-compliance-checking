@@ -8,15 +8,15 @@ from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieve
 from .link_verifier import EvidenceLinkVerifier, EvidenceLinkVerifierConfig
 from .pairwise_verifier import PairwiseEvidenceVerifier, PairwiseEvidenceVerifierConfig
 from ..index import EvidenceIndex
-from .proof_set_builder import EvidenceProofSetBuilder, EvidenceProofSetBuilderConfig
+from .relevant_evidence_selector import RelevantEvidenceSelector, RelevantEvidenceSelectorConfig
 from .request_utils import as_request_unit
-from ..schemas import EvidenceProofSet, EvidenceRetrievalHit
+from ..schemas import EvidenceRetrievalHit, RelevantEvidenceSet
 
 
 @dataclass
 class HybridEvidenceRagRetrieverConfig:
     embedding: RagEmbeddingConfig | None = None
-    proof_set: EvidenceProofSetBuilderConfig | None = None
+    relevant_evidence: RelevantEvidenceSelectorConfig | None = None
     layered: LayeredEvidenceRetrieverConfig | None = None
     link_verifier: EvidenceLinkVerifierConfig | None = None
     pairwise_verifier: PairwiseEvidenceVerifierConfig | None = None
@@ -32,7 +32,7 @@ class HybridEvidenceRetrievalTrace:
     semantic_hits: list[EvidenceRetrievalHit]
     scope_hits: list[EvidenceRetrievalHit]
     verified_hits: list[EvidenceRetrievalHit]
-    proof_set: EvidenceProofSet
+    relevant_evidence_set: RelevantEvidenceSet
 
     def to_dict(self, top_per_stage: int = 20) -> dict:
         return {
@@ -43,9 +43,9 @@ class HybridEvidenceRetrievalTrace:
                 "semantic_hits": len(self.semantic_hits),
                 "scope_hits": len(self.scope_hits),
                 "verified_hits": len(self.verified_hits),
-                "proof_candidates": len(self.proof_set.candidates),
+                "relevant_evidence": len(self.relevant_evidence_set.relevant_evidence),
             },
-            "proof_set": self.proof_set.to_dict(),
+            "relevant_evidence_set": self.relevant_evidence_set.to_dict(),
             "top_hits": {
                 "lexical": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.lexical_hits[:top_per_stage], start=1)],
                 "semantic": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.semantic_hits[:top_per_stage], start=1)],
@@ -61,7 +61,7 @@ class HybridEvidenceRagRetriever:
 
     The formal retrieval chain is:
     RequestUnit -> layered recall -> link verification -> pairwise verification
-    -> compact proof-set selection. It does not perform compliance judgement.
+    -> relevant evidence selection. It does not perform compliance judgement.
     """
 
     def __init__(
@@ -74,10 +74,10 @@ class HybridEvidenceRagRetriever:
         self.layered = LayeredEvidenceRetriever(self.config.layered, embedding_model=embedding_model)
         self.link_verifier = EvidenceLinkVerifier(self.config.link_verifier)
         self.pairwise_verifier = PairwiseEvidenceVerifier(self.config.pairwise_verifier)
-        self.proof_set_builder = EvidenceProofSetBuilder(self.config.proof_set)
+        self.relevant_evidence_selector = RelevantEvidenceSelector(self.config.relevant_evidence)
 
-    def retrieve(self, request_unit: object, evidence_index: EvidenceIndex, limit: int = 12, request_id: str | None = None) -> EvidenceProofSet:
-        return self.retrieve_trace(request_unit, evidence_index, limit=limit, request_id=request_id).proof_set
+    def retrieve(self, request_unit: object, evidence_index: EvidenceIndex, limit: int = 12, request_id: str | None = None) -> RelevantEvidenceSet:
+        return self.retrieve_trace(request_unit, evidence_index, limit=limit, request_id=request_id).relevant_evidence_set
 
     def retrieve_trace(
         self,
@@ -90,10 +90,10 @@ class HybridEvidenceRagRetriever:
         layered_result = self.layered.retrieve(unit, evidence_index)
         link_verified_hits = self.link_verifier.verify_hits(unit, layered_result.ranked_hits)
         pairwise_verified_hits = self.pairwise_verifier.verify_hits(unit, link_verified_hits)
-        proof_set = self.proof_set_builder.build(unit, pairwise_verified_hits, request_id=request_id, limit=limit)
-        proof_set.notes.extend(
+        relevant_evidence_set = self.relevant_evidence_selector.build(unit, pairwise_verified_hits, request_id=request_id, limit=limit)
+        relevant_evidence_set.notes.extend(
             [
-                "rag_pipeline=layered_recall+link_verification+qwen_pairwise_verification+proof_set",
+                "rag_pipeline=layered_recall+link_verification+qwen_pairwise_verification+relevant_evidence_selection",
                 f"scope_hits={len(layered_result.scope_hits)}",
                 f"lexical_hits={len(layered_result.lexical_hits)}",
                 f"semantic_hits={len(layered_result.semantic_hits)}",
@@ -109,10 +109,10 @@ class HybridEvidenceRagRetriever:
             semantic_hits=layered_result.semantic_hits,
             scope_hits=layered_result.scope_hits,
             verified_hits=pairwise_verified_hits,
-            proof_set=proof_set,
+            relevant_evidence_set=relevant_evidence_set,
         )
 
-    def retrieve_batch(self, request_units: Iterable[object], evidence_index: EvidenceIndex, limit: int = 12) -> list[EvidenceProofSet]:
+    def retrieve_batch(self, request_units: Iterable[object], evidence_index: EvidenceIndex, limit: int = 12) -> list[RelevantEvidenceSet]:
         return [
             self.retrieve(unit, evidence_index, limit=limit, request_id=f"RU-{index}")
             for index, unit in enumerate(request_units, start=1)

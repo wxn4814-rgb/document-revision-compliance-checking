@@ -38,6 +38,10 @@ def _norm_operations(values: list[str] | None) -> list[OperationLabel]:
         operation = value if value in {"add", "rewrite", "delete", "move", "other"} else "other"
         if operation not in operations:
             operations.append(operation)
+    # 删除请求在真实修订中经常表现为“删掉目标并重写承载句/标题”。
+    # 因此 delete 同时保留 rewrite，避免检索层漏掉 rewrite 型删除证据。
+    if "delete" in operations and "rewrite" not in operations:
+        operations.insert(operations.index("delete") + 1, "rewrite")
     return operations or ["other"]
 
 

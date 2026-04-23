@@ -21,7 +21,7 @@ class PairwiseEvidenceVerifierConfig:
     """Qwen LLM based RU-EU precision gate after high-recall retrieval."""
 
     min_keep_score: float = 0.26
-    qwen_prompt_version: str = "qwen_pairwise_relevance_v3"
+    qwen_prompt_version: str = "qwen_pairwise_relevance_v4"
     qwen_model: str = "qwen-plus"
     qwen_api_key_env_var: str = "RAG_DASHSCOPE_API_KEY"
     qwen_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -98,7 +98,7 @@ class PairwiseEvidenceVerifier:
             decision = decisions.get(hit.evidence_unit.evidence_id)
             if decision is None:
                 continue
-            out.append(self._apply_qwen_decision(hit, decision))
+            out.append(self._apply_qwen_decision(request_unit, hit, decision))
         out.sort(key=lambda item: (item.score, item.evidence_unit.score), reverse=True)
         return out
 
@@ -271,7 +271,12 @@ class PairwiseEvidenceVerifier:
         new_text = normalize_text(hit.evidence_unit.new_text)
         return edit_type in {"match", "matched"} or (old_text and old_text == new_text)
 
-    def _apply_qwen_decision(self, hit: EvidenceRetrievalHit, decision: dict) -> EvidenceRetrievalHit:
+    def _apply_qwen_decision(
+        self,
+        request_unit: CoreRequestUnit,
+        hit: EvidenceRetrievalHit,
+        decision: dict,
+    ) -> EvidenceRetrievalHit:
         llm_relation = self._normalize_relation(decision.get("relation"))
         llm_score = self._clamp(decision.get("score", 0.0))
         target_match = self._as_bool(decision.get("target_match"))
@@ -280,6 +285,25 @@ class PairwiseEvidenceVerifier:
         operation_match = self._as_bool(decision.get("operation_match"))
         observed_change = self._as_bool(decision.get("observed_change"))
         reason = normalize_text(decision.get("reason"))[:120]
+        evidence_role = self._normalize_evidence_role(decision.get("evidence_role"))
+        guard_notes: list[str] = []
+
+        if self._delete_target_still_survives(request_unit, hit):
+            if llm_relation in {DIRECT_POSITIVE, PARTIAL_POSITIVE}:
+                llm_relation = COUNTER_EVIDENCE
+                evidence_role = "counter"
+                operation_match = False
+                observed_change = False
+                guard_notes.append("consistency_guard=delete_target_still_in_new_text")
+
+        if self._request_is_title_scoped(request_unit) and not self._evidence_is_title_scoped(hit):
+            if llm_relation in {DIRECT_POSITIVE, PARTIAL_POSITIVE}:
+                llm_relation = CONTEXT_ONLY
+                evidence_role = "background"
+                target_match = False
+                aspect_match = False
+                operation_match = False
+                guard_notes.append("consistency_guard=title_request_requires_title_evidence")
 
         if llm_relation == DIRECT_POSITIVE and not observed_change:
             llm_relation = CONTEXT_ONLY
@@ -307,9 +331,19 @@ class PairwiseEvidenceVerifier:
         verifier_scores["qwen_operation_match"] = 1.0 if operation_match else 0.0
         verifier_scores["qwen_observed_change"] = 1.0 if observed_change else 0.0
         covered_slots = self._covered_slots_from_decision(hit, decision)
-        evidence_role = self._normalize_evidence_role(decision.get("evidence_role"))
+        if guard_notes:
+            covered_slots = [
+                slot
+                for slot in covered_slots
+                if not (
+                    slot == "operation" and not operation_match
+                    or slot == "target" and not target_match
+                    or slot == "aspect" and not aspect_match
+                )
+            ]
         notes = [
             *hit.notes,
+            *guard_notes,
             "qwen_pairwise_verified",
             f"qwen_pairwise_relation={llm_relation}",
             f"pairwise_relation={llm_relation}",
@@ -330,6 +364,57 @@ class PairwiseEvidenceVerifier:
             verifier_scores=verifier_scores,
             notes=sorted(set(notes)),
         )
+
+    def _delete_target_still_survives(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> bool:
+        if "delete" not in set(request_unit.action.operations):
+            return False
+        old_text = normalize_text(hit.evidence_unit.old_text)
+        new_text = normalize_text(hit.evidence_unit.new_text)
+        if not old_text or not new_text:
+            return False
+        for term in self._request_target_terms(request_unit):
+            if term in old_text and term in new_text:
+                return True
+        return False
+
+    @staticmethod
+    def _request_is_title_scoped(request_unit: CoreRequestUnit) -> bool:
+        text = " ".join(
+            normalize_text(value)
+            for value in [
+                request_unit.request_text,
+                request_unit.target.text_source,
+                request_unit.target.target_explicit,
+                request_unit.target.target_resolved,
+                request_unit.target.aspect_text,
+                request_unit.location.text_source,
+                *(request_unit.location.location_explicit or []),
+                *(request_unit.location.location_resolved or []),
+            ]
+        )
+        return any(marker in text for marker in ["标题", "题名", "heading", "title"])
+
+    @staticmethod
+    def _evidence_is_title_scoped(hit: EvidenceRetrievalHit) -> bool:
+        alignment_type = normalize_text(hit.evidence_unit.alignment_type).lower()
+        return alignment_type == "section"
+
+    @staticmethod
+    def _request_target_terms(request_unit: CoreRequestUnit) -> list[str]:
+        terms = [
+            request_unit.target.target_explicit,
+            request_unit.target.target_resolved,
+            request_unit.target.text_source,
+        ]
+        out: list[str] = []
+        seen: set[str] = set()
+        for value in terms:
+            text = normalize_text(value).strip("“”\"'‘’` ")
+            if len(text.replace(" ", "")) < 2 or text in seen:
+                continue
+            out.append(text)
+            seen.add(text)
+        return out
 
     def _qwen_payload(self, request_unit: CoreRequestUnit, hits: Sequence[EvidenceRetrievalHit]) -> dict:
         return {
@@ -592,6 +677,116 @@ class PairwiseEvidenceVerifier:
             return max(0.0, min(1.0, float(value)))
         except (TypeError, ValueError):
             return 0.0
+
+    @staticmethod
+    def _as_bool(value: object) -> bool:
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, (int, float)):
+            return value != 0
+        text = normalize_text(value).lower()
+        return text in {"true", "yes", "y", "1", "是", "匹配", "相关", "覆盖"}
+
+    def _qwen_payload(self, request_unit: CoreRequestUnit, hits: Sequence[EvidenceRetrievalHit]) -> dict:
+        return {
+            "task": "high-recall pairwise relevance judgement between one RequestUnit and candidate EvidenceUnits",
+            "decision_boundary": {
+                "purpose": "保留可用于后续合规判定的版本变化证据候选，而不是判断请求是否已经完全满足。",
+                "keep_if": [
+                    "EvidenceUnit 直接展示了对 RequestUnit 的 target/aspect/location/operation 的相关修改。",
+                    "EvidenceUnit 是包含相关 span 的父级 block，或是相关 block 下的子级 span。",
+                    "EvidenceUnit 提供同一修改组中的必要上下文，可帮助解释另一条直接证据。",
+                    "EvidenceUnit 表明目标内容没有变化、仍然保留，或修改方向与请求相反。",
+                ],
+                "drop_only_if": [
+                    "EvidenceUnit 与 RequestUnit 的目标、方面、位置和修改意图均无实质关系。",
+                    "EvidenceUnit 只是同一章节的泛化背景，且不包含目标、方面、操作或必要上下文。",
+                ],
+                "uncertain_policy": (
+                    "如果候选可能是父级、子级或同组上下文证据，但无法单独证明修改完成，"
+                    "应标为 context_only，不要标为 direct_positive。"
+                ),
+            },
+            "request_unit": {
+                "request_text": request_unit.request_text,
+                "target": {
+                    "text_source": request_unit.target.text_source,
+                    "target_explicit": request_unit.target.target_explicit,
+                    "target_resolved": request_unit.target.target_resolved,
+                    "aspect_text": request_unit.target.aspect_text,
+                },
+                "action": {
+                    "text_source": request_unit.action.text_source,
+                    "suggestion_text": request_unit.action.suggestion_text,
+                    "operations": list(request_unit.action.operations),
+                },
+                "location": {
+                    "text_source": request_unit.location.text_source,
+                    "location_explicit": list(request_unit.location.location_explicit or []),
+                    "location_resolved": list(request_unit.location.location_resolved or []),
+                },
+                "reasons": list(request_unit.reasons or []),
+            },
+            "candidate_evidence_units": [self._qwen_candidate_payload(hit) for hit in hits],
+            "output_schema": {
+                "decisions": [
+                    {
+                        "evidence_id": "string",
+                        "relation": "direct_positive | partial_positive | counter_evidence | context_only | irrelevant",
+                        "confidence": "number between 0 and 1",
+                        "score": "number between 0 and 1, same meaning as confidence",
+                        "covered_slots": ["target | aspect | location | operation"],
+                        "target_match": "boolean",
+                        "aspect_match": "boolean",
+                        "location_match": "boolean",
+                        "operation_match": "boolean",
+                        "observed_change": "boolean",
+                        "evidence_role": "direct | parent_context | child_detail | same_group_context | counter | background",
+                        "reason": "short Chinese reason",
+                    }
+                ]
+            },
+        }
+
+    @staticmethod
+    def _qwen_system_prompt() -> str:
+        return "\n".join(
+            [
+                "你是版本变化证据检索中的 RU-EU 成对判别器。",
+                "输入包含一个 RequestUnit 和若干 EvidenceUnit。你只判断每个 EvidenceUnit 是否应作为该 RequestUnit 的版本变化证据候选被保留，不做最终合规判定。",
+                "判别标签只能是：direct_positive、partial_positive、counter_evidence、context_only、irrelevant。",
+                "direct_positive：EvidenceUnit 的 old_text -> new_text 变化直接回应 RequestUnit 的核心修改要求。",
+                "partial_positive：EvidenceUnit 覆盖了请求的一部分，或是包含直接证据的父级 block/子级 span，但单独不足以完整证明请求被满足。",
+                "counter_evidence：EvidenceUnit 表明相关内容未变化、仍然保留、删除请求未完成，或修改方向与请求相反。",
+                "context_only：EvidenceUnit 提供位置、父级/子级上下文、同组修改背景或辅助解释；它不一定能单独证明修改完成，但可给后续合规判定参考。",
+                "irrelevant：只有在 EvidenceUnit 与 RequestUnit 的 target、aspect、location、operation、reason 均不构成实质证据关系时才使用。",
+                "优先判断 target 和 aspect 是否被实际覆盖；其次判断 location 是否一致；最后判断 edit_type 是否符合 operations。",
+                "不要因为语义相似或同一章节就判为 direct_positive；direct_positive 必须能从 old_text/new_text 中观察到与请求相关的变化。",
+                "如果 EvidenceUnit 不覆盖明确 target，通常应为 context_only 或 irrelevant；若它是父级 block、相邻同组修改或必要上下文，应判为 context_only。",
+                "如果 EvidenceUnit 是更大的 block，且包含相关 span，通常判为 partial_positive 或 context_only；如果只是同章背景且不含目标、方面或同组上下文，才判为 irrelevant。",
+                "target_match 表示证据文本中覆盖了 RequestUnit 的核心目标；aspect_match 表示覆盖了目标的待修改方面；location_match 表示位置或结构范围匹配；operation_match 表示可观察编辑行为与请求动作一致；observed_change 表示 old_text 与 new_text 中能观察到实质变化。",
+                "covered_slots 必须只包含实际覆盖的槽位，不要照抄检索器的 covered_slots。",
+                "evidence_role 必须说明该证据在证据集中的作用：direct、parent_context、child_detail、same_group_context、counter、background。",
+                "如果不确定是否应保留，不要过早删除；优先判为 context_only，而不是 direct_positive。",
+                "只输出 JSON 对象，不要输出 markdown 或解释性正文。",
+            ]
+        )
+
+    @staticmethod
+    def _normalize_covered_slots(value: object) -> list[str]:
+        allowed = {"target", "aspect", "location", "operation"}
+        if isinstance(value, str):
+            raw_items = re.split(r"[,，、；;\s]+", value)
+        elif isinstance(value, Sequence):
+            raw_items = [str(item) for item in value]
+        else:
+            raw_items = []
+        out: list[str] = []
+        for item in raw_items:
+            slot = normalize_text(item).lower()
+            if slot in allowed and slot not in out:
+                out.append(slot)
+        return out
 
     @staticmethod
     def _as_bool(value: object) -> bool:

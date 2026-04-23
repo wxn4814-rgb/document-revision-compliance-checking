@@ -1,0 +1,1122 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-162042-28c30a5f\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-162042-28c30a5f\\request_units.json",
+    "retrieved_evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-205218-6491459b-reuse-rag\\retrieved_evidence_units.json"
+  },
+  "counts": {
+    "request_units": 6,
+    "proof_sets": 6
+  },
+  "request_unit_evidence_units": [
+    {
+      "request_id": "RU-1",
+      "request_unit": {
+        "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+        "target": {
+          "text_source": "“待定”",
+          "target_explicit": "待定",
+          "target_resolved": null,
+          "aspect_text": "占位词"
+        },
+        "action": {
+          "text_source": "需要删除",
+          "suggestion_text": "第 2 节标题中的“待定”需要删除",
+          "operations": [
+            "delete",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节标题",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节标题"
+          ]
+        },
+        "reasons": [
+          "标题需为正式表述"
+        ]
+      },
+      "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 1,
+      "positive_evidence_count": 0,
+      "counter_evidence_count": 1,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "SEC-3",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "SEC-3"
+          ],
+          "roles": {
+            "SEC-3": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "positive_evidence": [],
+      "counter_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.810772,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.99995,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.810772,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.99995,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-2",
+      "request_unit": {
+        "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+        "target": {
+          "text_source": "标题",
+          "target_explicit": "第2节标题",
+          "target_resolved": null,
+          "aspect_text": "正式表述"
+        },
+        "action": {
+          "text_source": "请改成正式表述",
+          "suggestion_text": "标题请改成正式表述",
+          "operations": [
+            "rewrite",
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节标题",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节标题"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 1,
+      "positive_evidence_count": 0,
+      "counter_evidence_count": 1,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "SEC-3",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "SEC-3"
+          ],
+          "roles": {
+            "SEC-3": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "positive_evidence": [],
+      "counter_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.810772,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.99995,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.810772,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.99995,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-3",
+      "request_unit": {
+        "request_text": "请在2.2 节开头补充说明“偏差分解”这一分析步骤引入的动机，当前读者不容易理解为什么这里要先做这一步。",
+        "target": {
+          "text_source": "“偏差分解”这一分析步骤引入的动机",
+          "target_explicit": "偏差分解",
+          "target_resolved": null,
+          "aspect_text": "引入动机"
+        },
+        "action": {
+          "text_source": "补充说明",
+          "suggestion_text": "请在2.2 节开头补充说明“偏差分解”这一分析步骤引入的动机",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "2.2 节开头",
+          "location_explicit": [
+            "2.2节"
+          ],
+          "location_resolved": [
+            "2.2节开头"
+          ]
+        },
+        "reasons": [
+          "当前读者不容易理解为什么这里要先做这一步"
+        ]
+      },
+      "request_text": "请在2.2 节开头补充说明“偏差分解”这一分析步骤引入的动机，当前读者不容易理解为什么这里要先做这一步。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target",
+        "aspect"
+      ],
+      "evidence_count": 2,
+      "positive_evidence_count": 0,
+      "counter_evidence_count": 0,
+      "context_evidence_count": 2,
+      "evidence_groups": [],
+      "positive_evidence": [],
+      "counter_evidence": [],
+      "context_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-76",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.54846,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.85,
+            "qwen_target_match": 0.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-77",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.490666,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.8,
+            "qwen_target_match": 0.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；"
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-76",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.54846,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.85,
+            "qwen_target_match": 0.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-77",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.490666,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.8,
+            "qwen_target_match": 0.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-4",
+      "request_unit": {
+        "request_text": "引言最后一段中的英文模板句 “The reminder of this paper...” 与本文内容无关，建议删除。",
+        "target": {
+          "text_source": "“The reminder of this paper...”",
+          "target_explicit": "The reminder of this paper...",
+          "target_resolved": null,
+          "aspect_text": "模板句"
+        },
+        "action": {
+          "text_source": "建议删除",
+          "suggestion_text": "引言最后一段中的英文模板句 “The reminder of this paper...” 与本文内容无关，建议删除。",
+          "operations": [
+            "delete",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "引言最后一段",
+          "location_explicit": null,
+          "location_resolved": [
+            "引言最后一段"
+          ]
+        },
+        "reasons": [
+          "与本文内容无关"
+        ]
+      },
+      "request_text": "引言最后一段中的英文模板句 “The reminder of this paper...” 与本文内容无关，建议删除。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "positive_evidence_count": 0,
+      "counter_evidence_count": 2,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "SPN-46",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "SPN-46",
+            "BLK-8"
+          ],
+          "roles": {
+            "SPN-46": "counter",
+            "BLK-8": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "group_id": "EG-2",
+          "anchor_evidence_id": "BLK-8",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "BLK-8",
+            "SPN-46"
+          ],
+          "roles": {
+            "BLK-8": "counter",
+            "SPN-46": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "positive_evidence": [],
+      "counter_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-46",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.763404,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.999984,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-8",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.763138,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.999984,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-46",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.763404,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.999984,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-8",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.763138,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.999984,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ]
+    },
+    {
+      "request_id": "RU-5",
+      "request_unit": {
+        "request_text": "第 2 节首段末尾的 “Detailed information refers to Sections 2.1-2.3.” 仍是英文残留，建议改成中文或删除。",
+        "target": {
+          "text_source": "“Detailed information refers to Sections 2.1-2.3.”",
+          "target_explicit": "Detailed information refers to Sections 2.1-2.3.",
+          "target_resolved": null,
+          "aspect_text": "英文残留"
+        },
+        "action": {
+          "text_source": "建议改成中文或删除",
+          "suggestion_text": "第 2 节首段末尾的 “Detailed information refers to Sections 2.1-2.3.” 仍是英文残留，建议改成中文或删除。",
+          "operations": [
+            "rewrite",
+            "delete"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节首段末尾",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节首段末尾"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 2 节首段末尾的 “Detailed information refers to Sections 2.1-2.3.” 仍是英文残留，建议改成中文或删除。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "operation"
+      ],
+      "evidence_count": 2,
+      "positive_evidence_count": 0,
+      "counter_evidence_count": 2,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "BLK-9",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "BLK-9",
+            "SPN-49"
+          ],
+          "roles": {
+            "BLK-9": "counter",
+            "SPN-49": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "group_id": "EG-2",
+          "anchor_evidence_id": "SPN-49",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "SPN-49",
+            "BLK-9"
+          ],
+          "roles": {
+            "SPN-49": "counter",
+            "BLK-9": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ]
+        }
+      ],
+      "positive_evidence": [],
+      "counter_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.843004,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-49",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.739053,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.95,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        }
+      ],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.843004,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-49",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.739053,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.95,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        }
+      ]
+    },
+    {
+      "request_id": "RU-6",
+      "request_unit": {
+        "request_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法。",
+        "target": {
+          "text_source": "第 2.2 节标题",
+          "target_explicit": "第2.2节标题",
+          "target_resolved": null,
+          "aspect_text": "标题表述"
+        },
+        "action": {
+          "text_source": "建议统一为“偏差分析与门控纠偏”",
+          "suggestion_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.2 节标题",
+          "location_explicit": [
+            "2.2节"
+          ],
+          "location_resolved": [
+            "2.2节标题"
+          ]
+        },
+        "reasons": [
+          "不要再使用“偏差刻画”的说法"
+        ]
+      },
+      "request_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 3,
+      "positive_evidence_count": 2,
+      "counter_evidence_count": 1,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "SEC-7",
+          "relation": "direct_positive",
+          "evidence_ids": [
+            "SEC-7"
+          ],
+          "roles": {
+            "SEC-7": "direct"
+          },
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ]
+        },
+        {
+          "group_id": "EG-2",
+          "anchor_evidence_id": "SEC-9",
+          "relation": "partial_positive",
+          "evidence_ids": [
+            "SEC-9"
+          ],
+          "roles": {
+            "SEC-9": "child_detail"
+          },
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ]
+        }
+      ],
+      "positive_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-7",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 0.9868,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "偏差刻画与门控纠偏（Gated Rectification）",
+          "new_text": "偏差分析与门控纠偏（Gated Rectification）"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-9",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 0.833536,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.92,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-10",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.763336,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.9,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "2.2.2 门控纠偏",
+          "new_text": "2.2.2 门控纠偏"
+        }
+      ],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-7",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 0.9868,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "偏差刻画与门控纠偏（Gated Rectification）",
+          "new_text": "偏差分析与门控纠偏（Gated Rectification）"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-9",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 0.833536,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.92,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SEC-10",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.763336,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.9,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "old_text": "2.2.2 门控纠偏",
+          "new_text": "2.2.2 门控纠偏"
+        }
+      ]
+    }
+  ]
+}
