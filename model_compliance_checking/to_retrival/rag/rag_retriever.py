@@ -76,14 +76,14 @@ class HybridEvidenceRagRetriever:
         self.pairwise_verifier = PairwiseEvidenceVerifier(self.config.pairwise_verifier)
         self.proof_set_builder = EvidenceProofSetBuilder(self.config.proof_set)
 
-    def retrieve(self, request_unit: object, evidence_index: EvidenceIndex, limit: int = 4, request_id: str | None = None) -> EvidenceProofSet:
+    def retrieve(self, request_unit: object, evidence_index: EvidenceIndex, limit: int = 12, request_id: str | None = None) -> EvidenceProofSet:
         return self.retrieve_trace(request_unit, evidence_index, limit=limit, request_id=request_id).proof_set
 
     def retrieve_trace(
         self,
         request_unit: object,
         evidence_index: EvidenceIndex,
-        limit: int = 4,
+        limit: int = 12,
         request_id: str | None = None,
     ) -> HybridEvidenceRetrievalTrace:
         unit = as_request_unit(request_unit)
@@ -112,7 +112,7 @@ class HybridEvidenceRagRetriever:
             proof_set=proof_set,
         )
 
-    def retrieve_batch(self, request_units: Iterable[object], evidence_index: EvidenceIndex, limit: int = 4) -> list[EvidenceProofSet]:
+    def retrieve_batch(self, request_units: Iterable[object], evidence_index: EvidenceIndex, limit: int = 12) -> list[EvidenceProofSet]:
         return [
             self.retrieve(unit, evidence_index, limit=limit, request_id=f"RU-{index}")
             for index, unit in enumerate(request_units, start=1)
@@ -122,7 +122,7 @@ class HybridEvidenceRagRetriever:
         self,
         request_units: Iterable[object],
         evidence_index: EvidenceIndex,
-        limit: int = 4,
+        limit: int = 12,
     ) -> list[HybridEvidenceRetrievalTrace]:
         return [
             self.retrieve_trace(unit, evidence_index, limit=limit, request_id=f"RU-{index}")
@@ -141,10 +141,10 @@ class RevisionRagRetrievalSystem:
     def from_revision_bundle(cls, revision_bundle: object) -> "RevisionRagRetrievalSystem":
         return cls(EvidenceIndex.from_revision_bundle(revision_bundle))
 
-    def retrieve(self, request_unit: object, limit: int = 4) -> EvidenceProofSet:
+    def retrieve(self, request_unit: object, limit: int = 12) -> EvidenceProofSet:
         return self.retriever.retrieve(request_unit, self.evidence_index, limit=limit)
 
-    def retrieve_batch(self, request_units: Iterable[object], limit: int = 4) -> list[EvidenceProofSet]:
+    def retrieve_batch(self, request_units: Iterable[object], limit: int = 12) -> list[EvidenceProofSet]:
         return self.retriever.retrieve_batch(request_units, self.evidence_index, limit=limit)
 
 

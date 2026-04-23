@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import time
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Sequence
@@ -12,7 +13,7 @@ from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
 from ..schemas import EvidenceRetrievalHit
 from ..text import normalize_text
-from .link_verifier import CONTEXT_ONLY, IRRELEVANT, POSITIVE_CHANGE
+from .link_verifier import CONTEXT_ONLY, COUNTER_EVIDENCE, DIRECT_POSITIVE, IRRELEVANT, PARTIAL_POSITIVE
 
 
 @dataclass
@@ -20,23 +21,25 @@ class PairwiseEvidenceVerifierConfig:
     """Qwen LLM based RU-EU precision gate after high-recall retrieval."""
 
     min_keep_score: float = 0.26
-    qwen_prompt_version: str = "qwen_pairwise_relevance_v2"
+    qwen_prompt_version: str = "qwen_pairwise_relevance_v3"
     qwen_model: str = "qwen-plus"
     qwen_api_key_env_var: str = "RAG_DASHSCOPE_API_KEY"
     qwen_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     qwen_cache_path: str = "report/rag_llm_cache/qwen_pairwise_decisions.json"
-    qwen_max_candidates: int = 120
-    qwen_batch_size: int = 12
-    qwen_candidate_text_chars: int = 700
+    qwen_max_candidates: int = 30
+    qwen_batch_size: int = 8
+    qwen_candidate_text_chars: int = 420
     qwen_temperature: float = 0.0
+    qwen_retry_attempts: int = 2
+    qwen_retry_sleep_seconds: float = 1.5
     fail_open: bool = False
 
 
 class PairwiseEvidenceVerifier:
     """
-    Re-score each retrieved RU-EU pair with an LLM pairwise judgement.
+    Re-score each retrieved RU-EU pair with a Qwen pairwise judgement.
 
-    This layer does not derive a new query object and does not perform
+    This layer does not derive a new query object and does not perform final
     compliance judgement. It only asks whether each candidate EvidenceUnit is a
     plausible version-change evidence for the current RequestUnit.
     """
@@ -52,7 +55,11 @@ class PairwiseEvidenceVerifier:
         request_unit: CoreRequestUnit,
         hits: Sequence[EvidenceRetrievalHit],
     ) -> list[EvidenceRetrievalHit]:
-        candidates = [hit for hit in hits if hit.relation != IRRELEVANT and hit.score >= self.config.min_keep_score]
+        candidates = [
+            hit
+            for hit in hits
+            if hit.relation != IRRELEVANT and hit.score >= self.config.min_keep_score
+        ]
         try:
             llm_verified = self._verify_with_qwen(request_unit, candidates)
         except Exception as exc:
@@ -62,7 +69,11 @@ class PairwiseEvidenceVerifier:
                 replace(hit, notes=sorted(set([*hit.notes, f"qwen_pairwise_failed={type(exc).__name__}"])))
                 for hit in candidates
             ]
-        return [hit for hit in llm_verified if hit.relation != IRRELEVANT and hit.score >= self.config.min_keep_score]
+        return [
+            hit
+            for hit in llm_verified
+            if hit.relation != IRRELEVANT and hit.score >= self.config.min_keep_score
+        ]
 
     def _verify_with_qwen(
         self,
@@ -72,36 +83,73 @@ class PairwiseEvidenceVerifier:
         if not hits:
             return []
 
-        selected = list(hits[: max(1, self.config.qwen_max_candidates)])
+        selected = self._select_qwen_candidates(hits)
         selected_ids = {hit.evidence_unit.evidence_id for hit in selected}
         decisions: dict[str, dict] = {}
         batch_size = max(1, self.config.qwen_batch_size)
         for index in range(0, len(selected), batch_size):
             batch = selected[index : index + batch_size]
-            decisions.update(self._qwen_decisions(request_unit, batch))
+            decisions.update(self._qwen_decisions_resilient(request_unit, batch))
 
         out: list[EvidenceRetrievalHit] = []
         for hit in hits:
             if hit.evidence_unit.evidence_id not in selected_ids:
-                out.append(
-                    replace(
-                        hit,
-                        notes=sorted(set([*hit.notes, "qwen_pairwise_not_checked_candidate_limit"])),
-                    )
-                )
                 continue
             decision = decisions.get(hit.evidence_unit.evidence_id)
             if decision is None:
-                out.append(
-                    replace(
-                        hit,
-                        notes=sorted(set([*hit.notes, "qwen_pairwise_missing_decision"])),
-                    )
-                )
                 continue
             out.append(self._apply_qwen_decision(hit, decision))
         out.sort(key=lambda item: (item.score, item.evidence_unit.score), reverse=True)
         return out
+
+    def _select_qwen_candidates(self, hits: Sequence[EvidenceRetrievalHit]) -> list[EvidenceRetrievalHit]:
+        """
+        Select a bounded but recall-oriented candidate set for Qwen judgement.
+
+        The layered retriever score is useful but not sufficient: unchanged
+        target/location matches can be low-ranked even when they are important
+        counter-evidence. This selector keeps the main rank order while adding
+        slot-diverse candidates so the LLM sees strong target, scope, semantic,
+        operation, and unchanged-target views before final filtering.
+        """
+
+        cap = max(1, self.config.qwen_max_candidates)
+        selected: list[EvidenceRetrievalHit] = []
+        seen: set[str] = set()
+
+        def add(hit: EvidenceRetrievalHit) -> None:
+            if len(selected) >= cap:
+                return
+            evidence_id = hit.evidence_unit.evidence_id
+            if evidence_id in seen:
+                return
+            selected.append(hit)
+            seen.add(evidence_id)
+
+        for hit in hits[: max(8, cap // 2)]:
+            add(hit)
+
+        view_size = max(4, cap // 5)
+        ranked_views = [
+            sorted(hits, key=self._target_location_key, reverse=True),
+            sorted(hits, key=self._target_aspect_key, reverse=True),
+            sorted(hits, key=self._unchanged_target_key, reverse=True),
+            sorted(hits, key=self._semantic_key, reverse=True),
+            sorted(hits, key=self._operation_key, reverse=True),
+        ]
+        for view in ranked_views:
+            for hit in view[:view_size]:
+                add(hit)
+                if len(selected) >= cap:
+                    break
+            if len(selected) >= cap:
+                break
+
+        for hit in hits:
+            add(hit)
+            if len(selected) >= cap:
+                break
+        return selected
 
     def _qwen_decisions(
         self,
@@ -113,28 +161,137 @@ class PairwiseEvidenceVerifier:
         if cached is not None:
             return cached
 
-        response = self._client_instance().chat.completions.create(
-            model=self.config.qwen_model,
-            messages=[
-                {"role": "system", "content": self._qwen_system_prompt()},
-                {"role": "user", "content": json.dumps(self._qwen_payload(request_unit, hits), ensure_ascii=False)},
-            ],
-            temperature=self.config.qwen_temperature,
-            response_format={"type": "json_object"},
-        )
+        last_exc: Exception | None = None
+        for attempt in range(max(1, self.config.qwen_retry_attempts)):
+            try:
+                response = self._client_instance().chat.completions.create(
+                    model=self.config.qwen_model,
+                    messages=[
+                        {"role": "system", "content": self._qwen_system_prompt()},
+                        {"role": "user", "content": json.dumps(self._qwen_payload(request_unit, hits), ensure_ascii=False)},
+                    ],
+                    temperature=self.config.qwen_temperature,
+                    response_format={"type": "json_object"},
+                )
+                break
+            except Exception as exc:
+                last_exc = exc
+                if self._is_non_retriable_qwen_error(exc):
+                    raise
+                if attempt + 1 >= max(1, self.config.qwen_retry_attempts):
+                    raise
+                time.sleep(self.config.qwen_retry_sleep_seconds)
+        else:
+            raise last_exc or RuntimeError("Qwen pairwise request failed.")
         content = response.choices[0].message.content or "{}"
         payload = json.loads(self._extract_json_block(content))
         decisions = self._normalize_decisions(payload)
         self._cache_set(cache_key, decisions)
         return decisions
 
+    def _qwen_decisions_resilient(
+        self,
+        request_unit: CoreRequestUnit,
+        hits: Sequence[EvidenceRetrievalHit],
+    ) -> dict[str, dict]:
+        try:
+            return self._qwen_decisions(request_unit, hits)
+        except Exception as exc:
+            if self._is_non_retriable_qwen_error(exc):
+                raise
+            if len(hits) <= 1:
+                raise
+            mid = max(1, len(hits) // 2)
+            decisions: dict[str, dict] = {}
+            decisions.update(self._qwen_decisions_resilient(request_unit, hits[:mid]))
+            decisions.update(self._qwen_decisions_resilient(request_unit, hits[mid:]))
+            return decisions
+
+    @staticmethod
+    def _is_non_retriable_qwen_error(exc: Exception) -> bool:
+        text = normalize_text(str(exc)).lower()
+        return any(
+            marker in text
+            for marker in [
+                "arrearage",
+                "access denied",
+                "invalid api key",
+                "missing api key",
+                "401",
+                "403",
+            ]
+        )
+
+    @staticmethod
+    def _slot_score(hit: EvidenceRetrievalHit, key: str) -> float:
+        try:
+            return max(0.0, min(1.0, float(hit.slot_scores.get(key, 0.0) or 0.0)))
+        except (TypeError, ValueError):
+            return 0.0
+
+    @classmethod
+    def _target_location_key(cls, hit: EvidenceRetrievalHit) -> tuple:
+        target = cls._slot_score(hit, "target")
+        location = cls._slot_score(hit, "location")
+        return (min(target, location), target, location, hit.score)
+
+    @classmethod
+    def _target_aspect_key(cls, hit: EvidenceRetrievalHit) -> tuple:
+        target = cls._slot_score(hit, "target")
+        aspect = cls._slot_score(hit, "aspect")
+        return (min(target, aspect), target, aspect, hit.score)
+
+    @classmethod
+    def _unchanged_target_key(cls, hit: EvidenceRetrievalHit) -> tuple:
+        target = cls._slot_score(hit, "target")
+        aspect = cls._slot_score(hit, "aspect")
+        location = cls._slot_score(hit, "location")
+        semantic = max(cls._slot_score(hit, "semantic"), cls._slot_score(hit, "semantic_recall"))
+        unchanged = 1.0 if cls._is_unchanged(hit) else 0.0
+        return (unchanged, max(target, aspect), location, semantic, hit.score)
+
+    @classmethod
+    def _semantic_key(cls, hit: EvidenceRetrievalHit) -> tuple:
+        semantic = max(cls._slot_score(hit, "semantic"), cls._slot_score(hit, "semantic_recall"))
+        grounding = max(cls._slot_score(hit, "target"), cls._slot_score(hit, "aspect"), cls._slot_score(hit, "location"))
+        return (semantic, grounding, hit.score)
+
+    @classmethod
+    def _operation_key(cls, hit: EvidenceRetrievalHit) -> tuple:
+        return (
+            cls._slot_score(hit, "operation"),
+            max(cls._slot_score(hit, "target"), cls._slot_score(hit, "aspect"), cls._slot_score(hit, "location")),
+            hit.score,
+        )
+
+    @staticmethod
+    def _is_unchanged(hit: EvidenceRetrievalHit) -> bool:
+        edit_type = normalize_text(hit.evidence_unit.edit_type).lower()
+        old_text = normalize_text(hit.evidence_unit.old_text)
+        new_text = normalize_text(hit.evidence_unit.new_text)
+        return edit_type in {"match", "matched"} or (old_text and old_text == new_text)
+
     def _apply_qwen_decision(self, hit: EvidenceRetrievalHit, decision: dict) -> EvidenceRetrievalHit:
         llm_relation = self._normalize_relation(decision.get("relation"))
         llm_score = self._clamp(decision.get("score", 0.0))
+        target_match = self._as_bool(decision.get("target_match"))
+        aspect_match = self._as_bool(decision.get("aspect_match"))
+        location_match = self._as_bool(decision.get("location_match"))
+        operation_match = self._as_bool(decision.get("operation_match"))
+        observed_change = self._as_bool(decision.get("observed_change"))
         reason = normalize_text(decision.get("reason"))[:120]
+
+        if llm_relation == DIRECT_POSITIVE and not observed_change:
+            llm_relation = CONTEXT_ONLY
+        if llm_relation == DIRECT_POSITIVE and not any(
+            [target_match, aspect_match, location_match, operation_match]
+        ):
+            llm_relation = IRRELEVANT
+
         relation_factor = {
-            POSITIVE_CHANGE: 1.00,
-            "counter_evidence": 0.92,
+            DIRECT_POSITIVE: 1.00,
+            PARTIAL_POSITIVE: 0.88,
+            COUNTER_EVIDENCE: 0.92,
             CONTEXT_ONLY: 0.68,
             IRRELEVANT: 0.0,
         }.get(llm_relation, 0.0)
@@ -144,11 +301,24 @@ class PairwiseEvidenceVerifier:
 
         verifier_scores = dict(hit.verifier_scores)
         verifier_scores["qwen_pairwise_score"] = round(llm_score, 6)
+        verifier_scores["qwen_target_match"] = 1.0 if target_match else 0.0
+        verifier_scores["qwen_aspect_match"] = 1.0 if aspect_match else 0.0
+        verifier_scores["qwen_location_match"] = 1.0 if location_match else 0.0
+        verifier_scores["qwen_operation_match"] = 1.0 if operation_match else 0.0
+        verifier_scores["qwen_observed_change"] = 1.0 if observed_change else 0.0
+        covered_slots = self._covered_slots_from_decision(hit, decision)
+        evidence_role = self._normalize_evidence_role(decision.get("evidence_role"))
         notes = [
             *hit.notes,
             "qwen_pairwise_verified",
             f"qwen_pairwise_relation={llm_relation}",
             f"pairwise_relation={llm_relation}",
+            f"qwen_evidence_role={evidence_role}",
+            f"qwen_target_match={int(target_match)}",
+            f"qwen_aspect_match={int(aspect_match)}",
+            f"qwen_location_match={int(location_match)}",
+            f"qwen_operation_match={int(operation_match)}",
+            f"qwen_observed_change={int(observed_change)}",
         ]
         if reason:
             notes.append(f"qwen_reason={reason}")
@@ -156,6 +326,7 @@ class PairwiseEvidenceVerifier:
             hit,
             score=round(new_score, 6),
             relation=llm_relation,
+            covered_slots=covered_slots,
             verifier_scores=verifier_scores,
             notes=sorted(set(notes)),
         )
@@ -168,14 +339,17 @@ class PairwiseEvidenceVerifier:
                 "keep_if": [
                     "EvidenceUnit 直接展示了对 RequestUnit 的 target/aspect/location/operation 的相关修改。",
                     "EvidenceUnit 是包含相关 span 的父级 block，或是相关 block 下的子级 span。",
-                    "EvidenceUnit 提供同一修改组中的必要上下文，可帮助解释另一个直接证据。",
-                    "EvidenceUnit 表明目标内容没有变化、仍然保留、或修改方向与请求相反。",
+                    "EvidenceUnit 提供同一修改组中的必要上下文，可帮助解释另一条直接证据。",
+                    "EvidenceUnit 表明目标内容没有变化、仍然保留，或修改方向与请求相反。",
                 ],
                 "drop_only_if": [
                     "EvidenceUnit 与 RequestUnit 的目标、方面、位置和修改意图均无实质关系。",
                     "EvidenceUnit 只是同一章节的泛化背景，且不包含目标、方面、操作或必要上下文。",
                 ],
-                "uncertain_policy": "如果候选可能是父级/子级/同组证据，但无法单独证明修改完成，应标为 context_only，不要标为 irrelevant。",
+                "uncertain_policy": (
+                    "如果候选可能是父级、子级或同组上下文证据，但无法单独证明修改完成，"
+                    "应标为 context_only，不要标为 positive_change。"
+                ),
             },
             "request_unit": {
                 "request_text": request_unit.request_text,
@@ -202,8 +376,16 @@ class PairwiseEvidenceVerifier:
                 "decisions": [
                     {
                         "evidence_id": "string",
-                        "relation": "positive_change | counter_evidence | context_only | irrelevant",
-                        "score": "number between 0 and 1",
+                        "relation": "direct_positive | partial_positive | counter_evidence | context_only | irrelevant",
+                        "confidence": "number between 0 and 1",
+                        "score": "number between 0 and 1, same meaning as confidence",
+                        "covered_slots": ["target | aspect | location | operation"],
+                        "target_match": "boolean",
+                        "aspect_match": "boolean",
+                        "location_match": "boolean",
+                        "operation_match": "boolean",
+                        "observed_change": "boolean",
+                        "evidence_role": "direct | parent_context | child_detail | same_group_context | counter | background",
                         "reason": "short Chinese reason",
                     }
                 ]
@@ -236,16 +418,20 @@ class PairwiseEvidenceVerifier:
             [
                 "你是版本变化证据检索中的 RU-EU 成对判别器。",
                 "输入包含一个 RequestUnit 和若干 EvidenceUnit。你只判断每个 EvidenceUnit 是否应作为该 RequestUnit 的版本变化证据候选被保留，不做最终合规判定。",
-                "判别标签只能是：positive_change、counter_evidence、context_only、irrelevant。",
-                "positive_change：该 EvidenceUnit 的 old_text -> new_text 变化直接回应了 RequestUnit 的修改要求，或其父级 block 明确包含直接回应请求的变化。",
-                "counter_evidence：该 EvidenceUnit 表明相关内容未变化、仍保留、删除请求未完成，或与要求相反。",
-                "context_only：该 EvidenceUnit 提供位置、父级/子级上下文、同组修改背景或辅助解释；它不一定能单独证明修改完成，但应保留给后续合规判定。",
+                "判别标签只能是：direct_positive、partial_positive、counter_evidence、context_only、irrelevant。",
+                "direct_positive：EvidenceUnit 的 old_text -> new_text 变化直接回应 RequestUnit 的核心修改要求。",
+                "partial_positive：EvidenceUnit 覆盖了请求的一部分，或是包含直接证据的父级 block/子级 span，但单独不足以完整证明请求被满足。",
+                "counter_evidence：EvidenceUnit 表明相关内容未变化、仍然保留、删除请求未完成，或修改方向与请求相反。",
+                "context_only：EvidenceUnit 提供位置、父级/子级上下文、同组修改背景或辅助解释；它不一定能单独证明修改完成，但可给后续合规判定参考。",
                 "irrelevant：只有在 EvidenceUnit 与 RequestUnit 的 target、aspect、location、operation、reason 均不构成实质证据关系时才使用。",
-                "优先依据 target 和 aspect 是否被实际覆盖；其次看 location 是否一致；最后看 edit_type 是否符合 operations。",
-                "不要因为语义相似或同一章节就判为 positive_change；positive_change 必须能从 old_text/new_text 中观察到与请求相关的变化。",
-                "如果 target 明确但 EvidenceUnit 未覆盖该 target，通常判为 context_only 或 irrelevant；若它是父级 block、相邻同组修改或必要上下文，应判为 context_only。",
-                "如果 EvidenceUnit 是更大的 block，且包含相关 span，可判为 positive_change；如果只是同章背景且不含目标/方面/同组上下文，才判为 irrelevant。",
-                "如果不确定是否应保留，不要过早删除；优先判为 context_only。",
+                "优先判断 target 和 aspect 是否被实际覆盖；其次判断 location 是否一致；最后判断 edit_type 是否符合 operations。",
+                "不要因为语义相似或同一章节就判为 direct_positive；direct_positive 必须能从 old_text/new_text 中观察到与请求相关的变化。",
+                "如果 EvidenceUnit 不覆盖明确 target，通常应为 context_only 或 irrelevant；若它是父级 block、相邻同组修改或必要上下文，应判为 context_only。",
+                "如果 EvidenceUnit 是更大的 block，且包含相关 span，通常判为 partial_positive 或 context_only；如果只是同章背景且不含目标、方面或同组上下文，才判为 irrelevant。",
+                "target_match 表示证据文本中覆盖了 RequestUnit 的核心目标；aspect_match 表示覆盖了目标的待修改方面；location_match 表示位置或结构范围匹配；operation_match 表示可观察编辑行为与请求动作一致；observed_change 表示 old_text 与 new_text 中能观察到实质变化。",
+                "covered_slots 必须只包含实际覆盖的槽位，不要照抄检索器的 covered_slots。",
+                "evidence_role 必须说明该证据在证据集中的作用：direct、parent_context、child_detail、same_group_context、counter、background。",
+                "如果不确定是否应保留，不要过早删除；优先判为 context_only，而不是 direct_positive。",
                 "只输出 JSON 对象，不要输出 markdown 或解释性正文。",
             ]
         )
@@ -326,7 +512,14 @@ class PairwiseEvidenceVerifier:
                 continue
             out[evidence_id] = {
                 "relation": PairwiseEvidenceVerifier._normalize_relation(item.get("relation")),
-                "score": PairwiseEvidenceVerifier._clamp(item.get("score", 0.0)),
+                "score": PairwiseEvidenceVerifier._clamp(item.get("confidence", item.get("score", 0.0))),
+                "covered_slots": PairwiseEvidenceVerifier._normalize_covered_slots(item.get("covered_slots")),
+                "target_match": PairwiseEvidenceVerifier._as_bool(item.get("target_match")),
+                "aspect_match": PairwiseEvidenceVerifier._as_bool(item.get("aspect_match")),
+                "location_match": PairwiseEvidenceVerifier._as_bool(item.get("location_match")),
+                "operation_match": PairwiseEvidenceVerifier._as_bool(item.get("operation_match")),
+                "observed_change": PairwiseEvidenceVerifier._as_bool(item.get("observed_change")),
+                "evidence_role": PairwiseEvidenceVerifier._normalize_evidence_role(item.get("evidence_role")),
                 "reason": normalize_text(item.get("reason")),
             }
         return out
@@ -334,13 +527,53 @@ class PairwiseEvidenceVerifier:
     @staticmethod
     def _normalize_relation(value: object) -> str:
         text = normalize_text(value).lower()
-        if text in {POSITIVE_CHANGE, "positive", "change", "direct"}:
-            return POSITIVE_CHANGE
-        if text in {"counter_evidence", "counter", "negative"}:
-            return "counter_evidence"
+        if text in {DIRECT_POSITIVE, "positive_change", "positive", "change", "direct"}:
+            return DIRECT_POSITIVE
+        if text in {PARTIAL_POSITIVE, "partial", "partial_change", "weak_positive"}:
+            return PARTIAL_POSITIVE
+        if text in {COUNTER_EVIDENCE, "counter", "negative"}:
+            return COUNTER_EVIDENCE
         if text in {CONTEXT_ONLY, "context", "contextual"}:
             return CONTEXT_ONLY
         return IRRELEVANT
+
+    @staticmethod
+    def _normalize_covered_slots(value: object) -> list[str]:
+        allowed = {"target", "aspect", "location", "operation"}
+        if isinstance(value, str):
+            raw_items = re.split(r"[,，;\s]+", value)
+        elif isinstance(value, Sequence):
+            raw_items = [str(item) for item in value]
+        else:
+            raw_items = []
+        out: list[str] = []
+        for item in raw_items:
+            slot = normalize_text(item).lower()
+            if slot in allowed and slot not in out:
+                out.append(slot)
+        return out
+
+    @staticmethod
+    def _normalize_evidence_role(value: object) -> str:
+        text = normalize_text(value).lower()
+        allowed = {"direct", "parent_context", "child_detail", "same_group_context", "counter", "background"}
+        return text if text in allowed else "background"
+
+    @staticmethod
+    def _covered_slots_from_decision(hit: EvidenceRetrievalHit, decision: dict) -> list[str]:
+        slots = set(PairwiseEvidenceVerifier._normalize_covered_slots(decision.get("covered_slots")))
+        mapping = {
+            "target": PairwiseEvidenceVerifier._as_bool(decision.get("target_match")),
+            "aspect": PairwiseEvidenceVerifier._as_bool(decision.get("aspect_match")),
+            "location": PairwiseEvidenceVerifier._as_bool(decision.get("location_match")),
+            "operation": PairwiseEvidenceVerifier._as_bool(decision.get("operation_match")),
+        }
+        for slot, matched in mapping.items():
+            if matched:
+                slots.add(slot)
+        if not slots:
+            slots.update(hit.covered_slots)
+        return [slot for slot in ["target", "aspect", "location", "operation"] if slot in slots]
 
     @staticmethod
     def _extract_json_block(text: str) -> str:
@@ -359,6 +592,15 @@ class PairwiseEvidenceVerifier:
             return max(0.0, min(1.0, float(value)))
         except (TypeError, ValueError):
             return 0.0
+
+    @staticmethod
+    def _as_bool(value: object) -> bool:
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, (int, float)):
+            return value != 0
+        text = normalize_text(value).lower()
+        return text in {"true", "yes", "y", "1", "是", "匹配", "相关", "覆盖"}
 
     def _truncate(self, text: object) -> str:
         value = normalize_text(text)

@@ -1,0 +1,265 @@
+{
+  "note": "Compact evidence sets selected from retrieved_evidence_units. These are for downstream compliance checking, not for EU recall measurement.",
+  "request_unit_proof_sets": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断缺少明确的文献依据，建议补充相应引用。",
+      "evidence_count": 1,
+      "positive_evidence_count": 1,
+      "counter_evidence_count": 0,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "SPN-18",
+          "relation": "direct_positive",
+          "evidence_ids": [
+            "SPN-18"
+          ],
+          "roles": {
+            "SPN-18": "direct"
+          },
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ]
+        }
+      ],
+      "positive_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-18",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.87414,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "notes": [
+            "evidence_role=direct",
+            "full_document_or_soft_scope",
+            "layered_location_target_operation_semantic",
+            "link_relation=unverified",
+            "link_verifier=coarse_filter",
+            "location_is_soft_scope",
+            "old_new_contrast_available",
+            "pairwise_relation=direct_positive",
+            "qwen_aspect_match=1",
+            "qwen_evidence_role=direct",
+            "qwen_location_match=1",
+            "qwen_observed_change=1",
+            "qwen_operation_match=1",
+            "qwen_pairwise_relation=direct_positive",
+            "qwen_pairwise_verified",
+            "qwen_reason=old_text中目标论断‘获取高质量的田间观测数据通常成本高昂且周期漫长’无引用；new_text中在同一span末尾明确添加[4]，直接完成‘补充文献依据’的操作，覆盖target、aspect（文献依据）、location（引言）和o",
+            "qwen_target_match=1"
+          ],
+          "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
+          "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。"
+        }
+      ],
+      "counter_evidence": [],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-18",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.87414,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 1.0,
+            "link_has_observable_change": 1.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.98,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 1.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 1.0,
+            "qwen_observed_change": 1.0
+          },
+          "notes": [
+            "evidence_role=direct",
+            "full_document_or_soft_scope",
+            "layered_location_target_operation_semantic",
+            "link_relation=unverified",
+            "link_verifier=coarse_filter",
+            "location_is_soft_scope",
+            "old_new_contrast_available",
+            "pairwise_relation=direct_positive",
+            "qwen_aspect_match=1",
+            "qwen_evidence_role=direct",
+            "qwen_location_match=1",
+            "qwen_observed_change=1",
+            "qwen_operation_match=1",
+            "qwen_pairwise_relation=direct_positive",
+            "qwen_pairwise_verified",
+            "qwen_reason=old_text中目标论断‘获取高质量的田间观测数据通常成本高昂且周期漫长’无引用；new_text中在同一span末尾明确添加[4]，直接完成‘补充文献依据’的操作，覆盖target、aspect（文献依据）、location（引言）和o",
+            "qwen_target_match=1"
+          ],
+          "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
+          "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。"
+        }
+      ]
+    },
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "evidence_count": 1,
+      "positive_evidence_count": 0,
+      "counter_evidence_count": 1,
+      "context_evidence_count": 0,
+      "evidence_groups": [
+        {
+          "group_id": "EG-1",
+          "anchor_evidence_id": "SEC-3",
+          "relation": "counter_evidence",
+          "evidence_ids": [
+            "SEC-3"
+          ],
+          "roles": {
+            "SEC-3": "counter"
+          },
+          "covered_slots": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "positive_evidence": [],
+      "counter_evidence": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.792556,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.99995,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.95,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "notes": [
+            "evidence_role=counter",
+            "layered_location_target_operation_semantic",
+            "link_relation=unverified",
+            "link_verifier=coarse_filter",
+            "location_is_soft_scope",
+            "match_evidence_counter_candidate",
+            "missing=aspect,operation",
+            "pairwise_relation=counter_evidence",
+            "qwen_aspect_match=0",
+            "qwen_evidence_role=counter",
+            "qwen_location_match=1",
+            "qwen_observed_change=0",
+            "qwen_operation_match=0",
+            "qwen_pairwise_relation=counter_evidence",
+            "qwen_pairwise_verified",
+            "qwen_reason=old_text与new_text均为‘研究问题与总体框架（待定）’，标题中明确保留‘待定’这一编辑痕迹，且未发生任何删除或重写；直接表明请求未执行，构成反向证据。",
+            "qwen_target_match=1",
+            "within_explicit_scope"
+          ],
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ],
+      "context_evidence": [],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.792556,
+          "relation": "counter_evidence",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "verifier_scores": {
+            "link_slot_signal": 1.0,
+            "link_semantic_signal": 0.99995,
+            "link_has_observable_change": 0.0,
+            "link_keep": 1.0,
+            "qwen_pairwise_score": 0.95,
+            "qwen_target_match": 1.0,
+            "qwen_aspect_match": 0.0,
+            "qwen_location_match": 1.0,
+            "qwen_operation_match": 0.0,
+            "qwen_observed_change": 0.0
+          },
+          "notes": [
+            "evidence_role=counter",
+            "layered_location_target_operation_semantic",
+            "link_relation=unverified",
+            "link_verifier=coarse_filter",
+            "location_is_soft_scope",
+            "match_evidence_counter_candidate",
+            "missing=aspect,operation",
+            "pairwise_relation=counter_evidence",
+            "qwen_aspect_match=0",
+            "qwen_evidence_role=counter",
+            "qwen_location_match=1",
+            "qwen_observed_change=0",
+            "qwen_operation_match=0",
+            "qwen_pairwise_relation=counter_evidence",
+            "qwen_pairwise_verified",
+            "qwen_reason=old_text与new_text均为‘研究问题与总体框架（待定）’，标题中明确保留‘待定’这一编辑痕迹，且未发生任何删除或重写；直接表明请求未执行，构成反向证据。",
+            "qwen_target_match=1",
+            "within_explicit_scope"
+          ],
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ]
+    }
+  ]
+}

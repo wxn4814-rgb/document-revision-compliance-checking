@@ -6,36 +6,38 @@ from typing import Sequence
 
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
-from .link_verifier import CONTEXT_ONLY, COUNTER_EVIDENCE, IRRELEVANT, POSITIVE_CHANGE
+from .link_verifier import CONTEXT_ONLY, COUNTER_EVIDENCE, DIRECT_POSITIVE, IRRELEVANT, PARTIAL_POSITIVE
 from .request_utils import requested_slots
 from ..schemas import EvidenceProofCandidate, EvidenceProofSet, EvidenceRetrievalHit
-from ..text import token_overlap
+from ..text import normalize_text, token_overlap
 
 
 @dataclass
 class EvidenceProofSetBuilderConfig:
+    """Select a compact sufficient evidence set from Qwen-verified RU-EU links."""
+
     min_candidate_score: float = 0.06
-    max_candidates: int = 4
-    anchor_slots: tuple[str, ...] = ("target", "location")
-    max_tail_candidates: int = 4
-    strong_semantic_fallback_threshold: float = 0.65
-    min_tail_pairwise_score: float = 0.42
-    min_group_pairwise_score: float = 0.30
+    max_candidates: int = 12
+    max_positive_evidence: int = 8
+    max_counter_evidence: int = 8
+    max_context_evidence: int = 6
+    min_direct_confidence: float = 0.46
+    min_partial_confidence: float = 0.34
+    min_context_confidence: float = 0.30
     min_group_support: float = 0.58
-    slot_weights: dict[str, float] | None = None
 
 
 class EvidenceProofSetBuilder:
-    """Select a compact evidence proof set from fused retrieval hits."""
+    """
+    Build a compact proof set after pairwise verification.
+
+    The builder assumes Qwen has already decided RU-EU relevance. Its job is to
+    organize verified evidence into three evidence roles and keep only a small
+    sufficient set for downstream compliance checking.
+    """
 
     def __init__(self, config: EvidenceProofSetBuilderConfig | None = None) -> None:
         self.config = config or EvidenceProofSetBuilderConfig()
-        self.slot_weights = self.config.slot_weights or {
-            "target": 3.0,
-            "location": 2.5,
-            "aspect": 1.2,
-            "operation": 1.0,
-        }
 
     def build(
         self,
@@ -44,115 +46,274 @@ class EvidenceProofSetBuilder:
         request_id: str | None = None,
         limit: int | None = None,
     ) -> EvidenceProofSet:
-        limit = limit or self.config.max_candidates
-        request_slots = requested_slots(request_unit)
+        requested = requested_slots(request_unit)
         candidates = [
             hit
             for hit in hits
             if hit.score >= self.config.min_candidate_score and hit.relation != IRRELEVANT
         ]
-        selected = self._select_minimal_cover(candidates, request_slots, limit)
-        covered = {
-            slot
-            for candidate in selected
-            for slot in candidate.covered_slots
-        }
-        coverage = {slot: slot in covered for slot in request_slots}
-        missing_slots = [slot for slot in request_slots if slot not in covered]
+
+        positive_hits = self._select_positive(candidates, limit=limit)
+        counter_hits = self._select_counter(candidates, positive_hits)
+        context_hits = self._select_context(candidates, positive_hits, counter_hits)
+
+        selected = self._dedupe_keep_order([*positive_hits, *counter_hits, *context_hits])
+        max_total = max(1, limit) if limit is not None else self.config.max_candidates
+        selected = selected[:max_total]
+
+        positive_candidates = [self._to_proof_candidate(hit, requested) for hit in positive_hits if hit in selected]
+        counter_candidates = [self._to_proof_candidate(hit, requested) for hit in counter_hits if hit in selected]
+        context_candidates = [self._to_proof_candidate(hit, requested) for hit in context_hits if hit in selected]
+        all_candidates = [*positive_candidates, *counter_candidates, *context_candidates]
+
+        covered = {slot for candidate in all_candidates for slot in candidate.covered_slots}
+        coverage = {slot: slot in covered for slot in requested}
+        missing_slots = [slot for slot in requested if slot not in covered]
+        groups = self._build_groups(positive_hits, counter_hits, context_hits)
+
         return EvidenceProofSet(
             request_id=request_id or request_unit.request_text[:48] or "request_unit",
             request_text=request_unit.request_text,
-            candidates=[
-                self._to_proof_candidate(hit, request_slots)
-                for hit in selected
-            ],
+            candidates=all_candidates,
+            positive_evidence=positive_candidates,
+            counter_evidence=counter_candidates,
+            context_evidence=context_candidates,
+            evidence_groups=groups,
             coverage=coverage,
             missing_slots=missing_slots,
             notes=[
-                f"requested_slots={','.join(request_slots)}",
+                f"requested_slots={','.join(requested)}",
                 "retrieval_boundary=evidence_preparation_only",
-                "selection=compact_slot_cover_plus_ranked_support",
+                "selection=compact_sufficient_evidence_set",
+                "evidence_buckets=positive,counter,context",
             ],
         )
 
-    def _select_minimal_cover(
-        self,
-        hits: Sequence[EvidenceRetrievalHit],
-        requested_slots: Sequence[str],
-        limit: int,
-    ) -> list[EvidenceRetrievalHit]:
+    def _select_positive(self, hits: Sequence[EvidenceRetrievalHit], limit: int | None) -> list[EvidenceRetrievalHit]:
+        cap = max(1, limit or self.config.max_positive_evidence)
+        positives = [
+            hit
+            for hit in hits
+            if self._is_decisive_positive(hit)
+        ]
+        positives.sort(key=self._rank_key, reverse=True)
+
         selected: list[EvidenceRetrievalHit] = []
-        selected_ids: set[str] = set()
-        covered: set[str] = set()
-        requested = set(requested_slots)
-        target_available = "target" not in requested or any("target" in set(hit.covered_slots) for hit in hits)
-
-        while len(selected) < limit and requested - covered:
-            # Aspect is a weak semantic qualifier. Do not add extra evidence only
-            # to satisfy aspect if the hard retrieval anchors are already covered.
-            if selected and (requested - covered) <= {"aspect"}:
-                break
-
-            best = None
-            best_new_slots: set[str] = set()
-            for hit in hits:
-                if hit.evidence_unit.evidence_id in selected_ids:
-                    continue
-                if "target" in requested and not target_available:
-                    fallback_slots = set(hit.covered_slots) & {"aspect", "location", "operation"}
-                    has_content_signal = "aspect" in fallback_slots or hit.slot_scores.get(
-                        "semantic", 0.0
-                    ) >= self.config.strong_semantic_fallback_threshold
-                    if not fallback_slots and not has_content_signal:
-                        continue
-                new_slots = set(hit.covered_slots) - covered
-                if not new_slots:
-                    continue
-                if new_slots <= {"operation"} and not (set(hit.covered_slots) & {"target", "aspect"}):
-                    continue
-                new_weight = self._slot_weight(new_slots)
-                best_weight = self._slot_weight(best_new_slots)
-                if best is None or (
-                    self._relation_weight(hit.relation),
-                    new_weight,
-                    len(new_slots),
-                    self._pairwise_score(hit),
-                    self._granularity_weight(hit),
-                    hit.score,
-                ) > (
-                    self._relation_weight(best.relation),
-                    best_weight,
-                    len(best_new_slots),
-                    self._pairwise_score(best),
-                    self._granularity_weight(best),
-                    best.score,
-                ):
-                    best = hit
-                    best_new_slots = new_slots
-            if best is None:
-                break
-            selected.append(best)
-            selected_ids.add(best.evidence_unit.evidence_id)
-            covered.update(best.covered_slots)
-
-        tail_hits = self._tail_candidates(hits, selected, selected_ids, requested, covered)
-        tail_target = min(limit, max(1, len(selected)) + self.config.max_tail_candidates)
-        for hit in tail_hits:
-            if len(selected) >= tail_target:
+        for hit in positives:
+            if len(selected) >= cap:
                 break
             selected.append(hit)
-            selected_ids.add(hit.evidence_unit.evidence_id)
+        if not selected and positives:
+            selected.append(positives[0])
         return selected
 
-    def _slot_weight(self, slots: set[str]) -> float:
-        return sum(self.slot_weights.get(slot, 1.0) for slot in slots)
+    def _select_counter(
+        self,
+        hits: Sequence[EvidenceRetrievalHit],
+        positive_hits: Sequence[EvidenceRetrievalHit],
+    ) -> list[EvidenceRetrievalHit]:
+        counters = [
+            hit
+            for hit in hits
+            if self._is_decisive_counter(hit)
+        ]
+        counters.sort(key=lambda hit: (self._group_support_score(hit, positive_hits), *self._rank_key(hit)), reverse=True)
+        return counters[: self.config.max_counter_evidence]
 
-    def _relation_weight(self, relation: str) -> float:
+    def _select_context(
+        self,
+        hits: Sequence[EvidenceRetrievalHit],
+        positive_hits: Sequence[EvidenceRetrievalHit],
+        counter_hits: Sequence[EvidenceRetrievalHit],
+    ) -> list[EvidenceRetrievalHit]:
+        anchors = [*positive_hits, *counter_hits]
+        selected_ids = {hit.evidence_unit.evidence_id for hit in anchors}
+        contexts: list[EvidenceRetrievalHit] = []
+        for hit in hits:
+            if hit.evidence_unit.evidence_id in selected_ids or hit.relation != CONTEXT_ONLY:
+                continue
+            confidence = self._pairwise_score(hit)
+            role = self._evidence_role(hit)
+            group_support = self._group_support_score(hit, anchors)
+            useful_role = role in {"parent_context", "child_detail", "same_group_context"}
+            adds_core_slot = bool(set(hit.covered_slots) & {"target", "aspect"})
+            if confidence < self.config.min_context_confidence:
+                continue
+            if not anchors:
+                if self._is_standalone_context(hit):
+                    contexts.append(hit)
+                continue
+            if not group_support >= self.config.min_group_support:
+                continue
+            if not (useful_role or adds_core_slot):
+                continue
+            contexts.append(hit)
+        contexts.sort(
+            key=lambda hit: (
+                1.0 if self._evidence_role(hit) in {"parent_context", "child_detail", "same_group_context"} else 0.0,
+                self._group_support_score(hit, anchors),
+                self._pairwise_score(hit),
+                hit.score,
+            ),
+            reverse=True,
+        )
+        return contexts[: self.config.max_context_evidence]
+
+    def _is_decisive_positive(self, hit: EvidenceRetrievalHit) -> bool:
+        if hit.relation == DIRECT_POSITIVE and self._pairwise_score(hit) < self.config.min_direct_confidence:
+            return False
+        if hit.relation == PARTIAL_POSITIVE and self._pairwise_score(hit) < self.config.min_partial_confidence:
+            return False
+        if hit.relation not in {DIRECT_POSITIVE, PARTIAL_POSITIVE}:
+            return False
+        if not self._has_observed_change(hit):
+            return False
+        if not self._has_core_content_match(hit):
+            return False
+        if hit.relation == PARTIAL_POSITIVE and not self._has_supporting_match(hit):
+            return False
+        return True
+
+    def _is_decisive_counter(self, hit: EvidenceRetrievalHit) -> bool:
+        if hit.relation != COUNTER_EVIDENCE or self._pairwise_score(hit) < self.config.min_partial_confidence:
+            return False
+        if not self._has_core_content_match(hit):
+            return False
+        # A target-only unchanged hit is usually too broad. Counter-evidence
+        # must also be grounded by the requested scope/aspect/action.
+        return self._has_supporting_match(hit)
+
+    def _is_standalone_context(self, hit: EvidenceRetrievalHit) -> bool:
+        if self._pairwise_score(hit) < 0.78 or not self._has_observed_change(hit):
+            return False
+        slots = set(hit.covered_slots)
+        has_location_operation = {"location", "operation"} <= slots
+        has_target_operation = {"target", "operation"} <= slots
+        has_target_location = {"target", "location"} <= slots
+        return has_location_operation or has_target_operation or has_target_location
+
+    def _build_groups(
+        self,
+        positive_hits: Sequence[EvidenceRetrievalHit],
+        counter_hits: Sequence[EvidenceRetrievalHit],
+        context_hits: Sequence[EvidenceRetrievalHit],
+    ) -> list[dict]:
+        groups: list[dict] = []
+        anchors = list(positive_hits) or list(counter_hits)
+        for index, anchor in enumerate(anchors, start=1):
+            members = [anchor]
+            for hit in [*positive_hits, *counter_hits, *context_hits]:
+                if hit.evidence_unit.evidence_id == anchor.evidence_unit.evidence_id:
+                    continue
+                if self._group_support_score(hit, [anchor]) >= self.config.min_group_support:
+                    members.append(hit)
+            member_ids = self._dedupe_ids([hit.evidence_unit.evidence_id for hit in members])
+            groups.append(
+                {
+                    "group_id": f"EG-{index}",
+                    "anchor_evidence_id": anchor.evidence_unit.evidence_id,
+                    "relation": anchor.relation,
+                    "evidence_ids": member_ids,
+                    "roles": {
+                        hit.evidence_unit.evidence_id: self._evidence_role(hit)
+                        for hit in members
+                    },
+                    "covered_slots": self._dedupe_ids(
+                        slot
+                        for hit in members
+                        for slot in hit.covered_slots
+                    ),
+                }
+            )
+        return groups
+
+    def _to_proof_candidate(self, hit: EvidenceRetrievalHit, requested_slots: Sequence[str]) -> EvidenceProofCandidate:
+        missing_slots = [slot for slot in requested_slots if slot not in set(hit.covered_slots)]
+        notes = list(hit.notes)
+        role = self._evidence_role(hit)
+        if role:
+            notes.append(f"evidence_role={role}")
+        if hit.evidence_unit.old_text and hit.evidence_unit.new_text and hit.evidence_unit.old_text != hit.evidence_unit.new_text:
+            notes.append("old_new_contrast_available")
+        if missing_slots:
+            notes.append(f"missing={','.join(missing_slots)}")
+        return EvidenceProofCandidate(
+            evidence_unit=hit.evidence_unit,
+            score=hit.score,
+            covered_slots=list(hit.covered_slots),
+            missing_slots=missing_slots,
+            slot_scores=dict(hit.slot_scores),
+            channel_scores=dict(hit.channel_scores),
+            notes=sorted(set(notes)),
+            relation=hit.relation,
+            verifier_scores=dict(hit.verifier_scores),
+        )
+
+    def _is_redundant_direct(self, hit: EvidenceRetrievalHit, selected: Sequence[EvidenceRetrievalHit]) -> bool:
+        for existing in selected:
+            if self._same_evidence_group(hit, existing) and set(hit.covered_slots) <= set(existing.covered_slots):
+                return self._granularity_weight(hit) <= self._granularity_weight(existing)
+        return False
+
+    def _same_evidence_group(self, left: EvidenceRetrievalHit, right: EvidenceRetrievalHit) -> bool:
+        if self._block_group_overlap(left, right) >= 1.0:
+            return True
+        left_text = " ".join([left.evidence_unit.old_text, left.evidence_unit.new_text])
+        right_text = " ".join([right.evidence_unit.old_text, right.evidence_unit.new_text])
+        return token_overlap(left_text, right_text) >= self.config.min_group_support
+
+    def _group_support_score(self, hit: EvidenceRetrievalHit, anchors: Sequence[EvidenceRetrievalHit]) -> float:
+        if not anchors:
+            return 0.0
+        scores: list[float] = []
+        candidate_text = " ".join([hit.evidence_unit.old_text, hit.evidence_unit.new_text])
+        for anchor in anchors:
+            if anchor.evidence_unit.evidence_id == hit.evidence_unit.evidence_id:
+                continue
+            anchor_text = " ".join([anchor.evidence_unit.old_text, anchor.evidence_unit.new_text])
+            scores.append(max(token_overlap(candidate_text, anchor_text), self._block_group_overlap(hit, anchor)))
+        return max(scores, default=0.0)
+
+    def _rank_key(self, hit: EvidenceRetrievalHit) -> tuple:
+        return (
+            self._relation_weight(hit.relation),
+            self._pairwise_score(hit),
+            len(set(hit.covered_slots) & {"target", "aspect", "location", "operation"}),
+            self._granularity_weight(hit),
+            hit.score,
+        )
+
+    def _has_core_content_match(self, hit: EvidenceRetrievalHit) -> bool:
+        slots = set(hit.covered_slots)
+        return (
+            "target" in slots
+            or "aspect" in slots
+            or hit.verifier_scores.get("qwen_target_match", 0.0) >= 1.0
+            or hit.verifier_scores.get("qwen_aspect_match", 0.0) >= 1.0
+        )
+
+    def _has_supporting_match(self, hit: EvidenceRetrievalHit) -> bool:
+        slots = set(hit.covered_slots)
+        return (
+            bool(slots & {"aspect", "location", "operation"})
+            or hit.verifier_scores.get("qwen_aspect_match", 0.0) >= 1.0
+            or hit.verifier_scores.get("qwen_location_match", 0.0) >= 1.0
+            or hit.verifier_scores.get("qwen_operation_match", 0.0) >= 1.0
+        )
+
+    def _has_observed_change(self, hit: EvidenceRetrievalHit) -> bool:
+        if hit.verifier_scores.get("qwen_observed_change", 0.0) >= 1.0:
+            return True
+        edit_type = normalize_text(hit.evidence_unit.edit_type).lower()
+        return edit_type not in {"match", "matched"} and normalize_text(hit.evidence_unit.old_text) != normalize_text(hit.evidence_unit.new_text)
+
+    @staticmethod
+    def _relation_weight(relation: str) -> float:
         return {
-            POSITIVE_CHANGE: 3.0,
+            DIRECT_POSITIVE: 4.0,
+            PARTIAL_POSITIVE: 3.0,
             COUNTER_EVIDENCE: 2.5,
-            "unverified": 1.0,
-            "context_only": 0.8,
+            CONTEXT_ONLY: 1.0,
         }.get(relation, 0.0)
 
     @staticmethod
@@ -162,89 +323,25 @@ class EvidenceProofSetBuilder:
             "block": 2.0,
             "section": 1.0,
             "multimodal": 1.5,
-        }.get(hit.evidence_unit.alignment_type.lower(), 0.0)
-
-    def _tail_candidates(
-        self,
-        hits: Sequence[EvidenceRetrievalHit],
-        selected_hits: Sequence[EvidenceRetrievalHit],
-        selected_ids: set[str],
-        requested_slots: set[str],
-        covered_slots: set[str],
-    ) -> list[EvidenceRetrievalHit]:
-        out: list[EvidenceRetrievalHit] = []
-        for hit in hits:
-            if hit.evidence_unit.evidence_id in selected_ids:
-                continue
-            if hit.relation not in {POSITIVE_CHANGE, COUNTER_EVIDENCE, "context_only", "unverified"}:
-                continue
-            hit_slots = set(hit.covered_slots)
-            if hit.relation == "context_only" and not (hit_slots & {"target", "aspect"}):
-                continue
-            new_slots = hit_slots - covered_slots
-            group_support = self._group_support_score(hit, selected_hits)
-            semantic_signal = max(
-                float(hit.slot_scores.get("semantic", 0.0) or 0.0),
-                float(hit.slot_scores.get("semantic_recall", 0.0) or 0.0),
-            )
-            pairwise_score = self._pairwise_score(hit)
-            adds_missing_content = bool(new_slots & {"target", "aspect"}) and pairwise_score >= self.config.min_tail_pairwise_score
-            is_same_edit_group = (
-                group_support >= self.config.min_group_support
-                and pairwise_score >= self.config.min_group_pairwise_score
-                and (
-                    hit.relation != CONTEXT_ONLY
-                    or hit.evidence_unit.alignment_type.lower() == "block"
-                    or bool(new_slots & {"target", "aspect", "location"})
-                )
-            )
-            is_direct_target_support = (
-                "target" in hit_slots
-                and hit.relation != CONTEXT_ONLY
-                and pairwise_score >= self.config.min_tail_pairwise_score
-                and not ("aspect" in requested_slots and "aspect" in covered_slots)
-            )
-            if not (is_same_edit_group or adds_missing_content or is_direct_target_support):
-                continue
-            if (
-                not (hit_slots & {"target", "aspect", "location"})
-                and new_slots <= {"operation"}
-                and semantic_signal < self.config.strong_semantic_fallback_threshold
-            ):
-                continue
-            out.append(hit)
-        out.sort(
-            key=lambda hit: (
-                1.0 if self._group_support_score(hit, selected_hits) >= self.config.min_group_support else 0.0,
-                self._pairwise_score(hit),
-                1.0 if set(hit.covered_slots) & {"target", "aspect"} else 0.0,
-                self._relation_weight(hit.relation),
-                hit.score,
-            ),
-            reverse=True,
-        )
-        return out
+        }.get(normalize_text(hit.evidence_unit.alignment_type).lower(), 0.0)
 
     @staticmethod
-    def _group_support_score(hit: EvidenceRetrievalHit, selected_hits: Sequence[EvidenceRetrievalHit]) -> float:
-        if not selected_hits:
-            return 0.0
-        selected_positive_hits = [
-            selected
-            for selected in selected_hits
-            if selected.relation in {POSITIVE_CHANGE, CONTEXT_ONLY}
-            and selected.evidence_unit.evidence_id != hit.evidence_unit.evidence_id
-        ]
-        if not selected_positive_hits:
-            return 0.0
-        candidate_text = " ".join([hit.evidence_unit.old_text, hit.evidence_unit.new_text])
-        if not candidate_text.strip():
-            return 0.0
-        scores: list[float] = []
-        for selected in selected_positive_hits:
-            selected_text = " ".join([selected.evidence_unit.old_text, selected.evidence_unit.new_text])
-            scores.append(max(token_overlap(candidate_text, selected_text), EvidenceProofSetBuilder._block_group_overlap(hit, selected)))
-        return max(scores, default=0.0)
+    def _pairwise_score(hit: EvidenceRetrievalHit) -> float:
+        return max(0.0, min(1.0, float(hit.verifier_scores.get("qwen_pairwise_score", hit.score) or 0.0)))
+
+    @staticmethod
+    def _evidence_role(hit: EvidenceRetrievalHit) -> str:
+        for note in hit.notes:
+            text = normalize_text(note)
+            if text.startswith("qwen_evidence_role="):
+                return text.split("=", 1)[1]
+        if hit.relation == DIRECT_POSITIVE:
+            return "direct"
+        if hit.relation == COUNTER_EVIDENCE:
+            return "counter"
+        if hit.relation == CONTEXT_ONLY:
+            return "background"
+        return "background"
 
     @staticmethod
     def _block_group_overlap(left: EvidenceRetrievalHit, right: EvidenceRetrievalHit) -> float:
@@ -263,36 +360,25 @@ class EvidenceProofSetBuilder:
         return out
 
     @staticmethod
-    def _pairwise_score(hit: EvidenceRetrievalHit) -> float:
-        return max(
-            0.0,
-            min(
-                1.0,
-                float(
-                    hit.verifier_scores.get(
-                        "qwen_pairwise_score",
-                        hit.score,
-                    )
-                    or 0.0
-                ),
-            ),
-        )
+    def _dedupe_keep_order(hits: Sequence[EvidenceRetrievalHit]) -> list[EvidenceRetrievalHit]:
+        out: list[EvidenceRetrievalHit] = []
+        seen: set[str] = set()
+        for hit in hits:
+            evidence_id = hit.evidence_unit.evidence_id
+            if evidence_id in seen:
+                continue
+            out.append(hit)
+            seen.add(evidence_id)
+        return out
 
-    def _to_proof_candidate(self, hit: EvidenceRetrievalHit, requested_slots: Sequence[str]) -> EvidenceProofCandidate:
-        missing_slots = [slot for slot in requested_slots if slot not in set(hit.covered_slots)]
-        notes = list(hit.notes)
-        if hit.evidence_unit.old_text and hit.evidence_unit.new_text and hit.evidence_unit.old_text != hit.evidence_unit.new_text:
-            notes.append("old_new_contrast_available")
-        if missing_slots:
-            notes.append(f"missing={','.join(missing_slots)}")
-        return EvidenceProofCandidate(
-            evidence_unit=hit.evidence_unit,
-            score=hit.score,
-            covered_slots=list(hit.covered_slots),
-            missing_slots=missing_slots,
-            slot_scores=dict(hit.slot_scores),
-            channel_scores=dict(hit.channel_scores),
-            notes=sorted(set(notes)),
-            relation=hit.relation,
-            verifier_scores=dict(hit.verifier_scores),
-        )
+    @staticmethod
+    def _dedupe_ids(values) -> list[str]:
+        out: list[str] = []
+        seen: set[str] = set()
+        for value in values:
+            text = str(value or "").strip()
+            if not text or text in seen:
+                continue
+            out.append(text)
+            seen.add(text)
+        return out
