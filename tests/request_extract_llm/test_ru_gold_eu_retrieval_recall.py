@@ -258,6 +258,32 @@ def _compact_evidence_hit(candidate: object, rank: int) -> dict:
     }
 
 
+def _compact_verified_hit(hit: object, rank: int) -> dict:
+    evidence_unit = hit.evidence_unit
+    return {
+        "rank": rank,
+        "evidence_id": evidence_unit.evidence_id,
+        "score": hit.score,
+        "relation": hit.relation,
+        "covered_slots": list(hit.covered_slots),
+        "slot_scores": dict(hit.slot_scores),
+        "verifier_scores": dict(hit.verifier_scores),
+        "notes": [
+            note
+            for note in hit.notes
+            if note.startswith("qwen_")
+            or note.startswith("consistency_guard")
+            or note.startswith("link_")
+        ],
+        "edit_type": evidence_unit.edit_type,
+        "alignment_type": evidence_unit.alignment_type,
+        "old_text": evidence_unit.old_text,
+        "new_text": evidence_unit.new_text,
+        "old_path": list(evidence_unit.old_path),
+        "new_path": list(evidence_unit.new_path),
+    }
+
+
 def _write_outputs(
     *,
     output_dir: Path,
@@ -320,6 +346,10 @@ def _write_outputs(
                     "semantic_ids": _ids(trace.semantic_hits),
                     "verified_ids": _ids(trace.verified_hits),
                     "candidate_union_ids": _candidate_union_ids(trace),
+                    "verified_candidates": [
+                        _compact_verified_hit(hit, rank)
+                        for rank, hit in enumerate(trace.verified_hits, start=1)
+                    ],
                 }
                 for trace in traces
             ],

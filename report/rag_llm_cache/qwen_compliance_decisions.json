@@ -1,0 +1,27 @@
+{
+  "decisions": {
+    "65be5d416c64f5237950ec889a693a70c9176484e3b25f77f52d25369aee9dd8": {
+      "verdict": "complied",
+      "confidence": 0.93,
+      "satisfied_points": [
+        "标题中的占位词已删除"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据显示标题中的占位词已经被删除，符合该修改要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "supporting",
+          "reason": "旧标题包含占位词，新标题已去除",
+          "covered_points": [
+            "删除占位词"
+          ]
+        }
+      ],
+      "notes": [
+        "stubbed_qwen"
+      ]
+    }
+  }
+}

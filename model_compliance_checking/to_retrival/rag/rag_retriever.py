@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable
 
 from .embedding import EmbeddingModel, RagEmbeddingConfig, build_embedding_model
@@ -88,7 +88,15 @@ class HybridEvidenceRagRetriever:
     ) -> HybridEvidenceRetrievalTrace:
         unit = as_request_unit(request_unit)
         layered_result = self.layered.retrieve(unit, evidence_index)
-        link_verified_hits = self.link_verifier.verify_hits(unit, layered_result.ranked_hits)
+        recall_candidates = _dedupe_hits(
+            [
+                *layered_result.ranked_hits,
+                *layered_result.scope_hits,
+                *layered_result.lexical_hits,
+                *layered_result.semantic_hits,
+            ]
+        )
+        link_verified_hits = self.link_verifier.verify_hits(unit, recall_candidates)
         pairwise_verified_hits = self.pairwise_verifier.verify_hits(unit, link_verified_hits)
         relevant_evidence_set = self.relevant_evidence_selector.build(unit, pairwise_verified_hits, request_id=request_id, limit=limit)
         relevant_evidence_set.notes.extend(
@@ -98,6 +106,7 @@ class HybridEvidenceRagRetriever:
                 f"lexical_hits={len(layered_result.lexical_hits)}",
                 f"semantic_hits={len(layered_result.semantic_hits)}",
                 f"ranked_hits={len(layered_result.ranked_hits)}",
+                f"recall_union_hits={len(recall_candidates)}",
                 f"link_verified_hits={len(link_verified_hits)}",
                 f"pairwise_verified_hits={len(pairwise_verified_hits)}",
             ]
@@ -150,3 +159,41 @@ def _hit_to_compact_dict(hit: EvidenceRetrievalHit, rank: int) -> dict:
         "old_path": list(evidence_unit.old_path),
         "new_path": list(evidence_unit.new_path),
     }
+
+
+def _dedupe_hits(hits: Iterable[EvidenceRetrievalHit]) -> list[EvidenceRetrievalHit]:
+    best_by_id: dict[str, EvidenceRetrievalHit] = {}
+    for hit in hits:
+        evidence_id = hit.evidence_unit.evidence_id
+        current = best_by_id.get(evidence_id)
+        if current is None:
+            best_by_id[evidence_id] = hit
+        else:
+            best_by_id[evidence_id] = _merge_hit_signals(current, hit)
+    return sorted(best_by_id.values(), key=lambda item: (item.score, item.evidence_unit.score), reverse=True)
+
+
+def _merge_hit_signals(left: EvidenceRetrievalHit, right: EvidenceRetrievalHit) -> EvidenceRetrievalHit:
+    if (right.score, right.evidence_unit.score) > (left.score, left.evidence_unit.score):
+        base, other = right, left
+    else:
+        base, other = left, right
+    slot_scores = dict(other.slot_scores)
+    for key, value in base.slot_scores.items():
+        slot_scores[key] = max(float(slot_scores.get(key, 0.0) or 0.0), float(value or 0.0))
+    channel_scores = dict(other.channel_scores)
+    for key, value in base.channel_scores.items():
+        channel_scores[key] = max(float(channel_scores.get(key, 0.0) or 0.0), float(value or 0.0))
+    covered_slots = []
+    for slot in [*other.covered_slots, *base.covered_slots]:
+        if slot not in covered_slots:
+            covered_slots.append(slot)
+    notes = sorted(set([*other.notes, *base.notes, "recall_channel_union"]))
+    return replace(
+        base,
+        score=max(base.score, other.score),
+        covered_slots=covered_slots,
+        slot_scores=slot_scores,
+        channel_scores=channel_scores,
+        notes=notes,
+    )

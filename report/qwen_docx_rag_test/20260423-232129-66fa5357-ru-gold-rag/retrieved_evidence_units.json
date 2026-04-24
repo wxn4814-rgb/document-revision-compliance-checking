@@ -1,0 +1,195 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-232129-66fa5357-ru-gold-rag\\request_units_from_gold.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260423-232129-66fa5357-ru-gold-rag\\evidence_units.json"
+  },
+  "note": "Final relevant EvidenceUnits selected for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "TEL01-RU01",
+      "request_text": "第 2 节标题中的“待定”需要删除，标题请改成正式表述。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.792556,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL02-RU01",
+      "request_text": "请在2.2 节开头补充说明“偏差分解”这一分析步骤引入的动机，当前读者不容易理解为什么这里要先做这一步。",
+      "relevant_evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-76",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.785131,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-23",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.787865,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL03-RU01",
+      "request_text": "引言最后一段中的英文模板句 “The reminder of this paper...” 与本文内容无关，建议删除。",
+      "relevant_evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-46",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.769476,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-8",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.763138,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ]
+    },
+    {
+      "request_id": "TEL04-RU01",
+      "request_text": "第 2 节首段末尾的 “Detailed information refers to Sections 2.1-2.3.” 仍是英文残留，建议改成中文或删除。",
+      "relevant_evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.895003,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-49",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.739053,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        }
+      ]
+    },
+    {
+      "request_id": "TEL05-RU01",
+      "request_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法。",
+      "relevant_evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-7",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "偏差刻画与门控纠偏（Gated Rectification）",
+          "new_text": "偏差分析与门控纠偏（Gated Rectification）"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-9",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析"
+        }
+      ]
+    }
+  ]
+}
