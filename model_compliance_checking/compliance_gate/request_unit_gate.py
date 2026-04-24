@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
+from model_compliance_checking.to_retrival.index import evidence_unit_from_payload
+from model_compliance_checking.to_retrival.rag.request_utils import request_unit_from_payload
 from model_compliance_checking.to_retrival.schemas import RelevantEvidenceCandidate, RelevantEvidenceSet
 from model_compliance_checking.to_retrival.text import normalize_text
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
@@ -27,6 +29,73 @@ class QwenComplianceGateConfig:
     qwen_retry_sleep_seconds: float = 1.5
     qwen_candidate_text_chars: int = 900
     fail_open: bool = False
+
+
+def relevant_evidence_candidate_from_payload(payload: dict[str, Any]) -> RelevantEvidenceCandidate:
+    evidence_payload = dict(payload)
+    evidence_payload.pop("rank", None)
+    evidence_unit = evidence_unit_from_payload(evidence_payload)
+    return RelevantEvidenceCandidate(
+        evidence_unit=evidence_unit,
+        score=float(payload.get("candidate_score", payload.get("score", 0.0)) or 0.0),
+        covered_slots=list(payload.get("covered_slots") or []),
+        missing_slots=list(payload.get("missing_slots") or []),
+        slot_scores=dict(payload.get("slot_scores") or {}),
+        channel_scores=dict(payload.get("channel_scores") or {}),
+        notes=list(payload.get("notes") or []),
+        relation=str(payload.get("relation") or "unverified"),
+        verifier_scores=dict(payload.get("verifier_scores") or {}),
+    )
+
+
+def relevant_evidence_set_from_payload(payload: dict[str, Any]) -> RelevantEvidenceSet:
+    return RelevantEvidenceSet(
+        request_id=str(payload.get("request_id") or ""),
+        request_text=str(payload.get("request_text") or ""),
+        relevant_evidence=[
+            relevant_evidence_candidate_from_payload(item)
+            for item in payload.get("evidence_units", [])
+        ],
+        coverage=dict(payload.get("coverage") or {}),
+        missing_slots=list(payload.get("missing_slots") or []),
+        notes=list(payload.get("notes") or []),
+    )
+
+
+def load_request_units_with_ids(path: str | Path) -> list[tuple[str, CoreRequestUnit]]:
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = payload.get("request_units", [])
+    out: list[tuple[str, CoreRequestUnit]] = []
+    for index, item in enumerate(items, start=1):
+        request_id = str(item.get("request_id") or f"RU-{index}")
+        out.append((request_id, request_unit_from_payload(item)))
+    return out
+
+
+def load_relevant_evidence_sets(path: str | Path) -> list[RelevantEvidenceSet]:
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = payload.get("request_relevant_evidence_units") or payload.get("request_unit_evidence_units") or []
+    return [relevant_evidence_set_from_payload(item) for item in items]
+
+
+def build_compliance_review_report(
+    decisions: Sequence[ComplianceDecision],
+    *,
+    source: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    summary = {
+        "total_requests": len(decisions),
+        "complied": sum(1 for decision in decisions if decision.verdict == "complied"),
+        "partially_complied": sum(1 for decision in decisions if decision.verdict == "partially_complied"),
+        "not_complied": sum(1 for decision in decisions if decision.verdict == "not_complied"),
+        "insufficient_evidence": sum(1 for decision in decisions if decision.verdict == "insufficient_evidence"),
+    }
+    return {
+        "source": source or {},
+        "note": "Compact human-review report over compliance-gate decisions.",
+        "summary": summary,
+        "reviews": [decision.to_review_dict() for decision in decisions],
+    }
 
 
 class QwenComplianceGate:
@@ -189,15 +258,21 @@ class QwenComplianceGate:
                 "verdicts": {
                     "complied": "The evidence set clearly shows that the request has been addressed.",
                     "partially_complied": "The evidence set addresses only part of the request.",
-                    "not_complied": "The evidence set shows the request was not addressed or was contradicted.",
+                    "not_complied": "Within a sufficiently observed target scope, the evidence shows that the request obligation is not satisfied.",
                     "insufficient_evidence": "The evidence set is too weak, indirect, or incomplete to make a reliable judgement.",
                 },
                 "judgement_rules": [
+                    "First infer the request obligation from target, action, location, and reasons: e.g. delete/remove, add/explain, rewrite/unify, or a combination.",
+                    "Then judge whether the evidence establishes satisfaction of that obligation in the correct scope.",
                     "One request may require multiple EvidenceUnits together.",
                     "Paraphrased changes can still count as compliance if the requested intent is clearly satisfied.",
-                    "If the evidence only shows related context but not the requested change, choose insufficient_evidence or partially_complied, not complied.",
-                    "If evidence shows the old problematic content still exists, or the requested direction was not followed, choose not_complied.",
-                    "Use citations to explain which evidence supports or contradicts the judgement.",
+                    "Do not require explicit counter-evidence in every case. If the evidence sufficiently covers the requested scope and shows the required change is absent or not adopted, choose not_complied.",
+                    "If the evidence is off-target, indirect, scope-mismatched, or too incomplete to support either satisfaction or non-satisfaction, choose insufficient_evidence.",
+                    "For add/explain/clarify requests, absence in a sufficiently observed target scope can justify not_complied; but weak or nearby evidence only justifies insufficient_evidence.",
+                    "For delete/remove requests, persistence of the problematic content in the requested scope can justify not_complied.",
+                    "For rewrite/unify/rename requests, retention of the old disallowed wording or failure to adopt the requested direction in the requested scope can justify not_complied.",
+                    "Use partially_complied only when some requested points are satisfied and others are not.",
+                    "Use citations to explain which evidence supports, contradicts, or only contextualizes the judgement.",
                 ],
             },
             "request_unit": {
@@ -273,8 +348,9 @@ class QwenComplianceGate:
                 "Your job is not retrieval. Your job is to decide whether the evidence set jointly proves that the request has been addressed.",
                 "Be conservative: only output complied when the requested change is clearly supported by the evidence set.",
                 "Use partially_complied when only some requested points are supported.",
-                "Use not_complied when the evidence shows the request was not followed or the old problematic content still persists.",
-                "Use insufficient_evidence when the evidence is too weak or indirect to decide reliably.",
+                "Use not_complied when sufficiently in-scope evidence shows the request obligation is not satisfied.",
+                "Use insufficient_evidence when the evidence is too weak, off-target, or incomplete to decide reliably.",
+                "Do not assume not_complied requires explicit counter-evidence in every case; what matters is whether the obligation can be judged as unsatisfied within the observed scope.",
                 "A request may be satisfied by multiple EvidenceUnits together; reason over the whole set, not only one unit at a time.",
                 "Return one JSON object only. Explanations and citation reasons must be Chinese.",
             ]

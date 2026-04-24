@@ -1,7 +1,7 @@
 {
   "schema_version": "request-unit-gold-v1",
   "source_file": "data/request_unit/requests/target_explicit_location_explicit.txt",
-  "annotation_status": "template_for_human_annotation",
+  "annotation_status": "human_validated",
   "items": [
     {
       "comment_id": "TEL01",
@@ -19,12 +19,19 @@
           "action": {
             "text_source": "需要删除，标题请改成正式表述",
             "suggestion_text": "删除“待定”，并将标题改成正式表述",
-            "operations": ["delete", "rewrite"]
+            "operations": [
+              "delete",
+              "rewrite"
+            ]
           },
           "location": {
             "text_source": "第 2 节标题中",
-            "location_explicit": ["2节标题"],
-            "location_resolved": ["2节标题"]
+            "location_explicit": [
+              "2节标题"
+            ],
+            "location_resolved": [
+              "2节标题"
+            ]
           },
           "reasons": null
         }
@@ -41,17 +48,24 @@
             "text_source": "“偏差分解”这一分析步骤引入的动机",
             "target_explicit": "偏差分解",
             "target_resolved": null,
-            "aspect_text": "引入动机"
+            "aspect_text": "引入动机说明"
           },
           "action": {
             "text_source": "补充说明",
             "suggestion_text": "在2.2节开头补充说明“偏差分解”这一分析步骤引入的动机",
-            "operations": ["add", "rewrite"]
+            "operations": [
+              "add",
+              "rewrite"
+            ]
           },
           "location": {
             "text_source": "2.2 节开头",
-            "location_explicit": ["2.2节开头"],
-            "location_resolved": ["2.2节开头"]
+            "location_explicit": [
+              "2.2节开头"
+            ],
+            "location_resolved": [
+              "2.2节开头"
+            ]
           },
           "reasons": [
             "当前读者不容易理解为什么这里要先做这一步"
@@ -75,12 +89,19 @@
           "action": {
             "text_source": "建议删除",
             "suggestion_text": "删除英文模板句 “The reminder of this paper...”",
-            "operations": ["delete", "rewrite"]
+            "operations": [
+              "delete",
+              "rewrite"
+            ]
           },
           "location": {
             "text_source": "引言最后一段中",
-            "location_explicit": ["引言最后一段"],
-            "location_resolved": ["引言最后一段"]
+            "location_explicit": [
+              "引言最后一段"
+            ],
+            "location_resolved": [
+              "引言最后一段"
+            ]
           },
           "reasons": [
             "与本文内容无关"
@@ -103,13 +124,20 @@
           },
           "action": {
             "text_source": "建议改成中文或删除",
-            "suggestion_text": "将 “Detailed information refers to Sections 2.1-2.3.” 改成中文或删除",
-            "operations": ["rewrite", "delete"]
+            "suggestion_text": "将“Detailed information refers to Sections 2.1-2.3.”改成中文或删除",
+            "operations": [
+              "delete",
+              "rewrite"
+            ]
           },
           "location": {
             "text_source": "第 2 节首段末尾",
-            "location_explicit": ["2节首段末尾"],
-            "location_resolved": ["2节首段末尾"]
+            "location_explicit": [
+              "2节首段末尾"
+            ],
+            "location_resolved": [
+              "2节首段末尾"
+            ]
           },
           "reasons": [
             "仍是英文残留"
@@ -126,19 +154,25 @@
           "request_text": "第 2.2 节标题建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法。",
           "target": {
             "text_source": "第 2.2 节标题",
-            "target_explicit": "第2.2节标题",
+            "target_explicit": "2.2节标题",
             "target_resolved": null,
             "aspect_text": "标题表述"
           },
           "action": {
-            "text_source": "建议统一为“偏差分析与门控纠偏”",
-            "suggestion_text": "将第2.2节标题统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”",
-            "operations": ["rewrite"]
+            "text_source": "建议统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法",
+            "suggestion_text": "将2.2节标题统一为“偏差分析与门控纠偏”，不要再使用“偏差刻画”的说法",
+            "operations": [
+              "rewrite"
+            ]
           },
           "location": {
             "text_source": "第 2.2 节标题",
-            "location_explicit": ["2.2节标题"],
-            "location_resolved": ["2.2节标题"]
+            "location_explicit": [
+              "2.2节标题"
+            ],
+            "location_resolved": [
+              "2.2节标题"
+            ]
           },
           "reasons": [
             "不要再使用“偏差刻画”的说法"

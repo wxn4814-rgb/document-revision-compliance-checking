@@ -7,8 +7,14 @@ from pathlib import Path
 import pytest
 
 from model_compliance_checking.compliance_gate import (
+    build_comment_compliance_inputs,
+    build_comment_compliance_review_report,
+    build_compliance_review_report,
+    load_request_unit_records,
     QwenComplianceGate,
     QwenComplianceGateConfig,
+    QwenCommentComplianceGate,
+    QwenCommentComplianceGateConfig,
     load_relevant_evidence_sets,
     load_request_units_with_ids,
 )
@@ -17,6 +23,7 @@ from model_compliance_checking.compliance_gate import (
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_ROOT = ROOT / "report" / "qwen_docx_rag_test"
 GLOBAL_COMPLIANCE_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_compliance_decisions.json"
+GLOBAL_COMMENT_COMPLIANCE_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_comment_compliance_decisions.json"
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
 
 
@@ -51,6 +58,7 @@ class TestRealQwenComplianceGate:
         retrieved_evidence_file = report_dir / "retrieved_evidence_units.json"
 
         request_units = _load_request_unit_map(request_units_file)
+        request_unit_records = load_request_unit_records(request_units_file)
         relevant_sets = load_relevant_evidence_sets(retrieved_evidence_file)
         assert relevant_sets, f"No relevant evidence sets in {retrieved_evidence_file}"
 
@@ -69,6 +77,9 @@ class TestRealQwenComplianceGate:
             decisions.append(gate.evaluate(request_unit, relevant_set, request_id=relevant_set.request_id))
 
         output_path = report_dir / "compliance_decisions.json"
+        review_output_path = report_dir / "compliance_review_report.json"
+        comment_output_path = report_dir / "comment_compliance_decisions.json"
+        comment_review_output_path = report_dir / "comment_compliance_review_report.json"
         output_path.write_text(
             json.dumps(
                 {
@@ -84,6 +95,65 @@ class TestRealQwenComplianceGate:
             ),
             encoding="utf-8",
         )
+        review_output_path.write_text(
+            json.dumps(
+                build_compliance_review_report(
+                    decisions,
+                    source={
+                        "request_units_file": str(request_units_file),
+                        "retrieved_evidence_units_file": str(retrieved_evidence_file),
+                        "compliance_decisions_file": str(output_path),
+                    },
+                ),
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        comment_gate = QwenCommentComplianceGate(
+            QwenCommentComplianceGateConfig(
+                qwen_model=os.getenv("COMMENT_COMPLIANCE_GATE_QWEN_MODEL", "qwen-plus"),
+                qwen_api_key_env_var=RAG_API_KEY_ENV,
+                qwen_cache_path=os.getenv("COMMENT_COMPLIANCE_GATE_QWEN_CACHE", str(GLOBAL_COMMENT_COMPLIANCE_CACHE_PATH)),
+            )
+        )
+        comment_inputs = build_comment_compliance_inputs(request_unit_records, decisions)
+        comment_decisions = comment_gate.evaluate_batch(comment_inputs)
+        comment_output_path.write_text(
+            json.dumps(
+                {
+                    "source": {
+                        "request_units_file": str(request_units_file),
+                        "retrieved_evidence_units_file": str(retrieved_evidence_file),
+                        "ru_compliance_decisions_file": str(output_path),
+                    },
+                    "note": "Final comment-level compliance decisions aggregated from RU-level decisions.",
+                    "decisions": [decision.to_dict() for decision in comment_decisions],
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        comment_review_output_path.write_text(
+            json.dumps(
+                build_comment_compliance_review_report(
+                    comment_decisions,
+                    source={
+                        "request_units_file": str(request_units_file),
+                        "retrieved_evidence_units_file": str(retrieved_evidence_file),
+                        "ru_compliance_decisions_file": str(output_path),
+                        "comment_compliance_decisions_file": str(comment_output_path),
+                    },
+                ),
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
 
         print(f"\nCompliance output: {output_path}")
+        print(f"Compliance review report: {review_output_path}")
+        print(f"Comment compliance output: {comment_output_path}")
+        print(f"Comment compliance review report: {comment_review_output_path}")
         assert decisions
