@@ -1,0 +1,1263 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-181803-3d0969d4-full-chain\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-181803-3d0969d4-full-chain\\request_units.json",
+    "retrieved_evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-181803-3d0969d4-full-chain\\retrieved_evidence_units.json"
+  },
+  "counts": {
+    "request_units": 14,
+    "relevant_evidence_sets": 14
+  },
+  "request_unit_evidence_units": [
+    {
+      "request_id": "RU-1",
+      "request_unit": {
+        "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+        "target": {
+          "text_source": "“Detailed information refers to Sections 2.1-2.3.”",
+          "target_explicit": "Detailed information refers to Sections 2.1-2.3.",
+          "target_resolved": null,
+          "aspect_text": "英文残留"
+        },
+        "action": {
+          "text_source": "需要删除",
+          "suggestion_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+          "operations": [
+            "delete",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2 节首段末尾",
+          "location_explicit": [
+            "第2节"
+          ],
+          "location_resolved": [
+            "第2节首段末尾"
+          ]
+        },
+        "reasons": [
+          "将整段统一为中文，不再出现英文句子"
+        ]
+      },
+      "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.882197,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-49",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.477096,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        }
+      ]
+    },
+    {
+      "request_id": "RU-2",
+      "request_unit": {
+        "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+        "target": {
+          "text_source": "“The reminder of this paper...”",
+          "target_explicit": "The reminder of this paper...",
+          "target_resolved": null,
+          "aspect_text": "英文模板句"
+        },
+        "action": {
+          "text_source": "需要删除",
+          "suggestion_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除",
+          "operations": [
+            "delete",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "引言最后一段",
+          "location_explicit": null,
+          "location_resolved": [
+            "引言最后一段"
+          ]
+        },
+        "reasons": [
+          "改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式"
+        ]
+      },
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-46",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.769476,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-8",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.76921,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ]
+    },
+    {
+      "request_id": "RU-3",
+      "request_unit": {
+        "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+        "target": {
+          "text_source": "“为什么先做偏差分析再做纠偏”的动机说明",
+          "target_explicit": "为什么先做偏差分析再做纠偏",
+          "target_resolved": null,
+          "aspect_text": "动机说明"
+        },
+        "action": {
+          "text_source": "请先补一句",
+          "suggestion_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明",
+          "operations": [
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.2 节开头",
+          "location_explicit": [
+            "2.2节"
+          ],
+          "location_resolved": [
+            "2.2节开头"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "coverage": {
+        "target": false,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target"
+      ],
+      "evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-76",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.731275,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-4",
+      "request_unit": {
+        "request_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。",
+        "target": {
+          "text_source": "“偏差大小规律如下”",
+          "target_explicit": "偏差大小规律",
+          "target_resolved": null,
+          "aspect_text": "总述"
+        },
+        "action": {
+          "text_source": "请先加一句",
+          "suggestion_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”",
+          "operations": [
+            "add"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.2.1 小节开头",
+          "location_explicit": [
+            "2.2.1节"
+          ],
+          "location_resolved": [
+            "2.2.1节开头"
+          ]
+        },
+        "reasons": [
+          "把后文整理为三条独立规律，不要把总述和分点内容混在一句里"
+        ]
+      },
+      "request_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    },
+    {
+      "request_id": "RU-5",
+      "request_unit": {
+        "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+        "target": {
+          "text_source": "“本文采用迁移学习策略”",
+          "target_explicit": "本文采用迁移学习策略",
+          "target_resolved": null,
+          "aspect_text": "正式表述开头"
+        },
+        "action": {
+          "text_source": "请改成以...开头",
+          "suggestion_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.3 节首段",
+          "location_explicit": [
+            "2.3节"
+          ],
+          "location_resolved": [
+            "2.3节首段"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 5,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-109",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-112",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.99593,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-50",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.874394,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。"
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-48",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.870505,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。"
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.745756,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-6",
+      "request_unit": {
+        "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+        "target": {
+          "text_source": "“输入变量：包括...”",
+          "target_explicit": "输入变量：包括...",
+          "target_resolved": null,
+          "aspect_text": "用词冗余"
+        },
+        "action": {
+          "text_source": "删除“包括”一词",
+          "suggestion_text": "并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.3 节首段",
+          "location_explicit": [
+            "2.3节"
+          ],
+          "location_resolved": [
+            "2.3节首段"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 5,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-112",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.992016,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-109",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.9868,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-50",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.849054,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。"
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.803836,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。"
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-48",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.830308,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-7",
+      "request_unit": {
+        "request_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”，用该表述直接点明本节讨论对象。",
+        "target": {
+          "text_source": "“机制参考下界（MRLB）”",
+          "target_explicit": "机制参考下界（MRLB）",
+          "target_resolved": null,
+          "aspect_text": "讨论对象指称准确性"
+        },
+        "action": {
+          "text_source": "请将...改写为...",
+          "suggestion_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 3.2 节首段",
+          "location_explicit": [
+            "3.2节"
+          ],
+          "location_resolved": [
+            "3.2节首段"
+          ]
+        },
+        "reasons": [
+          "用该表述直接点明本节讨论对象"
+        ]
+      },
+      "request_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”，用该表述直接点明本节讨论对象。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 3,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-129",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.9868,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下："
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-63",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.9802,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下："
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SEC-6",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.713636,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "机制参考下界（MRLB）",
+          "new_text": "机制参考下界（MRLB）"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-8",
+      "request_unit": {
+        "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+        "target": {
+          "text_source": "“仅使用前三种彩票扰乱模式，不包含 SYs”",
+          "target_explicit": "前三种彩票扰乱模式，不包含 SYs",
+          "target_resolved": null,
+          "aspect_text": "使用范围明确性"
+        },
+        "action": {
+          "text_source": "请明确写出",
+          "suggestion_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”",
+          "operations": [
+            "add",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 3.4 节首段",
+          "location_explicit": [
+            "3.4节"
+          ],
+          "location_resolved": [
+            "3.4节首段"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-140",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-69",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-9",
+      "request_unit": {
+        "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+        "target": {
+          "text_source": "关于扰乱模式的说明",
+          "target_explicit": "扰乱模式的说明",
+          "target_resolved": null,
+          "aspect_text": "句式结构清晰性"
+        },
+        "action": {
+          "text_source": "拆成两句",
+          "suggestion_text": "并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 3.4 节首段",
+          "location_explicit": [
+            "3.4节"
+          ],
+          "location_resolved": [
+            "3.4节首段"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-69",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.9868,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-140",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.9802,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-10",
+      "request_unit": {
+        "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+        "target": {
+          "text_source": "模型公式说明和网络结构说明",
+          "target_explicit": "模型公式说明、网络结构说明",
+          "target_resolved": null,
+          "aspect_text": "句式结构清晰性"
+        },
+        "action": {
+          "text_source": "拆成两句",
+          "suggestion_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.3.2 小节首句",
+          "location_explicit": [
+            "2.3.2节"
+          ],
+          "location_resolved": [
+            "2.3.2节首句"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-115",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.851552,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应："
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-52",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.832197,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应："
+        }
+      ]
+    },
+    {
+      "request_id": "RU-11",
+      "request_unit": {
+        "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+        "target": {
+          "text_source": "“环境—作物的非线性响应”",
+          "target_explicit": "环境—作物的非线性响应",
+          "target_resolved": null,
+          "aspect_text": "术语准确性"
+        },
+        "action": {
+          "text_source": "改成“从输入到产量的非线性映射”",
+          "suggestion_text": "并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 2.3.2 小节首句",
+          "location_explicit": [
+            "2.3.2节"
+          ],
+          "location_resolved": [
+            "2.3.2节首句"
+          ]
+        },
+        "reasons": [
+          "不要再使用前一种概括性说法"
+        ]
+      },
+      "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-115",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.851552,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应："
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-52",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.844341,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应："
+        }
+      ]
+    },
+    {
+      "request_id": "RU-12",
+      "request_unit": {
+        "request_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”，并明确保留“零误差检验”这一检验名称。",
+        "target": {
+          "text_source": "“全部20组实验均顺利通过”",
+          "target_explicit": "全部20组实验均顺利通过",
+          "target_resolved": null,
+          "aspect_text": "表述具体性"
+        },
+        "action": {
+          "text_source": "建议改为",
+          "suggestion_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "第 3.2 节结果段",
+          "location_explicit": [
+            "3.2节"
+          ],
+          "location_resolved": [
+            "3.2节结果段"
+          ]
+        },
+        "reasons": [
+          "并明确保留“零误差检验”这一检验名称"
+        ]
+      },
+      "request_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”，并明确保留“零误差检验”这一检验名称。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-130",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-64",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.79288,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-13",
+      "request_unit": {
+        "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+        "target": {
+          "text_source": "“（及ZET检验通过后）”",
+          "target_explicit": "（及ZET检验通过后）",
+          "target_resolved": null,
+          "aspect_text": "括号插入说明"
+        },
+        "action": {
+          "text_source": "请删除括号片段",
+          "suggestion_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”",
+          "operations": [
+            "delete",
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "“机制参考下界（MRLB）”一节首句",
+          "location_explicit": [
+            "机制参考下界（MRLB）"
+          ],
+          "location_resolved": [
+            "机制参考下界（MRLB）一节首句"
+          ]
+        },
+        "reasons": null
+      },
+      "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 8,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为："
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-17",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为："
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-155",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.833336,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。"
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-52",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.833336,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。",
+          "new_text": "设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。"
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-22",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.832197,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "new_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。"
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-159",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.802976,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。"
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-158",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.802976,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "而过高的MRLB则表明源域数据质量欠佳、不确定性高。",
+          "new_text": "而过高的MRLB则表明源域数据质量欠佳、不确定性高。"
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-157",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.802976,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；",
+          "new_text": "MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；"
+        }
+      ]
+    },
+    {
+      "request_id": "RU-14",
+      "request_unit": {
+        "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+        "target": {
+          "text_source": "“在 ZET 检验通过后再讨论 MRLB”",
+          "target_explicit": "在 ZET 检验通过后再讨论 MRLB",
+          "target_resolved": null,
+          "aspect_text": "句子主干显化"
+        },
+        "action": {
+          "text_source": "作为句子主干直接写出",
+          "suggestion_text": "并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出",
+          "operations": [
+            "rewrite"
+          ]
+        },
+        "location": {
+          "text_source": "“机制参考下界（MRLB）”一节首句",
+          "location_explicit": [
+            "机制参考下界（MRLB）"
+          ],
+          "location_resolved": [
+            "机制参考下界（MRLB）一节首句"
+          ]
+        },
+        "reasons": [
+          "不要再使用括号插入说明"
+        ]
+      },
+      "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 3,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为："
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-17",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [],
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为："
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-52",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.802976,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。",
+          "new_text": "设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。"
+        }
+      ]
+    }
+  ]
+}

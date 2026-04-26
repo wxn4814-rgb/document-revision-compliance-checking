@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import uuid
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable
@@ -25,11 +26,20 @@ LOCAL_QWEN_KEYS_FILE = ROOT / "config" / "local_qwen_keys.json"
 GLOBAL_RAG_CACHE_PATH = ROOT / "report" / "rag_embedding_cache" / "qwen_embeddings.json"
 GLOBAL_RAG_LLM_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_pairwise_decisions.json"
 
-DEFAULT_RU_GOLD_FILE = ROOT / "data" / "request_unit" / "gold" / "request_unit_gold_sample_request_comments.json"
-DEFAULT_EU_GOLD_FILE = ROOT / "data" / "retrieval" / "gold" / "evidence_unit_retrieval_gold_sample_request_comments.json"
+DEFAULT_RU_GOLD_FILE = ROOT / "data" / "gold" / "RU" / "request_unit_gold_sample_request_comments.json"
+DEFAULT_EU_GOLD_FILE = ROOT / "data" / "gold" / "RU_EU_retrival" / "evidence_unit_retrieval_gold_sample_request_comments.json"
 DEFAULT_EVIDENCE_UNITS_FILE = ROOT / "report" / "qwen_docx_rag_test" / "20260421-172810-recovered-ru-eu" / "evidence_units.json"
 
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
+
+
+@dataclass(frozen=True)
+class RuGoldItem:
+    request_id: str
+    comment_id: str
+    comment_text: str
+    request_unit: object
+    unit_payload: dict
 
 
 def _run_id() -> str:
@@ -67,15 +77,30 @@ def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _load_ru_gold(path: Path) -> list[tuple[str, object, dict]]:
+def _load_ru_gold(path: Path) -> list[RuGoldItem]:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    units: list[tuple[str, object, dict]] = []
+    units: list[RuGoldItem] = []
     for item in payload.get("items", []):
+        comment_id = str(item.get("comment_id") or "").strip()
+        comment_text = str(item.get("comment_text") or "").strip()
         for unit_payload in item.get("gold_request_units", []):
             request_id = str(unit_payload.get("request_id") or "").strip()
             if not request_id:
                 continue
-            units.append((request_id, request_unit_from_payload(unit_payload), unit_payload))
+            payload_with_comment = dict(unit_payload)
+            if comment_id:
+                payload_with_comment["comment_id"] = comment_id
+            if comment_text:
+                payload_with_comment["comment_text"] = comment_text
+            units.append(
+                RuGoldItem(
+                    request_id=request_id,
+                    comment_id=comment_id,
+                    comment_text=comment_text,
+                    request_unit=request_unit_from_payload(payload_with_comment),
+                    unit_payload=payload_with_comment,
+                )
+            )
     return units
 
 
@@ -287,7 +312,7 @@ def _compact_verified_hit(hit: object, rank: int) -> dict:
 def _write_outputs(
     *,
     output_dir: Path,
-    ru_gold_items: list[tuple[str, object, dict]],
+    ru_gold_items: list[RuGoldItem],
     evidence_units: list[object],
     traces: list[object],
     evaluation: dict,
@@ -299,8 +324,8 @@ def _write_outputs(
         {
             "source": {"ru_gold_file": str(ru_gold_file)},
             "request_units": [
-                {"request_id": request_id, **unit_payload}
-                for request_id, _, unit_payload in ru_gold_items
+                {"request_id": item.request_id, **item.unit_payload}
+                for item in ru_gold_items
             ],
         },
     )
@@ -374,7 +399,7 @@ class TestRuGoldEuRetrievalRecall:
         eu_gold = _load_eu_gold(eu_gold_file)
         requested_ids = _requested_eval_ids()
         if requested_ids:
-            ru_gold_items = [item for item in ru_gold_items if item[0] in requested_ids]
+            ru_gold_items = [item for item in ru_gold_items if item.request_id in requested_ids]
             eu_gold = {request_id: relevant for request_id, relevant in eu_gold.items() if request_id in requested_ids}
         evidence_units = _load_evidence_units(evidence_units_file)
         evidence_ids = {unit.evidence_id for unit in evidence_units}
@@ -388,7 +413,7 @@ class TestRuGoldEuRetrievalRecall:
         evidence_index = EvidenceIndex(evidence_units)
         traces = [
             retriever.retrieve_trace(request_unit, evidence_index, limit=int(os.getenv("RAG_PROOF_LIMIT", "12")), request_id=request_id)
-            for request_id, request_unit, _ in ru_gold_items
+            for request_id, request_unit in ((item.request_id, item.request_unit) for item in ru_gold_items)
         ]
         evaluation = _evaluate_traces(
             traces,

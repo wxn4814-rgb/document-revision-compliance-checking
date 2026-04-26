@@ -1,0 +1,222 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-224859-6c03bd3b-full-chain\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-224859-6c03bd3b-full-chain\\request_units.json",
+    "retrieved_evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-224859-6c03bd3b-full-chain\\retrieved_evidence_units.json",
+    "ru_compliance_decisions_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-224859-6c03bd3b-full-chain\\compliance_decisions.json",
+    "comment_compliance_decisions_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-224859-6c03bd3b-full-chain\\comment_compliance_decisions.json",
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+    "retrieval_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\retrieve_target_explicit_location_explicit_02.json",
+    "ru_compliance_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_compliance_gate\\ru_compliance_target_explicit_location_explicit_02.json",
+    "comment_compliance_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RC_compliance_gate\\rc_compliance_target_explicit_location_explicit_02.json"
+  },
+  "counts": {
+    "evidence_units": 275,
+    "request_units": 17,
+    "relevant_evidence_sets": 17,
+    "ru_compliance_decisions": 17,
+    "comment_compliance_decisions": 10
+  },
+  "ru_extraction_alignment": {
+    "predicted_request_units": 17,
+    "gold_request_units": 18,
+    "matched_request_units": 15,
+    "precision": 0.882353,
+    "recall": 0.833333,
+    "unmatched_predicted_request_ids": [
+      "RU-2",
+      "RU-13"
+    ],
+    "unmatched_gold_request_ids": [
+      "TEL201-RU02",
+      "TEL204-RU02",
+      "TEL208-RU01"
+    ]
+  },
+  "ru_eu_retrieval": {
+    "evaluated_request_units": 15,
+    "macro_precision": 0.755556,
+    "macro_recall": 0.733333,
+    "per_request": [
+      {
+        "predicted_request_id": "RU-1",
+        "gold_request_id": "TEL201-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-3",
+        "gold_request_id": "TEL202-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-4",
+        "gold_request_id": "TEL202-RU02",
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "predicted_request_id": "RU-5",
+        "gold_request_id": "TEL203-RU01",
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "predicted_request_id": "RU-6",
+        "gold_request_id": "TEL204-RU01",
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      {
+        "predicted_request_id": "RU-7",
+        "gold_request_id": "TEL204-RU03",
+        "precision": 0.333333,
+        "recall": 0.5
+      },
+      {
+        "predicted_request_id": "RU-8",
+        "gold_request_id": "TEL205-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-9",
+        "gold_request_id": "TEL205-RU02",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-10",
+        "gold_request_id": "TEL206-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-11",
+        "gold_request_id": "TEL207-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-12",
+        "gold_request_id": "TEL207-RU02",
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "predicted_request_id": "RU-14",
+        "gold_request_id": "TEL208-RU02",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-15",
+        "gold_request_id": "TEL209-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-16",
+        "gold_request_id": "TEL210-RU01",
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "predicted_request_id": "RU-17",
+        "gold_request_id": "TEL210-RU02",
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    ]
+  },
+  "ru_compliance_gate": {
+    "evaluated_request_units": 15,
+    "accuracy": 0.533333,
+    "mismatches": [
+      {
+        "predicted_request_id": "RU-4",
+        "gold_request_id": "TEL202-RU02",
+        "predicted_verdict": "insufficient_evidence",
+        "gold_verdict": "not_complied",
+        "correct": false
+      },
+      {
+        "predicted_request_id": "RU-5",
+        "gold_request_id": "TEL203-RU01",
+        "predicted_verdict": "insufficient_evidence",
+        "gold_verdict": "complied",
+        "correct": false
+      },
+      {
+        "predicted_request_id": "RU-6",
+        "gold_request_id": "TEL204-RU01",
+        "predicted_verdict": "not_complied",
+        "gold_verdict": "partially_complied",
+        "correct": false
+      },
+      {
+        "predicted_request_id": "RU-7",
+        "gold_request_id": "TEL204-RU03",
+        "predicted_verdict": "not_complied",
+        "gold_verdict": "complied",
+        "correct": false
+      },
+      {
+        "predicted_request_id": "RU-11",
+        "gold_request_id": "TEL207-RU01",
+        "predicted_verdict": "complied",
+        "gold_verdict": "not_complied",
+        "correct": false
+      },
+      {
+        "predicted_request_id": "RU-12",
+        "gold_request_id": "TEL207-RU02",
+        "predicted_verdict": "insufficient_evidence",
+        "gold_verdict": "not_complied",
+        "correct": false
+      },
+      {
+        "predicted_request_id": "RU-17",
+        "gold_request_id": "TEL210-RU02",
+        "predicted_verdict": "not_complied",
+        "gold_verdict": "complied",
+        "correct": false
+      }
+    ]
+  },
+  "rc_compliance_gate": {
+    "evaluated_comments": 10,
+    "accuracy": 0.6,
+    "mismatches": [
+      {
+        "predicted_comment_id": "RC03",
+        "gold_comment_id": "TEL203",
+        "predicted_verdict": "insufficient_evidence",
+        "gold_verdict": "complied",
+        "correct": false
+      },
+      {
+        "predicted_comment_id": "RC04",
+        "gold_comment_id": "TEL204",
+        "predicted_verdict": "not_complied",
+        "gold_verdict": "partially_complied",
+        "correct": false
+      },
+      {
+        "predicted_comment_id": "RC07",
+        "gold_comment_id": "TEL207",
+        "predicted_verdict": "partially_complied",
+        "gold_verdict": "not_complied",
+        "correct": false
+      },
+      {
+        "predicted_comment_id": "RC10",
+        "gold_comment_id": "TEL210",
+        "predicted_verdict": "not_complied",
+        "gold_verdict": "complied",
+        "correct": false
+      }
+    ]
+  }
+}

@@ -188,6 +188,136 @@ def test_request_extract_llm_pipeline_preserves_llm_action_candidates():
     assert request_units[0].reasons == ["readers still cannot interpret the legend"]
 
 
+def test_request_extract_llm_pipeline_merges_sequence_only_followup_unit():
+    class SequenceMergeLLM(BaseRequestExtractLLM):
+        def extract_request_units(self, raw_text: str):
+            return [
+                CoreRequestUnit(
+                    request_text="第 2.2 节开头先补一句“为什么要先做偏差分析再做纠偏”的动机说明",
+                    target=RequestTarget(
+                        text_source="“为什么要先做偏差分析再做纠偏”的动机说明",
+                        target_explicit="为什么要先做偏差分析再做纠偏",
+                        aspect_text="动机说明",
+                    ),
+                    action=RequestAction(
+                        text_source="先补一句",
+                        suggestion_text="第 2.2 节开头先补一句“为什么要先做偏差分析再做纠偏”的动机说明",
+                        operations=["add", "rewrite"],
+                    ),
+                    location=RequestLocation(
+                        text_source="第 2.2 节开头",
+                        location_explicit=["2.2节"],
+                        location_resolved=["2.2节开头"],
+                    ),
+                ),
+                CoreRequestUnit(
+                    request_text="再进入 2.2.1 和 2.2.2 的具体内容",
+                    target=RequestTarget(
+                        text_source="2.2.1 和 2.2.2 的具体内容",
+                        target_explicit="2.2.1 和 2.2.2 的具体内容",
+                    ),
+                    action=RequestAction(
+                        text_source="再进入",
+                        suggestion_text="再进入 2.2.1 和 2.2.2 的具体内容",
+                        operations=["rewrite"],
+                    ),
+                    location=RequestLocation(
+                        text_source="第 2.2 节开头",
+                        location_explicit=["2.2节"],
+                        location_resolved=["2.2节开头"],
+                    ),
+                ),
+            ]
+
+    spans, request_units = RequestExtractLLMPipeline(llm_client=SequenceMergeLLM()).run_with_trace("ignored")
+
+    assert spans == []
+    assert len(request_units) == 1
+    assert "再进入 2.2.1 和 2.2.2 的具体内容" in request_units[0].request_text
+
+
+def test_request_extract_llm_pipeline_merges_same_rewrite_content_constraint():
+    class ContentConstraintMergeLLM(BaseRequestExtractLLM):
+        def extract_request_units(self, raw_text: str):
+            return [
+                CoreRequestUnit(
+                    request_text="把“全部20组实验均顺利通过”改成包含“零误差检验”的具体表述",
+                    target=RequestTarget(
+                        text_source="“全部20组实验均顺利通过”",
+                        target_explicit="全部20组实验均顺利通过",
+                        aspect_text="结果表述",
+                    ),
+                    action=RequestAction(
+                        text_source="改成包含“零误差检验”的具体表述",
+                        suggestion_text="把“全部20组实验均顺利通过”改成包含“零误差检验”的具体表述",
+                        operations=["rewrite", "add"],
+                    ),
+                    location=RequestLocation(
+                        text_source="第 3.2 节结果段",
+                        location_explicit=["3.2节"],
+                        location_resolved=["3.2节结果段"],
+                    ),
+                ),
+                CoreRequestUnit(
+                    request_text="并明确保留“零误差检验”这一检验名称",
+                    target=RequestTarget(
+                        text_source="“零误差检验”",
+                        target_explicit="零误差检验",
+                        aspect_text="检验名称",
+                    ),
+                    action=RequestAction(
+                        text_source="明确保留",
+                        suggestion_text="并明确保留“零误差检验”这一检验名称",
+                        operations=["rewrite"],
+                    ),
+                    location=RequestLocation(
+                        text_source="第 3.2 节结果段",
+                        location_explicit=["3.2节"],
+                        location_resolved=["3.2节结果段"],
+                    ),
+                ),
+            ]
+
+    spans, request_units = RequestExtractLLMPipeline(llm_client=ContentConstraintMergeLLM()).run_with_trace("ignored")
+
+    assert spans == []
+    assert len(request_units) == 1
+    assert "明确保留“零误差检验”这一检验名称" in (request_units[0].action.suggestion_text or "")
+
+
+def test_request_action_normalize_prefers_minimal_operation_set():
+    action = RequestAction(
+        text_source="统一",
+        suggestion_text="将整段统一为中文",
+        operations=["add", "rewrite"],
+    ).normalize()
+
+    assert action.operations == ["rewrite"]
+
+
+def test_core_request_unit_demotes_location_like_target_to_resolved_aspect():
+    unit = CoreRequestUnit(
+        request_text="将整段统一为中文，不再出现英文句子",
+        target=RequestTarget(
+            text_source="整段",
+            target_explicit="第2节首段",
+            aspect_text="语言统一性",
+        ),
+        action=RequestAction(
+            text_source="统一为中文，不再出现英文句子",
+            operations=["rewrite"],
+        ),
+        location=RequestLocation(
+            text_source="第 2 节首段",
+            location_explicit=["第2节首段"],
+            location_resolved=["第2节首段"],
+        ),
+    ).normalize()
+
+    assert unit.target.target_explicit is None
+    assert unit.target.target_resolved == "语言统一性"
+
+
 def test_openai_request_extract_llm_filters_empty_payloads_and_sets_temperature():
     batch = RequestUnitExtractionBatch(
         request_units=[

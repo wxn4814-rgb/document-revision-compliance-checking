@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -104,6 +105,32 @@ def _read_request_comment(path: Path) -> str:
         return "\n\n".join(texts).strip()
 
     return path.read_text(encoding=os.getenv("REQUEST_COMMENT_ENCODING", "utf-8")).strip()
+
+
+def _split_request_comments(raw_text: str) -> list[str]:
+    text = (raw_text or "").strip()
+    if not text:
+        return []
+
+    blocks = [block.strip() for block in re.split(r"(?:\r?\n){2,}", text) if block.strip()]
+    if len(blocks) > 1:
+        return blocks
+
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def _extract_request_units_with_comment_metadata(request_comment: str, request_llm: object) -> list[object]:
+    pipeline = RequestExtractLLMPipeline(llm_client=request_llm)
+    comment_texts = _split_request_comments(request_comment)
+    request_units: list[object] = []
+    for index, comment_text in enumerate(comment_texts, start=1):
+        units = pipeline.run(comment_text)
+        comment_id = f"RC{index:02d}"
+        for unit in units:
+            setattr(unit, "comment_id", comment_id)
+            setattr(unit, "comment_text", comment_text)
+            request_units.append(unit)
+    return request_units
 
 
 def _flatten_section_alignments(section_result: object) -> list[object]:
@@ -279,10 +306,11 @@ def _build_real_qwen_intermediate_outputs(output_dir: Path) -> tuple[list[Eviden
             temperature=0.0,
         )
     )
-    request_units = RequestExtractLLMPipeline(llm_client=request_llm).run(request_comment)
+    request_units = _extract_request_units_with_comment_metadata(request_comment, request_llm)
     request_payload = {
         "source": {
             "request_comment_path": str(request_comment_path),
+            "request_comment_count": len(_split_request_comments(request_comment)),
         },
         **request_units_to_payload(request_units),
     }

@@ -6,31 +6,45 @@ from pathlib import Path
 from typing import Iterable
 
 
+def _normalized_text(value: object) -> str | None:
+    text = str(value or "").strip()
+    return text or None
+
+
+def _request_unit_payload(request_unit: object) -> dict:
+    core_unit = getattr(request_unit, "request_unit", request_unit)
+    payload = {
+        "request_text": core_unit.request_text,
+        "target": {
+            "text_source": core_unit.target.text_source,
+            "target_explicit": core_unit.target.target_explicit,
+            "target_resolved": core_unit.target.target_resolved,
+            "aspect_text": core_unit.target.aspect_text,
+        },
+        "action": {
+            "text_source": core_unit.action.text_source,
+            "suggestion_text": core_unit.action.suggestion_text,
+            "operations": core_unit.action.operations,
+        },
+        "location": {
+            "text_source": core_unit.location.text_source,
+            "location_explicit": core_unit.location.location_explicit,
+            "location_resolved": core_unit.location.location_resolved,
+        },
+        "reasons": core_unit.reasons,
+    }
+    comment_id = _normalized_text(getattr(request_unit, "comment_id", None))
+    comment_text = _normalized_text(getattr(request_unit, "comment_text", None))
+    if comment_id:
+        payload["comment_id"] = comment_id
+    if comment_text:
+        payload["comment_text"] = comment_text
+    return payload
+
+
 def request_units_to_payload(request_units: Iterable[object]) -> dict:
     return {
-        "request_units": [
-            {
-                "request_text": request_unit.request_text,
-                "target": {
-                    "text_source": request_unit.target.text_source,
-                    "target_explicit": request_unit.target.target_explicit,
-                    "target_resolved": request_unit.target.target_resolved,
-                    "aspect_text": request_unit.target.aspect_text,
-                },
-                "action": {
-                    "text_source": request_unit.action.text_source,
-                    "suggestion_text": request_unit.action.suggestion_text,
-                    "operations": request_unit.action.operations,
-                },
-                "location": {
-                    "text_source": request_unit.location.text_source,
-                    "location_explicit": request_unit.location.location_explicit,
-                    "location_resolved": request_unit.location.location_resolved,
-                },
-                "reasons": request_unit.reasons,
-            }
-            for request_unit in request_units
-        ]
+        "request_units": [_request_unit_payload(request_unit) for request_unit in request_units]
     }
 
 

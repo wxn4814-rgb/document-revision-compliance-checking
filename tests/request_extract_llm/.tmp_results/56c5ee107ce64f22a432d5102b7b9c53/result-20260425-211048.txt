@@ -1,0 +1,28 @@
+{
+  "request_units": [
+    {
+      "request_text": "Please add a legend for Figure 1.",
+      "target": {
+        "text_source": null,
+        "target_explicit": null,
+        "target_resolved": "legend",
+        "aspect_text": "legend"
+      },
+      "action": {
+        "text_source": "Please add",
+        "suggestion_text": null,
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": [
+          "Figure 1"
+        ],
+        "location_resolved": null
+      },
+      "reasons": null
+    }
+  ]
+}

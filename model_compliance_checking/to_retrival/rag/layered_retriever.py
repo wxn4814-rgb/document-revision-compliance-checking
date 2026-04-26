@@ -16,7 +16,9 @@ from .request_utils import (
     evidence_anchor_fields,
     expanded_slot_terms,
     fields_for_slot,
+    location_descriptor_terms,
     operation_edit_terms,
+    precise_location_terms,
     query_text,
     section_title_aliases_from_index,
 )
@@ -48,6 +50,15 @@ class LayeredRetrievalResult:
     ranked_hits: list[EvidenceRetrievalHit]
 
 
+@dataclass
+class _LocationScopeState:
+    broad_scores: dict[str, float]
+    precise_anchor_scores: dict[str, float]
+    boundary_scores: dict[str, float]
+    precise_active: bool
+    has_precise_request: bool
+
+
 class LayeredEvidenceRetriever:
     """
     High-recall candidate generator.
@@ -71,15 +82,25 @@ class LayeredEvidenceRetriever:
         terms_by_slot = self._terms_by_slot(request_unit, evidence_index)
         edit_terms = operation_edit_terms(request_unit.action.operations)
         all_units = self._candidate_pool(evidence_index)
-
-        scope_hits = self._scope_hits(request_unit, evidence_index, all_units, terms_by_slot, edit_terms)
-        boundary_scores = self._location_boundary_scores(request_unit, evidence_index, all_units, terms_by_slot)
+        location_scope = self._location_scope_state(request_unit, evidence_index, all_units, terms_by_slot)
+        scope_hits = self._scope_hits(
+            request_unit,
+            evidence_index,
+            all_units,
+            terms_by_slot,
+            edit_terms,
+            location_scope,
+        )
         scoped_units = [
             hit.evidence_unit
             for hit in scope_hits
             if hit.slot_scores.get("location", 0.0) >= self.config.scope_match_threshold
         ]
-        has_explicit_scope = bool(request_unit.location.location_explicit)
+        has_explicit_scope = bool(
+            normalize_text(request_unit.location.text_source)
+            or request_unit.location.location_explicit
+            or request_unit.location.location_resolved
+        )
         scoped_ids = {unit.evidence_id for unit in scoped_units}
 
         lexical_hits: list[EvidenceRetrievalHit] = []
@@ -95,9 +116,9 @@ class LayeredEvidenceRetriever:
                 terms_by_slot=terms_by_slot,
                 edit_terms=edit_terms,
                 semantic_queries=semantic_queries,
+                location_scope=location_scope,
                 within_scope=evidence_unit.evidence_id in scoped_ids,
                 scope_is_explicit=has_explicit_scope,
-                boundary_score=boundary_scores.get(evidence_unit.evidence_id, 0.0),
             )
             if (
                 hit.slot_scores.get("target", 0.0) >= self.config.target_match_threshold
@@ -107,7 +128,11 @@ class LayeredEvidenceRetriever:
                 lexical_hits.append(hit)
             if hit.slot_scores.get("semantic_recall", hit.slot_scores.get("semantic", 0.0)) >= self.config.semantic_recall_threshold:
                 semantic_hits.append(hit)
-            if hit.score >= self.config.min_score and self._has_enough_evidence_signal(hit, has_explicit_scope):
+            if hit.score >= self.config.min_score and self._has_enough_evidence_signal(
+                hit,
+                has_explicit_scope,
+                location_scope.precise_active,
+            ):
                 ranked_hits.append(hit)
 
         scope_hits.sort(key=lambda item: (item.score, item.evidence_unit.score), reverse=True)
@@ -131,13 +156,56 @@ class LayeredEvidenceRetriever:
 
     def _terms_by_slot(self, request_unit: CoreRequestUnit, evidence_index: EvidenceIndex) -> dict[str, list[str]]:
         terms_by_slot = expanded_slot_terms(request_unit)
+        raw_location_terms = terms_by_slot.get("location", [])
         terms_by_slot["location"] = unique_keep_order(
             [
-                *terms_by_slot.get("location", []),
-                *section_title_aliases_from_index(terms_by_slot.get("location", []), evidence_index.evidence_units),
+                *raw_location_terms,
+                *section_title_aliases_from_index(raw_location_terms, evidence_index.evidence_units),
             ]
         )
+        terms_by_slot["location_precise"] = unique_keep_order(precise_location_terms(request_unit))
+        terms_by_slot["location_descriptor"] = unique_keep_order(location_descriptor_terms(request_unit))
         return terms_by_slot
+
+    def _location_scope_state(
+        self,
+        request_unit: CoreRequestUnit,
+        evidence_index: EvidenceIndex,
+        evidence_units: Iterable[EvidenceUnit],
+        terms_by_slot: dict[str, list[str]],
+    ) -> _LocationScopeState:
+        broad_scores = {
+            evidence_unit.evidence_id: self._anchor_score(
+                evidence_index,
+                evidence_unit,
+                terms_by_slot.get("location", []),
+                evidence_anchor_fields("location"),
+            )
+            for evidence_unit in evidence_units
+        }
+        precise_anchor_scores = {
+            evidence_unit.evidence_id: self._anchor_score(
+                evidence_index,
+                evidence_unit,
+                terms_by_slot.get("location_precise", []),
+                evidence_anchor_fields("location"),
+            )
+            for evidence_unit in evidence_units
+        }
+        boundary_scores = self._location_boundary_scores(request_unit, evidence_index, evidence_units, terms_by_slot)
+        has_precise_request = bool(terms_by_slot.get("location_precise") or terms_by_slot.get("location_descriptor"))
+        precise_active = has_precise_request and any(
+            max(precise_anchor_scores.get(evidence_unit.evidence_id, 0.0), boundary_scores.get(evidence_unit.evidence_id, 0.0))
+            >= self.config.scope_match_threshold
+            for evidence_unit in evidence_units
+        )
+        return _LocationScopeState(
+            broad_scores=broad_scores,
+            precise_anchor_scores=precise_anchor_scores,
+            boundary_scores=boundary_scores,
+            precise_active=precise_active,
+            has_precise_request=has_precise_request,
+        )
 
     def _scope_hits(
         self,
@@ -146,17 +214,28 @@ class LayeredEvidenceRetriever:
         evidence_units: Iterable[EvidenceUnit],
         terms_by_slot: dict[str, list[str]],
         edit_terms: list[str],
+        location_scope: _LocationScopeState,
     ) -> list[EvidenceRetrievalHit]:
         if not terms_by_slot.get("location"):
             return []
         hits: list[EvidenceRetrievalHit] = []
         for evidence_unit in evidence_units:
             observable_edit_type = self._observable_edit_type(evidence_unit)
-            location_score = self._anchor_score(
-                evidence_index,
+            raw_location_score = location_scope.broad_scores.get(evidence_unit.evidence_id, 0.0)
+            structure_score = self._location_structure_score(
                 evidence_unit,
-                terms_by_slot.get("location", []),
-                evidence_anchor_fields("location"),
+                terms_by_slot.get("location_descriptor", []),
+                raw_location_score,
+            )
+            precise_location_score = max(
+                location_scope.precise_anchor_scores.get(evidence_unit.evidence_id, 0.0),
+                location_scope.boundary_scores.get(evidence_unit.evidence_id, 0.0),
+                structure_score,
+            )
+            location_score = self._effective_location_score(
+                raw_location_score,
+                precise_location_score,
+                location_scope.precise_active,
             )
             if location_score < self.config.scope_match_threshold:
                 continue
@@ -174,11 +253,21 @@ class LayeredEvidenceRetriever:
                     covered_slots=covered_slots,
                     slot_scores={
                         "location": round(location_score, 6),
+                        "location_raw": round(raw_location_score, 6),
+                        "location_precise": round(precise_location_score, 6),
+                        "location_boundary": round(location_scope.boundary_scores.get(evidence_unit.evidence_id, 0.0), 6),
+                        "location_structure": round(structure_score, 6),
                         "operation": round(operation_score, 6),
                         "source_score": round(source_score, 6),
                     },
                     channel_scores={"layered_scope": round(score, 6)},
-                    notes=["layered_scope_recall"],
+                    notes=[
+                        "layered_scope_recall",
+                        "precise_location_scope_active" if location_scope.precise_active else "broad_location_scope_active",
+                        "broad_only_location_match"
+                        if location_scope.precise_active and precise_location_score < self.config.scope_match_threshold
+                        else "precise_location_match",
+                    ],
                 )
             )
         return hits
@@ -192,9 +281,9 @@ class LayeredEvidenceRetriever:
         terms_by_slot: dict[str, list[str]],
         edit_terms: list[str],
         semantic_queries: list[str],
+        location_scope: _LocationScopeState,
         within_scope: bool,
         scope_is_explicit: bool,
-        boundary_score: float = 0.0,
     ) -> EvidenceRetrievalHit:
         target_score = self._anchor_score(
             evidence_index,
@@ -214,13 +303,22 @@ class LayeredEvidenceRetriever:
             terms_by_slot.get("location", []),
             evidence_anchor_fields("location"),
         )
-        location_score = raw_location_score
-        if boundary_score > 0.0:
-            # Boundary phrases such as "section start" narrow a section-level
-            # locator to the early part of the matched section. This prevents
-            # a precise "2.2 section start" request from over-matching every
-            # descendant block under 2.2.
-            location_score = max(boundary_score, 0.25 * raw_location_score)
+        structure_score = self._location_structure_score(
+            evidence_unit,
+            terms_by_slot.get("location_descriptor", []),
+            raw_location_score,
+        )
+        boundary_score = location_scope.boundary_scores.get(evidence_unit.evidence_id, 0.0)
+        precise_location_score = max(
+            location_scope.precise_anchor_scores.get(evidence_unit.evidence_id, 0.0),
+            boundary_score,
+            structure_score,
+        )
+        location_score = self._effective_location_score(
+            raw_location_score,
+            precise_location_score,
+            location_scope.precise_active,
+        )
         observable_edit_type = self._observable_edit_type(evidence_unit)
         operation_score = edit_similarity(observable_edit_type, edit_terms) if edit_terms else 0.0
         semantic_recall_score, semantic_rank_score = self._semantic_scores(
@@ -237,9 +335,12 @@ class LayeredEvidenceRetriever:
             "layered_location_target_operation_semantic",
             "within_explicit_scope" if within_scope and scope_is_explicit else "full_document_or_soft_scope",
             "location_is_soft_scope",
+            "precise_location_scope_active" if location_scope.precise_active else "broad_location_scope_active",
         ]
         if boundary_score > 0.0:
             notes.append("section_boundary_scope")
+        if location_scope.precise_active and precise_location_score < self.config.scope_match_threshold and raw_location_score >= self.config.scope_match_threshold:
+            notes.append("broad_only_location_match")
 
         if scope_is_explicit and within_scope:
             score = min(
@@ -291,7 +392,9 @@ class LayeredEvidenceRetriever:
                 "aspect": round(aspect_score, 6),
                 "location": round(location_score, 6),
                 "location_raw": round(raw_location_score, 6),
+                "location_precise": round(precise_location_score, 6),
                 "location_boundary": round(boundary_score, 6),
+                "location_structure": round(structure_score, 6),
                 "operation": round(operation_score, 6),
                 "semantic": round(semantic_rank_score, 6),
                 "semantic_recall": round(semantic_recall_score, 6),
@@ -306,7 +409,12 @@ class LayeredEvidenceRetriever:
             notes=notes,
         )
 
-    def _has_enough_evidence_signal(self, hit: EvidenceRetrievalHit, scope_is_explicit: bool) -> bool:
+    def _has_enough_evidence_signal(
+        self,
+        hit: EvidenceRetrievalHit,
+        scope_is_explicit: bool,
+        scope_is_precise: bool = False,
+    ) -> bool:
         slots = set(hit.covered_slots)
         semantic_recall_score = hit.slot_scores.get("semantic_recall", hit.slot_scores.get("semantic", 0.0))
         if self._observable_edit_type(hit.evidence_unit) in {"match", "matched"}:
@@ -314,7 +422,21 @@ class LayeredEvidenceRetriever:
         if slots == {"operation"}:
             return semantic_recall_score >= 0.62
         if scope_is_explicit and "location" in slots:
-            return bool(slots & {"target", "aspect"}) or semantic_recall_score >= self.config.semantic_recall_threshold
+            if slots & {"target", "aspect"}:
+                return True
+            if scope_is_precise:
+                precise_support = max(
+                    hit.slot_scores.get("location_precise", 0.0),
+                    hit.slot_scores.get("location_boundary", 0.0),
+                    hit.slot_scores.get("location_structure", 0.0),
+                )
+                if (
+                    precise_support >= 0.45
+                    and hit.slot_scores.get("operation", 0.0) >= self.config.operation_match_threshold
+                    and self._observable_edit_type(hit.evidence_unit) not in {"match", "matched"}
+                ):
+                    return True
+            return semantic_recall_score >= self.config.semantic_recall_threshold
         if "target" in slots:
             return True
         if semantic_recall_score >= self.config.semantic_recall_threshold and slots & {"operation", "aspect", "location"}:
@@ -414,6 +536,12 @@ class LayeredEvidenceRetriever:
         if not text:
             return None
         start_markers = (
+            "\u9996\u53e5",
+            "\u9996\u6bb5",
+            "\u7b2c\u4e00\u6bb5",
+            "\u5f00\u5934",
+            "\u5f00\u7bc7",
+            "\u8d77\u59cb",
             "一开始",
             "开头",
             "开篇",
@@ -427,6 +555,9 @@ class LayeredEvidenceRetriever:
             "at the start",
         )
         end_markers = (
+            "\u672b\u5c3e",
+            "\u7ed3\u5c3e",
+            "\u6700\u540e\u4e00\u6bb5",
             "结尾",
             "末尾",
             "最后",
@@ -520,6 +651,32 @@ class LayeredEvidenceRetriever:
         if not clean_terms:
             return 0.0
         return max(evidence_index.coverage([term], evidence_unit, fields) for term in clean_terms)
+
+    @staticmethod
+    def _effective_location_score(raw_score: float, precise_score: float, precise_active: bool) -> float:
+        if not precise_active:
+            return raw_score
+        if precise_score > 0.0:
+            return max(precise_score, 0.25 * raw_score)
+        return 0.08 * raw_score
+
+    @staticmethod
+    def _location_structure_score(
+        evidence_unit: EvidenceUnit,
+        descriptors: list[str],
+        broad_location_score: float,
+    ) -> float:
+        if broad_location_score <= 0.0 or not descriptors:
+            return 0.0
+        alignment = normalize_text(evidence_unit.alignment_type).lower()
+        if "title" in descriptors and alignment == "section":
+            return 1.0
+        if "sentence" in descriptors:
+            if alignment == "span":
+                return 1.0
+            if alignment == "block":
+                return 0.42
+        return 0.0
 
     @staticmethod
     def _observable_edit_type(evidence_unit: EvidenceUnit) -> str:

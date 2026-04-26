@@ -1,0 +1,221 @@
+{
+  "schema_version": "ru-compliance-gold-v1",
+  "source_request_gold": "data/gold/RU/request_target_explicit_location_explicit_02.json",
+  "source_retrieval_gold": "data/gold/RU_EU_retrival/retrieve_target_explicit_location_explicit_02.json",
+  "annotation_status": "draft_for_human_review",
+  "verdict_space": [
+    "complied",
+    "partially_complied",
+    "not_complied",
+    "insufficient_evidence"
+  ],
+  "items": [
+    {
+      "request_id": "TEL201-RU01",
+      "comment_text": "2节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-9", "SPN-49"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "英文残留句“Detailed information refers to Sections 2.1-2.3.”仍然存在"
+      ],
+      "explanation": "依据 BLK-9 和 SPN-49，修订文本中仍保留该英文句子，因此“删除英文残留句”的要求未满足。"
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "comment_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-9"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "2节首段仍保留英文句子，未统一为中文"
+      ],
+      "explanation": "依据 BLK-9，2节首段在修订后仍出现英文句子，因此“整段统一为中文”的要求未满足。"
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-8", "SPN-46"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "英文模板句“The reminder of this paper...”仍然存在"
+      ],
+      "explanation": "依据 BLK-8 和 SPN-46，该英文模板句在修订文本中仍被保留，因此删除要求未满足。"
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "comment_text": "引言最后一段需要改写为中文的章节安排说明。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-8"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "引言最后一段仍未改写为中文的章节安排说明"
+      ],
+      "explanation": "依据 BLK-8，引言最后一段整体仍保持英文模板化章节安排写法，未改写为中文说明。"
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "comment_text": "2.2节开头需要先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-23", "SPN-76"],
+      "satisfied_points": [
+        "2.2节开头已补入解释为何先做偏差分析再做纠偏的动机性表述",
+        "该动机说明位于进入后续具体内容之前"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-23 和 SPN-76，修订文本已经在2.2节开头补充了动机说明，并作为进入后文具体分析前的引导，符合该RU要求。"
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "comment_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "verdict": "partially_complied",
+      "key_evidence_ids": ["BLK-24", "SPN-77"],
+      "satisfied_points": [
+        "2.2.1节开头增加了总述性引导"
+      ],
+      "unsatisfied_points": [
+        "未直接呈现“偏差大小规律如下”这一清晰总述"
+      ],
+      "explanation": "依据 BLK-24 和 SPN-77，修订文本在开头加入了总述性句子，但没有直接形成评论中要求的“偏差大小规律如下”式总述，因此判为部分满足。"
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "comment_text": "2.2.1节后文需要整理为三条独立规律。",
+      "verdict": "partially_complied",
+      "key_evidence_ids": ["BLK-24", "SPN-77", "SPN-79"],
+      "satisfied_points": [
+        "后文已被改写为更有条理的分项结构"
+      ],
+      "unsatisfied_points": [
+        "未严格整理为三条独立规律"
+      ],
+      "explanation": "依据 BLK-24、SPN-77 和 SPN-79，相关内容已经比原文更结构化，但和“整理为三条独立规律”的目标仍未完全对齐，因此判为部分满足。"
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "comment_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-24", "SPN-77"],
+      "satisfied_points": [
+        "总述与后续分项的层次关系已明显分开",
+        "不再是原来那种把总述和分点内容混在一句里的写法"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-24 和 SPN-77，修订文本已经把总述引导与后续分项分析拉开，不再是原来总述与分点内容混在一句中的写法，因此该RU可判为 complied。"
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "comment_text": "2.3节首段需要改成以“本文采用迁移学习策略”开头的正式表述。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-48", "SPN-109"],
+      "satisfied_points": [
+        "2.3节首段已改为以“本文采用迁移学习策略”开头的正式表述"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-48 和 SPN-109，修订文本首段已明确改为以“本文采用迁移学习策略”开头，满足该RU要求。"
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "comment_text": "2.3节首段中的“输入变量：包括...”需要改成“输入变量：...”。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-50", "SPN-112"],
+      "satisfied_points": [
+        "“输入变量：包括...”已改为“输入变量：...”",
+        "“包括”一词已删除"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-50 和 SPN-112，修订文本已将“输入变量：包括...”改写为“输入变量：...”，符合该RU要求。"
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "comment_text": "3.2节首段需要将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-63", "SPN-129"],
+      "satisfied_points": [
+        "已将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-63 和 SPN-129，修订文本已显式改写为“机制参考下界（MRLB）的正确性”，符合该RU要求。"
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "comment_text": "3.4节首段需要明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-69", "SPN-140"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "修订文本中没有出现“彩票扰乱模式”这一表述",
+        "现有证据只能支持“前三种模式，不包括扰乱对照组SYs”，不能支持该RU的字面要求"
+      ],
+      "explanation": "依据 BLK-69 和 SPN-140，修订文本补入的是“对前三种模式（不包括扰乱对照组SYs）...”，并未出现“彩票扰乱模式”这一表述。因此按该RU当前字面要求，应判为 not_complied。"
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "comment_text": "3.4节首段中关于扰乱模式的说明需要拆成两句。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-69", "SPN-140"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "关于扰乱模式的说明仍为单句堆叠，未明确拆成两句"
+      ],
+      "explanation": "依据 BLK-69 和 SPN-140，虽然内容有所补充，但相关说明仍主要维持为单句结构，因此“拆成两句”的要求未满足。"
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "comment_text": "2.3.2节首句需要将模型公式说明和网络结构说明拆成两句。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-52", "SPN-115"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "模型公式说明与网络结构说明仍未拆成两句"
+      ],
+      "explanation": "依据 BLK-52 和 SPN-115，2.3.2节首句前后保持同一表述结构，未体现拆成两句的修改，因此该RU未满足。"
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "comment_text": "2.3.2节首句中的“环境—作物的非线性响应”需要改成“从输入到产量的非线性映射”。",
+      "verdict": "not_complied",
+      "key_evidence_ids": ["BLK-52", "SPN-115"],
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "“环境—作物的非线性响应”仍被保留，未改为“从输入到产量的非线性映射”"
+      ],
+      "explanation": "依据 BLK-52 和 SPN-115，目标短语在修订文本中仍然存在，未替换为要求的新表述，因此该RU未满足。"
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "comment_text": "3.2节结果段中的“全部20组实验均顺利通过”需要改写为包含“零误差检验”的具体表述，例如“20组实验均顺利通过零误差检验”。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-64", "SPN-130"],
+      "satisfied_points": [
+        "已将“全部20组实验均顺利通过”改写为更具体的“20组实验均顺利通过零误差检验”",
+        "改写后明确保留了“零误差检验”这一检验名称"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-64 和 SPN-130，修订文本已经把原本笼统的结果表述改写为包含“零误差检验”的具体表述，满足该RU要求。"
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "comment_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-17", "SPN-70"],
+      "satisfied_points": [
+        "括号片段“（及ZET检验通过后）”已删除"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-17 和 SPN-70，原括号插入说明已被删除，因此该RU要求已满足。"
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "comment_text": "“机制参考下界（MRLB）”一节首句需要将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出。",
+      "verdict": "complied",
+      "key_evidence_ids": ["BLK-17", "SPN-70"],
+      "satisfied_points": [
+        "已将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出"
+      ],
+      "unsatisfied_points": [],
+      "explanation": "依据 BLK-17 和 SPN-70，修订文本已经将相关信息直接写为句子主干，符合该RU要求。"
+    }
+  ]
+}

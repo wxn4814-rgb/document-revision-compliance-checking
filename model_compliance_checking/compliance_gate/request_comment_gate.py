@@ -42,25 +42,18 @@ class QwenCommentComplianceGateConfig:
     fail_open: bool = False
 
 
-def _derive_comment_id(request_id: str) -> str:
-    match = re.match(r"^(.*?)-RU\d+$", request_id)
-    return match.group(1) if match else request_id
-
-
 def load_request_unit_records(path: str | Path) -> list[RequestUnitRecord]:
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     items = payload.get("request_units", [])
     records: list[RequestUnitRecord] = []
     for index, item in enumerate(items, start=1):
         request_id = str(item.get("request_id") or f"RU-{index}")
-        comment_id = normalize_text(item.get("comment_id")) or _derive_comment_id(request_id)
-        comment_text = (
-            normalize_text(item.get("comment_text"))
-            or normalize_text(item.get("source_comment_text"))
-            or normalize_text(item.get("original_comment_text"))
-            or normalize_text(item.get("request_text"))
-            or request_id
-        )
+        comment_id = normalize_text(item.get("comment_id"))
+        comment_text = normalize_text(item.get("comment_text"))
+        if not comment_id:
+            raise ValueError(f"Missing first-class comment_id for request unit: {request_id}")
+        if not comment_text:
+            raise ValueError(f"Missing first-class comment_text for request unit: {request_id}")
         from model_compliance_checking.to_retrival.rag.request_utils import request_unit_from_payload
 
         records.append(
@@ -82,8 +75,10 @@ def build_comment_compliance_inputs(
     grouped: dict[str, CommentComplianceInput] = {}
     for decision in ru_decisions:
         record = record_by_request_id.get(decision.request_id)
-        comment_id = record.comment_id if record is not None else _derive_comment_id(decision.request_id)
-        comment_text = record.comment_text if record is not None else decision.request_text
+        if record is None:
+            raise ValueError(f"Missing RequestUnit record for compliance decision: {decision.request_id}")
+        comment_id = record.comment_id
+        comment_text = record.comment_text
         input_item = grouped.setdefault(
             comment_id,
             CommentComplianceInput(comment_id=comment_id, comment_text=comment_text, ru_summaries=[]),

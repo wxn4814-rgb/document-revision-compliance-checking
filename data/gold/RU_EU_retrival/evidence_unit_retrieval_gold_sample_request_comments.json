@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断缺少明确的文献依据，建议补充相应引用。",
+      "relevant_evidence_ids": ["SPN-18"]
+    },
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "relevant_evidence_ids": ["SEC-3"]
+    },
+    {
+      "request_id": "C03-RU01",
+      "request_text": "2.2 节一开始就进入公式推导，阅读上略显突兀，建议先补充关于偏差分解动机的说明。",
+      "relevant_evidence_ids": ["BLK-23","SPN-76"]
+    },
+    {
+      "request_id": "C04-RU01",
+      "request_text": "文中对 ε₂ 的定义还不够清楚，建议在首次出现时作更明确的解释。",
+      "relevant_evidence_ids": ["BLK-13","SPN-57"]
+    },
+    {
+      "request_id": "C04-RU02",
+      "request_text": "读者不太容易立即理解 ε₂ 与其他符号之间的关系，建议在首次出现时作更明确的解释。",
+      "relevant_evidence_ids": ["BLK-64","SPN-131"]
+    },
+    {
+      "request_id": "C05-RU01",
+      "request_text": "第 5.5 节对各基线方法本身的介绍较为简略，建议补充必要说明。",
+      "relevant_evidence_ids": ["BLK-71","SPN-146"]
+    },
+    {
+      "request_id": "C07-RU01",
+      "request_text": "MAE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "relevant_evidence_ids": ["BLK-70","BLK-71","BLK-73","BLK-74","SPN-141","SPN-143","SPN-146","SPN-154","SPN-156","SPN-157"]
+    },
+    {
+      "request_id": "C07-RU02",
+      "request_text": "MRE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "relevant_evidence_ids": ["BLK-71", "SPN-146"]
+    },
+    {
+      "request_id": "C07-RU03",
+      "request_text": "RMSE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "relevant_evidence_ids": ["BLK-64","BLK-71", "SPN-130","SPN-146"]
+    },
+    {
+      "request_id": "C07-RU04",
+      "request_text": "R² 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "relevant_evidence_ids": ["BLK-62","BLK-71", "SPN-127","SPN-146"]
+    }
+  ]
+}

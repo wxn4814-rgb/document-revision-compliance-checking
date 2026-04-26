@@ -7,7 +7,7 @@ from typing import Sequence
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
 from .link_verifier import CONTEXT_ONLY, COUNTER_EVIDENCE, DIRECT_POSITIVE, IRRELEVANT, PARTIAL_POSITIVE
-from .request_utils import query_text, requested_slots
+from .request_utils import has_precise_location, query_text, requested_slots
 from ..schemas import EvidenceRetrievalHit, RelevantEvidenceCandidate, RelevantEvidenceSet
 from ..text import normalize_text, token_overlap
 
@@ -23,6 +23,7 @@ class RelevantEvidenceSelectorConfig:
     min_context_confidence: float = 0.58
     min_context_group_support: float = 0.58
     min_contextual_change_confidence: float = 0.60
+    min_precise_location_support: float = 0.35
 
 
 class RelevantEvidenceSelector:
@@ -55,8 +56,10 @@ class RelevantEvidenceSelector:
         context_hits = self._select_context(request_unit, candidates, decisive_hits)
         selected_hits = self._dedupe_keep_order([*decisive_hits, *context_hits])
         selected_hits = self._drop_low_value_unchanged_hits(request_unit, selected_hits)
+        selected_hits = self._drop_broad_scope_noise(request_unit, selected_hits)
         selected_hits = self._limit_weak_context_hits(request_unit, selected_hits)
         selected_hits = self._compact_to_sufficient_evidence(request_unit, selected_hits)
+        selected_hits = self._compact_same_group_hits(request_unit, selected_hits)
         selected_hits.sort(key=self._rank_key, reverse=True)
 
         max_total = max(1, limit) if limit is not None else self.config.max_relevant_evidence
@@ -90,7 +93,8 @@ class RelevantEvidenceSelector:
         if hit.relation not in {DIRECT_POSITIVE, PARTIAL_POSITIVE, COUNTER_EVIDENCE}:
             return False
         if not self._has_core_content_match(hit):
-            return False
+            if not self._is_precise_scope_change_candidate(request_unit, hit):
+                return False
         if hit.relation == DIRECT_POSITIVE:
             return self._has_observed_change(hit)
         if hit.relation == COUNTER_EVIDENCE:
@@ -112,7 +116,12 @@ class RelevantEvidenceSelector:
         selected_ids = {hit.evidence_unit.evidence_id for hit in decisive_hits}
         contexts: list[EvidenceRetrievalHit] = []
         for hit in hits:
-            if hit.evidence_unit.evidence_id in selected_ids or hit.relation != CONTEXT_ONLY:
+            if hit.evidence_unit.evidence_id in selected_ids:
+                continue
+            if hit.relation == PARTIAL_POSITIVE and not decisive_hits and self._is_precise_standalone_support(request_unit, hit):
+                contexts.append(hit)
+                continue
+            if hit.relation != CONTEXT_ONLY:
                 continue
             if self._pairwise_score(hit) < self.config.min_context_confidence:
                 continue
@@ -132,7 +141,13 @@ class RelevantEvidenceSelector:
         return contexts
 
     def _is_standalone_context(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> bool:
-        if self._pairwise_score(hit) < 0.78 or not self._has_observed_change(hit):
+        pairwise_score = self._pairwise_score(hit)
+        if pairwise_score < 0.78:
+            return False
+        if has_precise_location(request_unit) and self._precise_location_support(hit) >= self.config.min_precise_location_support:
+            if pairwise_score >= 0.84:
+                return True
+        if not self._has_observed_change(hit):
             return False
         slots = set(hit.covered_slots)
         return bool(
@@ -183,6 +198,32 @@ class RelevantEvidenceSelector:
             out.append(hit)
         return out
 
+    def _drop_broad_scope_noise(
+        self,
+        request_unit: CoreRequestUnit,
+        hits: Sequence[EvidenceRetrievalHit],
+    ) -> list[EvidenceRetrievalHit]:
+        if not has_precise_location(request_unit):
+            return list(hits)
+        precise_hits = [
+            hit
+            for hit in hits
+            if self._precise_location_support(hit) >= self.config.min_precise_location_support
+        ]
+        if not precise_hits:
+            return list(hits)
+        precise_groups = {
+            self._block_group_key(hit)
+            for hit in precise_hits
+            if self._block_group_key(hit)
+        }
+        out: list[EvidenceRetrievalHit] = []
+        for hit in hits:
+            if self._is_broad_scope_noise(request_unit, hit, precise_groups):
+                continue
+            out.append(hit)
+        return out
+
     def _is_low_value_unchanged_hit(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> bool:
         """Drop unchanged location-only noise while preserving true counters.
 
@@ -193,6 +234,8 @@ class RelevantEvidenceSelector:
         """
 
         if self._has_observed_change(hit):
+            return False
+        if self._is_precise_standalone_support(request_unit, hit):
             return False
         if hit.relation not in {COUNTER_EVIDENCE, CONTEXT_ONLY}:
             return False
@@ -238,10 +281,17 @@ class RelevantEvidenceSelector:
         primary_group = self._primary_changed_group(hits)
         out: list[EvidenceRetrievalHit] = []
         for hit in hits:
-            if hit.relation in {DIRECT_POSITIVE, COUNTER_EVIDENCE}:
+            if hit.relation == DIRECT_POSITIVE:
+                out.append(hit)
+                continue
+            if hit.relation == COUNTER_EVIDENCE:
+                if primary_group and self._block_group_key(hit) != primary_group:
+                    continue
                 out.append(hit)
                 continue
             if self._contains_request_content_term(request_unit, hit, include_path=False):
+                if primary_group and self._block_group_key(hit) != primary_group and self._pairwise_score(hit) < 0.90:
+                    continue
                 out.append(hit)
                 continue
             if primary_group and self._block_group_key(hit) == primary_group:
@@ -249,6 +299,72 @@ class RelevantEvidenceSelector:
                 continue
             if not primary_group and hit.relation == PARTIAL_POSITIVE:
                 out.append(hit)
+        if not out:
+            out.extend(self._standalone_precise_support_group(request_unit, hits))
+        return out
+
+    def _compact_same_group_hits(
+        self,
+        request_unit: CoreRequestUnit,
+        hits: Sequence[EvidenceRetrievalHit],
+    ) -> list[EvidenceRetrievalHit]:
+        grouped: dict[str, list[EvidenceRetrievalHit]] = {}
+        order: list[str] = []
+        for hit in hits:
+            key = self._block_group_key(hit)
+            if key not in grouped:
+                grouped[key] = []
+                order.append(key)
+            grouped[key].append(hit)
+
+        out: list[EvidenceRetrievalHit] = []
+        for key in order:
+            group = grouped[key]
+            if len(group) <= 2:
+                out.extend(group)
+                continue
+            priority_hits = [
+                hit
+                for hit in group
+                if self._contains_request_content_term(request_unit, hit, include_path=False)
+                or self._has_core_content_match(hit)
+            ]
+            if not priority_hits:
+                out.extend(group[:2])
+                continue
+
+            keep: list[EvidenceRetrievalHit] = []
+            block_hits = [
+                hit
+                for hit in group
+                if normalize_text(hit.evidence_unit.alignment_type).lower() in {"block", "section"}
+            ]
+            block_hits.sort(key=self._rank_key, reverse=True)
+            if block_hits:
+                keep.append(block_hits[0])
+
+            detail_hits = [
+                hit
+                for hit in priority_hits
+                if normalize_text(hit.evidence_unit.alignment_type).lower() not in {"block", "section"}
+            ]
+            detail_hits.sort(key=self._rank_key, reverse=True)
+            detail_limit = 2 if len(detail_hits) > 1 else 1
+            for hit in detail_hits[:detail_limit]:
+                if hit.evidence_unit.evidence_id not in {item.evidence_unit.evidence_id for item in keep}:
+                    keep.append(hit)
+
+            if not detail_hits:
+                extra_priority = [
+                    hit
+                    for hit in priority_hits
+                    if hit.evidence_unit.evidence_id not in {item.evidence_unit.evidence_id for item in keep}
+                ]
+                extra_priority.sort(key=self._rank_key, reverse=True)
+                if extra_priority:
+                    keep.append(extra_priority[0])
+
+            out.extend(self._dedupe_keep_order(keep))
         return out
 
     def _primary_changed_group(self, hits: Sequence[EvidenceRetrievalHit]) -> str:
@@ -274,6 +390,25 @@ class RelevantEvidenceSelector:
                 max(hit.score for hit in grouped[key]),
             ),
         )
+
+    def _standalone_precise_support_group(
+        self,
+        request_unit: CoreRequestUnit,
+        hits: Sequence[EvidenceRetrievalHit],
+    ) -> list[EvidenceRetrievalHit]:
+        candidates = [
+            hit
+            for hit in hits
+            if self._is_precise_standalone_support(request_unit, hit)
+        ]
+        if not candidates:
+            return []
+        candidates.sort(key=self._rank_key, reverse=True)
+        seed = candidates[0]
+        seed_group = self._block_group_key(seed)
+        group_hits = [hit for hit in hits if self._block_group_key(hit) == seed_group]
+        group_hits.sort(key=self._rank_key, reverse=True)
+        return self._dedupe_keep_order(group_hits[:3])
 
     def _is_weak_context_hit(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> bool:
         if hit.relation != CONTEXT_ONLY:
@@ -344,6 +479,59 @@ class RelevantEvidenceSelector:
             normalize_text(request_unit.location.text_source)
             or request_unit.location.location_explicit
             or request_unit.location.location_resolved
+        )
+
+    def _is_precise_scope_change_candidate(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> bool:
+        if hit.relation not in {DIRECT_POSITIVE, PARTIAL_POSITIVE}:
+            return False
+        if not has_precise_location(request_unit):
+            return False
+        if self._precise_location_support(hit) < self.config.min_precise_location_support:
+            return False
+        if not self._has_observed_change(hit):
+            return False
+        slots = set(hit.covered_slots)
+        if slots & {"operation", "aspect"}:
+            return True
+        if hit.verifier_scores.get("qwen_operation_match", 0.0) >= 1.0:
+            return True
+        if hit.verifier_scores.get("qwen_aspect_match", 0.0) >= 1.0:
+            return True
+        return self._pairwise_score(hit) >= 0.82
+
+    def _is_precise_standalone_support(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> bool:
+        if not has_precise_location(request_unit):
+            return False
+        if hit.relation == COUNTER_EVIDENCE:
+            return False
+        if self._precise_location_support(hit) < self.config.min_precise_location_support:
+            return False
+        if self._pairwise_score(hit) < 0.84:
+            return False
+        return "location" in set(hit.covered_slots)
+
+    def _is_broad_scope_noise(
+        self,
+        request_unit: CoreRequestUnit,
+        hit: EvidenceRetrievalHit,
+        precise_groups: set[str],
+    ) -> bool:
+        if self._precise_location_support(hit) >= self.config.min_precise_location_support:
+            return False
+        if self._contains_request_content_term(request_unit, hit, include_path=False):
+            return False
+        if self._block_group_key(hit) in precise_groups:
+            return False
+        if hit.relation == DIRECT_POSITIVE and self._pairwise_score(hit) >= 0.82 and self._has_observed_change(hit):
+            return False
+        return "location" in set(hit.covered_slots)
+
+    @staticmethod
+    def _precise_location_support(hit: EvidenceRetrievalHit) -> float:
+        return max(
+            float(hit.slot_scores.get("location_precise", 0.0) or 0.0),
+            float(hit.slot_scores.get("location_boundary", 0.0) or 0.0),
+            float(hit.slot_scores.get("location_structure", 0.0) or 0.0),
         )
 
     @staticmethod

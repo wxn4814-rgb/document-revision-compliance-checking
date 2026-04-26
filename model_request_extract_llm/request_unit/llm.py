@@ -65,6 +65,33 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
         },
     },
     {
+        "input": "第 2.2 节开头请先补一句“为什么要先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "第 2.2 节开头请先补一句“为什么要先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+                    "target": {
+                        "text_source": "“为什么要先做偏差分析再做纠偏”的动机说明",
+                        "target_explicit": "为什么要先做偏差分析再做纠偏",
+                        "target_resolved": None,
+                        "aspect_text": "动机说明",
+                    },
+                    "action": {
+                        "text_source": "先补一句",
+                        "suggestion_text": "第 2.2 节开头先补一句“为什么要先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+                        "operations": ["add", "rewrite"],
+                    },
+                    "location": {
+                        "text_source": "第 2.2 节开头",
+                        "location_explicit": ["2.2节"],
+                        "location_resolved": ["2.2节开头"],
+                    },
+                    "reasons": None,
+                }
+            ]
+        },
+    },
+    {
         "input": "请将第 2 节标题中的“待定”去除，并给出最终、正式的章节标题。“研究问题与总体框架（待定）” 不应出现在投稿版本中。",
         "output": {
             "request_units": [
@@ -242,6 +269,33 @@ REQUEST_UNIT_FEW_SHOT_EXAMPLES: list[dict[str, Any]] = [
                     },
                     "reasons": ["读者仍难以准确把握 ε₂ 的可观测性来源"],
                 },
+            ]
+        },
+    },
+    {
+        "input": "第 3.2 节结果段中的“全部20组实验均顺利通过”建议改成包含“零误差检验”的具体表述，并明确保留“零误差检验”这一检验名称。",
+        "output": {
+            "request_units": [
+                {
+                    "request_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”建议改成包含“零误差检验”的具体表述，并明确保留“零误差检验”这一检验名称",
+                    "target": {
+                        "text_source": "“全部20组实验均顺利通过”",
+                        "target_explicit": "全部20组实验均顺利通过",
+                        "target_resolved": None,
+                        "aspect_text": "结果表述",
+                    },
+                    "action": {
+                        "text_source": "改成包含“零误差检验”的具体表述",
+                        "suggestion_text": "将“全部20组实验均顺利通过”改成包含“零误差检验”的具体表述，并明确保留“零误差检验”这一检验名称",
+                        "operations": ["rewrite", "add"],
+                    },
+                    "location": {
+                        "text_source": "第 3.2 节结果段",
+                        "location_explicit": ["3.2节"],
+                        "location_resolved": ["3.2节结果段"],
+                    },
+                    "reasons": ["原表述过于笼统"],
+                }
             ]
         },
     },
@@ -537,19 +591,28 @@ REQUEST_EXTRACTION_ATOMICITY_RULES = [
     "若 action.text_source 中出现‘并、以及、与、和、同时、尤其、例如A、B、C’，必须检查并列项是否能分别检索证据；能分别检查就必须拆分。",
     "章节号、图号、表号、段落名同时出现多个时，通常说明存在多个 target 或多个 location；不要硬合并成一个 target。",
     "拆分后的 unit 可以共享同一段原因、同一软位置或同一原文上下文，但 target.aspect_text 和 action.text_source 必须分别保持单一。",
+    "若后半句只是顺序约束或组织约束，如‘再进入后文’‘再讨论下文’‘再展开后续内容’，而不是新的可独立验收交付物，则不要单独拆出新 RU。",
+    "若后半句只是约束同一改写必须包含/保留某内容，如‘并明确保留X’‘改成包含X的表述’，应与前一个 rewrite/add 动作合并为同一 RU，而不是再拆一个‘保留X’的 RU。",
 ]
 
 REQUEST_EXTRACTION_TARGET_RULES = [
+    "target_explicit 优先抽可直接在 origin/revised 中对照核查的最小对象，如引号中的词句、括号片段、术语、检验名称、公式符号、标题中的具体词。",
+    "不要把‘本节’‘整段’‘结果段’‘第X节’这类范围或位置短语当成 target，除非 action 的确直接作用于整个段落/标题本身。",
+    "如果评论是‘把 A 改成包含 B 的表述’，target_explicit 优先填旧表述 A；B 是改写约束，不要单独再拆一个 target。",
+    "如果同一句里同时出现具体错误项和位置范围，target_explicit 取具体错误项，location 保留位置范围。",
+    "target_explicit 应尽量短、尽量具体、尽量可逐字核验；只有原文没有稳定对象时，才使用 target_resolved。",
 ]
 
 REQUEST_EXTRACTION_ACTION_RULES = [
-    "operations 是该动作可能对应的修改类型集合，可以多值；不要为了唯一答案强行单选。",
+    "operations 是该动作可能对应的最小必要修改类型集合，可以多值；按主操作在前，不要为了保险把 add、rewrite、delete 全部塞满。",
     "add：补充、新增、加入缺失内容。",
     "rewrite：修改、澄清、统一、改写、修正已有内容。",
     "delete：删除、去掉、移除已有内容。",
     "move：调整位置、顺序或结构。",
     "other：无法稳定归类时使用。",
     "不清楚、没有说明、分析不足这类请求，若证据可能来自新增或改写，通常输出 ['add', 'rewrite'] 或 ['rewrite', 'add']。",
+    "若动作本质是改写现有表述，只因为改写后要保留/包含某关键词，不要额外加 delete；优先用 ['rewrite'] 或 ['rewrite', 'add']。",
+    "若动作本质是删除某个显式短语，但删除后通常伴随载体句子顺写，可输出 ['delete', 'rewrite']。",
 ]
 
 REQUEST_EXTRACTION_OUTPUT_RULES = [

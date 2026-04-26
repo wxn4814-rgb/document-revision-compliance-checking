@@ -53,6 +53,55 @@ LOW_VALUE_TERMS = {
     "修正",
 }
 
+PRECISE_LOCATION_MARKERS = (
+    "\u6807\u9898",
+    "\u9898\u540d",
+    "\u9996\u6bb5",
+    "\u9996\u53e5",
+    "\u5f00\u5934",
+    "\u5f00\u7bc7",
+    "\u8d77\u59cb",
+    "\u672b\u5c3e",
+    "\u7ed3\u5c3e",
+    "\u6700\u540e\u4e00\u6bb5",
+    "\u7ed3\u679c\u6bb5",
+    "\u7b2c\u4e00\u6bb5",
+    "\u7b2c\u4e8c\u6bb5",
+    "\u7b2c\u4e09\u6bb5",
+    "\u9996\u6b21\u51fa\u73b0",
+    "title",
+    "heading",
+    "opening",
+    "beginning",
+    "first sentence",
+    "first paragraph",
+    "last paragraph",
+)
+TITLE_MARKERS = ("\u6807\u9898", "\u9898\u540d", "title", "heading")
+START_MARKERS = (
+    "\u9996\u6bb5",
+    "\u9996\u53e5",
+    "\u5f00\u5934",
+    "\u5f00\u7bc7",
+    "\u8d77\u59cb",
+    "\u7b2c\u4e00\u6bb5",
+    "\u9996\u6b21\u51fa\u73b0",
+    "opening",
+    "beginning",
+    "first sentence",
+    "first paragraph",
+)
+END_MARKERS = (
+    "\u672b\u5c3e",
+    "\u7ed3\u5c3e",
+    "\u6700\u540e\u4e00\u6bb5",
+    "ending",
+    "at the end",
+    "last paragraph",
+)
+PARAGRAPH_MARKERS = ("\u6bb5", "\u7ed3\u679c\u6bb5", "paragraph")
+SENTENCE_MARKERS = ("\u9996\u53e5", "\u53e5", "sentence")
+
 
 def request_unit_from_payload(payload: dict) -> CoreRequestUnit:
     target = payload.get("target") or {}
@@ -140,6 +189,38 @@ def slot_terms(unit: CoreRequestUnit) -> dict[str, list[str]]:
     }
 
 
+def raw_location_terms(unit: CoreRequestUnit) -> list[str]:
+    return unique_keep_order(
+        [
+            unit.location.text_source,
+            *(unit.location.location_explicit or []),
+            *(unit.location.location_resolved or []),
+        ]
+    )
+
+
+def location_descriptor_terms(unit: CoreRequestUnit) -> list[str]:
+    descriptors: list[str] = []
+    for term in raw_location_terms(unit):
+        descriptors.extend(_location_descriptors_from_text(term))
+    return unique_keep_order(descriptors)
+
+
+def precise_location_terms(unit: CoreRequestUnit) -> list[str]:
+    out: list[str] = []
+    for term in raw_location_terms(unit):
+        text = normalize_text(term)
+        if not text or not _looks_precise_location_text(text):
+            continue
+        out.append(text)
+        out.extend(_strip_section_locator_prefix(text))
+    return [term for term in unique_keep_order(out) if _is_high_value_retrieval_term(term)]
+
+
+def has_precise_location(unit: CoreRequestUnit) -> bool:
+    return bool(precise_location_terms(unit) or location_descriptor_terms(unit))
+
+
 def expanded_slot_terms(unit: CoreRequestUnit) -> dict[str, list[str]]:
     return {slot: expand_retrieval_terms(terms) for slot, terms in slot_terms(unit).items()}
 
@@ -210,6 +291,47 @@ def _is_high_value_retrieval_term(term: str) -> bool:
     if text in LOW_VALUE_TERMS:
         return False
     return True
+
+
+def _looks_precise_location_text(text: str) -> bool:
+    lowered = normalize_text(text).lower()
+    if not lowered:
+        return False
+    return any(marker.lower() in lowered for marker in PRECISE_LOCATION_MARKERS)
+
+
+def _location_marker_terms(text: str) -> list[str]:
+    lowered = normalize_text(text).lower()
+    terms: list[str] = []
+    if any(marker.lower() in lowered for marker in TITLE_MARKERS):
+        terms.append("\u6807\u9898")
+    if any(marker.lower() in lowered for marker in START_MARKERS):
+        terms.append("\u5f00\u5934")
+    if any(marker.lower() in lowered for marker in END_MARKERS):
+        terms.append("\u7ed3\u5c3e")
+    if any(marker.lower() in lowered for marker in PARAGRAPH_MARKERS):
+        terms.append("\u6bb5")
+    if any(marker.lower() in lowered for marker in SENTENCE_MARKERS):
+        terms.append("\u53e5")
+    return unique_keep_order(terms)
+
+
+def _location_descriptors_from_text(text: str) -> list[str]:
+    lowered = normalize_text(text).lower()
+    descriptors: list[str] = []
+    if not lowered:
+        return descriptors
+    if any(marker.lower() in lowered for marker in TITLE_MARKERS):
+        descriptors.append("title")
+    if any(marker.lower() in lowered for marker in PARAGRAPH_MARKERS):
+        descriptors.append("paragraph")
+    if any(marker.lower() in lowered for marker in SENTENCE_MARKERS):
+        descriptors.append("sentence")
+    if any(marker.lower() in lowered for marker in START_MARKERS):
+        descriptors.append("start")
+    if any(marker.lower() in lowered for marker in END_MARKERS):
+        descriptors.append("end")
+    return unique_keep_order(descriptors)
 
 
 def _aliases_for_term(term: str) -> list[str]:

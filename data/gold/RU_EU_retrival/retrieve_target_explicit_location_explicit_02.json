@@ -1,0 +1,98 @@
+{
+  "schema_version": "evidence-retrieval-gold-v1",
+  "source_request_gold": "data/gold/RU/request_target_explicit_location_explicit_02.json",
+  "annotation_status": "draft_for_human_review",
+  "draft_note": "当前 relevant_evidence_ids 基于已确认的 _02 RU gold 与现有 EvidenceUnit 产物重生而来；其中既包含正向修改证据，也允许保留用于后续合规判定的反向/错位相关证据，请结合对比结果继续人工复核。",
+  "items": [
+    {
+      "request_id": "TEL201-RU01",
+      "request_text": "2节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除。",
+      "relevant_evidence_ids": ["BLK-9", "SPN-49"]
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "relevant_evidence_ids": ["BLK-9"]
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "relevant_evidence_ids": ["BLK-8", "SPN-46"]
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "request_text": "引言最后一段需要改写为中文的章节安排说明。",
+      "relevant_evidence_ids": ["BLK-8"]
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "request_text": "2.2节开头需要先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "relevant_evidence_ids": ["BLK-23", "SPN-76"]
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "request_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "relevant_evidence_ids": ["BLK-24", "SPN-77"]
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "request_text": "2.2.1节后文需要整理为三条独立规律。",
+      "relevant_evidence_ids": ["BLK-24", "SPN-77", "SPN-79"]
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "request_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "relevant_evidence_ids": ["BLK-24", "SPN-77"]
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "request_text": "2.3节首段需要改成以“本文采用迁移学习策略”开头的正式表述。",
+      "relevant_evidence_ids": ["BLK-48", "SPN-109"]
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "request_text": "2.3节首段中的“输入变量：包括...”需要改成“输入变量：...”。",
+      "relevant_evidence_ids": ["BLK-50", "SPN-112"]
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "request_text": "3.2节首段需要将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”。",
+      "relevant_evidence_ids": ["BLK-63", "SPN-129"]
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "request_text": "3.4节首段需要明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”。",
+      "relevant_evidence_ids": ["BLK-69", "SPN-140"]
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "request_text": "3.4节首段中关于扰乱模式的说明需要拆成两句。",
+      "relevant_evidence_ids": ["BLK-69", "SPN-140"]
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "request_text": "2.3.2节首句需要将模型公式说明和网络结构说明拆成两句。",
+      "relevant_evidence_ids": ["BLK-52", "SPN-115"]
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "request_text": "2.3.2节首句中的“环境—作物的非线性响应”需要改成“从输入到产量的非线性映射”。",
+      "relevant_evidence_ids": ["BLK-52", "SPN-115"]
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "request_text": "3.2节结果段中的“全部20组实验均顺利通过”需要改写为包含“零误差检验”的具体表述，例如“20组实验均顺利通过零误差检验”。",
+      "relevant_evidence_ids": ["BLK-64", "SPN-130"]
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "relevant_evidence_ids": ["BLK-17", "SPN-70"]
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "request_text": "“机制参考下界（MRLB）”一节首句需要将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出。",
+      "relevant_evidence_ids": ["BLK-17", "SPN-70"]
+    }
+  ]
+}

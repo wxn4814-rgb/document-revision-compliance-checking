@@ -1,6 +1,6 @@
 {
   "schema_version": "request-unit-gold-v1",
-  "source_file": "data/request_unit/requests/target_explicit_location_explicit.txt",
+  "source_file": "data/request_unit/requests/target_explicit_location_explicit_01.txt",
   "annotation_status": "human_validated",
   "items": [
     {

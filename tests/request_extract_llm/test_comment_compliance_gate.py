@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import json
+import uuid
+from pathlib import Path
+
+import pytest
 
 from model_compliance_checking.compliance_gate import (
     build_comment_compliance_inputs,
@@ -28,6 +32,47 @@ class _FakeChatCompletions:
 class _FakeClient:
     def __init__(self, payload: dict) -> None:
         self.chat = type("Chat", (), {"completions": _FakeChatCompletions(payload)})()
+
+
+def _workspace_temp_file(prefix: str) -> Path:
+    temp_dir = Path(__file__).resolve().parent / ".tmp_comment_gate"
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    return temp_dir / f"{prefix}-{uuid.uuid4().hex}.json"
+
+
+def test_load_request_unit_records_requires_first_class_comment_fields() -> None:
+    payload = {
+        "request_units": [
+            {
+                "request_id": "C01-RU01",
+                "request_text": "删除占位词",
+            }
+        ]
+    }
+    path = _workspace_temp_file("missing-comment-fields")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    with pytest.raises(ValueError, match="comment_id"):
+        load_request_unit_records(path)
+
+
+def test_load_request_unit_records_reads_first_class_comment_fields() -> None:
+    payload = {
+        "request_units": [
+            {
+                "request_id": "C01-RU01",
+                "comment_id": "C01",
+                "comment_text": "请删除占位词并补充定义说明。",
+                "request_text": "删除占位词",
+            }
+        ]
+    }
+    path = _workspace_temp_file("first-class-comment-fields")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    records = load_request_unit_records(path)
+
+    assert len(records) == 1
+    assert records[0].comment_id == "C01"
+    assert records[0].comment_text == "请删除占位词并补充定义说明。"
 
 
 def test_build_comment_inputs_groups_multiple_ru_under_same_comment() -> None:

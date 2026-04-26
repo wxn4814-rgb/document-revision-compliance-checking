@@ -1,0 +1,254 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-214517-b00a8730-full-chain\\request_units.json",
+    "retrieved_evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-214517-b00a8730-full-chain\\retrieved_evidence_units.json",
+    "ru_compliance_decisions_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-214517-b00a8730-full-chain\\compliance_decisions.json",
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+    "retrieval_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\retrieve_target_explicit_location_explicit_02.json",
+    "ru_compliance_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_compliance_gate\\ru_compliance_target_explicit_location_explicit_02.json",
+    "comment_compliance_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RC_compliance_gate\\rc_compliance_target_explicit_location_explicit_02.json"
+  },
+  "note": "Comment-level compliance decisions for the full chain run.",
+  "decisions": [
+    {
+      "comment_id": "RC01",
+      "comment_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+      "verdict": "not_complied",
+      "confidence": 0.92,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "RU-1"
+      ],
+      "insufficient_ru_ids": [
+        "RU-2"
+      ],
+      "blocking_ru_ids": [
+        "RU-1"
+      ],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "explanation": "RU-1 明确要求删除英文残留句，但证据确凿显示该句未被删除，构成硬性未满足义务；RU-2 虽因缺乏证据被判 insufficient_evidence，但其本身不构成独立合规依据，且无法弥补 RU-1 的实质性失败。根据判定规则，存在一个清晰、无争议的 unsatisfied blocking RU（RU-1），即导致整个 RequestComment 无法达到 complied 或 partially_complied，应直接判为 not_complied。",
+      "notes": [
+        "RU-2 的 insufficient_evidence 不改变整体结论：即使该 RU 后续被证实满足，RU-1 的失败已足以使整条评论未被解决；‘统一为中文’是 RU-1 删除要求的延伸目标，但 RU-1 的失败已使该目标失去基础。"
+      ]
+    },
+    {
+      "comment_id": "RC02",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "verdict": "not_complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "RU-3"
+      ],
+      "insufficient_ru_ids": [
+        "RU-4"
+      ],
+      "blocking_ru_ids": [
+        "RU-3"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "explanation": "RU-3 明确判定为 not_complied，且证据确凿（SPN-46 和 BLK-8 均显示英文句完整保留、未删除、未改写为中文），构成对评论核心义务的完全违背；RU-4 虽为 insufficient_evidence，但其内容实质已涵盖在 RU-3 中（‘改写为中文的章节安排说明’是 RU-3 的子要求），故不改变整体未满足结论。根据规则，存在明确 blocking RU（RU-3）即应判为 not_complied。",
+      "notes": [
+        "RU-4 的 insufficient_evidence 属于冗余请求或证据遗漏，不影响 RU-3 已确立的实质性违规事实；评论整体目标（删除英文句 + 替换为规范中文说明）完全未实现。"
+      ]
+    },
+    {
+      "comment_id": "RC03",
+      "comment_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "verdict": "insufficient_evidence",
+      "confidence": 0.4,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [
+        "RU-5"
+      ],
+      "blocking_ru_ids": [
+        "RU-5"
+      ],
+      "key_evidence_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "explanation": "该RequestComment仅包含一个RU（RU-5），其义务是‘在第2.2节开头新增一句动机说明’，但所有RU级证据均位于2.2.1子节内部，未覆盖‘节开头’这一关键位置，且完全缺失‘动机说明’性质的语句；RU级判定已明确为insufficient_evidence，原因充分（目标槽位与位置槽位交集无证据），故评论级无法升格为complied、partially_complied或not_complied，须沿用最审慎结论。",
+      "notes": [
+        "RU-5是唯一子义务，且其insufficient_evidence判定基于证据空间实质性缺位（非模糊或冲突），符合fallback条件",
+        "不存在其他RU可支撑partial或full compliance判断",
+        "不可因‘无反对证据’而推定已满足——请求明确要求add操作，必须见到对应位置的新增动机句才能确认"
+      ]
+    },
+    {
+      "comment_id": "RC04",
+      "comment_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。",
+      "verdict": "not_complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "RU-7"
+      ],
+      "insufficient_ru_ids": [
+        "RU-6"
+      ],
+      "blocking_ru_ids": [
+        "RU-7"
+      ],
+      "key_evidence_ids": [
+        "BLK-24"
+      ],
+      "explanation": "RU-7明确要求将后文整理为三条独立规律，且不得与总述混在同一句中；但证据BLK-24显示修订后仍保留‘四种’结构、全部压缩在同一长句内，严重违反核心要求。RU-6虽为insufficient_evidence，但其义务（添加总述句）未被RU-7的失败所覆盖或补偿，且RU-7作为关键结构性修改请求已构成阻塞性缺陷，导致整个RequestComment无法达成合规。",
+      "notes": [
+        "RU-7的失败直接否定评论目标——结构重组与句式分离；RU-6缺乏证据不构成宽恕理由，反凸显整体修订缺失关键动作；'三条'与'独立句式'是刚性数量与形式要求，当前实现为零满足。"
+      ]
+    },
+    {
+      "comment_id": "RC05",
+      "comment_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [
+        "RU-8",
+        "RU-9"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-109",
+        "BLK-48",
+        "SPN-112",
+        "BLK-50"
+      ],
+      "explanation": "两个子请求（RU-8 和 RU-9）均被明确判定为 complied，且证据充分、位置准确、操作合规：RU-8 要求首段以‘本文采用迁移学习策略’开头，已由两处证据证实完成；RU-9 要求删除‘包括’一词并规范表述‘输入变量：...’，亦在2.3节首段对应位置（2.3.1小节起始）被双证据验证落实。无任何 RU 不满足或存疑，故整条 RequestComment 完全满足。",
+      "notes": [
+        "RU-8 与 RU-9 均属同一语境（2.3节首段），且改写位置一致、逻辑连贯，不存在交叉干扰或覆盖遗漏；所有关键证据均来自目标章节的起始区块，符合‘首段’的范围要求。"
+      ]
+    },
+    {
+      "comment_id": "RC06",
+      "comment_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”，用该表述直接点明本节讨论对象。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "RU-10"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "explanation": "该RequestComment仅包含一个原子义务（RU-10），即在第3.2节首段将‘机制参考下界（MRLB）’改写为‘机制参考下界（MRLB）的正确性’。RU-level决策明确判定为complied，证据充分（SPN-129与BLK-63均证实原文已按要求精准替换），无任何未满足或模糊之处，故评论级结论应为complied。",
+      "notes": [
+        "本评论为单RU结构，无部分满足或冲突情形；无需降级为partial或not_complied。"
+      ]
+    },
+    {
+      "comment_id": "RC07",
+      "comment_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+      "verdict": "partially_complied",
+      "confidence": 0.75,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [
+        "RU-11"
+      ],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [
+        "RU-12"
+      ],
+      "blocking_ru_ids": [
+        "RU-11"
+      ],
+      "key_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "explanation": "RU-11 部分满足：语义上已体现‘不包含 SYs’，但未落实于第3.4节‘首段’且未以独立显式陈述句形式写出，位置与表达形式双重义务未完全达成；RU-12 因证据严重错位（全部出自3.1节而非3.4节）、术语不匹配（‘偏差模式’≠‘扰乱模式’）、且无上下文支持等同，导致无法判断其是否被处理，属 insufficient_evidence。因存在一个明确部分满足的 RU 且无任何 RU 被判定为 not_complied，整体 comment 不满足 complied 条件，但亦非完全未响应，故判为 partially_complied。",
+      "notes": [
+        "RU-11 是 blocking RU：其位置与形式要求未满足，直接阻碍 comment 全面合规；RU-12 的 insufficient_evidence 不构成 blocking，但加剧了整体判断的不确定性，需后续补充精准证据"
+      ]
+    },
+    {
+      "comment_id": "RC08",
+      "comment_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "RU-14"
+      ],
+      "insufficient_ru_ids": [
+        "RU-13"
+      ],
+      "blocking_ru_ids": [
+        "RU-14"
+      ],
+      "key_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "explanation": "RU-14 明确要求将‘环境—作物的非线性响应’替换为‘从输入到产量的非线性映射’，且证据SPN-115和BLK-52均显示原文未作任何修改，构成明确未履行；RU-13虽因无检索证据被判insufficient_evidence，但其本身不构成独立可满足义务，而RU-14作为关键改写要求已彻底未满足，导致整个RequestComment无法被认定为complied或partially_complied，故整体判为not_complied。",
+      "notes": [
+        "RU-13缺乏证据不影响对RU-14的确定性判断；RU-14是阻断性义务（blocking RU），其未满足直接否决complied与partially_complied可能。"
+      ]
+    },
+    {
+      "comment_id": "RC09",
+      "comment_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”，并明确保留“零误差检验”这一检验名称。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "RU-15"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-130",
+        "BLK-64"
+      ],
+      "explanation": "该RequestComment仅包含一个RU（RU-15），其全部义务（改写表述+显式保留‘零误差检验’名称）均已由两处高相关性改写单元（SPN-130、BLK-64）完整满足，无任何未满足或模糊点，符合complied判定标准。",
+      "notes": [
+        "RU-15为唯一子义务，且已明确complied；无需降级为partially_complied或not_complied。"
+      ]
+    },
+    {
+      "comment_id": "RC10",
+      "comment_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+      "verdict": "not_complied",
+      "confidence": 0.985,
+      "satisfied_ru_ids": [
+        "RU-16"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "RU-17"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "RU-17"
+      ],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "explanation": "RU-16已满足（括号片段被成功删除），但RU-17明确要求将‘在 ZET 检验通过后再讨论 MRLB’作为句子主干直接写出，且禁止括号插入；而修订后文本主干仍是‘ZET 检验通过后对两次校准进行对比发现……’，既未出现‘讨论 MRLB’这一核心动作，也未将其设为语法主干，完全偏离请求意图。RU-17构成阻断性未满足项，导致整个RequestComment无法视为 complied 或 partially_complied。",
+      "notes": [
+        "RU-17是强约束性操作请求（必须重写为主干句），其未实现不可被RU-16的合规所弥补；部分满足不等于部分合规——此处是‘关键义务缺失’，非‘部分完成’。"
+      ]
+    }
+  ]
+}

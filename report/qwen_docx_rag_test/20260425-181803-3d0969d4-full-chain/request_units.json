@@ -1,0 +1,387 @@
+{
+  "source": {
+    "request_comment_path": "E:\\pythonProjects\\documnet_compare\\data\\request_unit\\requests\\target_explicit_location_explicit_02.txt"
+  },
+  "request_units": [
+    {
+      "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+      "target": {
+        "text_source": "“Detailed information refers to Sections 2.1-2.3.”",
+        "target_explicit": "Detailed information refers to Sections 2.1-2.3.",
+        "target_resolved": null,
+        "aspect_text": "英文残留"
+      },
+      "action": {
+        "text_source": "需要删除",
+        "suggestion_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节首段末尾",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节首段末尾"
+        ]
+      },
+      "reasons": [
+        "将整段统一为中文，不再出现英文句子"
+      ]
+    },
+    {
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "target": {
+        "text_source": "“The reminder of this paper...”",
+        "target_explicit": "The reminder of this paper...",
+        "target_resolved": null,
+        "aspect_text": "英文模板句"
+      },
+      "action": {
+        "text_source": "需要删除",
+        "suggestion_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言最后一段",
+        "location_explicit": null,
+        "location_resolved": [
+          "引言最后一段"
+        ]
+      },
+      "reasons": [
+        "改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式"
+      ]
+    },
+    {
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "target": {
+        "text_source": "“为什么先做偏差分析再做纠偏”的动机说明",
+        "target_explicit": "为什么先做偏差分析再做纠偏",
+        "target_resolved": null,
+        "aspect_text": "动机说明"
+      },
+      "action": {
+        "text_source": "请先补一句",
+        "suggestion_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.2 节开头",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节开头"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。",
+      "target": {
+        "text_source": "“偏差大小规律如下”",
+        "target_explicit": "偏差大小规律",
+        "target_resolved": null,
+        "aspect_text": "总述"
+      },
+      "action": {
+        "text_source": "请先加一句",
+        "suggestion_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.2.1 小节开头",
+        "location_explicit": [
+          "2.2.1节"
+        ],
+        "location_resolved": [
+          "2.2.1节开头"
+        ]
+      },
+      "reasons": [
+        "把后文整理为三条独立规律，不要把总述和分点内容混在一句里"
+      ]
+    },
+    {
+      "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+      "target": {
+        "text_source": "“本文采用迁移学习策略”",
+        "target_explicit": "本文采用迁移学习策略",
+        "target_resolved": null,
+        "aspect_text": "正式表述开头"
+      },
+      "action": {
+        "text_source": "请改成以...开头",
+        "suggestion_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.3 节首段",
+        "location_explicit": [
+          "2.3节"
+        ],
+        "location_resolved": [
+          "2.3节首段"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述，并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词。",
+      "target": {
+        "text_source": "“输入变量：包括...”",
+        "target_explicit": "输入变量：包括...",
+        "target_resolved": null,
+        "aspect_text": "用词冗余"
+      },
+      "action": {
+        "text_source": "删除“包括”一词",
+        "suggestion_text": "并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.3 节首段",
+        "location_explicit": [
+          "2.3节"
+        ],
+        "location_resolved": [
+          "2.3节首段"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”，用该表述直接点明本节讨论对象。",
+      "target": {
+        "text_source": "“机制参考下界（MRLB）”",
+        "target_explicit": "机制参考下界（MRLB）",
+        "target_resolved": null,
+        "aspect_text": "讨论对象指称准确性"
+      },
+      "action": {
+        "text_source": "请将...改写为...",
+        "suggestion_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 3.2 节首段",
+        "location_explicit": [
+          "3.2节"
+        ],
+        "location_resolved": [
+          "3.2节首段"
+        ]
+      },
+      "reasons": [
+        "用该表述直接点明本节讨论对象"
+      ]
+    },
+    {
+      "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+      "target": {
+        "text_source": "“仅使用前三种彩票扰乱模式，不包含 SYs”",
+        "target_explicit": "前三种彩票扰乱模式，不包含 SYs",
+        "target_resolved": null,
+        "aspect_text": "使用范围明确性"
+      },
+      "action": {
+        "text_source": "请明确写出",
+        "suggestion_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 3.4 节首段",
+        "location_explicit": [
+          "3.4节"
+        ],
+        "location_resolved": [
+          "3.4节首段"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”；并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句。",
+      "target": {
+        "text_source": "关于扰乱模式的说明",
+        "target_explicit": "扰乱模式的说明",
+        "target_resolved": null,
+        "aspect_text": "句式结构清晰性"
+      },
+      "action": {
+        "text_source": "拆成两句",
+        "suggestion_text": "并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 3.4 节首段",
+        "location_explicit": [
+          "3.4节"
+        ],
+        "location_resolved": [
+          "3.4节首段"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+      "target": {
+        "text_source": "模型公式说明和网络结构说明",
+        "target_explicit": "模型公式说明、网络结构说明",
+        "target_resolved": null,
+        "aspect_text": "句式结构清晰性"
+      },
+      "action": {
+        "text_source": "拆成两句",
+        "suggestion_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.3.2 小节首句",
+        "location_explicit": [
+          "2.3.2节"
+        ],
+        "location_resolved": [
+          "2.3.2节首句"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句，并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法。",
+      "target": {
+        "text_source": "“环境—作物的非线性响应”",
+        "target_explicit": "环境—作物的非线性响应",
+        "target_resolved": null,
+        "aspect_text": "术语准确性"
+      },
+      "action": {
+        "text_source": "改成“从输入到产量的非线性映射”",
+        "suggestion_text": "并把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.3.2 小节首句",
+        "location_explicit": [
+          "2.3.2节"
+        ],
+        "location_resolved": [
+          "2.3.2节首句"
+        ]
+      },
+      "reasons": [
+        "不要再使用前一种概括性说法"
+      ]
+    },
+    {
+      "request_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”，并明确保留“零误差检验”这一检验名称。",
+      "target": {
+        "text_source": "“全部20组实验均顺利通过”",
+        "target_explicit": "全部20组实验均顺利通过",
+        "target_resolved": null,
+        "aspect_text": "表述具体性"
+      },
+      "action": {
+        "text_source": "建议改为",
+        "suggestion_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 3.2 节结果段",
+        "location_explicit": [
+          "3.2节"
+        ],
+        "location_resolved": [
+          "3.2节结果段"
+        ]
+      },
+      "reasons": [
+        "并明确保留“零误差检验”这一检验名称"
+      ]
+    },
+    {
+      "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+      "target": {
+        "text_source": "“（及ZET检验通过后）”",
+        "target_explicit": "（及ZET检验通过后）",
+        "target_resolved": null,
+        "aspect_text": "括号插入说明"
+      },
+      "action": {
+        "text_source": "请删除括号片段",
+        "suggestion_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“机制参考下界（MRLB）”一节首句",
+        "location_explicit": [
+          "机制参考下界（MRLB）"
+        ],
+        "location_resolved": [
+          "机制参考下界（MRLB）一节首句"
+        ]
+      },
+      "reasons": null
+    },
+    {
+      "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+      "target": {
+        "text_source": "“在 ZET 检验通过后再讨论 MRLB”",
+        "target_explicit": "在 ZET 检验通过后再讨论 MRLB",
+        "target_resolved": null,
+        "aspect_text": "句子主干显化"
+      },
+      "action": {
+        "text_source": "作为句子主干直接写出",
+        "suggestion_text": "并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“机制参考下界（MRLB）”一节首句",
+        "location_explicit": [
+          "机制参考下界（MRLB）"
+        ],
+        "location_resolved": [
+          "机制参考下界（MRLB）一节首句"
+        ]
+      },
+      "reasons": [
+        "不要再使用括号插入说明"
+      ]
+    }
+  ]
+}

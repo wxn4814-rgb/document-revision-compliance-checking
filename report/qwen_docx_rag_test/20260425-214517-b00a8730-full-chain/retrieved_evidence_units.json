@@ -1,0 +1,2885 @@
+{
+  "source": {
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-214517-b00a8730-full-chain\\evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260425-214517-b00a8730-full-chain\\request_units.json",
+    "embedding_backend": "qwen",
+    "embedding_cache_file": "E:\\pythonProjects\\documnet_compare\\report\\rag_embedding_cache\\qwen_embeddings.json"
+  },
+  "note": "Retrieved evidence is the final relevant EvidenceUnit set after Qwen pairwise verification and relevant-evidence selection. Recall-first candidates are written to recall_candidate_pool.json.",
+  "counts": {
+    "request_units": 17,
+    "relevant_evidence_sets": 17,
+    "unique_relevant_evidence_units": 31
+  },
+  "request_relevant_evidence_units": [
+    {
+      "request_id": "RU-1",
+      "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "BLK-9",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.5891,
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.6194,
+              "lex": 0.4493,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 0.75,
+              "member_cov": 0.7757,
+              "length_penalty": 0.1389
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                14,
+                14
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                14,
+                14
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.824788,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "SPN-49",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.995,
+          "old_id": "blk_8_span_1",
+          "new_id": "blk_8_span_1",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "fragment_support": 1.0
+            },
+            "notes": [
+              "micro_fragment_match"
+            ],
+            "old_position": {
+              "span": [
+                1,
+                1
+              ],
+              "blocks": [
+                "blk_8"
+              ]
+            },
+            "new_position": {
+              "span": [
+                1,
+                1
+              ],
+              "blocks": [
+                "blk_8"
+              ]
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.739053,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-2",
+      "request_text": "并将整段统一为中文，不再出现英文句子",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    },
+    {
+      "request_id": "RU-3",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-46",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_7_span_0",
+          "new_id": "blk_7_span_0",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "blk_7"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_7"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_7"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_7"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.757305,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "BLK-8",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.9636,
+          "old_id": "blk_7",
+          "new_id": "blk_7",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "12"
+          ],
+          "new_path": [
+            "Introduction",
+            "12"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                12,
+                12
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                12,
+                12
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.832197,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-4",
+      "request_text": "改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    },
+    {
+      "request_id": "RU-5",
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+      "coverage": {
+        "target": false,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "BLK-24",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8445,
+          "old_id": "blk_34",
+          "new_id": "blk_27",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.8786,
+              "lex": 0.75,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9,
+              "structure": 1.0,
+              "member_cov": 0.8649,
+              "length_penalty": 0.0196
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                47,
+                47
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                38,
+                38
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.55626,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SPN-77",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.6439,
+          "old_id": "blk_34_span_0|blk_34_span_1",
+          "new_id": "blk_27_span_0|blk_27_span_1",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "1",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "1",
+            "blk_27"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.6939,
+              "lex": 0.5,
+              "type": 0.85,
+              "order": 1.0,
+              "contain": 0.7647,
+              "structure": 1.0,
+              "member_cov": 0.51,
+              "member_min": 0.4754,
+              "cov_fwd": 0.7172,
+              "cov_bwd": 0.7197,
+              "min_fwd": 0.5965,
+              "min_bwd": 0.6015,
+              "unsupported_penalty": 0.0341,
+              "length_penalty": 0.0494
+            },
+            "notes": [
+              "2:2 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                1
+              ],
+              "blocks": [
+                "blk_34"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                1
+              ],
+              "blocks": [
+                "blk_27"
+              ]
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.476335,
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "operation"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-6",
+      "request_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    },
+    {
+      "request_id": "RU-7",
+      "request_text": "再把后文整理为三条独立规律",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 3,
+      "evidence_units": [
+        {
+          "evidence_id": "BLK-24",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8445,
+          "old_id": "blk_34",
+          "new_id": "blk_27",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.8786,
+              "lex": 0.75,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9,
+              "structure": 1.0,
+              "member_cov": 0.8649,
+              "length_penalty": 0.0196
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                47,
+                47
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                38,
+                38
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.981513,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        },
+        {
+          "evidence_id": "SPN-76",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.741,
+          "old_id": "blk_23_span_0",
+          "new_id": "blk_26_span_0|blk_26_span_1|blk_26_span_2",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "blk_23"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2",
+            "blk_26"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7843,
+              "lex": 0.7692,
+              "type": 1.0,
+              "order": 0.6703,
+              "contain": 0.8696,
+              "structure": 1.0,
+              "member_cov": 0.6008,
+              "member_min": 0.541,
+              "cov_fwd": 0.7406,
+              "cov_bwd": 0.6207,
+              "min_fwd": 0.7406,
+              "min_bwd": 0.5218,
+              "unsupported_penalty": 0.0461,
+              "length_penalty": 0.013
+            },
+            "notes": [
+              "1:3 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_23"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                2
+              ],
+              "blocks": [
+                "blk_26"
+              ]
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.579882,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-23",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8324,
+          "old_id": "blk_23",
+          "new_id": "blk_26",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "33"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "36"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7905,
+              "lex": 0.7692,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.8696,
+              "structure": 1.0,
+              "member_cov": 0.8258,
+              "length_penalty": 0.0059
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                33,
+                33
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                36,
+                36
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 3,
+          "candidate_score": 0.551663,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-8",
+      "request_text": "第 2.3 节首段请改成以“本文采用迁移学习策略”开头的正式表述",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-109",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.7666,
+          "old_id": "blk_58_span_0",
+          "new_id": "blk_51_span_0",
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "blk_58"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "blk_51"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.8421,
+              "lex": 0.7297,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 0.931,
+              "structure": 1.0,
+              "member_cov": 0.8641,
+              "member_min": 0.8641,
+              "cov_fwd": 0.8596,
+              "cov_bwd": 0.8596,
+              "min_fwd": 0.8596,
+              "min_bwd": 0.8596,
+              "unsupported_penalty": 0.0168,
+              "length_penalty": 0.099
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_58"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_51"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        },
+        {
+          "evidence_id": "BLK-48",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8921,
+          "old_id": "blk_58",
+          "new_id": "blk_51",
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "74"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "65"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9241,
+              "lex": 0.8955,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9677,
+              "structure": 1.0,
+              "member_cov": 0.9402,
+              "length_penalty": 0.0243
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                74,
+                74
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                65,
+                65
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.705551,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        }
+      ]
+    },
+    {
+      "request_id": "RU-9",
+      "request_text": "并将“输入变量：包括...”改成“输入变量：...”，删除“包括”一词",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 4,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-53",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.75,
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_13"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7724,
+              "lex": 0.6026,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 0.7833,
+              "structure": 1.0,
+              "member_cov": 0.7439,
+              "member_min": 0.7439,
+              "cov_fwd": 0.7433,
+              "cov_bwd": 0.7433,
+              "min_fwd": 0.7433,
+              "min_bwd": 0.7433,
+              "unsupported_penalty": 0.0308,
+              "length_penalty": 0.0248
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_12"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_13"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.93325,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        },
+        {
+          "evidence_id": "SPN-112",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.9593,
+          "old_id": "blk_60_span_0",
+          "new_id": "blk_53_span_0",
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_60"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_53"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9804,
+              "lex": 0.9394,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.982,
+              "member_min": 0.982,
+              "cov_fwd": 0.981,
+              "cov_bwd": 0.981,
+              "min_fwd": 0.981,
+              "min_bwd": 0.981,
+              "unsupported_penalty": 0.0023,
+              "length_penalty": 0.02
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_60"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_53"
+              ]
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.938105,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-50",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.9363,
+          "old_id": "blk_60",
+          "new_id": "blk_53",
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "77"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "68"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9804,
+              "lex": 0.9394,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.982,
+              "length_penalty": 0.0097
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                77,
+                77
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                68,
+                68
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 3,
+          "candidate_score": 0.93787,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8483,
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "20"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "21"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.8662,
+              "lex": 0.8,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9091,
+              "structure": 1.0,
+              "member_cov": 0.8752,
+              "length_penalty": 0.0237
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                20,
+                20
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                21,
+                21
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 4,
+          "candidate_score": 0.804717,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-10",
+      "request_text": "第 3.2 节首段请将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”，用该表述直接点明本节讨论对象",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 5,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-129",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.9316,
+          "old_id": "blk_74_span_0",
+          "new_id": "blk_67_span_0",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_74"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_67"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9592,
+              "lex": 0.9412,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.976,
+              "member_min": 0.976,
+              "cov_fwd": 0.9739,
+              "cov_bwd": 0.9739,
+              "min_fwd": 0.9739,
+              "min_bwd": 0.9739,
+              "unsupported_penalty": 0.0031,
+              "length_penalty": 0.0408
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_74"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_67"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.937822,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "BLK-63",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.9206,
+          "old_id": "blk_74",
+          "new_id": "blk_67",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9592,
+              "lex": 0.9412,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.976,
+              "length_penalty": 0.0198
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                99,
+                99
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                90,
+                90
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.93111,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "SPN-134",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.9385,
+          "old_id": "blk_76_span_1",
+          "new_id": "blk_69_span_1",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9412,
+              "lex": 0.9038,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 0.9592,
+              "structure": 1.0,
+              "member_cov": 0.9427,
+              "member_min": 0.9427,
+              "cov_fwd": 0.9418,
+              "cov_bwd": 0.9418,
+              "min_fwd": 0.9418,
+              "min_bwd": 0.9418,
+              "unsupported_penalty": 0.007,
+              "length_penalty": 0.0087
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                1,
+                1
+              ],
+              "blocks": [
+                "blk_76"
+              ]
+            },
+            "new_position": {
+              "span": [
+                1,
+                1
+              ],
+              "blocks": [
+                "blk_69"
+              ]
+            }
+          },
+          "rank": 3,
+          "candidate_score": 0.749842,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-7",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.9636,
+          "old_id": "blk_6",
+          "new_id": "blk_6",
+          "old_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "new_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "11"
+          ],
+          "new_path": [
+            "Introduction",
+            "11"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                11,
+                11
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                11,
+                11
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 4,
+          "candidate_score": 0.832197,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "SPN-45",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_6_span_2",
+          "new_id": "blk_6_span_2",
+          "old_text": "（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "new_text": "（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "2",
+            "blk_6"
+          ],
+          "new_path": [
+            "Introduction",
+            "2",
+            "blk_6"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                2,
+                2
+              ],
+              "blocks": [
+                "blk_6"
+              ]
+            },
+            "new_position": {
+              "span": [
+                2,
+                2
+              ],
+              "blocks": [
+                "blk_6"
+              ]
+            }
+          },
+          "rank": 5,
+          "candidate_score": 0.503744,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-11",
+      "request_text": "第 3.4 节首段请明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": false,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect",
+        "location"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-140",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8384,
+          "old_id": "blk_82_span_0",
+          "new_id": "blk_74_span_0",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_82"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_74"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.896,
+              "lex": 0.88,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.9448,
+              "member_min": 0.9448,
+              "cov_fwd": 0.9396,
+              "cov_bwd": 0.9396,
+              "min_fwd": 0.9396,
+              "min_bwd": 0.9396,
+              "unsupported_penalty": 0.0072,
+              "length_penalty": 0.098
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_82"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_74"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.807023,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-69",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8628,
+          "old_id": "blk_82",
+          "new_id": "blk_74",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "112"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "102"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.896,
+              "lex": 0.88,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.9448,
+              "length_penalty": 0.0475
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                112,
+                112
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                102,
+                102
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.807242,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-12",
+      "request_text": "并将关于扰乱模式的说明拆成两句，不要在同一句中连续堆叠多个并列分句",
+      "coverage": {
+        "target": false,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "target"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-76",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.741,
+          "old_id": "blk_23_span_0",
+          "new_id": "blk_26_span_0|blk_26_span_1|blk_26_span_2",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "blk_23"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2",
+            "blk_26"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7843,
+              "lex": 0.7692,
+              "type": 1.0,
+              "order": 0.6703,
+              "contain": 0.8696,
+              "structure": 1.0,
+              "member_cov": 0.6008,
+              "member_min": 0.541,
+              "cov_fwd": 0.7406,
+              "cov_bwd": 0.6207,
+              "min_fwd": 0.7406,
+              "min_bwd": 0.5218,
+              "unsupported_penalty": 0.0461,
+              "length_penalty": 0.013
+            },
+            "notes": [
+              "1:3 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_23"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                2
+              ],
+              "blocks": [
+                "blk_26"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.802555,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-23",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8324,
+          "old_id": "blk_23",
+          "new_id": "blk_26",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "33"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "36"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7905,
+              "lex": 0.7692,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.8696,
+              "structure": 1.0,
+              "member_cov": 0.8258,
+              "length_penalty": 0.0059
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                33,
+                33
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                36,
+                36
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.787865,
+          "covered_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-13",
+      "request_text": "第 2.3.2 小节首句请将模型公式说明和网络结构说明拆成两句",
+      "coverage": {
+        "target": false,
+        "aspect": false,
+        "location": false,
+        "operation": false
+      },
+      "missing_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "evidence_count": 0,
+      "evidence_units": []
+    },
+    {
+      "request_id": "RU-14",
+      "request_text": "把“环境—作物的非线性响应”改成“从输入到产量的非线性映射”，不要再使用前一种概括性说法",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": false
+      },
+      "missing_slots": [
+        "aspect",
+        "operation"
+      ],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-115",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_62_span_0",
+          "new_id": "blk_55_span_0",
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_62"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_55"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_62"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_55"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.851552,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "BLK-52",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.9636,
+          "old_id": "blk_62",
+          "new_id": "blk_55",
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "80"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "71"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                80,
+                80
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                71,
+                71
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.832197,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-15",
+      "request_text": "第 3.2 节结果段中的“全部20组实验均顺利通过”这一表述过于笼统，建议改为“20组实验均顺利通过零误差检验”，并明确保留“零误差检验”这一检验名称",
+      "coverage": {
+        "target": true,
+        "aspect": false,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [
+        "aspect"
+      ],
+      "evidence_count": 5,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-130",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.9113,
+          "old_id": "blk_75_span_0",
+          "new_id": "blk_68_span_0",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9333,
+              "lex": 0.8718,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 0.9714,
+              "structure": 1.0,
+              "member_cov": 0.9401,
+              "member_min": 0.9401,
+              "cov_fwd": 0.9382,
+              "cov_bwd": 0.9382,
+              "min_fwd": 0.9382,
+              "min_bwd": 0.9382,
+              "unsupported_penalty": 0.0074,
+              "length_penalty": 0.0289
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_75"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_68"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.855339,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "BLK-64",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.8052,
+          "old_id": "blk_75",
+          "new_id": "blk_68",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.8523,
+              "lex": 0.7121,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9792,
+              "structure": 1.0,
+              "member_cov": 0.8877,
+              "length_penalty": 0.056
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                100,
+                100
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                91,
+                91
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.749897,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "SPN-129",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.9316,
+          "old_id": "blk_74_span_0",
+          "new_id": "blk_67_span_0",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_74"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_67"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9592,
+              "lex": 0.9412,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.976,
+              "member_min": 0.976,
+              "cov_fwd": 0.9739,
+              "cov_bwd": 0.9739,
+              "min_fwd": 0.9739,
+              "min_bwd": 0.9739,
+              "unsupported_penalty": 0.0031,
+              "length_penalty": 0.0408
+            },
+            "notes": [
+              "1:1 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_74"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_67"
+              ]
+            }
+          },
+          "rank": 3,
+          "candidate_score": 0.74978,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-7",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 0.9636,
+          "old_id": "blk_6",
+          "new_id": "blk_6",
+          "old_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "new_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "11"
+          ],
+          "new_path": [
+            "Introduction",
+            "11"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                11,
+                11
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                11,
+                11
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 4,
+          "candidate_score": 0.832197,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "BLK-63",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.9206,
+          "old_id": "blk_74",
+          "new_id": "blk_67",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.9592,
+              "lex": 0.9412,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 0.976,
+              "length_penalty": 0.0198
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                99,
+                99
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                90,
+                90
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 5,
+          "candidate_score": 0.58182,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-16",
+      "request_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 6,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-70",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.787,
+          "old_id": "blk_17_span_0",
+          "new_id": "blk_20_span_0|blk_20_span_1",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.768,
+              "lex": 0.8409,
+              "type": 1.0,
+              "order": 0.8187,
+              "contain": 0.9487,
+              "structure": 1.0,
+              "member_cov": 0.6723,
+              "member_min": 0.6111,
+              "cov_fwd": 0.7956,
+              "cov_bwd": 0.6844,
+              "min_fwd": 0.7956,
+              "min_bwd": 0.5732,
+              "unsupported_penalty": 0.0339,
+              "length_penalty": 0.026
+            },
+            "notes": [
+              "1:2 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_17"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                1
+              ],
+              "blocks": [
+                "blk_20"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.9868,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        },
+        {
+          "evidence_id": "BLK-17",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.837,
+          "old_id": "blk_17",
+          "new_id": "blk_20",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7742,
+              "lex": 0.8409,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9487,
+              "structure": 1.0,
+              "member_cov": 0.8748,
+              "length_penalty": 0.0233
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                26,
+                26
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                29,
+                29
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        },
+        {
+          "evidence_id": "SPN-75",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_22_span_0",
+          "new_id": "blk_25_span_0",
+          "old_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "new_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_25"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_22"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_25"
+              ]
+            }
+          },
+          "rank": 3,
+          "candidate_score": 0.851552,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "SPN-6",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_0_span_5",
+          "new_id": "blk_0_span_5",
+          "old_text": "随后通过零误差检验（Zero-error Test）与统计分析将PE作为外推误差的机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。",
+          "new_text": "随后通过零误差检验（Zero-error Test）与统计分析将PE作为外推误差的机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。",
+          "old_path": [
+            "Abstract",
+            "5",
+            "blk_0"
+          ],
+          "new_path": [
+            "Abstract",
+            "5",
+            "blk_0"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                5,
+                5
+              ],
+              "blocks": [
+                "blk_0"
+              ]
+            },
+            "new_position": {
+              "span": [
+                5,
+                5
+              ],
+              "blocks": [
+                "blk_0"
+              ]
+            }
+          },
+          "rank": 4,
+          "candidate_score": 0.833336,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "SPN-43",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_6_span_0",
+          "new_id": "blk_6_span_0",
+          "old_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。",
+          "new_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。",
+          "old_path": [
+            "Introduction",
+            "blk_6"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_6"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_6"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_6"
+              ]
+            }
+          },
+          "rank": 5,
+          "candidate_score": 0.81512,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "SPN-155",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "match",
+          "score": 1.0,
+          "old_id": "blk_91_span_0",
+          "new_id": "blk_82_span_0",
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "blk_82"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 1.0,
+              "lex": 1.0,
+              "type": 1.0,
+              "order": 1.0,
+              "contain": 1.0,
+              "structure": 1.0,
+              "member_cov": 1.0,
+              "member_min": 1.0,
+              "cov_fwd": 1.0,
+              "cov_bwd": 1.0,
+              "min_fwd": 1.0,
+              "min_bwd": 1.0,
+              "unsupported_penalty": 0.0,
+              "length_penalty": 0.0
+            },
+            "notes": [
+              "1:1 span window",
+              "anchored_exact_1to1"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_91"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_82"
+              ]
+            }
+          },
+          "rank": 6,
+          "candidate_score": 0.802976,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "RU-17",
+      "request_text": "并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明",
+      "coverage": {
+        "target": true,
+        "aspect": true,
+        "location": true,
+        "operation": true
+      },
+      "missing_slots": [],
+      "evidence_count": 2,
+      "evidence_units": [
+        {
+          "evidence_id": "SPN-70",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.787,
+          "old_id": "blk_17_span_0",
+          "new_id": "blk_20_span_0|blk_20_span_1",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.768,
+              "lex": 0.8409,
+              "type": 1.0,
+              "order": 0.8187,
+              "contain": 0.9487,
+              "structure": 1.0,
+              "member_cov": 0.6723,
+              "member_min": 0.6111,
+              "cov_fwd": 0.7956,
+              "cov_bwd": 0.6844,
+              "min_fwd": 0.7956,
+              "min_bwd": 0.5732,
+              "unsupported_penalty": 0.0339,
+              "length_penalty": 0.026
+            },
+            "notes": [
+              "1:2 span window"
+            ],
+            "old_position": {
+              "span": [
+                0,
+                0
+              ],
+              "blocks": [
+                "blk_17"
+              ]
+            },
+            "new_position": {
+              "span": [
+                0,
+                1
+              ],
+              "blocks": [
+                "blk_20"
+              ]
+            }
+          },
+          "rank": 1,
+          "candidate_score": 0.967,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "missing_slots": []
+        },
+        {
+          "evidence_id": "BLK-17",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "edit_type": "rewrite",
+          "score": 0.837,
+          "old_id": "blk_17",
+          "new_id": "blk_20",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ],
+          "raw_details": {
+            "score_breakdown": {
+              "sem": 0.7742,
+              "lex": 0.8409,
+              "type": 1.0,
+              "order": 1.0,
+              "order_delta": 0.0,
+              "page": 0.5,
+              "contain": 0.9487,
+              "structure": 1.0,
+              "member_cov": 0.8748,
+              "length_penalty": 0.0233
+            },
+            "notes": [
+              "1:1 block window"
+            ],
+            "old_position": {
+              "block_span": [
+                26,
+                26
+              ],
+              "page_span": null
+            },
+            "new_position": {
+              "block_span": [
+                29,
+                29
+              ],
+              "page_span": null
+            }
+          },
+          "rank": 2,
+          "candidate_score": 0.79288,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ]
+        }
+      ]
+    }
+  ]
+}

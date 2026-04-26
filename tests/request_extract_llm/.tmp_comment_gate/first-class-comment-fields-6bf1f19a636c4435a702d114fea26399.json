@@ -1,0 +1,10 @@
+{
+  "request_units": [
+    {
+      "request_id": "C01-RU01",
+      "comment_id": "C01",
+      "comment_text": "请删除占位词并补充定义说明。",
+      "request_text": "删除占位词"
+    }
+  ]
+}

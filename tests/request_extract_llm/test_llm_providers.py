@@ -131,4 +131,7 @@ def test_request_unit_system_prompt_contains_target_atomicity_rules():
     assert "原子性与拆分" in prompt
     assert "增加一节X，列举Y并讨论Z" in prompt
     assert "action 与 operations" in prompt
-    assert "target 与 aspect" not in prompt
+    assert "target 与 aspect" in prompt
+    assert "target_explicit 优先抽可直接在 origin/revised 中对照核查的最小对象" in prompt
+    assert "若后半句只是顺序约束或组织约束" in prompt
+    assert "若后半句只是约束同一改写必须包含/保留某内容" in prompt
