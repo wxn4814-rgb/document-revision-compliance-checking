@@ -32,6 +32,10 @@ from tests.request_extract_llm.test_real_qwen_docx_rag_pipeline import (
 ROOT = Path(__file__).resolve().parents[2]
 GLOBAL_COMPLIANCE_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_compliance_decisions.json"
 GLOBAL_COMMENT_COMPLIANCE_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_comment_compliance_decisions.json"
+DEFAULT_RU_GOLD_FILE = ROOT / "data" / "gold" / "RU" / "request_target_explicit_location_explicit_02.json"
+DEFAULT_RETRIEVAL_GOLD_FILE = ROOT / "data" / "gold" / "RU_EU_retrival" / "retrieve_target_explicit_location_explicit_02.json"
+DEFAULT_RU_COMPLIANCE_GOLD_FILE = ROOT / "data" / "gold" / "RU_compliance_gate" / "ru_compliance_target_explicit_location_explicit_02.json"
+DEFAULT_COMMENT_COMPLIANCE_GOLD_FILE = ROOT / "data" / "gold" / "RC_compliance_gate" / "rc_compliance_target_explicit_location_explicit_02.json"
 
 
 def _gold_sources() -> dict[str, str]:
@@ -42,8 +46,16 @@ def _gold_sources() -> dict[str, str]:
         "ru_compliance_gold_file": "RU_COMPLIANCE_GOLD_FILE",
         "comment_compliance_gold_file": "RC_COMPLIANCE_GOLD_FILE",
     }
+    defaults = {
+        "ru_gold_file": DEFAULT_RU_GOLD_FILE,
+        "retrieval_gold_file": DEFAULT_RETRIEVAL_GOLD_FILE,
+        "ru_compliance_gold_file": DEFAULT_RU_COMPLIANCE_GOLD_FILE,
+        "comment_compliance_gold_file": DEFAULT_COMMENT_COMPLIANCE_GOLD_FILE,
+    }
     for target_key, env_name in env_mapping.items():
         value = os.getenv(env_name, "").strip().strip('"')
+        if not value and target_key in defaults:
+            value = str(defaults[target_key])
         if value:
             sources[target_key] = str(Path(value).resolve())
     return sources
@@ -434,8 +446,6 @@ class TestRealQwenFullChainPipeline:
             output_dir / "compliance_review_report.json",
             output_dir / "comment_compliance_review_report.json",
             output_dir / "gold_relevance_template.json",
-            output_dir / "recall_candidate_pool.json",
-            output_dir / "retrieval_diagnostics.json",
             output_dir / "full_chain_summary.json",
         ]:
             if extra_path.exists():
@@ -444,6 +454,8 @@ class TestRealQwenFullChainPipeline:
         print(f"\nEvidenceUnit output: {evidence_output}")
         print(f"RequestUnit output: {request_output}")
         print(f"RAG retrieved EvidenceUnit output: {retrieval_output}")
+        print(f"RAG recall candidate pool: {output_dir / 'recall_candidate_pool.json'}")
+        print(f"RAG retrieval diagnostics: {output_dir / 'retrieval_diagnostics.json'}")
         print(f"RU compliance output: {compliance_output}")
         print(f"Comment compliance output: {comment_output}")
         print(f"Metrics summary: {metrics_output}")

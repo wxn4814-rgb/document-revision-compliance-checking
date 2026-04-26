@@ -199,6 +199,26 @@ def raw_location_terms(unit: CoreRequestUnit) -> list[str]:
     )
 
 
+def explicit_location_terms(unit: CoreRequestUnit) -> list[str]:
+    return unique_keep_order(unit.location.location_explicit or [])
+
+
+def resolved_location_terms(unit: CoreRequestUnit) -> list[str]:
+    return unique_keep_order(
+        [
+            unit.location.text_source,
+            *(unit.location.location_resolved or []),
+        ]
+    )
+
+
+def scope_location_terms(unit: CoreRequestUnit) -> list[str]:
+    explicit_terms = explicit_location_terms(unit)
+    if explicit_terms:
+        return explicit_terms
+    return raw_location_terms(unit)
+
+
 def location_descriptor_terms(unit: CoreRequestUnit) -> list[str]:
     descriptors: list[str] = []
     for term in raw_location_terms(unit):
@@ -231,6 +251,7 @@ def expand_retrieval_terms(terms: Iterable[object]) -> list[str]:
         expanded.append(term)
         expanded.extend(_strip_section_locator_prefix(term))
         expanded.extend(_split_parallel_terms(term))
+        expanded.extend(_section_numbers_from_text(normalize_text(term)))
         expanded.extend(_aliases_for_term(term))
         expanded.extend(_symbol_variants(term))
     return [term for term in unique_keep_order(expanded) if _is_high_value_retrieval_term(term)]

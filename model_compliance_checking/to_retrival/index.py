@@ -3,11 +3,16 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any, Iterable, Protocol, Sequence
 
 from .evidence_unit_generate import EvidenceUnitGenerate, coerce_revision_bundle
 from .schemas import EvidenceUnit
-from .text import BM25Scorer, normalize_text, term_coverage, token_overlap, unique_keep_order
+from .text import BM25Scorer, normalize_text, term_coverage, token_overlap_tokens, tokenize, unique_keep_order
+
+
+class EmbeddingLike(Protocol):
+    def embed(self, text: str) -> list[float]:
+        ...
 
 
 def evidence_unit_from_payload(payload: dict[str, Any]) -> EvidenceUnit:
@@ -34,6 +39,10 @@ class EvidenceIndex:
     evidence_units: list[EvidenceUnit] = field(default_factory=list)
     _documents: list[str] = field(init=False, default_factory=list)
     _positions: dict[str, int] = field(init=False, default_factory=dict)
+    _field_text_cache: dict[tuple[str, tuple[str, ...]], str] = field(init=False, default_factory=dict)
+    _field_tokens_cache: dict[tuple[str, tuple[str, ...]], list[str]] = field(init=False, default_factory=dict)
+    _query_tokens_cache: dict[str, list[str]] = field(init=False, default_factory=dict)
+    _document_embedding_cache: dict[tuple[str, tuple[str, ...]], list[float]] = field(init=False, default_factory=dict)
     _bm25: BM25Scorer = field(init=False)
 
     def __post_init__(self) -> None:
@@ -59,6 +68,10 @@ class EvidenceIndex:
     def rebuild(self) -> None:
         self._documents = [evidence_unit.text_for_fields() for evidence_unit in self.evidence_units]
         self._positions = {evidence_unit.evidence_id: index for index, evidence_unit in enumerate(self.evidence_units)}
+        self._field_text_cache = {}
+        self._field_tokens_cache = {}
+        self._query_tokens_cache = {}
+        self._document_embedding_cache = {}
         self._bm25 = BM25Scorer(self._documents)
 
     @property
@@ -104,14 +117,71 @@ class EvidenceIndex:
         idx = self._positions.get(evidence.evidence_id)
         if idx is None:
             return 0.0
-        bm25 = self._bm25.normalized_score(query_text, idx)
-        field_text = evidence.text_for_fields(fields)
+        query_tokens = self._query_tokens(query_text)
+        bm25 = self._bm25.normalized_score_tokens(query_tokens, idx)
+        field_text = self.text_for_fields(evidence, fields)
         coverage = term_coverage(field_text, [query_text])
-        overlap = token_overlap(query_text, field_text)
+        overlap = token_overlap_tokens(query_tokens, self.tokens_for_fields(evidence, fields))
         return max(bm25, 0.75 * coverage + 0.25 * overlap)
 
     def coverage(self, terms: Sequence[str], evidence: EvidenceUnit, fields: Sequence[str] | None = None) -> float:
-        return term_coverage(evidence.text_for_fields(fields), unique_keep_order(terms))
+        return term_coverage(self.text_for_fields(evidence, fields), unique_keep_order(terms))
+
+    def text_for_fields(self, evidence: EvidenceUnit, fields: Sequence[str] | None = None) -> str:
+        key = self._field_key(evidence.evidence_id, fields)
+        cached = self._field_text_cache.get(key)
+        if cached is not None:
+            return cached
+        text = evidence.text_for_fields(fields)
+        self._field_text_cache[key] = text
+        return text
+
+    def tokens_for_fields(self, evidence: EvidenceUnit, fields: Sequence[str] | None = None) -> list[str]:
+        key = self._field_key(evidence.evidence_id, fields)
+        cached = self._field_tokens_cache.get(key)
+        if cached is not None:
+            return cached
+        tokens = tokenize(self.text_for_fields(evidence, fields))
+        self._field_tokens_cache[key] = tokens
+        return tokens
+
+    def get_document_embedding(self, evidence: EvidenceUnit, fields: Sequence[str] | None = None) -> list[float] | None:
+        return self._document_embedding_cache.get(self._field_key(evidence.evidence_id, fields))
+
+    def set_document_embedding(self, evidence: EvidenceUnit, vector: Iterable[float], fields: Sequence[str] | None = None) -> None:
+        self._document_embedding_cache[self._field_key(evidence.evidence_id, fields)] = [float(item) for item in vector]
+
+    def ensure_document_embeddings(
+        self,
+        embedding_model: EmbeddingLike,
+        *,
+        evidence_units: Sequence[EvidenceUnit] | None = None,
+        fields: Sequence[str] | None = None,
+    ) -> None:
+        target_units = evidence_units or self.evidence_units
+        for evidence in target_units:
+            key = self._field_key(evidence.evidence_id, fields)
+            if key in self._document_embedding_cache:
+                continue
+            text = normalize_text(self.text_for_fields(evidence, fields))
+            if not text:
+                self._document_embedding_cache[key] = []
+                continue
+            self._document_embedding_cache[key] = embedding_model.embed(text)
 
     def to_dict(self) -> dict:
         return {"evidence_units": [evidence_unit.to_dict() for evidence_unit in self.evidence_units]}
+
+    @staticmethod
+    def _field_key(evidence_id: str, fields: Sequence[str] | None = None) -> tuple[str, tuple[str, ...]]:
+        normalized_fields = tuple(fields or ["new_text", "old_text", "path"])
+        return evidence_id, normalized_fields
+
+    def _query_tokens(self, query_text: str) -> list[str]:
+        key = normalize_text(query_text).lower()
+        cached = self._query_tokens_cache.get(key)
+        if cached is not None:
+            return cached
+        tokens = tokenize(key)
+        self._query_tokens_cache[key] = tokens
+        return tokens

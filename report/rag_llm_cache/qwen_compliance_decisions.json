@@ -1582,6 +1582,395 @@
         }
       ],
       "notes": []
+    },
+    "31a6176baafe06142457e3e26e6a9f75b4a24727c784f4cb84b8a0cefd7aff92": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除第2节首段末尾的英文残留‘Detailed information refers to Sections 2.1-2.3.’"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "证据单元 BLK-9 明确显示：修改前文本包含目标英文句，且修改后文本中该英文句仍完整保留（未删除、未替换、未翻译），位置与请求完全一致（第2节首段末尾）。这直接违反了‘需要删除’的操作要求，构成明确的未满足义务。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradicting",
+          "reason": "新文本中仍存在原英文残留句‘Detailed information refers to Sections 2.1-2.3.’，且位于第2节首段末尾，证明删除操作未被执行。",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "49a12e56889fe76810ef7b8f99cd5d345fd401b9ca3fb63ed206647cd8670b21": {
+      "verdict": "not_complied",
+      "confidence": 0.92,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "整段统一为中文，不再出现英文句子"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "请求明确要求将第2节首段‘统一为中文，不再出现英文句子’，但证据单元BLK-9显示修订后文本仍保留英文句‘Detailed information refers to Sections 2.1-2.3.’，且该句未被删除或翻译。该英文句位于请求指定的‘第2节首段’范围内，属于目标语言统一性义务的直接违反。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradicting",
+          "reason": "修订后的new_text中仍包含未翻译的英文句子‘Detailed information refers to Sections 2.1-2.3.’，直接违背‘不再出现英文句子’的要求。",
+          "covered_points": [
+            "整段统一为中文，不再出现英文句子"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "29f338dbf61d0df02f7c3094458a324f32f37edd0c4fb0c6c40d67bc0bb479e0": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除英文模板句“The reminder of this paper...”",
+        "改写为中文的章节安排说明",
+        "明确交代后文的章节安排",
+        "不再保留该英文句式"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "证据单元BLK-8显示引言最后一段（对应位置）在修订前后完全一致，原英文模板句完整保留，未被删除，也未被替换为中文章节安排说明。这直接违反了请求中明确要求的删除+改写双重操作义务。",
+      "citations": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "contradicting",
+          "reason": "旧文本与新文本完全相同，仍包含完整的英文模板句“The reminder of this paper...”，且无任何中文章节安排内容，证明删除和改写均未执行。",
+          "covered_points": [
+            "删除英文模板句“The reminder of this paper...”",
+            "改写为中文的章节安排说明",
+            "明确交代后文的章节安排",
+            "不再保留该英文句式"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "8feeb9b4690d4ae2036f5720d8c39c8536a9fa7f4b64047f40259cbd6bf318b8": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "第 2.2 节开头缺少‘为什么先做偏差分析再做纠偏’的动机说明"
+      ],
+      "missing_evidence_reason": "证据集中所有 EvidenceUnits 均位于 2.2.1 子节内部（即‘偏差分析’具体内容段落），而非请求明确指定的‘第 2.2 节开头’位置；且所有修改均为术语微调（如‘偏差刻画’→‘偏差分析’）和表述润色，未新增任何关于‘为何先分析、后纠偏’的逻辑动机句。",
+      "explanation": "请求明确要求在 2.2 节‘开头’新增一句动机说明，属于典型的 add + location-constrained 任务。但全部证据均出现在 2.2.1 子节中段（blk_27 / blk_38），且内容仅涉及偏差分析方法的重述与术语统一，完全未出现解释‘分析先行必要性’的语句（如因果逻辑、流程依赖、避免误纠等）。证据覆盖 location（2.2 节内）但严重偏离 target（动机说明）与 aspect（why-first logic），属‘目标内容缺失于指定位置’，符合 not_complied 判定规则。",
+      "citations": [
+        {
+          "evidence_id": "SPN-77",
+          "role": "contradicting",
+          "reason": "该证据位于 2.2.1 节内部，仅重写偏差分析定义，未在 2.2 节开头添加任何动机性语句，直接违反位置与内容双重约束。",
+          "covered_points": [
+            "location",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "contradicting",
+          "reason": "同为 2.2.1 节内文本改写，扩充了分析项描述，但仍无‘先分析后纠偏’的逻辑依据，无法满足‘补一句动机说明’的核心义务。",
+          "covered_points": [
+            "location",
+            "operation"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "d1caf9699e82a45ced4b4b73d9e3ea5b3cbfa23d881ec976f662af08d61f4216": {
+      "verdict": "insufficient_evidence",
+      "confidence": 0.3,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "在2.2.1节开头添加总述句‘偏差大小规律如下’"
+      ],
+      "missing_evidence_reason": "证据单元SPN-77仅显示该小节标题和段落内容被重写（如‘偏差刻画’→‘偏差分析’，句式扩展），但未覆盖‘2.2.1节开头’位置，也未出现目标文本‘偏差大小规律如下’或其等价表述；既无新增句子的证据，也无该位置是否已插入的明确信息。",
+      "explanation": "请求明确要求在2.2.1节开头‘加一句’总述句‘偏差大小规律如下’，属add操作，目标文本、位置和语义功能（总述）均高度具体。所给证据SPN-77仅反映局部重写行为，未呈现节首新增句子，亦未提供节首原文或修订后节首内容，无法判断该添加是否发生。",
+      "citations": [
+        {
+          "evidence_id": "SPN-77",
+          "role": "context",
+          "reason": "仅说明2.2.1节内部某段落被改写，涉及术语调整与句式扩充，但未覆盖节首位置，未体现任何新增句子，对‘添加总述句’这一操作无支持或否定作用。",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "246750fe69bc4dab8d0d51da79bd7127bf718cafe66d25da1e2c22312d099a2f": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "将后文关于偏差大小的规律性陈述整理为三条独立规律"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "请求明确要求将‘后文’（即2.2.1节中关于偏差大小的规律性陈述）整理为‘三条’独立规律，但所给证据单元BLK-24显示：修订前后均保留了**四类**偏差模式（线性偏差、结构单调性、年度效应、N×P耦合热点），且未删减、合并或重归纳为三条；文本仅做了术语微调（如‘偏差刻画’→‘偏差分析’）和句式润色（如补充‘对二次校准偏差进行线性分解’），未改变‘四类并列结构’这一核心组织形式。因此，在已充分覆盖目标（后文偏差规律）、位置（2.2.1节）、动作（整理为三条）和方面（结构组织）的证据下，可确证该改写义务未被履行。",
+      "citations": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "contradicting",
+          "reason": "修订前后均明确列出四项并列规律（编号1–4），未缩减为三条，也未通过合并、抽象或重分类实现‘三条独立规律’的结构重组。",
+          "covered_points": [
+            "整理为三条独立规律"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f8fc9708aba13b3f59d0faaf65ea1b1f0c2dc1681ac44f923f4861942b03bf08": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "将总述与分点内容从单一句子中分离，改为总述独立成句、分点另起结构化列举"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "请求要求避免将总述（如'我们设定识别四类稳健偏差模式'）与后续四项分点内容混在同一句中。原始文本（BLK-24和SPN-77的old_text）确为典型混写：主句‘我们设定识别四类……’后直接以冒号引出带编号的四项，语法上构成一个超长单句，违反句法清晰性。修订后new_text统一改为‘本文对……开展了四种结构分解与稳定性分析：’作为独立总述句，随后换行/分项呈现(1)(2)(3)(4)，且每项内部亦通过动词短语（如‘对……进行线性分解’‘分析……’）实现主谓完整、句法自足。该改写明确实现了‘总述与分点分离’的句法重构，符合请求意图。",
+      "citations": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "supporting",
+          "reason": "新文本以独立陈述句‘本文对实现侧偏差开展了四种结构分解与稳定性分析：’开头，后接编号分项，每项均为语法完整的动宾结构，彻底解除原句中总述与分项的句法依附关系。",
+          "covered_points": [
+            "总述与分点内容分离"
+          ]
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "supporting",
+          "reason": "局部跨度对比显示，修订将原混写句‘对于实现侧偏差，我们设定识别四类……：(1)…；(2)…’重构为‘本文对……开展了……分析：(1)…；(2)…’，总述部分语义完整、独立成句，分项不再作为同位语或宾语从句嵌套其中。",
+          "covered_points": [
+            "总述与分点内容分离"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "8afd313106b35144d9798ad25b81d6097b8dcdf448f0ee4ed211a50c640a693c": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "删除‘包括’一词",
+        "将‘输入变量：包括...’改写为‘输入变量：...’"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "在请求指定的‘第2.3节首段’（实际对应证据中‘2.3.1数据定义’区块）内，两处高相关性证据（SPN-112 和 BLK-50）均显示：原文‘输入变量：包括管理投入（...）’已被明确修改为‘输入变量：管理投入（...）’，‘包括’一词被完整删除，冒号后直接接续内容，符合‘改成“输入变量：...”’的改写要求。两处编辑均为精确匹配，操作类型（delete + rewrite）与请求完全一致，且位置、目标文本、动作均被充分覆盖。",
+      "citations": [
+        {
+          "evidence_id": "SPN-112",
+          "role": "supporting",
+          "reason": "旧文本含‘输入变量：包括...’，新文本为‘输入变量：...’，‘包括’被删除，符合请求的删除与改写操作。",
+          "covered_points": [
+            "删除‘包括’一词",
+            "将‘输入变量：包括...’改写为‘输入变量：...’"
+          ]
+        },
+        {
+          "evidence_id": "BLK-50",
+          "role": "supporting",
+          "reason": "与SPN-112一致，提供独立佐证：同一位置、同一句式，‘包括’被移除，标点与结构规范达成。",
+          "covered_points": [
+            "删除‘包括’一词",
+            "将‘输入变量：包括...’改写为‘输入变量：...’"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6176cbc45712a5403f84b2f9e13b1e632d3f6f8671c4728579439f9fa10bd012": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "将‘机制参考下界（MRLB）’改写为‘机制参考下界（MRLB）的正确性’",
+        "在第3.2节首段中完成该改写",
+        "通过添加‘的正确性’直接点明本节讨论对象为MRLB的正确性"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据集包含两个高相关性改写证据（SPN-129 和 BLK-63），均位于第3.2节首段（对应标题‘3.2 零误差检验与机制参考下界（MRLB）验证结果’下的首段正文），且均将原文中‘机制参考下界（MRLB）’准确替换为‘机制参考下界（MRLB）的正确性’，语义完整、位置精准、操作明确，完全满足请求中关于目标表述、操作类型、位置范围及意图（点明讨论对象）的全部要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-129",
+          "role": "supporting",
+          "reason": "在第3.2节首段（blk_74 → blk_67）中，将‘机制参考下界（MRLB）’原位改写为‘机制参考下界（MRLB）的正确性’，直接实现请求的术语升级与语义聚焦。",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reasons"
+          ]
+        },
+        {
+          "evidence_id": "BLK-63",
+          "role": "supporting",
+          "reason": "另一处同位置同内容改写（old_path blk_99 → new_path blk_90），再次确认该改写已在第3.2节首段稳定落地，强化了修改的确定性与一致性。",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reasons"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "9ec58f69105f626144b83dec7eaed72ba6f687cbaa1133c41afcf9436886c96b": {
+      "verdict": "insufficient_evidence",
+      "confidence": 0.35,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "将关于扰乱模式的说明拆成两句",
+        "避免同一句中连续堆叠多个并列分句"
+      ],
+      "missing_evidence_reason": "证据集中未出现‘扰乱模式’相关表述；所有证据单元均围绕‘纠偏模式’展开，与请求目标‘扰乱模式’完全不匹配；目标文本缺失，且句式结构（aspect）未被覆盖，无法判断是否完成拆句或避免并列堆叠。",
+      "explanation": "请求明确要求修改‘扰乱模式的说明’的句式结构（拆为两句、避免并列堆叠），但全部证据单元均涉及‘纠偏模式’，属语义错位；既无‘扰乱模式’原文，也无其改写后文本，更无任何体现‘拆成两句’的句法证据（如新增句号、主谓结构分离等）。因此，证据集在目标、方面、操作三重维度均严重缺失，不足以支持任何合规性判断。",
+      "citations": [
+        {
+          "evidence_id": "SPN-137",
+          "role": "context",
+          "reason": "内容涉及‘纠偏模式’而非‘扰乱模式’，与请求目标无关，仅提供位置上下文（3.4节）。",
+          "covered_points": [
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-67",
+          "role": "context",
+          "reason": "同样处理‘纠偏模式’，未出现‘扰乱模式’，未展示任何句子拆分行为，无法验证句式修改。",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": [
+        "请求目标‘扰乱模式’在证据集中零出现，属关键目标缺失；不可用‘纠偏模式’类比推断；‘拆成两句’需显式句法证据（如断句、主语重复、连接词替换等），当前证据仅显示删括号，不构成拆句。"
+      ]
+    },
+    "48c2e0b6d7f9659d51ef859978fed7761f7b7890b3975a97f555176976a8ef08": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "将‘环境—作物的非线性响应’替换为‘从输入到产量的非线性映射’"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "请求明确要求在第2.3.2小节首句中将术语‘环境—作物的非线性响应’重写为‘从输入到产量的非线性映射’，且强调‘不要再使用前一种概括性说法’。所给证据单元SPN-115显示，该位置的原文（old_text）与修改后文本（new_text）完全一致，均保留原表述‘环境—作物的非线性响应’，未出现 requested 替换形式，亦无任何变体或过渡性改写。证据覆盖目标文本和指定位置，足以判定该处未执行 requested rewrite 操作。",
+      "citations": [
+        {
+          "evidence_id": "SPN-115",
+          "role": "contradicting",
+          "reason": "old_text 与 new_text 完全相同，均含‘环境—作物的非线性响应’，未出现‘从输入到产量的非线性映射’，直接表明 requested 替换未发生。",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "a0a27a7534220750cdcd9e6e4a2319610d8ea53f129610e415837f58fc111bed": {
+      "verdict": "complied",
+      "confidence": 1.0,
+      "satisfied_points": [
+        "将‘全部20组实验均顺利通过’改为‘20组实验均顺利通过零误差检验’",
+        "明确保留并引入‘零误差检验’这一检验名称"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据集中的两个高质量重写单元（SPN-130 和 BLK-64）均在第3.2节结果段内，将原笼统表述‘全部20组实验均顺利通过’精准替换为‘20组实验均顺利通过零误差检验’，且均完整保留了‘零误差检验’这一关键术语；该修改直接响应请求的改写要求与术语保留要求，语义准确、位置匹配、操作一致。",
+      "citations": [
+        {
+          "evidence_id": "SPN-130",
+          "role": "supporting",
+          "reason": "在3.2节结果段中，将‘全部20组实验均顺利通过（加权RMSE趋近于0）’重写为‘20组实验均顺利通过零误差检验（加权RMSE趋近于0）’，完全满足改写与术语保留要求。",
+          "covered_points": [
+            "rewrite_target",
+            "retain_test_name"
+          ]
+        },
+        {
+          "evidence_id": "BLK-64",
+          "role": "supporting",
+          "reason": "另一处同位置同内容的重写，同样将原句替换为含‘零误差检验’的表述，进一步佐证该修改已在目标段落中稳定实施，非偶然或遗漏。",
+          "covered_points": [
+            "rewrite_target",
+            "retain_test_name"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "68eaf2f791f3b36bedfb61413fc345105b39bc601aee4ef4b70f4771383e430b": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_points": [
+        "删除‘机制参考下界（MRLB）’一节首句中的括号片段‘（及ZET检验通过后）’"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "请求明确要求删除‘机制参考下界（MRLB）’一节首句中的括号片段‘（及ZET检验通过后）’。证据SPN-70和BLK-17均精准定位在该节首句（对应原文块blk_17/26，修订后为blk_20/29），且新文本中该括号片段已完全消失；原句‘通过两次校准对比（及ZET 检验通过后），进一步分析……’被重写为‘ZET 检验通过后对两次校准进行对比发现……’，括号结构被消除，语义重构但未保留任何括号形式，符合‘删除’操作的实质要求。BLK-65虽位于另一小节，但其上下文不干扰主判断；核心目标位置（MRLB节首句）的修改已被两个高置信度证据共同、一致地证实。",
+      "citations": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "supporting",
+          "reason": "精准覆盖‘机制参考下界（MRLB）’一节首句，旧文本含目标括号，新文本已彻底删除该括号并完成句式重构，直接满足删除请求。",
+          "covered_points": [
+            "删除括号片段"
+          ]
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "supporting",
+          "reason": "同样定位在‘机制参考下界（MRLB）’一节首句原始位置，新文本中‘（及ZET 检验通过后）’完全缺失，与SPN-70形成交叉验证，强化删除事实的确定性。",
+          "covered_points": [
+            "删除括号片段"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6b5bfa0b50a43c53bf1b2d890578c55d470089e1fb0eaed76499fd4b451051de": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "将‘在 ZET 检验通过后再讨论 MRLB’作为句子主干直接写出",
+        "不再使用括号插入说明"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "请求明确要求在‘机制参考下界（MRLB）’一节首句中，以‘在 ZET 检验通过后再讨论 MRLB’为**句子主干**直接成句，且**不得用括号插入说明**。但所提供的两个证据单元（SPN-70 和 BLK-17）均显示：修订后句子主干是‘ZET 检验通过后对两次校准进行对比发现……’，核心谓词是‘发现’，宾语是关于 ε_1 误差构成的陈述；‘在 ZET 检验通过后再讨论 MRLB’并未作为独立、完整、语法自足的主干句出现，更未成为该节首句——实际首句仍围绕‘ε_1 构成’展开，MRLB 仅作为节标题存在，全文未见将‘讨论 MRLB’设为谓词、以‘ZET 检验通过后’为时间状语的主干句。因此，请求的核心动作（add/rewrite 成指定主干句）完全未实现。",
+      "citations": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "contradicting",
+          "reason": "新文本‘ZET 检验通过后对两次校准进行对比发现……’将‘ZET 检验通过后’处理为方式/时间状语，主干谓词是‘发现’，宾语是误差分析，而非‘讨论 MRLB’；未出现请求指定的主干句形式。",
+          "covered_points": [
+            "将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出"
+          ]
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "contradicting",
+          "reason": "与 SPN-70 内容高度重复，同样未生成以‘讨论 MRLB’为谓词的主干句，也未在‘机制参考下界（MRLB）’节首句位置呈现该句；反而强化了原错误结构（将 ZET 条件嵌套在技术分析句中），违背‘不使用括号插入说明’的初衷，且仍未兑现‘直接写出主干句’的要求。",
+          "covered_points": [
+            "将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出",
+            "不要再使用括号插入说明"
+          ]
+        }
+      ],
+      "notes": []
     }
   }
 }

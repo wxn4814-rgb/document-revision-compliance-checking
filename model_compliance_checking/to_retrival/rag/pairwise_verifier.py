@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import atexit
 import hashlib
 import json
 import os
@@ -32,6 +33,7 @@ class PairwiseEvidenceVerifierConfig:
     qwen_temperature: float = 0.0
     qwen_retry_attempts: int = 2
     qwen_retry_sleep_seconds: float = 1.5
+    qwen_cache_save_interval: int = 16
     fail_open: bool = False
 
 
@@ -49,6 +51,9 @@ class PairwiseEvidenceVerifier:
         self._client = None
         self._cache_loaded = False
         self._cache: dict[str, dict] = {}
+        self._cache_dirty = False
+        self._pending_cache_writes = 0
+        atexit.register(self.flush_cache)
 
     def verify_hits(
         self,
@@ -230,9 +235,20 @@ class PairwiseEvidenceVerifier:
         hits: Sequence[EvidenceRetrievalHit],
     ) -> dict[str, dict]:
         cache_key = self._cache_key(request_unit, hits)
-        cached = self._cache_get(cache_key)
-        if cached is not None:
-            return cached
+        cached_batch = self._cache_get_batch(cache_key)
+        if cached_batch is not None:
+            return cached_batch
+
+        decisions: dict[str, dict] = {}
+        missing_hits: list[EvidenceRetrievalHit] = []
+        for hit in hits:
+            cached = self._cache_get_pair(self._pair_cache_key(request_unit, hit))
+            if cached is None:
+                missing_hits.append(hit)
+                continue
+            decisions[hit.evidence_unit.evidence_id] = cached
+        if not missing_hits:
+            return decisions
 
         last_exc: Exception | None = None
         for attempt in range(max(1, self.config.qwen_retry_attempts)):
@@ -241,7 +257,7 @@ class PairwiseEvidenceVerifier:
                     model=self.config.qwen_model,
                     messages=[
                         {"role": "system", "content": self._qwen_system_prompt()},
-                        {"role": "user", "content": json.dumps(self._qwen_payload(request_unit, hits), ensure_ascii=False)},
+                        {"role": "user", "content": json.dumps(self._qwen_payload(request_unit, missing_hits), ensure_ascii=False)},
                     ],
                     temperature=self.config.qwen_temperature,
                     response_format={"type": "json_object"},
@@ -259,8 +275,9 @@ class PairwiseEvidenceVerifier:
 
         content = response.choices[0].message.content or "{}"
         payload = json.loads(self._extract_json_block(content))
-        decisions = self._normalize_decisions(payload)
-        self._cache_set(cache_key, decisions)
+        fetched_decisions = self._normalize_decisions(payload)
+        self._cache_set_pairs(request_unit, missing_hits, fetched_decisions)
+        decisions.update(fetched_decisions)
         return decisions
 
     def _qwen_decisions_resilient(
@@ -523,7 +540,12 @@ class PairwiseEvidenceVerifier:
         api_key = os.getenv(self.config.qwen_api_key_env_var)
         if not api_key:
             raise RuntimeError(f"Missing API key in environment variable: {self.config.qwen_api_key_env_var}")
-        self._client = OpenAI(api_key=api_key, base_url=self.config.qwen_base_url)
+        self._client = OpenAI(
+            api_key=api_key,
+            base_url=self.config.qwen_base_url,
+            timeout=_openai_timeout_seconds("RAG_QWEN_TIMEOUT_SECONDS", default=180.0),
+            max_retries=_openai_max_retries("RAG_QWEN_MAX_RETRIES", default=3),
+        )
         return self._client
 
     def _cache_key(self, request_unit: CoreRequestUnit, hits: Sequence[EvidenceRetrievalHit]) -> str:
@@ -531,30 +553,82 @@ class PairwiseEvidenceVerifier:
             "prompt_version": self.config.qwen_prompt_version,
             "model": self.config.qwen_model,
             "request": self._qwen_payload(request_unit, [])["request_unit"],
-            "candidates": [
-                {
-                    "evidence_id": hit.evidence_unit.evidence_id,
-                    "edit_type": hit.evidence_unit.edit_type,
-                    "old_text": self._truncate(hit.evidence_unit.old_text),
-                    "new_text": self._truncate(hit.evidence_unit.new_text),
-                    "old_path": list(hit.evidence_unit.old_path),
-                    "new_path": list(hit.evidence_unit.new_path),
-                }
-                for hit in hits
-            ],
+            "candidates": [self._cache_candidate_payload(hit) for hit in hits],
         }
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    def _pair_cache_key(self, request_unit: CoreRequestUnit, hit: EvidenceRetrievalHit) -> str:
+        payload = {
+            "prompt_version": self.config.qwen_prompt_version,
+            "model": self.config.qwen_model,
+            "request": self._qwen_payload(request_unit, [])["request_unit"],
+            "candidate": self._cache_candidate_payload(hit),
+        }
+        raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    def _cache_get_batch(self, key: str) -> dict[str, dict] | None:
+        self._load_cache()
+        cached = self._cache.get(key)
+        if not isinstance(cached, dict):
+            return None
+        if self._looks_like_single_decision(cached):
+            return None
+        if all(isinstance(value, dict) for value in cached.values()):
+            return cached
+        return None
+
+    def _cache_get_pair(self, key: str) -> dict | None:
+        self._load_cache()
+        cached = self._cache.get(key)
+        if isinstance(cached, dict) and self._looks_like_single_decision(cached):
+            return cached
+        return None
+
+    def _cache_set_pairs(
+        self,
+        request_unit: CoreRequestUnit,
+        hits: Sequence[EvidenceRetrievalHit],
+        decisions: dict[str, dict],
+    ) -> None:
+        self._load_cache()
+        for hit in hits:
+            evidence_id = hit.evidence_unit.evidence_id
+            decision = decisions.get(evidence_id)
+            if decision is None:
+                continue
+            self._cache[self._pair_cache_key(request_unit, hit)] = decision
+            self._cache_dirty = True
+            self._pending_cache_writes += 1
+        if self._pending_cache_writes >= max(1, self.config.qwen_cache_save_interval):
+            self.flush_cache()
+
+    def flush_cache(self) -> None:
+        if not self._cache_dirty:
+            return
+        self._save_cache()
+        self._cache_dirty = False
+        self._pending_cache_writes = 0
+
+    @staticmethod
+    def _looks_like_single_decision(value: dict) -> bool:
+        return "relation" in value and "score" in value
+
+    def _cache_candidate_payload(self, hit: EvidenceRetrievalHit) -> dict:
+        return {
+            "evidence_id": hit.evidence_unit.evidence_id,
+            "edit_type": hit.evidence_unit.edit_type,
+            "old_text": self._truncate(hit.evidence_unit.old_text),
+            "new_text": self._truncate(hit.evidence_unit.new_text),
+            "old_path": list(hit.evidence_unit.old_path),
+            "new_path": list(hit.evidence_unit.new_path),
+        }
 
     def _cache_get(self, key: str) -> dict[str, dict] | None:
         self._load_cache()
         cached = self._cache.get(key)
         return cached if isinstance(cached, dict) else None
-
-    def _cache_set(self, key: str, decisions: dict[str, dict]) -> None:
-        self._load_cache()
-        self._cache[key] = decisions
-        self._save_cache()
 
     def _load_cache(self) -> None:
         if self._cache_loaded:
@@ -765,3 +839,21 @@ class PairwiseEvidenceVerifier:
         if len(value) <= self.config.qwen_candidate_text_chars:
             return value
         return value[: self.config.qwen_candidate_text_chars] + "..."
+
+
+def _openai_timeout_seconds(component_env_var: str, *, default: float) -> float:
+    raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_TIMEOUT_SECONDS") or str(default)
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+def _openai_max_retries(component_env_var: str, *, default: int) -> int:
+    raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_MAX_RETRIES") or str(default)
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value >= 0 else default

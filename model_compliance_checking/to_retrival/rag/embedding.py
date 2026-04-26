@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import atexit
 import json
 import math
 import os
@@ -39,8 +40,14 @@ class JsonEmbeddingCache:
     """Small JSON cache keyed by provider/model/text hash."""
 
     path: Path = Path("report/rag_embedding_cache/embeddings.json")
+    save_interval: int = field(default_factory=lambda: max(1, int(os.getenv("RAG_EMBEDDING_CACHE_SAVE_INTERVAL", "64"))))
     _data: dict[str, list[float]] = field(init=False, default_factory=dict)
     _loaded: bool = field(init=False, default=False)
+    _dirty: bool = field(init=False, default=False)
+    _pending_writes: int = field(init=False, default=0)
+
+    def __post_init__(self) -> None:
+        atexit.register(self.flush)
 
     def get(self, *, provider: str, model: str, text: str) -> list[float] | None:
         self._load()
@@ -49,7 +56,17 @@ class JsonEmbeddingCache:
     def set(self, *, provider: str, model: str, text: str, vector: Iterable[float]) -> None:
         self._load()
         self._data[self._cache_key(provider=provider, model=model, text=text)] = [float(item) for item in vector]
+        self._dirty = True
+        self._pending_writes += 1
+        if self._pending_writes >= self.save_interval:
+            self.flush()
+
+    def flush(self) -> None:
+        if not self._dirty:
+            return
         self._save()
+        self._dirty = False
+        self._pending_writes = 0
 
     def _cache_key(self, *, provider: str, model: str, text: str) -> str:
         normalized = normalize_text(text)
@@ -135,7 +152,12 @@ class QwenEmbeddingModel:
         if not api_key:
             raise RuntimeError(f"Missing API key in environment variable: {self.api_key_env_var}")
 
-        self.client = OpenAI(api_key=api_key, base_url=self.base_url)
+        self.client = OpenAI(
+            api_key=api_key,
+            base_url=self.base_url,
+            timeout=_openai_timeout_seconds("RAG_QWEN_TIMEOUT_SECONDS", default=180.0),
+            max_retries=_openai_max_retries("RAG_QWEN_MAX_RETRIES", default=3),
+        )
         return self.client
 
 
@@ -171,3 +193,21 @@ def _normalize_vector(vector: Iterable[float]) -> list[float]:
     if norm <= 0:
         return items
     return [item / norm for item in items]
+
+
+def _openai_timeout_seconds(component_env_var: str, *, default: float) -> float:
+    raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_TIMEOUT_SECONDS") or str(default)
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+def _openai_max_retries(component_env_var: str, *, default: int) -> int:
+    raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_MAX_RETRIES") or str(default)
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value >= 0 else default

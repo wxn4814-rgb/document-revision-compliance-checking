@@ -7,6 +7,8 @@ from model_compliance_checking.to_retrival.rag.request_utils import (
     location_descriptor_terms,
     precise_location_terms,
     request_unit_from_payload,
+    resolved_location_terms,
+    scope_location_terms,
 )
 from model_compliance_checking.to_retrival.schemas import EvidenceRetrievalHit, EvidenceUnit
 
@@ -81,6 +83,35 @@ def test_precise_location_helpers_detect_fine_scope_terms():
     assert has_precise_location(request_unit) is True
     assert "第3.2节结果段" in precise_location_terms(request_unit)
     assert "paragraph" in location_descriptor_terms(request_unit)
+
+
+def test_scope_location_terms_prefer_explicit_anchor_and_keep_resolved_expansion():
+    request_unit = request_unit_from_payload(
+        {
+            "request_text": "Rewrite the opening sentence in section 3.2.",
+            "target": {
+                "text_source": "opening sentence",
+                "target_explicit": "opening sentence",
+                "aspect_text": "rewrite",
+            },
+            "action": {
+                "text_source": "rewrite",
+                "suggestion_text": "rewrite it",
+                "operations": ["rewrite"],
+            },
+            "location": {
+                "text_source": "section 3.2 opening sentence",
+                "location_explicit": ["section 3.2"],
+                "location_resolved": ["3.2 opening sentence"],
+            },
+        }
+    )
+
+    assert scope_location_terms(request_unit) == ["section 3.2"]
+    assert resolved_location_terms(request_unit) == [
+        "section 3.2 opening sentence",
+        "3.2 opening sentence",
+    ]
 
 
 def test_selector_drops_broad_same_section_noise_and_same_group_overflow():

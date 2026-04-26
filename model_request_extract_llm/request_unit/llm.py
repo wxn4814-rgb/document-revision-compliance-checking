@@ -885,7 +885,27 @@ def _build_openai_client(*, api_key_env_var: str, base_url: str | None) -> Any:
     kwargs: dict[str, Any] = {"api_key": api_key}
     if base_url:
         kwargs["base_url"] = base_url
+    kwargs["timeout"] = _openai_timeout_seconds(default=180.0)
+    kwargs["max_retries"] = _openai_max_retries(default=3)
     return OpenAI(**kwargs)
+
+
+def _openai_timeout_seconds(*, default: float) -> float:
+    raw = os.getenv("DOC_COMPARE_OPENAI_TIMEOUT_SECONDS") or os.getenv("REQUEST_UNIT_QWEN_TIMEOUT_SECONDS") or str(default)
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+def _openai_max_retries(*, default: int) -> int:
+    raw = os.getenv("DOC_COMPARE_OPENAI_MAX_RETRIES") or os.getenv("REQUEST_UNIT_QWEN_MAX_RETRIES") or str(default)
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value >= 0 else default
 
 
 def build_request_extract_llm(config: RequestExtractLLMProviderConfig) -> BaseRequestExtractLLM:

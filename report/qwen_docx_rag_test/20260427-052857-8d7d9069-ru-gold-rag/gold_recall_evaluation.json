@@ -1,0 +1,44 @@
+{
+  "source": {
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+    "eu_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\evidence_unit_retrieval_gold_sample_request_comments.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-172810-recovered-ru-eu\\evidence_units.json"
+  },
+  "counts": {
+    "gold_request_units": 10,
+    "evaluated_request_units": 0,
+    "evidence_units": 275,
+    "missing_gold_evidence_id_requests": 0
+  },
+  "summary": {
+    "macro_candidate_union_recall": 0.0,
+    "macro_verified_recall": 0.0,
+    "macro_verified_recall_at_20": 0.0,
+    "macro_verified_recall_at_50": 0.0,
+    "macro_verified_precision": 0.0,
+    "macro_relevant_evidence_recall": 0.0,
+    "macro_relevant_evidence_precision": 0.0,
+    "avg_relevant_evidence_count": 0.0,
+    "avg_verified_count": 0.0,
+    "empty_but_should_hit_rate": 0.0,
+    "avg_layered_recall_seconds": 0.0,
+    "avg_recall_union_seconds": 0.0,
+    "avg_link_verify_seconds": 0.0,
+    "avg_pairwise_verify_seconds": 0.0,
+    "avg_relevant_select_seconds": 0.0,
+    "avg_total_seconds": 0.0
+  },
+  "timings": {
+    "load_ru_gold_seconds": 0.000758,
+    "load_eu_gold_seconds": 0.000171,
+    "load_evidence_units_seconds": 0.005553,
+    "build_rag_retriever_seconds": 9.5e-05,
+    "build_evidence_index_seconds": 0.03758,
+    "retrieval_loop_seconds": 148.566736,
+    "evaluation_seconds": 4.2e-05,
+    "write_outputs_seconds": 0.030339,
+    "total_test_seconds": 148.641882
+  },
+  "missing_gold_evidence_ids": {},
+  "per_request": []
+}

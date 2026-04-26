@@ -6,6 +6,8 @@ import re
 import uuid
 from datetime import datetime
 from pathlib import Path
+from time import perf_counter
+from types import SimpleNamespace
 from typing import Iterable
 
 import pytest
@@ -274,6 +276,27 @@ def _build_rag_retriever() -> HybridEvidenceRagRetriever:
     )
 
 
+def _trace_stage_timing_summary(traces: Iterable[object]) -> dict[str, float]:
+    keys = [
+        "layered_recall_seconds",
+        "recall_union_seconds",
+        "link_verify_seconds",
+        "pairwise_verify_seconds",
+        "relevant_select_seconds",
+        "total_seconds",
+    ]
+    trace_list = list(traces)
+    if not trace_list:
+        return {f"avg_{key}": 0.0 for key in keys}
+    return {
+        f"avg_{key}": round(
+            sum(float((getattr(trace, "stage_timings", {}) or {}).get(key, 0.0) or 0.0) for trace in trace_list) / len(trace_list),
+            6,
+        )
+        for key in keys
+    }
+
+
 def _build_real_qwen_intermediate_outputs(output_dir: Path) -> tuple[list[EvidenceUnit], list[object], Path, Path]:
     old_docx, new_docx, request_comment_path = _require_real_qwen_inputs()
 
@@ -328,12 +351,17 @@ def _write_rag_outputs(
     evidence_output: Path,
     request_output: Path,
 ) -> tuple[Path, Path]:
+    step_start = perf_counter()
     evidence_index = EvidenceIndex(evidence_units)
+    build_evidence_index_seconds = perf_counter() - step_start
+
+    step_start = perf_counter()
     traces = _build_rag_retriever().retrieve_batch_traces(
         request_units,
         evidence_index,
         limit=int(os.getenv("RAG_PROOF_LIMIT", "12")),
     )
+    rag_retrieval_total_seconds = perf_counter() - step_start
     relevant_sets = [trace.relevant_evidence_set for trace in traces]
     retrieval_payload = {
         "source": {
@@ -364,6 +392,11 @@ def _write_rag_outputs(
                 "gold_relevance_file": os.getenv("RAG_GOLD_RELEVANCE_FILE", "").strip(),
             },
             "summary": _retrieval_quality_summary(traces, _load_gold_relevance()),
+            "timings": {
+                "build_evidence_index_seconds": round(build_evidence_index_seconds, 6),
+                "rag_retrieval_total_seconds": round(rag_retrieval_total_seconds, 6),
+                **_trace_stage_timing_summary(traces),
+            },
             "traces": [trace.to_dict(top_per_stage=int(os.getenv("RAG_DIAGNOSTIC_TOP_N", "20"))) for trace in traces],
         },
     )
@@ -378,7 +411,7 @@ def _write_rag_outputs(
                 "retrieved_evidence_units_file": str(retrieval_output),
                 "diagnostics_file": str(diagnostics_output),
             },
-            "note": "Recall-first candidate pool. Label relevant_evidence_ids for each request_id, then pass the labeled file through RAG_GOLD_RELEVANCE_FILE.",
+            "note": "Retrieval-stage candidate diagnostics. link_verified_ids are the EU ids sent from link_verifier to pairwise_verifier; candidates are the pairwise-verified hits.",
             "items": [_recall_candidate_pool_item(trace) for trace in traces],
         },
     )
@@ -423,12 +456,18 @@ def _write_rag_outputs(
 
 
 def _recall_candidate_pool_item(trace: object) -> dict:
+    link_verified_hits = list(trace.link_verified_hits)
     verified_hits = list(trace.verified_hits)
     relevant_ids = {candidate.evidence_unit.evidence_id for candidate in trace.relevant_evidence_set.relevant_evidence}
     return {
         "request_id": trace.request_id,
         "request_text": trace.request_text,
         "relevant_evidence_ids": sorted(relevant_ids),
+        "link_verified_count": len(link_verified_hits),
+        "link_verified_ids": [hit.evidence_unit.evidence_id for hit in link_verified_hits],
+        "pairwise_verified_count": len(verified_hits),
+        "pairwise_verified_ids": [hit.evidence_unit.evidence_id for hit in verified_hits],
+        "timings": dict(getattr(trace, "stage_timings", {}) or {}),
         "candidate_count": len(verified_hits),
         "candidates": [
             _compact_hit_payload(hit, rank, evidence_id in relevant_ids)
@@ -436,6 +475,45 @@ def _recall_candidate_pool_item(trace: object) -> dict:
             for evidence_id in [hit.evidence_unit.evidence_id]
         ],
     }
+
+
+def test_recall_candidate_pool_item_includes_link_verified_ids() -> None:
+    evidence_unit = EvidenceUnit(
+        evidence_id="EU-1",
+        alignment_type="block",
+        modality_type="text",
+        edit_type="rewrite",
+        score=0.9,
+        old_id="old-1",
+        new_id="new-1",
+        old_text="old text",
+        new_text="new text",
+        old_path=["Results", "3.2", "blk_01"],
+        new_path=["Results", "3.2", "blk_01"],
+    )
+    hit = SimpleNamespace(
+        evidence_unit=evidence_unit,
+        score=0.87,
+        relation="direct_positive",
+        covered_slots=["target", "location"],
+        slot_scores={"target": 1.0, "location": 0.9},
+        verifier_scores={"qwen_pairwise_score": 0.87},
+    )
+    trace = SimpleNamespace(
+        request_id="RU-1",
+        request_text="rewrite section 3.2 opening sentence",
+        link_verified_hits=[hit],
+        verified_hits=[hit],
+        relevant_evidence_set=SimpleNamespace(relevant_evidence=[hit]),
+    )
+
+    item = _recall_candidate_pool_item(trace)
+
+    assert item["link_verified_ids"] == ["EU-1"]
+    assert item["pairwise_verified_ids"] == ["EU-1"]
+    assert item["link_verified_count"] == 1
+    assert item["pairwise_verified_count"] == 1
+    assert item["timings"] == {}
 
 
 def _compact_hit_payload(hit: object, rank: int, in_relevant_set: bool) -> dict:

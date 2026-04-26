@@ -367,7 +367,12 @@ class QwenComplianceGate:
         api_key = os.getenv(self.config.qwen_api_key_env_var)
         if not api_key:
             raise RuntimeError(f"Missing API key in environment variable: {self.config.qwen_api_key_env_var}")
-        self._client = OpenAI(api_key=api_key, base_url=self.config.qwen_base_url)
+        self._client = OpenAI(
+            api_key=api_key,
+            base_url=self.config.qwen_base_url,
+            timeout=_openai_timeout_seconds("RAG_QWEN_TIMEOUT_SECONDS", default=180.0),
+            max_retries=_openai_max_retries("RAG_QWEN_MAX_RETRIES", default=3),
+        )
         return self._client
 
     def _cache_key(self, request_unit: CoreRequestUnit, relevant_evidence_set: RelevantEvidenceSet) -> str:
@@ -519,3 +524,21 @@ class QwenComplianceGate:
         if len(value) <= self.config.qwen_candidate_text_chars:
             return value
         return value[: self.config.qwen_candidate_text_chars] + "..."
+
+
+def _openai_timeout_seconds(component_env_var: str, *, default: float) -> float:
+    raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_TIMEOUT_SECONDS") or str(default)
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
+
+
+def _openai_max_retries(component_env_var: str, *, default: int) -> int:
+    raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_MAX_RETRIES") or str(default)
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return value if value >= 0 else default

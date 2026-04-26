@@ -1,0 +1,155 @@
+{
+  "source": {
+    "request_comment_path": "E:\\pythonProjects\\documnet_compare\\data\\request_unit\\requests\\target_explicit_location_explicit_02.txt",
+    "request_comment_count": 10
+  },
+  "request_units": [
+    {
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式",
+      "target": {
+        "text_source": "“The reminder of this paper...”",
+        "target_explicit": "The reminder of this paper...",
+        "target_resolved": null,
+        "aspect_text": "英文模板句"
+      },
+      "action": {
+        "text_source": "需要删除",
+        "suggestion_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言最后一段",
+        "location_explicit": [
+          "引言"
+        ],
+        "location_resolved": [
+          "引言最后一段"
+        ]
+      },
+      "reasons": [
+        "不应保留该英文句式"
+      ],
+      "comment_id": "RC02",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。"
+    },
+    {
+      "request_text": "改写为中文的章节安排说明，明确交代后文的章节安排",
+      "target": {
+        "text_source": "章节安排说明",
+        "target_explicit": "后文的章节安排",
+        "target_resolved": null,
+        "aspect_text": "中文的章节安排说明"
+      },
+      "action": {
+        "text_source": "改写为",
+        "suggestion_text": "改写为中文的章节安排说明，明确交代后文的章节安排",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言最后一段",
+        "location_explicit": [
+          "引言"
+        ],
+        "location_resolved": [
+          "引言最后一段"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "RC02",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。"
+    },
+    {
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+      "target": {
+        "text_source": "“为什么先做偏差分析再做纠偏”的动机说明",
+        "target_explicit": "为什么先做偏差分析再做纠偏",
+        "target_resolved": null,
+        "aspect_text": "动机说明"
+      },
+      "action": {
+        "text_source": "先补一句",
+        "suggestion_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.2 节开头",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节开头"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "RC03",
+      "comment_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。"
+    },
+    {
+      "request_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”",
+      "target": {
+        "text_source": "“偏差大小规律如下”",
+        "target_explicit": "偏差大小规律如下",
+        "target_resolved": null,
+        "aspect_text": "总述句"
+      },
+      "action": {
+        "text_source": "先加一句",
+        "suggestion_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.2.1 小节开头",
+        "location_explicit": [
+          "2.2.1节"
+        ],
+        "location_resolved": [
+          "2.2.1节开头"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "RC04",
+      "comment_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。"
+    },
+    {
+      "request_text": "再把后文整理为三条独立规律",
+      "target": {
+        "text_source": "后文",
+        "target_explicit": null,
+        "target_resolved": "2.2.1节中关于偏差大小规律的现有描述内容",
+        "aspect_text": "结构组织"
+      },
+      "action": {
+        "text_source": "整理为三条独立规律",
+        "suggestion_text": "再把后文整理为三条独立规律",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.2.1 小节",
+        "location_explicit": [
+          "2.2.1节"
+        ],
+        "location_resolved": [
+          "2.2.1节正文（除开头总述外）"
+        ]
+      },
+      "reasons": [
+        "不要把总述和分点内容混在一句里"
+      ],
+      "comment_id": "RC04",
+      "comment_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。"
+    }
+  ]
+}

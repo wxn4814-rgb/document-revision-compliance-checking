@@ -59,8 +59,12 @@ def term_coverage(text: object, terms: Sequence[str]) -> float:
 
 
 def token_overlap(a: object, b: object) -> float:
-    ta = set(tokenize(a))
-    tb = set(tokenize(b))
+    return token_overlap_tokens(tokenize(a), tokenize(b))
+
+
+def token_overlap_tokens(left_tokens: Iterable[str], right_tokens: Iterable[str]) -> float:
+    ta = set(left_tokens)
+    tb = set(right_tokens)
     if not ta or not tb:
         return 0.0
     return len(ta & tb) / len(ta | tb)
@@ -82,9 +86,11 @@ class BM25Scorer:
         self._avg_len = sum(len(tokens) for tokens in self._tokens) / max(1, len(self._tokens))
 
     def score(self, query: object, doc_index: int) -> float:
+        return self.score_tokens(tokenize(query), doc_index)
+
+    def score_tokens(self, query_terms: Sequence[str], doc_index: int) -> float:
         if doc_index < 0 or doc_index >= len(self._tokens):
             return 0.0
-        query_terms = tokenize(query)
         if not query_terms:
             return 0.0
         doc_terms = self._tokens[doc_index]
@@ -105,5 +111,8 @@ class BM25Scorer:
         return total
 
     def normalized_score(self, query: object, doc_index: int) -> float:
-        raw = self.score(query, doc_index)
+        return self.normalized_score_tokens(tokenize(query), doc_index)
+
+    def normalized_score_tokens(self, query_terms: Sequence[str], doc_index: int) -> float:
+        raw = self.score_tokens(query_terms, doc_index)
         return 1.0 - math.exp(-raw / 4.0)

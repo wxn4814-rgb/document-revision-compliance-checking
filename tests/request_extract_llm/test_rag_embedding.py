@@ -10,6 +10,7 @@ from model_compliance_checking.to_retrival.rag import (
     RagEmbeddingConfig,
     build_embedding_model,
 )
+from model_compliance_checking.to_retrival.index import EvidenceIndex
 from model_compliance_checking.to_retrival.schemas import EvidenceUnit, RelevantEvidenceCandidate, RelevantEvidenceSet
 from tests.request_extract_llm.test_real_qwen_docx_rag_pipeline import _request_relevant_evidence_units
 
@@ -44,10 +45,37 @@ def test_qwen_embedding_model_uses_local_json_cache():
     try:
         first = model.embed("supplement references")
         second = model.embed("supplement references")
+        cache.flush()
 
         assert first == second
         assert len(client.embeddings.calls) == 1
         assert cache.path.exists()
+    finally:
+        shutil.rmtree(cache_dir, ignore_errors=True)
+
+
+def test_evidence_index_reuses_document_embedding_vectors():
+    cache_dir = _workspace_cache_dir()
+    client = FakeEmbeddingClient()
+    cache = JsonEmbeddingCache(cache_dir / "qwen_embeddings.json")
+    model = QwenEmbeddingModel(client=client, cache=cache)
+    evidence = EvidenceUnit(
+        "EV-1",
+        "block",
+        "text",
+        "rewrite",
+        old_text="old bias decomposition explanation",
+        new_text="new bias decomposition explanation",
+    )
+    index = EvidenceIndex([evidence])
+
+    try:
+        index.ensure_document_embeddings(model, evidence_units=[evidence], fields=("new_text", "old_text"))
+        index.ensure_document_embeddings(model, evidence_units=[evidence], fields=("new_text", "old_text"))
+        cache.flush()
+
+        assert len(client.embeddings.calls) == 1
+        assert index.get_document_embedding(evidence, ("new_text", "old_text")) is not None
     finally:
         shutil.rmtree(cache_dir, ignore_errors=True)
 

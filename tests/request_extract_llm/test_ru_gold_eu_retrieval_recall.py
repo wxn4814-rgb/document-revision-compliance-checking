@@ -6,6 +6,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from time import perf_counter
 from typing import Iterable
 
 import pytest
@@ -26,8 +27,8 @@ LOCAL_QWEN_KEYS_FILE = ROOT / "config" / "local_qwen_keys.json"
 GLOBAL_RAG_CACHE_PATH = ROOT / "report" / "rag_embedding_cache" / "qwen_embeddings.json"
 GLOBAL_RAG_LLM_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_pairwise_decisions.json"
 
-DEFAULT_RU_GOLD_FILE = ROOT / "data" / "gold" / "RU" / "request_unit_gold_sample_request_comments.json"
-DEFAULT_EU_GOLD_FILE = ROOT / "data" / "gold" / "RU_EU_retrival" / "evidence_unit_retrieval_gold_sample_request_comments.json"
+DEFAULT_RU_GOLD_FILE = ROOT / "data" / "gold" / "RU" / "request_target_explicit_location_explicit_02.json"
+DEFAULT_EU_GOLD_FILE = ROOT / "data" / "gold" / "RU_EU_retrival" / "retrieve_target_explicit_location_explicit_02.json"
 DEFAULT_EVIDENCE_UNITS_FILE = ROOT / "report" / "qwen_docx_rag_test" / "20260421-172810-recovered-ru-eu" / "evidence_units.json"
 
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
@@ -177,6 +178,32 @@ def _relevant_ids(relevant_set: object) -> list[str]:
     return [candidate.evidence_unit.evidence_id for candidate in relevant_set.relevant_evidence]
 
 
+def _trace_stage_timings(trace: object) -> dict[str, float]:
+    timings = getattr(trace, "stage_timings", {}) or {}
+    return {str(key): round(float(value), 6) for key, value in timings.items()}
+
+
+def _average_trace_stage_timings(traces: Iterable[object]) -> dict[str, float]:
+    keys = [
+        "layered_recall_seconds",
+        "recall_union_seconds",
+        "link_verify_seconds",
+        "pairwise_verify_seconds",
+        "relevant_select_seconds",
+        "total_seconds",
+    ]
+    trace_list = list(traces)
+    if not trace_list:
+        return {f"avg_{key}": 0.0 for key in keys}
+    return {
+        f"avg_{key}": round(
+            sum(float((_trace_stage_timings(trace).get(key, 0.0) or 0.0)) for trace in trace_list) / len(trace_list),
+            6,
+        )
+        for key in keys
+    }
+
+
 def _evaluate_traces(
     traces: list[object],
     gold: dict[str, set[str]],
@@ -185,6 +212,7 @@ def _evaluate_traces(
     ru_gold_file: Path,
     eu_gold_file: Path,
     evidence_units_file: Path,
+    test_timings: dict[str, float] | None = None,
 ) -> dict:
     per_request: list[dict] = []
     missing_gold_evidence_ids = {
@@ -201,6 +229,7 @@ def _evaluate_traces(
         candidate_ids = _candidate_union_ids(trace)
         verified_ids = _ids(trace.verified_hits)
         relevant_ids = _relevant_ids(trace.relevant_evidence_set)
+        trace_timings = _trace_stage_timings(trace)
 
         per_request.append(
             {
@@ -222,6 +251,7 @@ def _evaluate_traces(
                 "missed_by_candidate_union": sorted(relevant - set(candidate_ids)),
                 "missed_by_verified": sorted(relevant - set(verified_ids)),
                 "missed_by_relevant_evidence": sorted(relevant - set(relevant_ids)),
+                "timings": trace_timings,
             }
         )
 
@@ -262,7 +292,9 @@ def _evaluate_traces(
                 sum(1 for item in per_request if item["relevant_evidence_count"] == 0 and item["gold_relevant_evidence_ids"]) / max(1, len(per_request)),
                 6,
             ),
+            **_average_trace_stage_timings(trace for trace in traces if gold.get(trace.request_id, set())),
         },
+        "timings": dict(test_timings or {}),
         "missing_gold_evidence_ids": missing_gold_evidence_ids,
         "per_request": per_request,
     }
@@ -369,8 +401,10 @@ def _write_outputs(
                     "scope_ids": _ids(trace.scope_hits),
                     "lexical_ids": _ids(trace.lexical_hits),
                     "semantic_ids": _ids(trace.semantic_hits),
+                    "link_verified_ids": _ids(trace.link_verified_hits),
                     "verified_ids": _ids(trace.verified_hits),
                     "candidate_union_ids": _candidate_union_ids(trace),
+                    "timings": _trace_stage_timings(trace),
                     "verified_candidates": [
                         _compact_verified_hit(hit, rank)
                         for rank, hit in enumerate(trace.verified_hits, start=1)
@@ -385,6 +419,7 @@ def _write_outputs(
 
 class TestRuGoldEuRetrievalRecall:
     def test_ru_gold_to_eu_gold_recall_outputs(self):
+        total_start = perf_counter()
         _load_local_qwen_config()
         if not os.getenv(RAG_API_KEY_ENV, "").strip():
             pytest.skip(f"Missing Qwen API key env var: {RAG_API_KEY_ENV}")
@@ -395,13 +430,22 @@ class TestRuGoldEuRetrievalRecall:
             if not path.exists():
                 pytest.fail(f"Required file does not exist: {path}")
 
+        step_start = perf_counter()
         ru_gold_items = _load_ru_gold(ru_gold_file)
+        load_ru_gold_seconds = perf_counter() - step_start
+
+        step_start = perf_counter()
         eu_gold = _load_eu_gold(eu_gold_file)
+        load_eu_gold_seconds = perf_counter() - step_start
+
         requested_ids = _requested_eval_ids()
         if requested_ids:
             ru_gold_items = [item for item in ru_gold_items if item.request_id in requested_ids]
             eu_gold = {request_id: relevant for request_id, relevant in eu_gold.items() if request_id in requested_ids}
+
+        step_start = perf_counter()
         evidence_units = _load_evidence_units(evidence_units_file)
+        load_evidence_units_seconds = perf_counter() - step_start
         evidence_ids = {unit.evidence_id for unit in evidence_units}
 
         assert ru_gold_items, f"No RU gold units in {ru_gold_file}"
@@ -409,12 +453,22 @@ class TestRuGoldEuRetrievalRecall:
         assert evidence_units, f"No EvidenceUnits in {evidence_units_file}"
 
         output_dir = REPORT_ROOT / f"{_run_id()}-ru-gold-rag"
+        step_start = perf_counter()
         retriever = _build_rag_retriever()
+        build_rag_retriever_seconds = perf_counter() - step_start
+
+        step_start = perf_counter()
         evidence_index = EvidenceIndex(evidence_units)
+        build_evidence_index_seconds = perf_counter() - step_start
+
+        step_start = perf_counter()
         traces = [
             retriever.retrieve_trace(request_unit, evidence_index, limit=int(os.getenv("RAG_PROOF_LIMIT", "12")), request_id=request_id)
             for request_id, request_unit in ((item.request_id, item.request_unit) for item in ru_gold_items)
         ]
+        retrieval_loop_seconds = perf_counter() - step_start
+
+        step_start = perf_counter()
         evaluation = _evaluate_traces(
             traces,
             eu_gold,
@@ -422,7 +476,19 @@ class TestRuGoldEuRetrievalRecall:
             ru_gold_file=ru_gold_file,
             eu_gold_file=eu_gold_file,
             evidence_units_file=evidence_units_file,
+            test_timings={
+                "load_ru_gold_seconds": round(load_ru_gold_seconds, 6),
+                "load_eu_gold_seconds": round(load_eu_gold_seconds, 6),
+                "load_evidence_units_seconds": round(load_evidence_units_seconds, 6),
+                "build_rag_retriever_seconds": round(build_rag_retriever_seconds, 6),
+                "build_evidence_index_seconds": round(build_evidence_index_seconds, 6),
+                "retrieval_loop_seconds": round(retrieval_loop_seconds, 6),
+            },
         )
+        evaluation_seconds = perf_counter() - step_start
+        evaluation["timings"]["evaluation_seconds"] = round(evaluation_seconds, 6)
+
+        step_start = perf_counter()
         _write_outputs(
             output_dir=output_dir,
             ru_gold_items=ru_gold_items,
@@ -432,6 +498,10 @@ class TestRuGoldEuRetrievalRecall:
             ru_gold_file=ru_gold_file,
             evidence_units_file=evidence_units_file,
         )
+        write_outputs_seconds = perf_counter() - step_start
+        evaluation["timings"]["write_outputs_seconds"] = round(write_outputs_seconds, 6)
+        evaluation["timings"]["total_test_seconds"] = round(perf_counter() - total_start, 6)
+        _write_json(output_dir / "gold_recall_evaluation.json", evaluation)
 
         print(f"\nRU gold RAG output: {output_dir}")
         print(f"Gold recall evaluation: {output_dir / 'gold_recall_evaluation.json'}")

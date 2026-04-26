@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from time import perf_counter
 from typing import Iterable
 
 from .embedding import EmbeddingModel, RagEmbeddingConfig, build_embedding_model
@@ -20,6 +21,11 @@ class HybridEvidenceRagRetrieverConfig:
     layered: LayeredEvidenceRetrieverConfig | None = None
     link_verifier: EvidenceLinkVerifierConfig | None = None
     pairwise_verifier: PairwiseEvidenceVerifierConfig | None = None
+    max_scope_union_hits: int = 12
+    max_lexical_union_hits: int = 12
+    max_ranked_union_hits: int = 12
+    max_semantic_union_hits: int = 8
+    max_recall_union_candidates: int = 28
 
 
 @dataclass
@@ -31,7 +37,9 @@ class HybridEvidenceRetrievalTrace:
     lexical_hits: list[EvidenceRetrievalHit]
     semantic_hits: list[EvidenceRetrievalHit]
     scope_hits: list[EvidenceRetrievalHit]
+    link_verified_hits: list[EvidenceRetrievalHit]
     verified_hits: list[EvidenceRetrievalHit]
+    stage_timings: dict[str, float]
     relevant_evidence_set: RelevantEvidenceSet
 
     def to_dict(self, top_per_stage: int = 20) -> dict:
@@ -42,14 +50,17 @@ class HybridEvidenceRetrievalTrace:
                 "lexical_hits": len(self.lexical_hits),
                 "semantic_hits": len(self.semantic_hits),
                 "scope_hits": len(self.scope_hits),
+                "link_verified_hits": len(self.link_verified_hits),
                 "verified_hits": len(self.verified_hits),
                 "relevant_evidence": len(self.relevant_evidence_set.relevant_evidence),
             },
+            "stage_timings": dict(self.stage_timings),
             "relevant_evidence_set": self.relevant_evidence_set.to_dict(),
             "top_hits": {
                 "lexical": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.lexical_hits[:top_per_stage], start=1)],
                 "semantic": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.semantic_hits[:top_per_stage], start=1)],
                 "scope": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.scope_hits[:top_per_stage], start=1)],
+                "link_verified": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.link_verified_hits[:top_per_stage], start=1)],
                 "verified": [_hit_to_compact_dict(hit, rank) for rank, hit in enumerate(self.verified_hits[:top_per_stage], start=1)],
             },
         }
@@ -87,21 +98,39 @@ class HybridEvidenceRagRetriever:
         request_id: str | None = None,
     ) -> HybridEvidenceRetrievalTrace:
         unit = as_request_unit(request_unit)
+        total_start = perf_counter()
+        stage_start = perf_counter()
         layered_result = self.layered.retrieve(unit, evidence_index)
-        recall_candidates = _dedupe_hits(
-            [
-                *layered_result.ranked_hits,
-                *layered_result.scope_hits,
-                *layered_result.lexical_hits,
-                *layered_result.semantic_hits,
-            ]
-        )
+        layered_seconds = perf_counter() - stage_start
+
+        stage_start = perf_counter()
+        recall_candidates = _budgeted_recall_candidates(layered_result, self.config)
+        recall_union_seconds = perf_counter() - stage_start
+
+        stage_start = perf_counter()
         link_verified_hits = self.link_verifier.verify_hits(unit, recall_candidates)
+        link_verify_seconds = perf_counter() - stage_start
+
+        stage_start = perf_counter()
         pairwise_verified_hits = self.pairwise_verifier.verify_hits(unit, link_verified_hits)
+        pairwise_verify_seconds = perf_counter() - stage_start
+
+        stage_start = perf_counter()
         relevant_evidence_set = self.relevant_evidence_selector.build(unit, pairwise_verified_hits, request_id=request_id, limit=limit)
+        relevant_select_seconds = perf_counter() - stage_start
+        total_seconds = perf_counter() - total_start
+
+        stage_timings = {
+            "layered_recall_seconds": round(layered_seconds, 6),
+            "recall_union_seconds": round(recall_union_seconds, 6),
+            "link_verify_seconds": round(link_verify_seconds, 6),
+            "pairwise_verify_seconds": round(pairwise_verify_seconds, 6),
+            "relevant_select_seconds": round(relevant_select_seconds, 6),
+            "total_seconds": round(total_seconds, 6),
+        }
         relevant_evidence_set.notes.extend(
             [
-                "rag_pipeline=layered_recall+link_verification+qwen_pairwise_verification+relevant_evidence_selection",
+                "rag_pipeline=layered_recall+budgeted_union+link_verification+qwen_pairwise_verification+relevant_evidence_selection",
                 f"scope_hits={len(layered_result.scope_hits)}",
                 f"lexical_hits={len(layered_result.lexical_hits)}",
                 f"semantic_hits={len(layered_result.semantic_hits)}",
@@ -117,7 +146,9 @@ class HybridEvidenceRagRetriever:
             lexical_hits=layered_result.lexical_hits,
             semantic_hits=layered_result.semantic_hits,
             scope_hits=layered_result.scope_hits,
+            link_verified_hits=link_verified_hits,
             verified_hits=pairwise_verified_hits,
+            stage_timings=stage_timings,
             relevant_evidence_set=relevant_evidence_set,
         )
 
@@ -197,3 +228,28 @@ def _merge_hit_signals(left: EvidenceRetrievalHit, right: EvidenceRetrievalHit) 
         channel_scores=channel_scores,
         notes=notes,
     )
+
+
+def _budgeted_recall_candidates(
+    layered_result: LayeredRetrievalResult,
+    config: HybridEvidenceRagRetrieverConfig,
+) -> list[EvidenceRetrievalHit]:
+    selected: list[EvidenceRetrievalHit] = []
+    total_limit = max(1, int(config.max_recall_union_candidates or 0))
+    for hits, limit in [
+        (layered_result.scope_hits, config.max_scope_union_hits),
+        (layered_result.lexical_hits, config.max_lexical_union_hits),
+        (layered_result.ranked_hits, config.max_ranked_union_hits),
+        (layered_result.semantic_hits, config.max_semantic_union_hits),
+    ]:
+        count = 0
+        for hit in hits:
+            if count >= max(0, int(limit or 0)):
+                break
+            if len(selected) >= total_limit:
+                break
+            selected.append(hit)
+            count += 1
+        if len(selected) >= total_limit:
+            break
+    return _dedupe_hits(selected)[:total_limit]
