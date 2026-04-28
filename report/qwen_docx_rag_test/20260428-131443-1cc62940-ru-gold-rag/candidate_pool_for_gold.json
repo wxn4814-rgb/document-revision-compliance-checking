@@ -1,0 +1,2044 @@
+{
+  "request_candidate_pools": [
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "internal_recall_bundle_ids": [
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_28",
+        "Introduction::blk_5",
+        "Results & Discussion > 3.3 偏差模式::blk_70",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_73",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_32",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+        "section::2.2.1 偏差对象与统计显著性的统一定义",
+        "Results & Discussion > 5.5 迁移性能对比::blk_80",
+        "Results & Discussion > 5.5 迁移性能对比::blk_78",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_75",
+        "Results & Discussion::blk_64",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_72",
+        "section::3.1完美校准收敛情况",
+        "研究问题与总体框架（待定）::blk_8",
+        "Introduction::blk_4",
+        "Abstract::blk_0",
+        "Introduction::blk_2",
+        "Conclusion::blk_83",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+        "Introduction::blk_7",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+        "Introduction::blk_3",
+        "section::3.3 偏差模式",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+        "Introduction::blk_6",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_12",
+        "section::introduction",
+        "section::conclusion",
+        "Results & Discussion > 5.6 产量预测案例化展示::blk_82",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_74",
+        "研究问题与总体框架（待定） > Mechanistic-Driven Transfer Learning > 2.3.3概率化预测与置信区间::blk_63"
+      ],
+      "query_view_names": [
+        "full_request",
+        "target_only",
+        "aspect_only",
+        "location_only",
+        "operation_only",
+        "target_location",
+        "operation_target",
+        "operation_location"
+      ],
+      "reranker_input_bundle_ids": [
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_28",
+        "Results & Discussion::blk_64",
+        "Introduction::blk_7",
+        "Introduction::blk_5",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_73",
+        "Results & Discussion > 3.3 偏差模式::blk_70",
+        "Introduction::blk_4",
+        "Results & Discussion > 5.5 迁移性能对比::blk_80",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+        "section::3.1完美校准收敛情况"
+      ],
+      "reranker_output_bundle_ids": [
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_28",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+        "Results & Discussion > 5.5 迁移性能对比::blk_80",
+        "Introduction::blk_7",
+        "Introduction::blk_5",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_73",
+        "Results & Discussion > 3.3 偏差模式::blk_70",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+        "Results & Discussion::blk_64",
+        "section::3.1完美校准收敛情况",
+        "Introduction::blk_4"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-81",
+        "SPN-78",
+        "SPN-80",
+        "SPN-105",
+        "SPN-106",
+        "SPN-42",
+        "SPN-147",
+        "SPN-125",
+        "SPN-47",
+        "SPN-49",
+        "SPN-137",
+        "SPN-85",
+        "SPN-146",
+        "SPN-152",
+        "SPN-143",
+        "SPN-33",
+        "SPN-34",
+        "SPN-131",
+        "SPN-130",
+        "SPN-46",
+        "SPN-70",
+        "SPN-69",
+        "SPN-67",
+        "SPN-3",
+        "SPN-16",
+        "SPN-15",
+        "SPN-161",
+        "SPN-162",
+        "SPN-56",
+        "SPN-26",
+        "SPN-55",
+        "SPN-44",
+        "SPN-45",
+        "SPN-156",
+        "SPN-157",
+        "SPN-140",
+        "SPN-123",
+        "BLK-25",
+        "BLK-45",
+        "BLK-24",
+        "BLK-61",
+        "BLK-71",
+        "BLK-66",
+        "BLK-29",
+        "BLK-72",
+        "BLK-6",
+        "BLK-67",
+        "BLK-5",
+        "BLK-9",
+        "BLK-17",
+        "BLK-68",
+        "BLK-64",
+        "BLK-8",
+        "BLK-1",
+        "BLK-16",
+        "BLK-3",
+        "BLK-75",
+        "BLK-70",
+        "BLK-12",
+        "BLK-7",
+        "BLK-4",
+        "BLK-74",
+        "BLK-69",
+        "BLK-60",
+        "SPN-135",
+        "SPN-41",
+        "SPN-124",
+        "SPN-139",
+        "SPN-138",
+        "SPN-151",
+        "SPN-142",
+        "SPN-1",
+        "SPN-136",
+        "SPN-25",
+        "SEC-8",
+        "SEC-16",
+        "SEC-18",
+        "SEC-2",
+        "SEC-22"
+      ],
+      "reranker_input_eu_ids": [
+        "SPN-81",
+        "SPN-78",
+        "SPN-80",
+        "SPN-105",
+        "SPN-106",
+        "SPN-42",
+        "SPN-125",
+        "SPN-152",
+        "SPN-33",
+        "SPN-34",
+        "SPN-46",
+        "SPN-70",
+        "BLK-25",
+        "BLK-45",
+        "BLK-24",
+        "BLK-61",
+        "BLK-66",
+        "BLK-72",
+        "BLK-6",
+        "BLK-5",
+        "BLK-17",
+        "BLK-68",
+        "BLK-8",
+        "SPN-135",
+        "SPN-41",
+        "SPN-124",
+        "SPN-139",
+        "SPN-138",
+        "SPN-151",
+        "SPN-136",
+        "SEC-16"
+      ],
+      "reranker_output_eu_ids": [
+        "SPN-78",
+        "SPN-80",
+        "SPN-81",
+        "SPN-79",
+        "BLK-25",
+        "BLK-24",
+        "SPN-70",
+        "BLK-17",
+        "SPN-152",
+        "SPN-46",
+        "SPN-105",
+        "SPN-106",
+        "SPN-104",
+        "SPN-42",
+        "SPN-125",
+        "SPN-33",
+        "SPN-34",
+        "SPN-36",
+        "BLK-72",
+        "BLK-8",
+        "BLK-45",
+        "BLK-61",
+        "BLK-66",
+        "BLK-6",
+        "BLK-5",
+        "BLK-68",
+        "SPN-151",
+        "SPN-153",
+        "SPN-135",
+        "SPN-124",
+        "SPN-41",
+        "SPN-40",
+        "SPN-139",
+        "SPN-138",
+        "SPN-136",
+        "SEC-16"
+      ],
+      "timings": {
+        "bundle_recall_seconds": 2.076594,
+        "recall_projection_seconds": 0.067912,
+        "bundle_rerank_seconds": 42.621977,
+        "reranker_output_projection_seconds": 0.020879,
+        "evidence_select_seconds": 14.920277,
+        "total_seconds": 59.707641
+      },
+      "reranker_output_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-78",
+          "score": 0.620458,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.773768
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "new_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "2",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "2",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-80",
+          "score": 0.620458,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.773768
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "4",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "4",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-81",
+          "score": 0.62005,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.805391
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_28",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_35"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_28"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-79",
+          "score": 0.61759,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.773768
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。",
+          "new_text": "(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "3",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "3",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-25",
+          "score": 0.621634,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 1.0,
+            "bundle_score": 0.805391
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_28",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "49"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "40"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-24",
+          "score": 0.611128,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 1.0,
+            "bundle_score": 0.773768
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1偏差刻画 > 偏差分析与门控纠偏（Gated Rectification） > 2.2.1 偏差分析::blk_27",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-70",
+          "score": 0.531898,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.60154
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.68,
+            "bundle_llm_score": 0.7288,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+            "bundle_llm_relation=partial_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "BLK-17",
+          "score": 0.534898,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 1.0,
+            "bundle_score": 0.60154
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.68,
+            "bundle_llm_score": 0.7288,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+            "bundle_llm_relation=partial_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-152",
+          "score": 0.411744,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.344872
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.2208,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 5.5 迁移性能对比::blk_80",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；",
+          "new_text": "使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SPN-46",
+          "score": 0.4102,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.857143,
+            "bundle_score": 0.321883
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.2208,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_7",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "blk_7"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_7"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-105",
+          "score": 0.389402,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.24864
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.15,
+            "bundle_llm_score": 0.036,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。",
+          "new_text": "是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "1",
+            "blk_55"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "1",
+            "blk_49"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SPN-106",
+          "score": 0.389402,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.24864
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.15,
+            "bundle_llm_score": 0.036,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "最终门控强度组合λ为：",
+          "new_text": "最终门控强度组合λ为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "2",
+            "blk_55"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "2",
+            "blk_49"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-104",
+          "score": 0.386786,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.24864
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.15,
+            "bundle_llm_score": 0.036,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求其在 N×P邻域中形成连通块（避免孤立点触发）。",
+          "new_text": "其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求候选集在 N×P邻域中形成连通块（避免孤立点触发）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_55"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_49"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "SPN-42",
+          "score": 0.380482,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.273822
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_5",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "主要贡献如下：",
+          "new_text": "主要贡献如下：",
+          "old_path": [
+            "Introduction",
+            "2",
+            "blk_5"
+          ],
+          "new_path": [
+            "Introduction",
+            "2",
+            "blk_5"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "SPN-125",
+          "score": 0.379401,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.233167
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.1,
+            "bundle_llm_score": 0.024,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion::blk_64",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。",
+          "new_text": "数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（按训练:验证:测试=3:1:1比例划分），用于后续的校准、仿真及迁移学习研究。",
+          "old_path": [
+            "Results & Discussion",
+            "1",
+            "blk_71"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "1",
+            "blk_64"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "SPN-33",
+          "score": 0.357866,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.222423
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.05,
+            "bundle_llm_score": 0.012,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_4",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。",
+          "new_text": "然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。",
+          "old_path": [
+            "Introduction",
+            "1",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "1",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 17,
+          "evidence_id": "SPN-34",
+          "score": 0.357866,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.222423
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.05,
+            "bundle_llm_score": 0.012,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_4",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。",
+          "new_text": "相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。",
+          "old_path": [
+            "Introduction",
+            "2",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "2",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 18,
+          "evidence_id": "SPN-36",
+          "score": 0.357866,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.222423
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.05,
+            "bundle_llm_score": 0.012,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_4",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；",
+          "new_text": "例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；",
+          "old_path": [
+            "Introduction",
+            "4",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "4",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 19,
+          "evidence_id": "BLK-72",
+          "score": 0.40956,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 0.75,
+            "bundle_score": 0.344872
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.2208,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 5.5 迁移性能对比::blk_80",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "new_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "120"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "111"
+          ]
+        },
+        {
+          "rank": 20,
+          "evidence_id": "BLK-8",
+          "score": 0.408016,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 0.857143,
+            "bundle_score": 0.321883
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.2208,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_7",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "12"
+          ],
+          "new_path": [
+            "Introduction",
+            "12"
+          ]
+        },
+        {
+          "rank": 21,
+          "evidence_id": "BLK-45",
+          "score": 0.386126,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 1.0,
+            "bundle_score": 0.24864
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.15,
+            "bundle_llm_score": 0.036,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求其在 N×P邻域中形成连通块（避免孤立点触发）。是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。最终门控强度组合λ为：",
+          "new_text": "其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求候选集在 N×P邻域中形成连通块（避免孤立点触发）。是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。最终门控强度组合λ为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "69"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "61"
+          ]
+        },
+        {
+          "rank": 22,
+          "evidence_id": "BLK-61",
+          "score": 0.379221,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 1.0,
+            "bundle_score": 0.233167
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.1,
+            "bundle_llm_score": 0.024,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion::blk_64",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。",
+          "new_text": "实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（按训练:验证:测试=3:1:1比例划分），用于后续的校准、仿真及迁移学习研究。",
+          "old_path": [
+            "Results & Discussion",
+            "92"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "83"
+          ]
+        },
+        {
+          "rank": 23,
+          "evidence_id": "BLK-66",
+          "score": 0.366356,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.86,
+            "location_structure": 0.86,
+            "operation": 1.0,
+            "bundle_score": 0.262558
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.18,
+            "bundle_llm_score": 0.0432,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.3 偏差模式::blk_70",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。由于篇幅限制，表 3 给出了主要结果。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3所示。",
+          "old_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "106"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "96"
+          ]
+        },
+        {
+          "rank": 24,
+          "evidence_id": "BLK-6",
+          "score": 0.358698,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.86,
+            "location_structure": 0.86,
+            "operation": 0.75,
+            "bundle_score": 0.273822
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_5",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。主要贡献如下：",
+          "new_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。主要贡献如下：",
+          "old_path": [
+            "Introduction",
+            "10"
+          ],
+          "new_path": [
+            "Introduction",
+            "10"
+          ]
+        },
+        {
+          "rank": 25,
+          "evidence_id": "BLK-5",
+          "score": 0.355682,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.86,
+            "operation": 0.75,
+            "bundle_score": 0.222423
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.05,
+            "bundle_llm_score": 0.012,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_4",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。",
+          "new_text": "此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。",
+          "old_path": [
+            "Introduction",
+            "9"
+          ],
+          "new_path": [
+            "Introduction",
+            "9"
+          ]
+        },
+        {
+          "rank": 26,
+          "evidence_id": "BLK-68",
+          "score": 0.354559,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.86,
+            "location_structure": 0.86,
+            "operation": 0.75,
+            "bundle_score": 0.264415
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_73",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。",
+          "new_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "111"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "101"
+          ]
+        },
+        {
+          "rank": 27,
+          "evidence_id": "SPN-151",
+          "score": 0.271744,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.344872
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.2208,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 5.5 迁移性能对比::blk_80",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；",
+          "new_text": "可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 28,
+          "evidence_id": "SPN-153",
+          "score": 0.271744,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.344872
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.2208,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 5.5 迁移性能对比::blk_80",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。",
+          "new_text": "在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "3",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "3",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 29,
+          "evidence_id": "SPN-135",
+          "score": 0.245914,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.262558
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.18,
+            "bundle_llm_score": 0.0432,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.3 偏差模式::blk_70",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3所示。",
+          "old_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "blk_78"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "blk_70"
+          ]
+        },
+        {
+          "rank": 30,
+          "evidence_id": "SPN-124",
+          "score": 0.242593,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.233167
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.1,
+            "bundle_llm_score": 0.024,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion::blk_64",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。",
+          "new_text": "实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。",
+          "old_path": [
+            "Results & Discussion",
+            "blk_71"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "blk_64"
+          ]
+        },
+        {
+          "rank": 31,
+          "evidence_id": "SPN-41",
+          "score": 0.240482,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.273822
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_5",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。",
+          "new_text": "具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。",
+          "old_path": [
+            "Introduction",
+            "1",
+            "blk_5"
+          ],
+          "new_path": [
+            "Introduction",
+            "1",
+            "blk_5"
+          ]
+        },
+        {
+          "rank": 32,
+          "evidence_id": "SPN-40",
+          "score": 0.240482,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.273822
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Introduction::blk_5",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。",
+          "new_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "blk_5"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_5"
+          ]
+        },
+        {
+          "rank": 33,
+          "evidence_id": "SPN-139",
+          "score": 0.236343,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.264415
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_73",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "采用留一法（LOSO）验证其可迁移性。",
+          "new_text": "采用留一法（LOSO）验证其可迁移性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_81"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_73"
+          ]
+        },
+        {
+          "rank": 34,
+          "evidence_id": "SPN-138",
+          "score": 0.236343,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 0.75,
+            "bundle_score": 0.264415
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_73",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。",
+          "new_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_81"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_73"
+          ]
+        },
+        {
+          "rank": 35,
+          "evidence_id": "SPN-136",
+          "score": 0.195526,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.262558
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.18,
+            "bundle_llm_score": 0.0432,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.3 偏差模式::blk_70",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "old_text": "由于篇幅限制，表 3 给出了主要结果。",
+          "new_text": "",
+          "old_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "1",
+            "blk_78"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "blk_70"
+          ]
+        },
+        {
+          "rank": 36,
+          "evidence_id": "SEC-16",
+          "score": 0.231571,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.229963
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.1,
+            "bundle_llm_score": 0.024,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=section::3.1完美校准收敛情况",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=joint",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "3.1完美校准实验的校准收敛情况",
+          "new_text": "3.1完美校准收敛情况",
+          "old_path": [
+            "Results & Discussion",
+            "3.1完美校准实验的校准收敛情况"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.1完美校准收敛情况"
+          ]
+        }
+      ]
+    }
+  ]
+}

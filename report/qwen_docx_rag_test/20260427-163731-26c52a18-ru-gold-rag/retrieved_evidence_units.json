@@ -1,0 +1,33 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260427-163731-26c52a18-ru-gold-rag\\request_units_from_gold.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260427-163731-26c52a18-ru-gold-rag\\evidence_units.json"
+  },
+  "note": "Final relevant EvidenceUnits selected for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "TEL204-RU01",
+      "request_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-77",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.634591,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；"
+        }
+      ]
+    }
+  ]
+}

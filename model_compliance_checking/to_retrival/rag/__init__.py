@@ -4,31 +4,50 @@ from .embedding import (
     RagEmbeddingConfig,
     build_embedding_model,
 )
-from .layered_retriever import LayeredEvidenceRetriever, LayeredEvidenceRetrieverConfig, LayeredRetrievalResult
-from .link_verifier import EvidenceLinkVerifier, EvidenceLinkVerifierConfig
-from .pairwise_verifier import PairwiseEvidenceVerifier, PairwiseEvidenceVerifierConfig
-from .relevant_evidence_selector import RelevantEvidenceSelector, RelevantEvidenceSelectorConfig
+from .evidence_set_optimizer import EvidenceSetOptimizer, EvidenceSetOptimizerConfig
+from .evidence_vector_index import EvidenceUnitVectorIndex, EvidenceUnitVectorIndexConfig, EvidenceUnitViewScore
+from .evidence_vectorizer import EvidenceUnitTextView, EvidenceUnitVectorizer, VectorizedEvidenceUnit, evidence_family_key
+from .evidence_candidate_retriever import (
+    EvidenceCandidateRetriever,
+    EvidenceCandidateRetrieverConfig,
+    EvidenceCandidateRetrievalResult,
+)
+from .multi_view_query import MultiViewQuery, QueryView, build_multi_view_query
 from .rag_retriever import (
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
     HybridEvidenceRetrievalTrace,
 )
+from .teacher_labeler import (
+    EuSelectionTeacherLabel,
+    EuSelectionTeacherLabeler,
+    EuSelectionTeacherLabelerConfig,
+)
 
 __all__ = [
-    "EvidenceLinkVerifier",
-    "EvidenceLinkVerifierConfig",
-    "PairwiseEvidenceVerifier",
-    "PairwiseEvidenceVerifierConfig",
+    "EuSelectionTeacherLabel",
+    "EuSelectionTeacherLabeler",
+    "EuSelectionTeacherLabelerConfig",
+    "EvidenceCandidateRetriever",
+    "EvidenceCandidateRetrieverConfig",
+    "EvidenceCandidateRetrievalResult",
+    "EvidenceSetOptimizer",
+    "EvidenceSetOptimizerConfig",
+    "EvidenceUnitTextView",
+    "EvidenceUnitVectorIndex",
+    "EvidenceUnitVectorIndexConfig",
+    "EvidenceUnitVectorizer",
+    "EvidenceUnitViewScore",
     "HybridEvidenceRagRetriever",
     "HybridEvidenceRagRetrieverConfig",
     "HybridEvidenceRetrievalTrace",
     "JsonEmbeddingCache",
-    "LayeredEvidenceRetriever",
-    "LayeredEvidenceRetrieverConfig",
-    "LayeredRetrievalResult",
+    "MultiViewQuery",
     "QwenEmbeddingModel",
+    "QueryView",
     "RagEmbeddingConfig",
-    "RelevantEvidenceSelector",
-    "RelevantEvidenceSelectorConfig",
+    "VectorizedEvidenceUnit",
     "build_embedding_model",
+    "build_multi_view_query",
+    "evidence_family_key",
 ]

@@ -6,16 +6,17 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 from typing import Iterable
 
 import pytest
 
 from model_compliance_checking.to_retrival.index import EvidenceIndex, evidence_unit_from_payload
 from model_compliance_checking.to_retrival.rag import (
+    EvidenceCandidateRetrieverConfig,
+    EvidenceSetOptimizerConfig,
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
-    PairwiseEvidenceVerifierConfig,
     RagEmbeddingConfig,
 )
 from model_compliance_checking.to_retrival.rag.request_utils import request_unit_from_payload
@@ -25,13 +26,15 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORT_ROOT = ROOT / "report" / "qwen_docx_rag_test"
 LOCAL_QWEN_KEYS_FILE = ROOT / "config" / "local_qwen_keys.json"
 GLOBAL_RAG_CACHE_PATH = ROOT / "report" / "rag_embedding_cache" / "qwen_embeddings.json"
-GLOBAL_RAG_LLM_CACHE_PATH = ROOT / "report" / "rag_llm_cache" / "qwen_pairwise_decisions.json"
 
 DEFAULT_RU_GOLD_FILE = ROOT / "data" / "gold" / "RU" / "request_target_explicit_location_explicit_02.json"
 DEFAULT_EU_GOLD_FILE = ROOT / "data" / "gold" / "RU_EU_retrival" / "retrieve_target_explicit_location_explicit_02.json"
 DEFAULT_EVIDENCE_UNITS_FILE = ROOT / "report" / "qwen_docx_rag_test" / "20260421-172810-recovered-ru-eu" / "evidence_units.json"
 
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
+FAST_FAIL_TIMEOUT_SECONDS = "12"
+FAST_FAIL_MAX_RETRIES = "0"
+_PROXY_ENV_NAMES = ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"]
 
 
 @dataclass(frozen=True)
@@ -54,6 +57,111 @@ def _load_local_qwen_config() -> None:
     rag_key = str(payload.get("rag_api_key") or "").strip()
     if rag_key:
         os.environ.setdefault(RAG_API_KEY_ENV, rag_key)
+
+
+def _configure_fast_fail_qwen_env() -> None:
+    os.environ.setdefault("RAG_QWEN_TIMEOUT_SECONDS", FAST_FAIL_TIMEOUT_SECONDS)
+    os.environ.setdefault("RAG_QWEN_MAX_RETRIES", FAST_FAIL_MAX_RETRIES)
+    os.environ.setdefault("DOC_COMPARE_OPENAI_TIMEOUT_SECONDS", FAST_FAIL_TIMEOUT_SECONDS)
+    os.environ.setdefault("DOC_COMPARE_OPENAI_MAX_RETRIES", FAST_FAIL_MAX_RETRIES)
+    cleared = _clear_broken_local_proxy_env()
+    if cleared:
+        print(f"Cleared broken proxy envs: {cleared}")
+
+
+def _clear_broken_local_proxy_env() -> list[str]:
+    cleared: list[str] = []
+    for name in _PROXY_ENV_NAMES:
+        value = os.getenv(name, "").strip()
+        normalized = value.lower().rstrip("/")
+        if normalized in {
+            "http://127.0.0.1:9",
+            "https://127.0.0.1:9",
+            "http://localhost:9",
+            "https://localhost:9",
+        }:
+            os.environ.pop(name, None)
+            try:
+                os.unsetenv(name)
+            except Exception:
+                pass
+            cleared.append(name)
+    return cleared
+
+
+def _assert_qwen_preflight() -> None:
+    try:
+        from openai import OpenAI
+    except ImportError as exc:
+        pytest.fail(f"Qwen preflight failed: openai package missing: {exc}")
+
+    api_key = os.getenv(RAG_API_KEY_ENV, "").strip()
+    if not api_key:
+        pytest.skip(f"Missing Qwen API key env var: {RAG_API_KEY_ENV}")
+
+    timeout_seconds = float(os.getenv("RAG_QWEN_TIMEOUT_SECONDS", FAST_FAIL_TIMEOUT_SECONDS))
+    max_retries = int(os.getenv("RAG_QWEN_MAX_RETRIES", FAST_FAIL_MAX_RETRIES))
+    base_url = os.getenv("RAG_QWEN_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
+    embedding_model = os.getenv("RAG_QWEN_EMBEDDING_MODEL", "text-embedding-v4")
+    chat_model = os.getenv("RAG_EU_SELECTOR_QWEN_MODEL", "qwen-plus")
+    client = OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+        timeout=timeout_seconds,
+        max_retries=max_retries,
+    )
+    print(
+        f"Qwen preflight start: base_url={base_url} embedding_model={embedding_model} "
+        f"chat_model={chat_model} timeout={timeout_seconds}s max_retries={max_retries}"
+    )
+    last_exc: Exception | None = None
+    for attempt in range(1, 3):
+        try:
+            client.embeddings.create(model=embedding_model, input=["ping"])
+            client.chat.completions.create(
+                model=chat_model,
+                messages=[
+                    {"role": "system", "content": "Return valid JSON."},
+                    {"role": "user", "content": "{\"ping\": true}"},
+                ],
+                response_format={"type": "json_object"},
+                temperature=0.0,
+            )
+            print("Qwen preflight ok.")
+            return
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 2 and _is_qwen_runtime_network_error(exc):
+                print(f"Qwen preflight retry {attempt}/2 due to {type(exc).__name__}: {exc}")
+                sleep(2.0)
+                continue
+            pytest.fail(
+                "Qwen preflight failed before full gold evaluation. "
+                f"{type(exc).__name__}: {exc}"
+            )
+    pytest.fail(
+        "Qwen preflight failed before full gold evaluation. "
+        f"{type(last_exc).__name__ if last_exc else 'RuntimeError'}: {last_exc or 'unknown error'}"
+    )
+
+
+def _is_qwen_runtime_network_error(exc: Exception) -> bool:
+    text = " ".join([type(exc).__name__, str(exc)]).lower()
+    return any(
+        marker in text
+        for marker in [
+            "timeout",
+            "timed out",
+            "connection error",
+            "connecterror",
+            "connecttimeout",
+            "readtimeout",
+            "apitimeouterror",
+            "apiconnectionerror",
+            "winerror 10061",
+            "actively refused",
+        ]
+    )
 
 
 def _env_path(name: str, default: Path) -> Path:
@@ -128,6 +236,29 @@ def _requested_eval_ids() -> set[str]:
     return {item.strip() for item in raw.split(",") if item.strip()}
 
 
+def _env_int(name: str, default: int) -> int:
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
+def _short_list(items: Iterable[object], *, limit: int) -> list[str]:
+    out: list[str] = []
+    for item in items:
+        text = str(item or "").strip()
+        if not text:
+            continue
+        out.append(text)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def _build_rag_retriever() -> HybridEvidenceRagRetriever:
     return HybridEvidenceRagRetriever(
         config=HybridEvidenceRagRetrieverConfig(
@@ -137,13 +268,21 @@ def _build_rag_retriever() -> HybridEvidenceRagRetriever:
                 qwen_api_key_env_var=RAG_API_KEY_ENV,
                 qwen_cache_path=os.getenv("RAG_QWEN_EMBEDDING_CACHE", str(GLOBAL_RAG_CACHE_PATH)),
             ),
-            pairwise_verifier=PairwiseEvidenceVerifierConfig(
-                qwen_model=os.getenv("RAG_PAIRWISE_QWEN_MODEL", "qwen-plus"),
-                qwen_api_key_env_var=RAG_API_KEY_ENV,
-                qwen_cache_path=os.getenv("RAG_PAIRWISE_QWEN_CACHE", str(GLOBAL_RAG_LLM_CACHE_PATH)),
-                qwen_max_candidates=int(os.getenv("RAG_PAIRWISE_MAX_CANDIDATES", "30")),
-                qwen_batch_size=int(os.getenv("RAG_PAIRWISE_BATCH_SIZE", "8")),
-            )
+            evidence_candidate_retriever=EvidenceCandidateRetrieverConfig(
+                top_k_per_query_view=int(os.getenv("RAG_RECALL_TOP_K_PER_QUERY", "32")),
+                max_internal_hits=int(os.getenv("RAG_RECALL_MAX_INTERNAL_EUS", "120")),
+                max_compressed_hits=int(os.getenv("RAG_RECALL_MAX_PRECISION_EUS", "16")),
+            ),
+            evidence_set_optimizer=EvidenceSetOptimizerConfig(
+                llm_qwen_model=os.getenv("RAG_EU_SELECTOR_QWEN_MODEL", "qwen-plus"),
+                llm_qwen_api_key_env_var=RAG_API_KEY_ENV,
+                llm_qwen_cache_path=os.getenv(
+                    "RAG_EU_SELECTOR_QWEN_CACHE",
+                    str(ROOT / "report" / "rag_llm_cache" / "qwen_eu_selector_teacher_labels.json"),
+                ),
+                llm_max_candidates=int(os.getenv("RAG_EU_SELECTOR_MAX_CANDIDATES", "16")),
+                llm_candidate_text_chars=int(os.getenv("RAG_EU_SELECTOR_CANDIDATE_TEXT_CHARS", "360")),
+            ),
         )
     )
 
@@ -162,10 +301,22 @@ def _ids(items: Iterable[object]) -> list[str]:
     return [item.evidence_unit.evidence_id for item in items]
 
 
-def _candidate_union_ids(trace: object) -> list[str]:
+def _internal_recall_eu_ids(trace: object) -> list[str]:
     seen: set[str] = set()
     out: list[str] = []
-    for hit in [*trace.scope_hits, *trace.lexical_hits, *trace.semantic_hits, *trace.verified_hits]:
+    for hit in getattr(trace, "internal_recall_hits", []) or []:
+        evidence_id = hit.evidence_unit.evidence_id
+        if evidence_id in seen:
+            continue
+        seen.add(evidence_id)
+        out.append(evidence_id)
+    return out
+
+
+def _precision_input_eu_ids(trace: object) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for hit in getattr(trace, "precision_input_hits", []) or []:
         evidence_id = hit.evidence_unit.evidence_id
         if evidence_id in seen:
             continue
@@ -183,13 +334,36 @@ def _trace_stage_timings(trace: object) -> dict[str, float]:
     return {str(key): round(float(value), 6) for key, value in timings.items()}
 
 
+def _print_trace_progress(trace: object) -> None:
+    max_items = _env_int("RAG_TRACE_PRINT_MAX_ITEMS", 8)
+    internal_eu_ids = _ids(getattr(trace, "internal_recall_hits", []) or [])
+    precision_input_eu_ids = _ids(getattr(trace, "precision_input_hits", []) or [])
+    precision_input_summary = [
+        f"{hit.evidence_unit.evidence_id}:{round(float(hit.score), 3)}:{hit.relation}"
+        for hit in list(getattr(trace, "precision_input_hits", []) or [])[:max_items]
+    ]
+    final_selected_ids = _relevant_ids(trace.relevant_evidence_set)
+    query_views = list(getattr(trace, "query_view_names", []) or [])
+
+    print(f"[RAG] request_id={trace.request_id}")
+    print(f"[RAG] query_views={_short_list(query_views, limit=max_items)}")
+    print(
+        f"[RAG] internal_recall_eu_ids count={len(internal_eu_ids)} "
+        f"sample={_short_list(internal_eu_ids, limit=max_items)}"
+    )
+    print(
+        f"[RAG] precision_input_eu_ids count={len(precision_input_eu_ids)} "
+        f"sample={_short_list(precision_input_eu_ids, limit=max_items)}"
+    )
+    print(f"[RAG] precision_input_top={precision_input_summary}")
+    print(f"[RAG] final_selected_ids={_short_list(final_selected_ids, limit=max_items)}")
+    print(f"[RAG] timings={_trace_stage_timings(trace)}")
+
+
 def _average_trace_stage_timings(traces: Iterable[object]) -> dict[str, float]:
     keys = [
-        "layered_recall_seconds",
-        "recall_union_seconds",
-        "link_verify_seconds",
-        "pairwise_verify_seconds",
-        "relevant_select_seconds",
+        "evidence_recall_seconds",
+        "evidence_select_seconds",
         "total_seconds",
     ]
     trace_list = list(traces)
@@ -226,9 +400,9 @@ def _evaluate_traces(
         if not relevant:
             continue
 
-        candidate_ids = _candidate_union_ids(trace)
-        verified_ids = _ids(trace.verified_hits)
-        relevant_ids = _relevant_ids(trace.relevant_evidence_set)
+        internal_recall_eu_ids = _internal_recall_eu_ids(trace)
+        precision_input_eu_ids = _precision_input_eu_ids(trace)
+        final_selected_evidence_ids = _relevant_ids(trace.relevant_evidence_set)
         trace_timings = _trace_stage_timings(trace)
 
         per_request.append(
@@ -236,21 +410,21 @@ def _evaluate_traces(
                 "request_id": trace.request_id,
                 "request_text": trace.request_text,
                 "gold_relevant_evidence_ids": sorted(relevant),
-                "candidate_union_count": len(candidate_ids),
-                "verified_candidate_count": len(verified_ids),
-                "relevant_evidence_count": len(relevant_ids),
-                "candidate_union_recall": round(_recall(candidate_ids, relevant), 6),
-                "verified_recall": round(_recall(verified_ids, relevant), 6),
-                "verified_recall_at_20": round(_recall(verified_ids[:20], relevant), 6),
-                "verified_recall_at_50": round(_recall(verified_ids[:50], relevant), 6),
-                "verified_precision": round(_precision(verified_ids, relevant), 6),
-                "relevant_evidence_recall": round(_recall(relevant_ids, relevant), 6),
-                "relevant_evidence_precision": round(_precision(relevant_ids, relevant), 6),
-                "relevant_false_positive_count": len(set(relevant_ids) - relevant),
-                "relevant_false_positive_ids": sorted(set(relevant_ids) - relevant),
-                "missed_by_candidate_union": sorted(relevant - set(candidate_ids)),
-                "missed_by_verified": sorted(relevant - set(verified_ids)),
-                "missed_by_relevant_evidence": sorted(relevant - set(relevant_ids)),
+                "internal_recall_eu_count": len(internal_recall_eu_ids),
+                "precision_input_eu_count": len(precision_input_eu_ids),
+                "final_selected_evidence_count": len(final_selected_evidence_ids),
+                "internal_recall_eu_recall": round(_recall(internal_recall_eu_ids, relevant), 6),
+                "precision_input_eu_recall": round(_recall(precision_input_eu_ids, relevant), 6),
+                "precision_input_eu_recall_at_20": round(_recall(precision_input_eu_ids[:20], relevant), 6),
+                "precision_input_eu_recall_at_50": round(_recall(precision_input_eu_ids[:50], relevant), 6),
+                "precision_input_eu_precision": round(_precision(precision_input_eu_ids, relevant), 6),
+                "final_selected_evidence_recall": round(_recall(final_selected_evidence_ids, relevant), 6),
+                "final_selected_evidence_precision": round(_precision(final_selected_evidence_ids, relevant), 6),
+                "final_selected_false_positive_count": len(set(final_selected_evidence_ids) - relevant),
+                "final_selected_false_positive_ids": sorted(set(final_selected_evidence_ids) - relevant),
+                "missed_by_internal_recall": sorted(relevant - set(internal_recall_eu_ids)),
+                "missed_by_precision_input": sorted(relevant - set(precision_input_eu_ids)),
+                "missed_by_final_selected_evidence": sorted(relevant - set(final_selected_evidence_ids)),
                 "timings": trace_timings,
             }
         )
@@ -273,23 +447,23 @@ def _evaluate_traces(
             "missing_gold_evidence_id_requests": len(missing_gold_evidence_ids),
         },
         "summary": {
-            "macro_candidate_union_recall": macro("candidate_union_recall"),
-            "macro_verified_recall": macro("verified_recall"),
-            "macro_verified_recall_at_20": macro("verified_recall_at_20"),
-            "macro_verified_recall_at_50": macro("verified_recall_at_50"),
-            "macro_verified_precision": macro("verified_precision"),
-            "macro_relevant_evidence_recall": macro("relevant_evidence_recall"),
-            "macro_relevant_evidence_precision": macro("relevant_evidence_precision"),
-            "avg_relevant_evidence_count": round(
-                sum(item["relevant_evidence_count"] for item in per_request) / max(1, len(per_request)),
+            "macro_internal_recall_eu_recall": macro("internal_recall_eu_recall"),
+            "macro_precision_input_eu_recall": macro("precision_input_eu_recall"),
+            "macro_precision_input_eu_recall_at_20": macro("precision_input_eu_recall_at_20"),
+            "macro_precision_input_eu_recall_at_50": macro("precision_input_eu_recall_at_50"),
+            "macro_precision_input_eu_precision": macro("precision_input_eu_precision"),
+            "macro_final_selected_evidence_recall": macro("final_selected_evidence_recall"),
+            "macro_final_selected_evidence_precision": macro("final_selected_evidence_precision"),
+            "avg_final_selected_evidence_count": round(
+                sum(item["final_selected_evidence_count"] for item in per_request) / max(1, len(per_request)),
                 6,
             ),
-            "avg_verified_count": round(
-                sum(item["verified_candidate_count"] for item in per_request) / max(1, len(per_request)),
+            "avg_precision_input_eu_count": round(
+                sum(item["precision_input_eu_count"] for item in per_request) / max(1, len(per_request)),
                 6,
             ),
-            "empty_but_should_hit_rate": round(
-                sum(1 for item in per_request if item["relevant_evidence_count"] == 0 and item["gold_relevant_evidence_ids"]) / max(1, len(per_request)),
+            "empty_final_selected_evidence_but_should_hit_rate": round(
+                sum(1 for item in per_request if item["final_selected_evidence_count"] == 0 and item["gold_relevant_evidence_ids"]) / max(1, len(per_request)),
                 6,
             ),
             **_average_trace_stage_timings(trace for trace in traces if gold.get(trace.request_id, set())),
@@ -315,7 +489,7 @@ def _compact_evidence_hit(candidate: object, rank: int) -> dict:
     }
 
 
-def _compact_verified_hit(hit: object, rank: int) -> dict:
+def _compact_precision_input_hit(hit: object, rank: int) -> dict:
     evidence_unit = hit.evidence_unit
     return {
         "rank": rank,
@@ -330,7 +504,8 @@ def _compact_verified_hit(hit: object, rank: int) -> dict:
             for note in hit.notes
             if note.startswith("qwen_")
             or note.startswith("consistency_guard")
-            or note.startswith("link_")
+            or note.startswith("eu_")
+            or note.startswith("eu_selector")
         ],
         "edit_type": evidence_unit.edit_type,
         "alignment_type": evidence_unit.alignment_type,
@@ -398,16 +573,13 @@ def _write_outputs(
                 {
                     "request_id": trace.request_id,
                     "request_text": trace.request_text,
-                    "scope_ids": _ids(trace.scope_hits),
-                    "lexical_ids": _ids(trace.lexical_hits),
-                    "semantic_ids": _ids(trace.semantic_hits),
-                    "link_verified_ids": _ids(trace.link_verified_hits),
-                    "verified_ids": _ids(trace.verified_hits),
-                    "candidate_union_ids": _candidate_union_ids(trace),
+                    "query_view_names": list(getattr(trace, "query_view_names", []) or []),
+                    "internal_recall_eu_ids": _ids(trace.internal_recall_hits),
+                    "precision_input_eu_ids": _ids(trace.precision_input_hits),
                     "timings": _trace_stage_timings(trace),
-                    "verified_candidates": [
-                        _compact_verified_hit(hit, rank)
-                        for rank, hit in enumerate(trace.verified_hits, start=1)
+                    "precision_input_eu_candidates": [
+                        _compact_precision_input_hit(hit, rank)
+                        for rank, hit in enumerate(trace.precision_input_hits, start=1)
                     ],
                 }
                 for trace in traces
@@ -421,8 +593,10 @@ class TestRuGoldEuRetrievalRecall:
     def test_ru_gold_to_eu_gold_recall_outputs(self):
         total_start = perf_counter()
         _load_local_qwen_config()
+        _configure_fast_fail_qwen_env()
         if not os.getenv(RAG_API_KEY_ENV, "").strip():
             pytest.skip(f"Missing Qwen API key env var: {RAG_API_KEY_ENV}")
+        _assert_qwen_preflight()
         ru_gold_file = _ru_gold_file()
         eu_gold_file = _eu_gold_file()
         evidence_units_file = _evidence_units_file()
@@ -438,10 +612,19 @@ class TestRuGoldEuRetrievalRecall:
         eu_gold = _load_eu_gold(eu_gold_file)
         load_eu_gold_seconds = perf_counter() - step_start
 
+        available_ru_request_ids = {item.request_id for item in ru_gold_items}
+        available_eu_request_ids = set(eu_gold)
         requested_ids = _requested_eval_ids()
         if requested_ids:
-            ru_gold_items = [item for item in ru_gold_items if item.request_id in requested_ids]
-            eu_gold = {request_id: relevant for request_id, relevant in eu_gold.items() if request_id in requested_ids}
+            matched_ids = requested_ids & available_ru_request_ids & available_eu_request_ids
+            ru_gold_items = [item for item in ru_gold_items if item.request_id in matched_ids]
+            eu_gold = {request_id: relevant for request_id, relevant in eu_gold.items() if request_id in matched_ids}
+            if not matched_ids:
+                available_preview = sorted(available_ru_request_ids)[:20]
+                pytest.skip(
+                    "Requested RAG_EVAL_REQUEST_IDS do not exist in the current RU/EU gold files. "
+                    f"requested={sorted(requested_ids)} available_sample={available_preview}"
+                )
 
         step_start = perf_counter()
         evidence_units = _load_evidence_units(evidence_units_file)
@@ -462,10 +645,27 @@ class TestRuGoldEuRetrievalRecall:
         build_evidence_index_seconds = perf_counter() - step_start
 
         step_start = perf_counter()
-        traces = [
-            retriever.retrieve_trace(request_unit, evidence_index, limit=int(os.getenv("RAG_PROOF_LIMIT", "12")), request_id=request_id)
-            for request_id, request_unit in ((item.request_id, item.request_unit) for item in ru_gold_items)
-        ]
+        traces: list[object] = []
+        for index, item in enumerate(ru_gold_items, start=1):
+            print(f"Running real-gold retrieval {index}/{len(ru_gold_items)}: request_id={item.request_id}")
+            try:
+                trace = retriever.retrieve_trace(
+                    item.request_unit,
+                    evidence_index,
+                    limit=int(os.getenv("RAG_PROOF_LIMIT", "12")),
+                    request_id=item.request_id,
+                )
+            except Exception as exc:
+                if _is_qwen_runtime_network_error(exc):
+                    pytest.fail(
+                        "Qwen runtime failed during full gold evaluation. "
+                        f"request_id={item.request_id} timeout={os.getenv('RAG_QWEN_TIMEOUT_SECONDS', FAST_FAIL_TIMEOUT_SECONDS)}s "
+                        f"max_retries={os.getenv('RAG_QWEN_MAX_RETRIES', FAST_FAIL_MAX_RETRIES)} "
+                        f"error={type(exc).__name__}: {exc}"
+                    )
+                raise
+            _print_trace_progress(trace)
+            traces.append(trace)
         retrieval_loop_seconds = perf_counter() - step_start
 
         step_start = perf_counter()

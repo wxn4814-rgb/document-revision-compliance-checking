@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable
 
-from .schemas import EvidenceUnit, RevisionDiffBundle
+from .schemas import EvidenceUnit, RevisionAlignmentPayload
 from .text import normalize_text, unique_keep_order
 
 
@@ -123,11 +123,11 @@ def _iter_sections(items: Iterable[object]) -> list[object]:
     return out
 
 
-def coerce_revision_bundle(value: Any) -> RevisionDiffBundle:
-    if isinstance(value, RevisionDiffBundle):
+def coerce_revision_payload(value: Any) -> RevisionAlignmentPayload:
+    if isinstance(value, RevisionAlignmentPayload):
         return value
     if isinstance(value, dict):
-        return RevisionDiffBundle(
+        return RevisionAlignmentPayload(
             section_alignments=value.get("section_alignments", []),
             block_matches=value.get("block_matches", []),
             span_matches=value.get("span_matches", []),
@@ -136,7 +136,7 @@ def coerce_revision_bundle(value: Any) -> RevisionDiffBundle:
     multimodal = _get(value, "multimodal_matches", None)
     if multimodal is None and hasattr(value, "all_matches"):
         multimodal = value.all_matches()
-    return RevisionDiffBundle(
+    return RevisionAlignmentPayload(
         section_alignments=_get(value, "section_alignments", []),
         block_matches=_get(value, "block_matches", []),
         span_matches=_get(value, "span_matches", []),
@@ -147,13 +147,13 @@ def coerce_revision_bundle(value: Any) -> RevisionDiffBundle:
 class EvidenceUnitGenerate:
     """Normalize revision alignment outputs into searchable EvidenceUnits."""
 
-    def normalize(self, revision_bundle: Any) -> list[EvidenceUnit]:
-        bundle = coerce_revision_bundle(revision_bundle)
-        section_units, old_ctx, new_ctx = self._normalize_sections(bundle.section_alignments)
+    def normalize(self, revision_payload: Any) -> list[EvidenceUnit]:
+        payload = coerce_revision_payload(revision_payload)
+        section_units, old_ctx, new_ctx = self._normalize_sections(payload.section_alignments)
         units = list(section_units)
-        units.extend(self._normalize_blocks(bundle.block_matches, old_ctx, new_ctx))
-        units.extend(self._normalize_spans(bundle.span_matches, old_ctx, new_ctx))
-        units.extend(self._normalize_multimodal(bundle.multimodal_matches))
+        units.extend(self._normalize_blocks(payload.block_matches, old_ctx, new_ctx))
+        units.extend(self._normalize_spans(payload.span_matches, old_ctx, new_ctx))
+        units.extend(self._normalize_multimodal(payload.multimodal_matches))
         return units
 
     def _normalize_sections(self, items: Iterable[object]):

@@ -23,7 +23,7 @@
     {
       "request_id": "C04-RU02",
       "request_text": "读者不太容易立即理解 ε₂ 与其他符号之间的关系，建议在首次出现时作更明确的解释。",
-      "relevant_evidence_ids": ["BLK-64","SPN-131"]
+      "relevant_evidence_ids": ["BLK-13","SPN-57"]
     },
     {
       "request_id": "C05-RU01",

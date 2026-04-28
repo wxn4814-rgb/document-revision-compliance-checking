@@ -1,5 +1,5 @@
 from .index import EvidenceIndex
-from .evidence_unit_generate import EvidenceUnitGenerate, coerce_revision_bundle
+from .evidence_unit_generate import EvidenceUnitGenerate, coerce_revision_payload
 from .rag import (
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
@@ -9,7 +9,7 @@ from .schemas import (
     EvidenceUnit,
     RelevantEvidenceCandidate,
     RelevantEvidenceSet,
-    RevisionDiffBundle,
+    RevisionAlignmentPayload,
 )
 
 __all__ = [
@@ -20,7 +20,7 @@ __all__ = [
     "HybridEvidenceRagRetrieverConfig",
     "RelevantEvidenceCandidate",
     "RelevantEvidenceSet",
-    "RevisionDiffBundle",
+    "RevisionAlignmentPayload",
     "EvidenceUnitGenerate",
-    "coerce_revision_bundle",
+    "coerce_revision_payload",
 ]

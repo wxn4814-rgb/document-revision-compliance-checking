@@ -1,0 +1,94 @@
+{
+  "source": {
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+    "eu_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\retrieve_target_explicit_location_explicit_02.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-172810-recovered-ru-eu\\evidence_units.json"
+  },
+  "counts": {
+    "gold_request_units": 1,
+    "evaluated_request_units": 1,
+    "evidence_units": 275,
+    "missing_gold_evidence_id_requests": 0
+  },
+  "summary": {
+    "macro_internal_recall_eu_recall": 1.0,
+    "macro_reranker_input_eu_recall": 0.0,
+    "macro_reranker_output_eu_recall": 0.0,
+    "macro_reranker_output_eu_recall_at_20": 0.0,
+    "macro_reranker_output_eu_recall_at_50": 0.0,
+    "macro_reranker_output_eu_precision": 0.0,
+    "macro_final_selected_evidence_recall": 0.0,
+    "macro_final_selected_evidence_precision": 0.0,
+    "avg_final_selected_evidence_count": 2.0,
+    "avg_reranker_output_eu_count": 31.0,
+    "avg_internal_recall_bundle_count": 34.0,
+    "avg_reranker_input_bundle_count": 12.0,
+    "avg_reranker_output_bundle_count": 12.0,
+    "empty_final_selected_evidence_but_should_hit_rate": 0.0,
+    "avg_bundle_recall_seconds": 6.71917,
+    "avg_recall_projection_seconds": 0.061049,
+    "avg_bundle_rerank_seconds": 83.37901,
+    "avg_reranker_output_projection_seconds": 0.016339,
+    "avg_evidence_select_seconds": 8.917812,
+    "avg_total_seconds": 99.093384
+  },
+  "timings": {
+    "load_ru_gold_seconds": 0.000818,
+    "load_eu_gold_seconds": 0.00017,
+    "load_evidence_units_seconds": 0.00529,
+    "build_rag_retriever_seconds": 0.000166,
+    "build_evidence_index_seconds": 0.034281,
+    "retrieval_loop_seconds": 99.093582,
+    "evaluation_seconds": 0.000138,
+    "write_outputs_seconds": 0.027775,
+    "total_test_seconds": 102.970571
+  },
+  "missing_gold_evidence_ids": {},
+  "per_request": [
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "gold_relevant_evidence_ids": [
+        "BLK-9"
+      ],
+      "internal_recall_bundle_count": 34,
+      "reranker_input_bundle_count": 12,
+      "reranker_output_bundle_count": 12,
+      "internal_recall_eu_count": 83,
+      "reranker_input_eu_count": 27,
+      "reranker_output_eu_count": 31,
+      "final_selected_evidence_count": 2,
+      "internal_recall_eu_recall": 1.0,
+      "reranker_input_eu_recall": 0.0,
+      "reranker_output_eu_recall": 0.0,
+      "reranker_output_eu_recall_at_20": 0.0,
+      "reranker_output_eu_recall_at_50": 0.0,
+      "reranker_output_eu_precision": 0.0,
+      "final_selected_evidence_recall": 0.0,
+      "final_selected_evidence_precision": 0.0,
+      "final_selected_false_positive_count": 2,
+      "final_selected_false_positive_ids": [
+        "BLK-16",
+        "SPN-68"
+      ],
+      "missed_by_internal_recall": [],
+      "missed_by_reranker_input": [
+        "BLK-9"
+      ],
+      "missed_by_reranker_output": [
+        "BLK-9"
+      ],
+      "missed_by_final_selected_evidence": [
+        "BLK-9"
+      ],
+      "timings": {
+        "bundle_recall_seconds": 6.71917,
+        "recall_projection_seconds": 0.061049,
+        "bundle_rerank_seconds": 83.37901,
+        "reranker_output_projection_seconds": 0.016339,
+        "evidence_select_seconds": 8.917812,
+        "total_seconds": 99.093384
+      }
+    }
+  ]
+}

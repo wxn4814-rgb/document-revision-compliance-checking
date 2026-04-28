@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Protocol, Sequence
 
-from .evidence_unit_generate import EvidenceUnitGenerate, coerce_revision_bundle
+from .evidence_unit_generate import EvidenceUnitGenerate, coerce_revision_payload
 from .schemas import EvidenceUnit
 from .text import BM25Scorer, normalize_text, term_coverage, token_overlap_tokens, tokenize, unique_keep_order
 
@@ -49,8 +49,8 @@ class EvidenceIndex:
         self.rebuild()
 
     @classmethod
-    def from_revision_bundle(cls, revision_bundle: object) -> "EvidenceIndex":
-        return cls(EvidenceUnitGenerate().normalize(revision_bundle))
+    def from_revision_payload(cls, revision_payload: object) -> "EvidenceIndex":
+        return cls(EvidenceUnitGenerate().normalize(revision_payload))
 
     @classmethod
     def from_payload(cls, payload: dict[str, Any]) -> "EvidenceIndex":
@@ -58,7 +58,7 @@ class EvidenceIndex:
             return cls([evidence_unit_from_payload(item) for item in payload["evidence_units"]])
         if "evidences" in payload:
             return cls([evidence_unit_from_payload(item) for item in payload["evidences"]])
-        return cls.from_revision_bundle(coerce_revision_bundle(payload))
+        return cls.from_revision_payload(coerce_revision_payload(payload))
 
     @classmethod
     def from_json_file(cls, path: str | Path) -> "EvidenceIndex":

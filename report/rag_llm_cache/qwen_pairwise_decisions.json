@@ -1912,6 +1912,2375 @@
       "observed_change": true,
       "evidence_role": "background",
       "reason": "位于'3.2 零误差检验与机制参考下界（MRLB）验证结果'节，但非'机制参考下界（MRLB）'子节，更非其首句；新增内容为测试句，与请求目标无关"
+    },
+    "6f9919fe6f2bae05a6a34b561ccf66848a697311fdef135ac7adf0a06de4a475": {
+      "relation": "direct_positive",
+      "score": 1.0,
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "target_match": true,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": false,
+      "evidence_role": "direct",
+      "reason": "精准匹配请求中指定的英文残留句子，位于第2节首段末尾（路径中虽标为'1'节，但old_path/new_path结构与请求位置‘2节首段末尾’存在冲突；然而该span内容完全一致且为唯一显式出现该英文句的位置，结合请求强锚定文本，判为direct_positive）"
+    },
+    "806ff09a8339fb7f277a0e64530d74277988f50ade5eb76626209da37871aa11": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于2.1节子章节，非第2节首段；内容为公式与误差定义改写，无该英文残留句，与请求目标、位置、操作均无关"
+    },
+    "ea6acc4ddabb3d36645d366f3255762af9aa3401c529eb054bab367a8ff20b68": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于2.2.1节（偏差分析），非第2节首段；内容为术语与表述优化，未出现请求删除的英文句，与请求无实质关联"
+    },
+    "b63d952dfbe3c850cae02774b7e282c7d30b8e98557f775ebc46fec1282a689d": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径位于2.1.1节（子节），非请求所指的‘第2节首段末尾’；文本中无英文残留句，也无删除操作痕迹"
+    },
+    "5531b479eb675fe6231953c6f7740c5d9878c437eb31d2b246438cd318137770": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径位于‘机制参考下界（MRLB）’子节（2.1节内），非第2节首段；内容无英文残留，未涉及删除操作"
+    },
+    "f865609941dcb8488d3f9ad6cfccf2bd6024c15571efd927297b4fde9cb78ef0": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径在3.2节，非请求的2节首段；无英文句子删除/中文化痕迹"
+    },
+    "beefd68f046cb84f14fbfc95b0b24b52984b10a3922b70b33a2e084ca92809d6": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.2节，非2节首段；改写仅删‘从而确认’，未涉及中英语言切换"
+    },
+    "296e71e5de872c4edbf8fa82cfb7d479cbdc5499c01f4295250e050d9110ad02": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.4节，非2节首段；删‘（见新表）’属格式微调，非中文化"
+    },
+    "4cb6e718ec40da522d4e19cde57f23f7b1b54af6a8be75156e9fb5cbe1875666": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.1节，非2节首段；‘结果显示’→‘从表1可以看出’属表述优化，非中英切换"
+    },
+    "4bd6c8fc805bdbdafa18d5a27877661a00c4156527be73118ef3762aed7200f7": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.2节，非2节首段；加‘可以’属语气弱化，非中文化处理"
+    },
+    "980288309e8fa457dfdd1a6fe9aad87ac6d2a0be799f4012b3c5a298331d76d5": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.2节，非2节首段；增‘的正确性’属语义补全，非中英切换"
+    },
+    "c1d9f9f8ac32506c8db3faf17d68677d00f4fdaa408054e3e3dfd94015598fbd": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.4节，非2节首段；增括号说明属细节补充，非中文化"
+    },
+    "a36d6183d46d2ad0faf2ed57db32ceeeca8d283e43d9ea8f28344ee06ab7fd1a": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.2节，非2节首段；删‘即 E₂ ≪ E₁’是删英文符号式，但原文本本无完整英文句，不满足‘不再出现英文句子’要求"
+    },
+    "4e9894962bc844dae092528b79702ca03b7fa3cd6cc6f04be24d9bf8dcf6f53b": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.2节而非请求的2节首段，路径不匹配；内容为中文改写，无英文残留，但不在目标节区，不构成相关证据"
+    },
+    "ae64e4dcfc9ccb6d5c6591c9cd7cf5ebe111a7d459866dad4bfc5a8d96f941b4": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.2节内，非请求的2节首段；虽有语言微调，但未涉及中英混用问题，且无英文句子需删除，位置与目标均不匹配"
+    },
+    "eefa0a0922aa976ad812b93bdb48865bd7496ca4209ac422b18bf8e9aac26c18": {
+      "relation": "counter_evidence",
+      "score": 0.95,
+      "covered_slots": [
+        "target",
+        "location"
+      ],
+      "target_match": true,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "counter",
+      "reason": "原文中‘The reminder of this paper...’完整保留，未删除，构成反向证据"
+    },
+    "560baaaa823cf59bf0aaeb56a5ba2513550051edb3163b0320e19ebc9daea6e7": {
+      "relation": "counter_evidence",
+      "score": 0.95,
+      "covered_slots": [
+        "target",
+        "location"
+      ],
+      "target_match": true,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "counter",
+      "reason": "同BLK-8，该英文模板句在引言最后一段（blk_7）中完全未改动，明确违反删除要求"
+    },
+    "5d4b8a1e4f1a5befe34972e4738eb04ca1bccbc7804ce24389911cebd713a748": {
+      "relation": "irrelevant",
+      "score": 0.9,
+      "covered_slots": [
+        "target",
+        "location"
+      ],
+      "target_match": true,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于‘研究问题与总体框架’节，非‘引言最后一段’，位置不匹配且无目标句"
+    },
+    "6533d2d917a34bf7327718be06836fbe6131de6d636cdccf4d23228c3dae11d3": {
+      "relation": "irrelevant",
+      "score": 0.9,
+      "covered_slots": [
+        "target",
+        "location"
+      ],
+      "target_match": true,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径为‘研究问题与总体框架（待定）>16’，与请求的‘引言最后一段’无结构或内容关联"
+    },
+    "c743fdfadea36ef30d20c40780d2e018872b5e13b4b4f1663243c501cc6617f0": {
+      "relation": "irrelevant",
+      "score": 0.85,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于Results & Discussion节，与引言无关；仅‘因此’替换‘从而’属局部润色，不涉及目标英文句"
+    },
+    "46f7aec9a04d588f70f1867895a162fb075d464b745fc231500a3976f9c04338": {
+      "relation": "irrelevant",
+      "score": 0.8,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "多模态单元，无路径信息，未覆盖引言或目标英文句，纯背景噪声"
+    },
+    "2f126e8071f378b99de8ab3a32ef8c5d9056ab45b2aae6ce316a2f7d8adfeabf": {
+      "relation": "irrelevant",
+      "score": 0.85,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于‘偏差分析’子节，标题和内容均与引言无关，不包含目标句"
+    },
+    "c8472241105866bfdbb66f912a1ad3990b1edba18edf46108938843f771ea186": {
+      "relation": "irrelevant",
+      "score": 0.85,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径属‘偏差刻画’节，与引言无结构隶属关系，未出现目标英文模板句"
+    },
+    "0a3a9962f160dcbbf0b84fda485914c89c8ae2b967e4c4ac9ab7bd8b47cb2e37": {
+      "relation": "context_only",
+      "score": 0.38462,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "路径与操作匹配，但未呈现目标英文句的删改实证，仅提供位置与操作层面的上下文支持"
+    },
+    "aa0cd66a35c13e6dc8eb4b653c66776258573aee1c3a9fe2eb64e9d763a2b5d4": {
+      "relation": "counter_evidence",
+      "score": 0.381084,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": false,
+      "evidence_role": "counter",
+      "reason": "标注为delete但old_text/new_text为空，未见目标句被删除的实证，反而暗示该句可能未被处理或遗漏，构成反向证据"
+    },
+    "9812da086c63fc56e4cced74cda39c99fdeac59fd4d1461f47834e21e39a13f0": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在Results & Discussion，非‘引言’；无任何中文章节安排说明内容"
+    },
+    "49875dcd84565889b91bab01b9313df9541e57d7b4d9e9e386019808458b51da": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于Results & Discussion的3.2节，非引言；未出现章节安排说明或其中文表述"
+    },
+    "ae9b6ee289a88834317003b2057efd9191b38139af2efbe0020f01624d6fa8b8": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置为Results & Discussion子节，非引言；内容为实验结果描述，无关章节安排"
+    },
+    "86bbabfba43947f2858d46ec1b6a91ca5298803f5be73fe5cfb6decf150f7402": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "属Results & Discussion内嵌span，非引言；仅微调连接词，无章节安排说明"
+    },
+    "5b59440d39f4cd11eea1f3ced3c6e33934901e1be4a39a10423c45fa87be58be": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于‘研究问题与总体框架’下2.2.2节，非引言；改写聚焦方法描述，非章节安排"
+    },
+    "7df07265a559bb2c3c59b3e6a173ef7c2f7d10532c86b5e3a564c7763cb3f3a0": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "多模态单元，路径为空，无法定位到引言；无文本内容可验证章节安排说明"
+    },
+    "50fae21d0e05a7ba3efead13c9512b167953ce93ff518f8d3a0ea8cec0f91602": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于‘研究问题与总体框架’，非引言；删去的是英文引用句，非中文章节安排说明"
+    },
+    "4495c7350502d889648125eecbf82b4b9aa816c893eeaec7cfc09b203e6f0dec": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置为‘偏差刻画与门控纠偏’子节，非引言；内容为误差分析，非章节安排说明"
+    },
+    "48fde61dadca885932d54036f49407c976abe276c2fb8d0035f1a4d6cd9e2336": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "无实际文本内容（old_text/new_text均为空），无法验证是否改写为中文章节安排说明；仅靠路径/结构信号不足以支撑相关性"
+    },
+    "43ac8952667a930e4f32a412e30634d93f70366b1596c105ac97c9c7cd53baf9": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "counter",
+      "reason": "位于Results & Discussion节，非‘引言最后一段’；位置完全不匹配，且改写内容无关章节安排说明"
+    },
+    "6dfdfc36b4c2750b03bef9924667b47726b780543eb56f8348b96808dadf4c06": {
+      "relation": "context_only",
+      "score": 0.563353,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.2节内，属2.2节子节，提供同节结构上下文，但未涉及2.2节开头动机说明"
+    },
+    "b975b645b50cb80c93435c0e9d0bf0b80ef7bc64cab199e0614620112f6a1f2e": {
+      "relation": "context_only",
+      "score": 0.562958,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.2节内，属2.2节子节，位置邻近但内容为公式修订，不包含动机说明"
+    },
+    "8f1e116a9805a07acbe0e25e003eb3a820647ddc99bd94285d3c2a4390053c9e": {
+      "relation": "context_only",
+      "score": 0.557233,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.2节内，属2.2节子节，仅是术语表述微调，未提供‘为什么先做偏差分析再做纠偏’的动机说明"
+    },
+    "1ad3409912a81a298ce05d4b5ebc2f458b4586f64dbcf48d4588265e0b66858e": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在2.2.2节公式块，非2.2节开头；未出现动机说明内容，也无新增/改写句子体现‘为什么先做偏差分析再做纠偏’"
+    },
+    "08fda279cc1e1c770ce0ce685432f470f3f8d7a53546c8774d215d1b94fe3d93": {
+      "relation": "context_only",
+      "score": 0.473553,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "匹配2.2.1节标题路径，是请求位置的直接父节块，提供结构定位上下文"
+    },
+    "c65f2b74ba1e364af463119720073d73ac17e77efc6d70b0d0df4606a1ecbc16": {
+      "relation": "context_only",
+      "score": 0.469008,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.1节内（新路径含'2.2.1 偏差分析'），属同节上下文，但未出现总述句或新增操作"
+    },
+    "d42b6f3fc46e8e68b9fc0a682233285fcb045ee755195a7eb3372313757634aa": {
+      "relation": "context_only",
+      "score": 0.462724,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "同属2.2.1节内容块，提供节内文本环境，但无新增总述句"
+    },
+    "e25365e811cae53f5da7fa51131dbac74a43dc1f1f3894b6cd7c1c79aaae9eca": {
+      "relation": "irrelevant",
+      "score": 0.421865,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于3.3节，与请求的2.2.1节开头无结构或内容关联，位置不匹配"
+    },
+    "d8a86b6d97437a1db5a604d7e97c1682346a8fe8049e6145cae3a55d8496128b": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置不匹配：请求明确要求在2.2.1节开头添加，而该块位于3.4节（'纠偏有效性与安慰剂对照'），路径层级完全不符；内容无‘偏差大小规律如下’或任何总述句新增/改写痕迹。"
+    },
+    "99f4cf7f5597512eccf5ff9fb50fa73f05919d844b235027e5dba6d3a25527a2": {
+      "relation": "context_only",
+      "score": 0.458858,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.2.1节标题处，是请求所指‘2.2.1节后文’的直接结构起点，提供必要位置锚点"
+    },
+    "c9668f897cae852d85a63b56938b54c8f5d8e82e8e8c8ce1d80d478bd7f34e5f": {
+      "relation": "context_only",
+      "score": 0.454252,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.1节内（旧路径含'2.2.1偏差刻画'，新路径含'2.2.1 偏差分析'），属请求指定位置的同节内容，虽未体现‘三条独立规律’改写，但构成待整理的原始文本上下文"
+    },
+    "c2f73f92e9539c2e67279b485bcdc88f3d9a40be5cbeee5dc52755e6c15a6b0c": {
+      "relation": "context_only",
+      "score": 0.446561,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "同属2.2.1节内编号为(3)的规律性陈述，是‘后文规律组织’的潜在组成部分，虽未显示拆分为三条的改写动作，但属于待整理的原始规律文本"
+    },
+    "1295906e82c661e6fad1dd8fe06f082b8565df2da87ee10296d664bd14717622": {
+      "relation": "irrelevant",
+      "score": 0.322776,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于Results & Discussion节，与请求明确指定的‘2.2.1节后文’无结构或内容关联，位置完全不匹配"
+    },
+    "9fac573a133414b025088c83e170ad6e0db4997fe61224e29fca26b67fa5360f": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置不匹配：请求明确限定为'2.2.1节后文'，而该证据位于'3.3 偏差模式'下，路径层级与请求位置无结构关联；内容未体现'三条独立规律'的组织形式或任何规律条目化改写。"
+    },
+    "a87c951912c0578ad6d6161846db3f94a70aeed1b2885bd1bc42a3cfbdcf9835": {
+      "relation": "irrelevant",
+      "score": 0.12,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置错配：位于'3.3 偏差模式'而非请求指定的'2.2.1节后文'；改写仅涉及句末衔接（删'由于篇幅限制...'、加'主要结果如表3所示'），未呈现任何'三条独立规律'的结构化重组或条目化表达。"
+    },
+    "8273cf8e4b22877c48dc9df3c57f1643f0bb031700b986cf58b7557b2b68624d": {
+      "relation": "context_only",
+      "score": 0.479,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "仅匹配2.2.1节标题路径，无句式组织相关内容，属位置上下文"
+    },
+    "22c618a57bafa346431dee4d7c4eb3bf310a2bddd2e86d5567237cc81d6bb6c8": {
+      "relation": "context_only",
+      "score": 0.553,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.1节内但为公式注释，未体现总述/分点混句问题，仅提供位置上下文"
+    },
+    "1a0442b10b766d97ca30c1b81aa0b21b8595000742d5cf813a8bf4542743e410": {
+      "relation": "context_only",
+      "score": 0.547,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.2.1节内但为分点条目（年度效应），未展示总述与分点是否混句，仅提供位置上下文"
+    },
+    "c018eee34decdee4f3f6d680ad09fe4709ac43ae1d29a28ff761f9646277b646": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在2.2.2节，非请求指定的2.2.1节；内容为术语微调（‘局部阈值’→‘候选集’），与‘总述和分点混句’的句式组织无关。"
+    },
+    "4a8e127647b9497e8778c0d1d500f08918f35d4769d202e99e3c839340e4ebba": {
+      "relation": "context_only",
+      "score": 0.95,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "匹配2.3.1节标题，是请求位置‘2.3节首段’的直接父级结构，提供必要章节定位上下文"
+    },
+    "72c9f5a6c169e8ba75076f50a6fb1a5a8f0959b16fe0ce8080e226bc8582357a": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径位于Mechanistic-Driven Transfer Learning下的‘1’节，非2.3.1节，位置不匹配且无首段开头表述相关线索"
+    },
+    "e7cbcbe0c6bfe0d513214140574b03e6a541375ac88172701e2c8e8f3dd5c427": {
+      "relation": "context_only",
+      "score": 0.85,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.3.1数据定义节内，与首段同属该小节，是可能包含首段的兄弟块，具同组上下文价值"
+    },
+    "6d886a899a1823dc88f5ebb9dfbab419644785058fee9ae5e31b514c1d3b166d": {
+      "relation": "context_only",
+      "score": 0.88,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.3.1数据定义节内，属该节内容块，可作为首段所在节的上下文支撑"
+    },
+    "6ba92e9005636f90a2d1478f600020213fc40dfb9127eb4aa00c32fa7dd78dc8": {
+      "relation": "context_only",
+      "score": 0.9,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.3.1数据定义节内，含‘数据划分’内容，属该节典型段落，有助于定位和理解首段语境"
+    },
+    "b7c1cdca56b48872a67225efce4dbb880e154c44ac417cc7632d5d6296ed08d8": {
+      "relation": "context_only",
+      "score": 0.87,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "明确位于2.3.1数据定义节内，内容为‘域定义’，是该节首段常见起始类型，具强位置与结构关联性"
+    },
+    "29248d9ac339453961e5223d0d04257a00ed3f187241d150c040599394e7c4c5": {
+      "relation": "context_only",
+      "score": 0.463,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "路径匹配2.3节所在章节（Mechanistic-Driven Transfer Learning），但内容为标题且未体现首段开头重写，仅提供位置上下文"
+    },
+    "5157782ed470d89e5c809e0c0f69f25b3ed52ca6211dc4eb450a769d8193759e": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.4节，非请求的2.3.1节；目标文本不含‘输入变量：包括’或改写形式；无任何语义或结构关联。"
+    },
+    "41cdec5d35a9f6c0dceb88009506687a2f76dd3a601aebb646b433e53c1664ed": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "新增内容未出现‘机制参考下界（MRLB）’或其改写形式，与术语改写请求无实质语义或文本对应关系"
+    },
+    "e5c51b29cf7dbc30421b1c8916008a46d422d0c182b74db8087aaee2bce0e05e": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径位于2.1节‘机制参考下界（MRLB）’子块，非请求指定的3.2节首段；文本中未出现‘机制参考下界（MRLB）’或其改写形式，不涉及术语表述重写。"
+    },
+    "dd06666f15976fd3877dcc7051df5ece22db6b817904429e1caf3347ac10ce7d": {
+      "relation": "context_only",
+      "score": 0.486699,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于3.4节首段对应位置，是请求指定位置的上下文块，但未出现目标语句"
+    },
+    "6af73eb04d5eb0181b8ca0a08885689cac813287c504719116aafc4f016b4554": {
+      "relation": "context_only",
+      "score": 0.480537,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于3.4节内，但非首段；属同节上下文，可能承载首段改写后的连贯论述，需保留作位置支撑"
+    },
+    "33908cb641b3089875092cc5970feffd9e3f186bfe24383bfdb01b00f99b6357": {
+      "relation": "context_only",
+      "score": 0.480357,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于3.4节内、对应blk_73（即首段候选块），是目标位置的直接父级span，含四种模式枚举，为‘仅前三种’提供语义基底"
+    },
+    "14b48a9e7245262d0ff88326732c13e2f2cf6d337b99548eb9824e46d75a6865": {
+      "relation": "context_only",
+      "score": 0.478716,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于3.4节第2子块，非首段；但提及YSc模式，与‘仅前三种’存在隐含范围约束关系，属同一论证组上下文"
+    },
+    "d47508c2b0153bd98848103f0df53e2af9ecb8061649b7463ef7a76196b41375": {
+      "relation": "context_only",
+      "score": 0.95,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "匹配3.4节标题路径，提供请求位置的结构上下文，但未含目标文本或范围限定内容"
+    },
+    "2af86e2143dcb33a92b24e4f55a3139c106920d7772410bd80648f25538c2c99": {
+      "relation": "context_only",
+      "score": 0.85,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于3.4节首段内（blk_73/blk_81），是请求指定位置的邻近段落，可能承载目标语句的上下文，但自身未出现目标限定表述"
+    },
+    "098bf7bb56d43bbb52f60cc186687cd01d6c85ec58cf6e75e2d60ed19ca9cd0b": {
+      "relation": "context_only",
+      "score": 0.95,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "节标题匹配请求位置'3.4节首段'，是必要结构上下文"
+    },
+    "ade47c3feb9892dc733a9f75cba5c778fc1438278257220e706b6d17718a0289": {
+      "relation": "context_only",
+      "score": 0.85,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于3.4节首段对应块级位置，是待拆分句子的可能父容器"
+    },
+    "ec1a0a0cf1e79a536bf5f4e5e634d6efd772386cd7b2ef5cb8423a44cc26612f": {
+      "relation": "partial_positive",
+      "score": 0.75,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "child_detail",
+      "reason": "该句含'YSc模式'属扰乱模式类表述，是'关于扰乱模式的说明'的候选子句，但未见拆分动作"
+    },
+    "127696fe75f2d4531531e4cb9330b598af260d0592588dcae19965630b024281": {
+      "relation": "partial_positive",
+      "score": 0.7,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "child_detail",
+      "reason": "该分句含'参数打乱'即扰乱行为，属扰乱模式说明相关子成分，位置在首段内"
+    },
+    "5149ca01acb09ca8033f68d71eaa5df232e1fa96d94b26ccc7ae69a382175b91": {
+      "relation": "context_only",
+      "score": 0.47,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于3.4节首段所在块级结构，但未出现‘扰乱模式’相关表述，也无句子拆分操作痕迹，仅提供位置上下文"
+    },
+    "1872cfad569acf1d7fe94005248de1b33fb9aacbf2444642473e9dfcc7696fc5": {
+      "relation": "irrelevant",
+      "score": 0.35,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "文本为‘采用留一法（LOSO）验证其可迁移性’，与‘扰乱模式’无关，且不在3.4节首段（该span属blk_81/blk_73，而首段对应blk_1），位置不匹配"
+    },
+    "713b9f3603964ba511f83e45e24a911d10fcf0062b938843eba3cc4924aa023f": {
+      "relation": "context_only",
+      "score": 0.478982,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.3.2节内，是首句可能的上下文块，但未含‘模型公式说明和网络结构说明’或拆分操作"
+    },
+    "81a1aedf5d5c42635e929b3d88857d55731fc01316bc2790c3057c13af322b68": {
+      "relation": "context_only",
+      "score": 0.478838,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.3.2节内，内容为学习器定义，属首句邻近上下文，但未体现目标短语或句子拆分"
+    },
+    "aac6a1b89ee8409c2dbc0b0686f9c74d4c129c2d1c3c502e3267f996d874fbb5": {
+      "relation": "context_only",
+      "score": 0.477751,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "对应2.3.2节内同一逻辑组（学习器描述），但原文未变，未呈现拆分动作"
+    },
+    "73df4ef19498bd3db7d742fffd365a6c2e725343469a7b9220c261890c70af19": {
+      "relation": "context_only",
+      "score": 0.47764,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "回归头描述，属2.3.2节内部组件，位置匹配但无目标短语或拆分证据"
+    },
+    "b5abcab2eaf170828913fbb5eaf266678a0c1bc6cbd9f1c3742effe62f45a832": {
+      "relation": "context_only",
+      "score": 0.476526,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "正则化描述，位于2.3.2节内，是潜在首句所在段落的组成部分，但未含目标或拆分"
+    },
+    "f7ec1d54631f26801de3ac532678462d2126c1408616a77c223b03190e3506f3": {
+      "relation": "context_only",
+      "score": 0.476195,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "节标题本身，提供精确位置锚点，但无句子级内容，不直接支持拆分判断"
+    },
+    "4f552d2315fc72826bf9afb2022f53a9b33dcbfe26ee9c865a080de4133d121b": {
+      "relation": "context_only",
+      "score": 0.475164,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "回归头span，与首句同属2.3.2节结构描述组，但未呈现目标短语或拆分操作"
+    },
+    "eb6466d59e895914ac57d460a6cc2ffbb50abf191f4fe8f61ae602dc6fb95dec": {
+      "relation": "context_only",
+      "score": 0.475116,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "表示层span，属2.3.2节内部组件描述，位置匹配但无目标短语或拆分证据"
+    },
+    "9467c8195f4cb0819ae54d3713fed0920097801272960eb3899cce3160123f9c": {
+      "relation": "context_only",
+      "score": 0.573886,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.3.2节内，是该小节结构块（blk_64→blk_57）的上下文，但未包含首句，也未体现‘模型公式说明和网络结构说明’或句子拆分操作"
+    },
+    "d2ebbf0267ef1ae16a2d9a1fc63dceb743de048e51d35e4d9eb1a14deae181f6": {
+      "relation": "context_only",
+      "score": 0.570046,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.3.2节内（blk_67→blk_60），属同小节文本块，可作为首句所在段落的上下文支撑，但自身非首句、未含目标短语、未体现拆分"
+    },
+    "576fdf34a45b018c57ca09ac74e5625ce38ad98292c84b3824ef17c9a609f12e": {
+      "relation": "partial_positive",
+      "score": 0.836948,
+      "covered_slots": [
+        "target",
+        "location"
+      ],
+      "target_match": true,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "direct",
+      "reason": "包含请求的旧术语‘环境—作物的非线性响应’，位于2.3.2节内，但未体现改写动作（新文本未变），属待验证的原始上下文"
+    },
+    "260d6a13078371d7662c48e116981f19c949d245103873d8a085187462206d00": {
+      "relation": "context_only",
+      "score": 0.470332,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "同属2.3.2节内相邻块，无目标术语，但提供结构上下文"
+    },
+    "5f806b6d1540a5c34961c53634ac003f25d0e8cddab5c5f892afcb16b3e7a73b": {
+      "relation": "context_only",
+      "score": 0.469996,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "同节内span级上下文，无目标术语，但位置匹配"
+    },
+    "aa7f92328be9f15d444512f46aeb8fe11503b224fba8a99dbd4856b9401c2332": {
+      "relation": "context_only",
+      "score": 0.461598,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "2.3.2节内相邻技术描述块，辅助定位首句语境"
+    },
+    "449ee44158fbffc7b3a775000ab80dfa4c521852a6718488a5bd9ac311f9a0df": {
+      "relation": "context_only",
+      "score": 0.460114,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "2.3.2节标题本身，提供精确位置锚点"
+    },
+    "013a2ba94c62567f31dadb6695500bb97b9ea66ab35fa2c70a3d1ac6e2fcb100": {
+      "relation": "context_only",
+      "score": 0.459686,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "同节内span级技术描述，无目标术语但位置一致"
+    },
+    "d0820e4aa15dbb37fb691a7db2fddf5ad3eb303dc8a5e5fdb8162c3406a3c0ad": {
+      "relation": "context_only",
+      "score": 0.456719,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "同节内正则化描述，属首句所在段落的组成部分"
+    },
+    "d6398ab7ffb96db8aeff53662714157c788be4763f517556d2be8e554faee724": {
+      "relation": "context_only",
+      "score": 0.518826,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.3.2节内，是同小节上下文块，但未含首句及目标术语"
+    },
+    "485a531ff0e1d1731f924689e257a0a896425b05d46efb55dd29cf8122e0e0f2": {
+      "relation": "context_only",
+      "score": 0.549606,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于2.3.2节内，属同小节段落级上下文，但非首句，未出现目标术语或改写"
+    },
+    "240ed6a2eedcb939ce2c484de42f47902579dc9090e4cf24cd77d45251806076": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "新增内容与‘全部20组实验均顺利通过’无关，未体现任何改写、替换或包含‘零误差检验’的表述，纯属无关插入"
+    },
+    "3dd644e3fef07b1884d6fa0ae1990d06806f21bcb2a7d7ab5daee0b875105387": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位置路径属2.1.1节，非请求指定的3.2节结果段；内容未出现‘全部20组实验均顺利通过’或其改写，也无‘零误差检验’在结果语境中的实际应用表述"
+    },
+    "fd3f14523ddccfe6e43b55d96bbcff295582fc9b976ba97513dc9d814ab227f5": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径指向2.2.1节（子节），非请求的‘第2节首段末尾’；内容为公式表述微调，无英文残留句，不涉及目标删除对象"
+    },
+    "85551079841d0f56e49c45a72efadb5da43fdd7db1e03d63995d998472855219": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径属2.2.1子节，非第2节首段；文本为长段落重写，未出现‘Detailed information refers to Sections 2.1-2.3.’，也无末尾英文残留痕迹"
+    },
+    "deda8b27b5ea0582e71471a0060810344885ab4466859e593c339aacdcc4e65e": {
+      "relation": "context_only",
+      "score": 0.635962,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "parent_context",
+      "reason": "位于2.2.2节（属第2节），是请求位置‘2节首段’的潜在上级块；内容为中文重写，但未含英文句子，无法验证是否删去/替换原有英文句，仅提供结构与操作上下文"
+    },
+    "05f751fa9de438351ca7ac68d56f6aedf641286c4b2f3f9a0d025e1c5e7ed855": {
+      "relation": "context_only",
+      "score": 0.675157,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "child_detail",
+      "reason": "对应2.2.2节内具体文本改写，属第2节子位置；新旧文本均为中文，未见英文，但无法确认是否覆盖‘首段’或是否删除了原英文句，仅作局部改写上下文"
+    },
+    "55ab00ab36076a3a39d9967f2f0e227df6ea4edd8be138e0c2d9ec16abc1d50d": {
+      "relation": "context_only",
+      "score": 0.493739,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "匹配2.2.2节标题路径，属第2节同级/上级结构锚点；标题未变，但可定位请求区域，提供必要章节层级上下文"
+    },
+    "9aff50db327e1bd6db51e8b16095b897c8c04fc3062c422fb0ed9be1eda81f82": {
+      "relation": "context_only",
+      "score": 0.568,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "parent_context",
+      "reason": "路径含'2'节但非首段；内容为中文重写，无英文残留，属相关位置的上下文改写"
+    },
+    "8630335d24795f259b71cdfa13de8c3aa62a22900743528f5dbcd948fffa0b6e": {
+      "relation": "context_only",
+      "score": 0.528,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "parent_context",
+      "reason": "路径含'33'和'36'，非'2节首段'；虽为中文重写，但位置不匹配请求范围"
+    },
+    "16c71fbb08b0e1a584ca83aed121964dc1f41aba20386e9568fb02a0fa31cb8b": {
+      "relation": "irrelevant",
+      "score": 0.526,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径明确为'2.2.2 门控纠偏'子节，非'2节首段'；内容为公式符号修改，无关语言中文化"
+    },
+    "9c99e109f1114d12da8e1aad11409d40f4ef541d5424375d3d6c1e51c5649abd": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在‘偏差分析与门控纠偏’节，非‘引言最后一段’；无英文模板句，不涉及删除目标"
+    },
+    "958c50622afc3ad41fdd3af9380fce710e9c990a1bcda8e14106487b67b8caab": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于‘Results & Discussion’节，非‘引言’；内容为纠偏模式描述，无该英文句，也未发生删除操作"
+    },
+    "cdaa73216e987c909be12781a23e65c1dfbc8aac7d18edad01c1a5273cb43f37": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于‘Results & Discussion’节，非‘引言最后一段’；文本未变，且不含目标英文句"
+    },
+    "514ae11d19fd6741f2b212dda69522088038bf1c6b7fd7f5ea5a079877f5e147": {
+      "relation": "context_only",
+      "score": 0.415709,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "位于引言第8段（即引言最后一段），是请求位置的结构匹配块，但未含目标英文句，也无删除操作证据，仅提供上下文位置支持"
+    },
+    "991575f6f1e0a135ef4c4a320f38f5d25418a2668b80c7a5a122068bc998fe1c": {
+      "relation": "irrelevant",
+      "score": 0.404089,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径属‘研究问题与总体框架’子节，与‘引言最后一段’无结构包含关系；位置不匹配，且内容无关英文模板句删除"
+    },
+    "034654f37df9af1b498249ae7e0b907b495185db053d5ca6ded9c1d2b42e5606": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位置在Results & Discussion/5.5，非引言；内容为迁移性能分析，与‘章节安排说明’无关"
+    },
+    "9e99c80efa1797ee4eeffdb786a994a917c4640890e74e1aa6d79e66df3fe64e": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位置在Results & Discussion/3.4，非引言；内容为纠偏有效性验证，不涉及章节安排说明"
+    },
+    "104429b57962c2c0d45ccc65ee47fd1e3411f4a91e911e62fbf9505062c0b341": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于5.5节内部span，非引言最后一段；无章节结构说明内容"
+    },
+    "5212cf7b0fed8c1319808e2ba161d8ccc914108ca842ddb6b11a828af3fc798d": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于3.4节内部span，非引言；未出现章节安排或中文说明类内容"
+    },
+    "603c892ba12dc986b7b21c8264b2f414bb99e1f8e9b7b8eda91ff881d7672358": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "属于3.4节技术细节span，与引言、章节安排、中文说明均无关"
+    },
+    "5b8bda3d2256a91c447169c3ff82e58d5877c5e41f49927ec91d5cb1b020e4cc": {
+      "relation": "irrelevant",
+      "score": 0.0,
+      "covered_slots": [],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "同属3.4节末尾技术建议span，不满足引言最后一段+中文章节安排说明的任一条件"
+    },
+    "ac0a1694b665d626ac6c4507c913e40570ac5215e4ec5d5f410899d71e97f87c": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在'2.2.2 门控纠偏'，与请求的'引言最后一段'无结构匹配；内容为方法描述改写，非章节安排说明；不提供中文说明或引言结构上下文。"
+    },
+    "c0623eba98c82d7dc2e834c08cabe29f0f5c11c611d144cae1633b19c47cfebc": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于'Results & Discussion > 5.5 迁移性能对比'，与'引言最后一段'结构路径完全不符；文本未改动且无关章节安排；不构成任何相关上下文。"
+    },
+    "1bf4f88c9e80a65f0d13b65f388860fbb3cd8278d64009dfd6d8a0d4ad4fa0c2": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于2.2.1子节内部，非2.2节开头；内容为公式注释，无动机说明，不涉及添加或改写操作"
+    },
+    "153985a04da894426af5e7b7d7e810d88679464f3de3d29d446890d1f21ed86a": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于2.2.2节内部，非2.2节开头；未出现动机说明内容，也无新增/改写动作；仅路径含'2.2'但结构位置不符请求的'2.2节开头'"
+    },
+    "5258dc03d18ffbce16980f537adcce08d91123fc69d947263d1a844e57783cb2": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置路径为3.1节相关块，非2.2.1节开头；未出现‘偏差大小规律如下’或等效总述句；仅含泛化‘偏差规律’表述，不满足‘节开头新增总述’的精确位置与内容要求"
+    },
+    "95aa303cb2d1c97579f449ed7ea601294e77f4f3685d25108d89b7a86a780092": {
+      "relation": "irrelevant",
+      "score": 0.12,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径指向3.1节内容，与请求的2.2.1节开头无结构匹配；新文本中‘偏差规律’为动宾短语，非请求的完整总述句‘偏差大小规律如下’；无节标题级位置对应"
+    },
+    "b31bab66658791a08282ca30e326627e87ed3cff16c774aefbf24a27e575f7cf": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.3节，非请求的2.2.1节开头；无总述句添加证据"
+    },
+    "f1c0adf24f605ea26fa015b3079e8f82d23e19e14e5252fcadc772baabc8c625": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.4节，非请求的2.2.1节开头；未见‘偏差大小规律如下’总述句添加"
+    },
+    "885c0a25e64773f0198d0c18489cfa1639fd50cca6d9fc30a70f86aba256c4ee": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.4节，与请求的2.2.1节后文无结构匹配；仅操作词‘rewrite’弱相关，不涉及‘三条独立规律’目标或‘规律组织’方面"
+    },
+    "e6500af97236e8aa7d2cca5ff25b71a2a8a0491a0f610ce6d1ca1b06ac549aae": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径属3.4节，非2.2.1节后文；内容为纠偏阈值描述，未体现规律数量、条目化或组织方式变更"
+    },
+    "d8256c29f9bd44c298ce5e0db7770d3078389968d056c1c61fe1390420f472b4": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于5.5节，结构路径与2.2.1节后文无关；改写聚焦指标表述和句式，未涉及‘三条独立规律’的拆分或重组"
+    },
+    "12ff26dc2e6654a5d19aa47df662b9bb678654b8027613796a9df0d084cfb566": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在5.5节，与请求的2.2.1节后文无结构匹配；未涉及‘三条独立规律’的组织形式或任何规律性内容"
+    },
+    "811cb770532a9a1c6bbb43984c79cc65a94f439531e06b8b97288c2b5f497a91": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于‘偏差分析与门控纠偏’小节，路径与2.2.1节无关；改写聚焦偏差刻画与研究范围界定，未呈现任何‘三条独立规律’的结构化组织"
+    },
+    "e307365c232c7e984f0dc8eaa044aa52cbedefe265c0437fb2e2561fa8e7e5f5": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.2节，非请求的2.2.1节；内容为无意义测试句，不涉及总述/分点句式分离"
+    },
+    "9f3befdf32d4525e0ed0e65e3558302c406fa103e0a264d3bfcf322ff1e306e1": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在33/36块，属‘偏差分析’小节，非2.2.1节；虽有句式拆分（如将长句断为两句），但未体现‘总述+分点’结构，且无证据表明其对应请求所指的特定混写问题"
+    },
+    "8dd34545f74f02ee0d7f1cee643b81f43f7374383143badb5f155ccfd8db9635": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在5.5节，非2.3节；未出现‘本文采用迁移学习策略’开头，也无首段重写证据"
+    },
+    "367efb7f7d556aa704391fa1ad4ea119b90f2b2057fe4432dd9e3840dcf9a3dd": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于5.5节，与请求的2.3节位置不符；内容为指标描述改写，非首段开头重写"
+    },
+    "451a2eb0339e8fd13d9407b91b820574570e4d378e4dc84e988b4b1aa040f6f5": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于Abstract，非2.3节；无任何改写，且非首段开头句"
+    },
+    "b3d64b50b0159e39af42bcd220081587c56d83ff3ac1be865d2b99da5ebd2df8": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于Introduction第10块，非2.3节；文本未改动，且非首段开头"
+    },
+    "58cf3ccdca878c4b8baea641b6122f8d79b9421e678582348924d27e4b02319f": {
+      "relation": "context_only",
+      "score": 0.384,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "路径含'2.3.3'，属2.3节同级子节，提供位置上下文但未覆盖首段或目标表述"
+    },
+    "7e1f7f9c004b7ccdba4ec090bc7591def31a0ef01e5420e4ce4bbfd9f6ed4895": {
+      "relation": "irrelevant",
+      "score": 0.441,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径为Introduction > 11，与请求的2.3.1节无结构隶属或同组关系，纯背景内容"
+    },
+    "68825d9efe8096b3bbc67ff246e8d1f8de01e4211e6ed58b80d5c5926cc6126d": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位置在2.1.1节，非请求的2.3.1节；内容为‘包括：’但非‘输入变量：包括...’，不匹配目标措辞"
+    },
+    "4bf93bf220db265a1963c36505b2eb6cea6de39cde15968b280975a77c3633f9": {
+      "relation": "context_only",
+      "score": 0.6,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于2.3.2节，与请求位置2.3.1节同属2.3节下级结构，可提供章节组织上下文"
+    },
+    "b9491eaf462ebe768e431fbbcc0c0110378db3d7a65af5069585a4a4661a08ee": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位置路径匹配3.2节首段？否——实际路径属2.1节‘机制参考下界（MRLB）’子块，与请求的3.2节首段无结构对应；未出现‘机制参考下界（MRLB）’到‘机制参考下界（MRLB）的正确性’的改写；旧文本与新文本均未含目标术语，仅删除末尾冒号，无关术语改写。"
+    },
+    "26b860759d84a2571264ee67344a692145aa7401397048a16795f2a775e294b3": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径指向3.1节内容，与请求定位的3.4节首段无结构匹配"
+    },
+    "5200416379654f099099d371d7bc2b6e5f65c15f09b8dacad0e6041a5011a97e": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径仍属3.1节改写片段，未落在3.4节首段，位置不匹配"
+    },
+    "06c6045cdc818a59553ba1c42d8032cc6ab3462885976d5a67f55b7a3eb5a3b7": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于5.5节，与3.4节首段位置无关"
+    },
+    "5dfc08326a339b2d09dae54346041b968eff51ee159890f66a6e2253f96523f6": {
+      "relation": "context_only",
+      "score": 0.85,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "路径精确匹配'3.4 纠偏有效性与安慰剂对照'节内块，属请求指定位置的同节上下文，虽无目标文本但可支撑后续对首段是否新增限定语的核查"
+    },
+    "6d80f3755cdb8574049da68fd95287c72c84316a648e6438bfffb80a3c6c9270": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置不匹配：请求明确限定为'3.4节首段'，而该EvidenceUnit位于'5.5 迁移性能对比'节，结构路径完全不符；内容无'彩票扰乱模式'或'SYs'相关表述，未覆盖目标文本、范围限定方面或任何请求语义。"
+    },
+    "fd6d37d72afb5423758e1218463cf28be36fbf92f18f6af755cc4316c04efee7": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位置在3.3节，非请求指定的3.4节首段；无‘扰乱模式’相关内容"
+    },
+    "24ea5c389dc1295fbfde4b1b21d55b08f7b31ba8ff7ec941f39a377e67d1de7b": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于2.2.2节，非3.4节；内容关于‘偏差模式’而非‘扰乱模式’；无句子拆分操作证据"
+    },
+    "72a2dc777dbb67531631156b3a8756b1ea9607d306724250b46f49ee5e7638c4": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "同BLK-25，位置与目标均不匹配；span级改写未涉及‘扰乱模式’或句式拆分"
+    },
+    "96d5229b63619dfe0582d882f2b5136e37357a598d2ec4c417fc81e9138fc621": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于2.1.1节，非3.4节；虽含split操作，但对象是公式列举，非‘扰乱模式’说明句"
+    },
+    "eec3d9413ec6a1d000c985f849dfca7eca4ba3f3a107c2fd2be5fafe284a32f1": {
+      "relation": "context_only",
+      "score": 0.75,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "same_group_context",
+      "reason": "位于3.4节首段（路径匹配），虽未发生改写（match型），但该句是该段唯一可识别的首句，构成‘扰乱模式’说明的上下文位置锚点"
+    },
+    "ae2c88ad97cb2c59894b753c8655a45898bc2d605f71f58566a118d169c3dbec": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径不在2.3.2节，且无模型公式/网络结构说明相关内容"
+    },
+    "78e752976c8de7f853e067a5e0857d4a0670aa249a98b02f19283e0ea38109aa": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于2.1.1节，非2.3.2节首句；未涉及模型公式与网络结构的句子拆分"
+    },
+    "3628fb7df9e1f1acc9d6fa377cf3a6b49c29550c2caf420c9097251d69b9015a": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "位于2.1节‘机制参考下界’子节，非2.3.2节；内容为误差构成分析，无关公式/结构说明拆分"
+    },
+    "3f864d1ce1f3c3cf391da31dd631b9eeeeae89c1e7b54d6181359cb02bac2477": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "child_detail",
+      "reason": "同BLK-17，位置错误（2.1节），且仅是标点微调，不体现‘模型公式说明和网络结构说明’的句式拆分"
+    },
+    "13d4ec6cf13c02e094fb8485128070dbfd05fda0e3203c9835833c26777dce50": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "child_detail",
+      "reason": "路径属Mechanistic-Driven Transfer Learning（非2.3.2节），且仅改写主语，未拆分模型公式与网络结构说明"
+    },
+    "0ea2af5231725aaa26e28954539910c749effed1b34b5e27ba9297ee051476e7": {
+      "relation": "irrelevant",
+      "score": 0.2,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "child_detail",
+      "reason": "位于2.1.1节，新增句为仿真流程说明，非2.3.2节首句，也不含模型公式/网络结构说明的拆分行为"
+    },
+    "ef58ba8660d1dc55ecfebf559979763efa94441fb900bb47ecf570203bf62b32": {
+      "relation": "irrelevant",
+      "score": 0.15,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径为2.1.1节，非请求的2.3.2节；虽有rewrite操作且含公式说明，但位置不匹配，无句子拆分证据"
+    },
+    "75fc227718d6b802705e4a13992d52b51ed255d73e05e2aef0b5c4ff30e363a0": {
+      "relation": "irrelevant",
+      "score": 0.12,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径属2.1.1节子块，与请求的2.3.2节首句无结构或内容关联；未出现‘模型公式说明和网络结构说明’，也无拆句行为"
+    },
+    "1c4b225c1ed39cd4f09d8245abeda91a88924ecd9013d75b8716dab3b026a196": {
+      "relation": "irrelevant",
+      "score": 0.1,
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "background",
+      "reason": "路径在2.1.1节，非请求的2.3.2节首句；无目标术语出现，也无改写痕迹"
+    },
+    "81d7f409fd3be649fc9be7d0aa41387a3679c28579463078d03382e03516bd3c": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于2.3.1节，非2.3.2节首句；内容为输入变量定义，未涉及‘环境—作物的非线性响应’或其改写"
+    },
+    "26bc8f31e06b22fd4aacd975cd18d4f2984dcb5f89739a60eb48773cea063113": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于Abstract第4段，与2.3.2节无关；文本未改动，且无目标术语"
+    },
+    "f7019b7e79ebbda3480732e9aa9790ade994d94a115b80c0a93da17e4a2c9ebd": {
+      "relation": "irrelevant",
+      "score": 0.05,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位于2.3.1节，非2.3.2节首句；仅删‘包括’字，与目标术语改写无关"
+    },
+    "fc3320f47ab4579503d8a5d6b519ec07ee67d8d15a6daad8877caeb68ffb7ced": {
+      "relation": "irrelevant",
+      "score": 0.443899,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "位置路径为Abstract>2::blk_0，与请求的'2.3.2节首句'无结构匹配；文本内容不含目标术语或改写痕迹"
+    },
+    "8e1c434268394ae4883cc5817f5dba4b7c5001373604b45cae2aa352e6a4264a": {
+      "relation": "irrelevant",
+      "score": 0.443899,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径为Abstract>2（摘要第2块），非2.3.2节；全文未见'环境—作物的非线性响应'或'从输入到产量的非线性映射'，不构成位置、目标或操作证据"
+    },
+    "e09abe0edc9ec6d0cfb517c1c4ea02f3b8011109cc394f67a74cfce81f26947a": {
+      "relation": "irrelevant",
+      "score": 0.439664,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "background",
+      "reason": "路径为Introduction>5::blk_4（引言第5小节第4块），与2.3.2节无结构对应；文本为参考文献条目，不含请求术语及改写"
+    },
+    "6fed873d3cd4c6ae78429bb60eec1a63be346f76b2d73d70e57e7cda0f8e243f": {
+      "relation": "context_only",
+      "score": 0.92,
+      "covered_slots": [
+        "location"
+      ],
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": true,
+      "operation_match": false,
+      "observed_change": false,
+      "evidence_role": "parent_context",
+      "reason": "标题明确位于3.2节且含‘零误差检验’，为请求所在位置的结构性上下文，但未出现目标句或改写结果，不构成直接或部分改写证据"
     }
   }
 }

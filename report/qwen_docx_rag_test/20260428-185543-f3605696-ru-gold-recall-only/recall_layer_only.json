@@ -1,0 +1,556 @@
+{
+  "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+  "eu_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\retrieve_target_explicit_location_explicit_02.json",
+  "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-172810-recovered-ru-eu\\evidence_units.json",
+  "request_count": 18,
+  "summary": {
+    "internal_recall": {
+      "macro_precision": 0.320194,
+      "macro_recall": 0.944444,
+      "micro_precision": 0.277311,
+      "micro_recall": 0.942857,
+      "total_hits": 33,
+      "total_retrieved": 119,
+      "total_relevant": 35,
+      "request_count_with_gold": 18
+    },
+    "compressed_recall": {
+      "macro_precision": 0.320194,
+      "macro_recall": 0.944444,
+      "micro_precision": 0.277311,
+      "micro_recall": 0.942857,
+      "total_hits": 33,
+      "total_retrieved": 119,
+      "total_relevant": 35,
+      "request_count_with_gold": 18
+    },
+    "total_elapsed_seconds": 46.018113
+  },
+  "items": [
+    {
+      "request_id": "TEL201-RU01",
+      "elapsed_seconds": 4.355173,
+      "gold_eu_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-49",
+        "BLK-9",
+        "BLK-10",
+        "SPN-50",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-49",
+        "BLK-9",
+        "BLK-10",
+        "SPN-50",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.333333,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.333333
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "elapsed_seconds": 2.655438,
+      "gold_eu_ids": [
+        "BLK-9"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-10",
+        "BLK-9",
+        "SPN-50",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-10",
+        "BLK-9",
+        "SPN-50",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.166667,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.166667
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "elapsed_seconds": 1.999181,
+      "gold_eu_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-8",
+        "SPN-46",
+        "BLK-7",
+        "SPN-43",
+        "BLK-6",
+        "SPN-45",
+        "SPN-44",
+        "SPN-40",
+        "SPN-41",
+        "SPN-42"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-8",
+        "SPN-46",
+        "BLK-7",
+        "SPN-43",
+        "BLK-6",
+        "SPN-45",
+        "SPN-44",
+        "SPN-40",
+        "SPN-41",
+        "SPN-42"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.2,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.2
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "elapsed_seconds": 1.955139,
+      "gold_eu_ids": [
+        "BLK-8"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-7",
+        "BLK-6",
+        "BLK-8",
+        "SPN-43",
+        "SPN-41",
+        "SPN-42",
+        "SPN-46",
+        "SPN-45",
+        "SPN-44",
+        "SPN-40"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-7",
+        "BLK-6",
+        "BLK-8",
+        "SPN-43",
+        "SPN-41",
+        "SPN-42",
+        "SPN-46",
+        "SPN-45",
+        "SPN-44",
+        "SPN-40"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.1,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.1
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "elapsed_seconds": 2.831269,
+      "gold_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 1.0,
+      "compressed_recall": 1.0,
+      "compressed_precision": 1.0
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "elapsed_seconds": 2.368773,
+      "gold_eu_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-80",
+        "SPN-78"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-80",
+        "SPN-78"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.4,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.4
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "elapsed_seconds": 2.195056,
+      "gold_eu_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-77",
+        "BLK-24",
+        "SPN-79",
+        "SEC-9",
+        "SPN-80",
+        "SPN-78",
+        "SEC-8"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-77",
+        "BLK-24",
+        "SPN-79",
+        "SEC-9",
+        "SPN-80",
+        "SPN-78",
+        "SEC-8"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.428571,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.428571
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "elapsed_seconds": 2.38502,
+      "gold_eu_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-79",
+        "BLK-24",
+        "SPN-77",
+        "SEC-9",
+        "SPN-78",
+        "SPN-80",
+        "SEC-8"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-79",
+        "BLK-24",
+        "SPN-77",
+        "SEC-9",
+        "SPN-78",
+        "SPN-80",
+        "SEC-8"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.285714,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.285714
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "elapsed_seconds": 2.51852,
+      "gold_eu_ids": [
+        "BLK-48",
+        "SPN-109"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-48",
+        "SPN-109",
+        "SPN-110"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-48",
+        "SPN-109",
+        "SPN-110"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.666667,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.666667
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "elapsed_seconds": 2.340631,
+      "gold_eu_ids": [
+        "BLK-50",
+        "SPN-112"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-48",
+        "SPN-109",
+        "SPN-110"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-48",
+        "SPN-109",
+        "SPN-110"
+      ],
+      "internal_recall": 0.0,
+      "internal_precision": 0.0,
+      "compressed_recall": 0.0,
+      "compressed_precision": 0.0
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "elapsed_seconds": 2.485953,
+      "gold_eu_ids": [
+        "BLK-63",
+        "SPN-129"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-63",
+        "BLK-65",
+        "SPN-129",
+        "SPN-134",
+        "BLK-64",
+        "SPN-131",
+        "SPN-130",
+        "SPN-133",
+        "SPN-132"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-63",
+        "BLK-65",
+        "SPN-129",
+        "SPN-134",
+        "BLK-64",
+        "SPN-131",
+        "SPN-130",
+        "SPN-133",
+        "SPN-132"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.222222,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.222222
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "elapsed_seconds": 2.445781,
+      "gold_eu_ids": [
+        "BLK-69",
+        "SPN-140"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-69",
+        "SPN-140",
+        "BLK-67",
+        "BLK-68",
+        "SPN-137",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-69",
+        "SPN-140",
+        "BLK-67",
+        "BLK-68",
+        "SPN-137",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.285714,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.285714
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "elapsed_seconds": 2.21385,
+      "gold_eu_ids": [
+        "BLK-69",
+        "SPN-140"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-69",
+        "BLK-67",
+        "SPN-140",
+        "SPN-137",
+        "BLK-68",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-69",
+        "BLK-67",
+        "SPN-140",
+        "SPN-137",
+        "BLK-68",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.285714,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.285714
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "elapsed_seconds": 2.179836,
+      "gold_eu_ids": [
+        "BLK-52",
+        "SPN-115"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "SPN-117",
+        "BLK-53",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "SPN-117",
+        "BLK-53",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.25,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.25
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "elapsed_seconds": 2.444016,
+      "gold_eu_ids": [
+        "BLK-52",
+        "SPN-115"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "BLK-53",
+        "SPN-117",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "BLK-53",
+        "SPN-117",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.25,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.25
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "elapsed_seconds": 2.872041,
+      "gold_eu_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-64",
+        "BLK-63",
+        "SPN-129",
+        "SPN-130",
+        "SPN-131",
+        "BLK-65",
+        "SPN-133",
+        "SPN-134",
+        "SPN-132"
+      ],
+      "compressed_recall_eu_ids": [
+        "BLK-64",
+        "BLK-63",
+        "SPN-129",
+        "SPN-130",
+        "SPN-131",
+        "BLK-65",
+        "SPN-133",
+        "SPN-134",
+        "SPN-132"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.222222,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.222222
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "elapsed_seconds": 2.59451,
+      "gold_eu_ids": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-19",
+        "BLK-18"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-19",
+        "BLK-18"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.333333,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.333333
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "elapsed_seconds": 3.177926,
+      "gold_eu_ids": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-18",
+        "BLK-19"
+      ],
+      "compressed_recall_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-18",
+        "BLK-19"
+      ],
+      "internal_recall": 1.0,
+      "internal_precision": 0.333333,
+      "compressed_recall": 1.0,
+      "compressed_precision": 0.333333
+    }
+  ]
+}

@@ -384,6 +384,27 @@ def _strip_section_locator_prefix(term: str) -> list[str]:
 def _looks_like_section_name(compact_text: str, section_name: str) -> bool:
     if compact_text == section_name:
         return True
+    if compact_text.startswith(section_name):
+        suffix = compact_text[len(section_name) :]
+        locator_suffixes = (
+            "\u9996\u6bb5",
+            "\u9996\u53e5",
+            "\u5f00\u5934",
+            "\u5f00\u7bc7",
+            "\u8d77\u59cb",
+            "\u672b\u5c3e",
+            "\u7ed3\u5c3e",
+            "\u6700\u540e\u4e00\u6bb5",
+            "\u7b2c\u4e00\u6bb5",
+            "\u7b2c\u4e8c\u6bb5",
+            "\u7b2c\u4e09\u6bb5",
+            "\u6807\u9898",
+            "\u9898\u540d",
+            "\u6bb5",
+            "\u53e5",
+        )
+        if any(marker in suffix for marker in locator_suffixes):
+            return True
     allowed_suffixes = ("中", "里", "内", "部分", "章节", "节", "小节", "部分中", "部分里", "部分内")
     return compact_text in {f"{section_name}{suffix}" for suffix in allowed_suffixes}
 

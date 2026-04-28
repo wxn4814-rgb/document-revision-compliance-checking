@@ -1,0 +1,492 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260427-122048-e5573b2d-ru-gold-rag\\request_units_from_gold.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260427-122048-e5573b2d-ru-gold-rag\\evidence_units.json"
+  },
+  "note": "Final relevant EvidenceUnits selected for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "TEL201-RU01",
+      "request_text": "2节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-49",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.889478,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        }
+      ]
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-25",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.630783,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法："
+        }
+      ]
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-8",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.744685,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ]
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "request_text": "引言最后一段需要改写为中文的章节安排说明。",
+      "relevant_evidence_count": 4,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-23",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.403757,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。"
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-76",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.277833,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。"
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-81",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.276866,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法："
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-25",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.326943,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：",
+          "new_text": "基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法："
+        }
+      ]
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "request_text": "2.2节开头需要先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-76",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.348227,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "request_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-9",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "candidate_score": 0.595619,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "request_text": "2.2.1节后文需要整理为三条独立规律。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-24",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.648025,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "request_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-24",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "candidate_score": 0.650369,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "request_text": "2.3节首段需要改成以“本文采用迁移学习策略”开头的正式表述。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-109",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.884391,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "request_text": "2.3节首段中的“输入变量：包括...”需要改成“输入变量：...”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-112",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.888859,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "request_text": "3.2节首段需要将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-129",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.879243,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下："
+        }
+      ]
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "request_text": "3.4节首段需要明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-140",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.875256,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "request_text": "3.4节首段中关于扰乱模式的说明需要拆成两句。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-140",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.593904,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "request_text": "2.3.2节首句需要将模型公式说明和网络结构说明拆成两句。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-115",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "candidate_score": 0.662146,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应："
+        }
+      ]
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "request_text": "2.3.2节首句中的“环境—作物的非线性响应”需要改成“从输入到产量的非线性映射”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-52",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "candidate_score": 0.767292,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应："
+        }
+      ]
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "request_text": "3.2节结果段中的“全部20组实验均顺利通过”需要改写为包含“零误差检验”的具体表述，例如“20组实验均顺利通过零误差检验”。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-130",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.87963,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。"
+        }
+      ]
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.870567,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为："
+        }
+      ]
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "request_text": "“机制参考下界（MRLB）”一节首句需要将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出。",
+      "relevant_evidence_count": 1,
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "candidate_score": 0.870567,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为："
+        }
+      ]
+    }
+  ]
+}

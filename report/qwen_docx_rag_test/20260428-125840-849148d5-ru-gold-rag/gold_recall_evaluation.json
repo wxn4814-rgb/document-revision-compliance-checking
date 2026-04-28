@@ -1,0 +1,86 @@
+{
+  "source": {
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+    "eu_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\retrieve_target_explicit_location_explicit_02.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-172810-recovered-ru-eu\\evidence_units.json"
+  },
+  "counts": {
+    "gold_request_units": 1,
+    "evaluated_request_units": 1,
+    "evidence_units": 275,
+    "missing_gold_evidence_id_requests": 0
+  },
+  "summary": {
+    "macro_internal_recall_eu_recall": 1.0,
+    "macro_reranker_input_eu_recall": 1.0,
+    "macro_reranker_output_eu_recall": 1.0,
+    "macro_reranker_output_eu_recall_at_20": 1.0,
+    "macro_reranker_output_eu_recall_at_50": 1.0,
+    "macro_reranker_output_eu_precision": 0.071429,
+    "macro_final_selected_evidence_recall": 1.0,
+    "macro_final_selected_evidence_precision": 1.0,
+    "avg_final_selected_evidence_count": 2.0,
+    "avg_reranker_output_eu_count": 28.0,
+    "avg_internal_recall_bundle_count": 28.0,
+    "avg_reranker_input_bundle_count": 12.0,
+    "avg_reranker_output_bundle_count": 12.0,
+    "empty_final_selected_evidence_but_should_hit_rate": 0.0,
+    "avg_bundle_recall_seconds": 5.592326,
+    "avg_recall_projection_seconds": 0.028063,
+    "avg_bundle_rerank_seconds": 88.136784,
+    "avg_reranker_output_projection_seconds": 0.006847,
+    "avg_evidence_select_seconds": 12.631395,
+    "avg_total_seconds": 106.395418
+  },
+  "timings": {
+    "load_ru_gold_seconds": 0.000746,
+    "load_eu_gold_seconds": 0.000165,
+    "load_evidence_units_seconds": 0.00533,
+    "build_rag_retriever_seconds": 0.000168,
+    "build_evidence_index_seconds": 0.033417,
+    "retrieval_loop_seconds": 106.401749,
+    "evaluation_seconds": 0.00016,
+    "write_outputs_seconds": 0.026089,
+    "total_test_seconds": 117.836464
+  },
+  "missing_gold_evidence_ids": {},
+  "per_request": [
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "gold_relevant_evidence_ids": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "internal_recall_bundle_count": 28,
+      "reranker_input_bundle_count": 12,
+      "reranker_output_bundle_count": 12,
+      "internal_recall_eu_count": 67,
+      "reranker_input_eu_count": 26,
+      "reranker_output_eu_count": 28,
+      "final_selected_evidence_count": 2,
+      "internal_recall_eu_recall": 1.0,
+      "reranker_input_eu_recall": 1.0,
+      "reranker_output_eu_recall": 1.0,
+      "reranker_output_eu_recall_at_20": 1.0,
+      "reranker_output_eu_recall_at_50": 1.0,
+      "reranker_output_eu_precision": 0.071429,
+      "final_selected_evidence_recall": 1.0,
+      "final_selected_evidence_precision": 1.0,
+      "final_selected_false_positive_count": 0,
+      "final_selected_false_positive_ids": [],
+      "missed_by_internal_recall": [],
+      "missed_by_reranker_input": [],
+      "missed_by_reranker_output": [],
+      "missed_by_final_selected_evidence": [],
+      "timings": {
+        "bundle_recall_seconds": 5.592326,
+        "recall_projection_seconds": 0.028063,
+        "bundle_rerank_seconds": 88.136784,
+        "reranker_output_projection_seconds": 0.006847,
+        "evidence_select_seconds": 12.631395,
+        "total_seconds": 106.395418
+      }
+    }
+  ]
+}

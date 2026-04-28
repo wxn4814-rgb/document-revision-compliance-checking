@@ -1,0 +1,31 @@
+{
+  "decisions": {
+    "9c4102de75559edf97d0fd28778b7447c0819c9b7dd0ba6e4b85770378b0c679": {
+      "relation": "direct_positive",
+      "confidence": 0.95,
+      "target_match": true,
+      "aspect_match": true,
+      "location_match": true,
+      "operation_match": true,
+      "observed_change": true,
+      "evidence_role": "direct",
+      "selected_evidence_ids": [
+        "IN-BLK",
+        "IN-SPN"
+      ],
+      "reason": "matched"
+    },
+    "9a29d76f300590266f6d3b7839b44c1a8b85896404127dfc3d23f475d5ac6379": {
+      "relation": "irrelevant",
+      "confidence": 0.91,
+      "target_match": false,
+      "aspect_match": false,
+      "location_match": false,
+      "operation_match": false,
+      "observed_change": true,
+      "evidence_role": "background",
+      "selected_evidence_ids": [],
+      "reason": "irrelevant"
+    }
+  }
+}

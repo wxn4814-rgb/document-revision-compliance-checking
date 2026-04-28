@@ -1,0 +1,12 @@
+{
+  "request_count": 1,
+  "request_ids": [
+    "RU-TRAIN-1"
+  ],
+  "bundle_example_count": 2,
+  "bundle_distill_example_count": 2,
+  "eu_example_count": 1,
+  "eu_distill_example_count": 1,
+  "bundle_examples_file": "tests\\request_extract_llm\\.tmp_teacher_cache\\26cb6da92cdc4e7cb4ae57158a19a1f8\\bundle_reranker_examples.jsonl",
+  "eu_examples_file": "tests\\request_extract_llm\\.tmp_teacher_cache\\26cb6da92cdc4e7cb4ae57158a19a1f8\\eu_selector_examples.jsonl"
+}

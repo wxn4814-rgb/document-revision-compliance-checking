@@ -1,0 +1,1662 @@
+{
+  "request_candidate_pools": [
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "internal_recall_bundle_ids": [
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_18",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_19",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_21",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_22",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_67",
+        "section::机制参考下界（mrlb）",
+        "section::3.2 零误差检验与机制参考下界（mrlb）验证结果",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_69",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_20",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_72",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_74",
+        "Results & Discussion > 5.6 产量预测案例化展示::blk_82",
+        "section::2.1.1完美校准与零误差检验",
+        "Results & Discussion::blk_64",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_40",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_14",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_12",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_15",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_75",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估::blk_11",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_49",
+        "研究问题与总体框架（待定） > Mechanistic-Driven Transfer Learning > 2.3.1数据定义::blk_53",
+        "Results & Discussion > 5.5 迁移性能对比::blk_80",
+        "Introduction::blk_6",
+        "Introduction::blk_3"
+      ],
+      "query_view_names": [
+        "full_request",
+        "target_only",
+        "aspect_only",
+        "location_only",
+        "operation_only",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "reranker_input_bundle_ids": [
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_22",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_67",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_19",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_72",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_18",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_69",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_40",
+        "section::机制参考下界（mrlb）",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_21"
+      ],
+      "reranker_output_bundle_ids": [
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_67",
+        "Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_69",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_21",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_22",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_18",
+        "研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_19",
+        "section::机制参考下界（mrlb）",
+        "Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_72",
+        "研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_40"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-70",
+        "SPN-129",
+        "SPN-134",
+        "SPN-75",
+        "SPN-67",
+        "SPN-156",
+        "SPN-157",
+        "SPN-52",
+        "SPN-45",
+        "SPN-43",
+        "BLK-17",
+        "BLK-63",
+        "BLK-65",
+        "BLK-22",
+        "BLK-74",
+        "BLK-11",
+        "BLK-7",
+        "SPN-71",
+        "SPN-72",
+        "SPN-131",
+        "SPN-130",
+        "SPN-133",
+        "SPN-74",
+        "SPN-69",
+        "SPN-73",
+        "SPN-137",
+        "SPN-124",
+        "SPN-93",
+        "SPN-125",
+        "SPN-140",
+        "SPN-56",
+        "SPN-55",
+        "SPN-63",
+        "SPN-64",
+        "SPN-66",
+        "SPN-65",
+        "SPN-142",
+        "SPN-143",
+        "SPN-105",
+        "SPN-106",
+        "SPN-51",
+        "SPN-112",
+        "SPN-151",
+        "SPN-152",
+        "SPN-25",
+        "SPN-26",
+        "BLK-16",
+        "BLK-18",
+        "BLK-19",
+        "BLK-64",
+        "BLK-21",
+        "BLK-20",
+        "SEC-17",
+        "SEC-6",
+        "BLK-67",
+        "BLK-69",
+        "BLK-61",
+        "BLK-37",
+        "BLK-12",
+        "BLK-14",
+        "BLK-15",
+        "BLK-70",
+        "BLK-45",
+        "BLK-50",
+        "BLK-72",
+        "BLK-4",
+        "SEC-5"
+      ],
+      "reranker_input_eu_ids": [
+        "SPN-70",
+        "SPN-129",
+        "SPN-134",
+        "SPN-75",
+        "SPN-67",
+        "BLK-17",
+        "BLK-63",
+        "BLK-65",
+        "BLK-22",
+        "SPN-71",
+        "SPN-72",
+        "SPN-131",
+        "SPN-130",
+        "SPN-133",
+        "SPN-74",
+        "SPN-69",
+        "SPN-137",
+        "SPN-93",
+        "BLK-16",
+        "BLK-18",
+        "BLK-19",
+        "BLK-64",
+        "BLK-21",
+        "SEC-6",
+        "BLK-67",
+        "BLK-37"
+      ],
+      "reranker_output_eu_ids": [
+        "SPN-70",
+        "SPN-129",
+        "SPN-67",
+        "BLK-17",
+        "BLK-63",
+        "SPN-131",
+        "SPN-130",
+        "SPN-69",
+        "SPN-68",
+        "SPN-132",
+        "BLK-16",
+        "BLK-64",
+        "SPN-134",
+        "BLK-65",
+        "SPN-133",
+        "SPN-75",
+        "BLK-22",
+        "SPN-74",
+        "SPN-71",
+        "SPN-72",
+        "BLK-21",
+        "BLK-18",
+        "BLK-19",
+        "SEC-6",
+        "SPN-137",
+        "SPN-93",
+        "BLK-67",
+        "BLK-37"
+      ],
+      "timings": {
+        "bundle_recall_seconds": 5.592326,
+        "recall_projection_seconds": 0.028063,
+        "bundle_rerank_seconds": 88.136784,
+        "reranker_output_projection_seconds": 0.006847,
+        "evidence_select_seconds": 12.631395,
+        "total_seconds": 106.395418
+      },
+      "reranker_output_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "score": 0.834926,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.88115
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.98,
+            "bundle_llm_score": 0.9952,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=4"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-129",
+          "score": 0.81395,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.813758
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9358,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_67",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=content",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_74"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_67"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-67",
+          "score": 0.808363,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 0.9,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.823553
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_16"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_19"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-17",
+          "score": 0.837926,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.88115
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.98,
+            "bundle_llm_score": 0.9952,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_17",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=4"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-63",
+          "score": 0.81329,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.813758
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9358,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_67",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=content",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-131",
+          "score": 0.64616,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.842299
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-130",
+          "score": 0.64529,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.842299
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-69",
+          "score": 0.628363,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.9,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.823553
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_16"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_19"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-68",
+          "score": 0.618211,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.9,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.823553
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "1",
+            "blk_16"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "1",
+            "blk_19"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SPN-132",
+          "score": 0.590612,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.842299
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "add",
+          "alignment_type": "span",
+          "old_text": "",
+          "new_text": "测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "2",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "BLK-16",
+          "score": 0.679225,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.823553
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 2.1.1完美校准与零误差检验::blk_16",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "24"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "27"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "BLK-64",
+          "score": 0.638924,
+          "relation": "direct_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.842299
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.92,
+            "bundle_llm_score": 0.9808,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 1.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_68",
+            "bundle_llm_relation=direct_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=direct",
+            "bundle_neural_recall",
+            "bundle_view=anchor",
+            "bundle_view=joint",
+            "bundle_view=location",
+            "bundle_view_coverage=3"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-134",
+          "score": 0.777264,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.729441
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.78,
+            "bundle_llm_score": 0.7978,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_69",
+            "bundle_llm_relation=partial_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "BLK-65",
+          "score": 0.774828,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.729441
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.78,
+            "bundle_llm_score": 0.7978,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_69",
+            "bundle_llm_relation=partial_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "SPN-133",
+          "score": 0.593154,
+          "relation": "partial_positive",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.729441
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.78,
+            "bundle_llm_score": 0.7978,
+            "bundle_target_match": 1.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果::blk_69",
+            "bundle_llm_relation=partial_positive",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "SPN-75",
+          "score": 0.693733,
+          "relation": "context_only",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.531212
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.56,
+            "bundle_llm_score": 0.4216,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_22",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=parent_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "new_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_25"
+          ]
+        },
+        {
+          "rank": 17,
+          "evidence_id": "BLK-22",
+          "score": 0.691549,
+          "relation": "context_only",
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.531212
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.56,
+            "bundle_llm_score": 0.4216,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_22",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=parent_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view=summary",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "new_text": "其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "31"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "34"
+          ]
+        },
+        {
+          "rank": 18,
+          "evidence_id": "SPN-74",
+          "score": 0.51516,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.534454
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.58,
+            "bundle_llm_score": 0.4264,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_21",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=parent_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "new_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_21"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_24"
+          ]
+        },
+        {
+          "rank": 19,
+          "evidence_id": "SPN-71",
+          "score": 0.504441,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.510093
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.35,
+            "bundle_llm_score": 0.3712,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_18",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "new_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_18"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_21"
+          ]
+        },
+        {
+          "rank": 20,
+          "evidence_id": "SPN-72",
+          "score": 0.503672,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.508345
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.34,
+            "bundle_llm_score": 0.3688,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_19",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_19"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ]
+        },
+        {
+          "rank": 21,
+          "evidence_id": "BLK-21",
+          "score": 0.512976,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.534454
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.58,
+            "bundle_llm_score": 0.4264,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_21",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=parent_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "new_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "30"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "33"
+          ]
+        },
+        {
+          "rank": 22,
+          "evidence_id": "BLK-18",
+          "score": 0.502257,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.510093
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.35,
+            "bundle_llm_score": 0.3712,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_18",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "new_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "27"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "30"
+          ]
+        },
+        {
+          "rank": 23,
+          "evidence_id": "BLK-19",
+          "score": 0.501488,
+          "relation": "context_only",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.508345
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.34,
+            "bundle_llm_score": 0.3688,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 1.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 2.1机理模型校准与风险评估 > 机制参考下界（MRLB）::blk_19",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=same_group_context",
+            "bundle_neural_recall",
+            "bundle_view=location",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "28"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "31"
+          ]
+        },
+        {
+          "rank": 24,
+          "evidence_id": "SEC-6",
+          "score": 0.624083,
+          "relation": "context_only",
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "slot_scores": {
+            "target": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "location_structure": 0.0,
+            "operation": 0.5,
+            "bundle_score": 0.486059
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.45,
+            "bundle_llm_score": 0.3502,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 1.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=section::机制参考下界（mrlb）",
+            "bundle_llm_relation=context_only",
+            "bundle_llm_rerank",
+            "bundle_llm_role=parent_context",
+            "bundle_neural_recall",
+            "bundle_view=content",
+            "bundle_view=location",
+            "bundle_view_coverage=2"
+          ],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "机制参考下界（MRLB）",
+          "new_text": "机制参考下界（MRLB）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）"
+          ]
+        },
+        {
+          "rank": 25,
+          "evidence_id": "SPN-137",
+          "score": 0.392447,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.9,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.29593
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_72",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_80"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 26,
+          "evidence_id": "SPN-93",
+          "score": 0.378067,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.9,
+            "location_structure": 0.9,
+            "operation": 1.0,
+            "bundle_score": 0.258735
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.12,
+            "bundle_llm_score": 0.0288,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_40",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:",
+          "new_text": "Gate-A：符号一致性（Sign Consistency） 定义格点符号一致比例SC为",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_40",
+            "blk_41"
+          ]
+        },
+        {
+          "rank": 27,
+          "evidence_id": "BLK-67",
+          "score": 0.265655,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.29593
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.25,
+            "bundle_llm_score": 0.06,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=Results & Discussion > 3.4 纠偏有效性与安慰剂对照::blk_72",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "110"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "100"
+          ]
+        },
+        {
+          "rank": 28,
+          "evidence_id": "BLK-37",
+          "score": 0.248587,
+          "relation": "irrelevant",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "target": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "location_structure": 0.0,
+            "operation": 1.0,
+            "bundle_score": 0.258735
+          },
+          "verifier_scores": {
+            "bundle_llm_confidence": 0.12,
+            "bundle_llm_score": 0.0288,
+            "bundle_target_match": 0.0,
+            "bundle_aspect_match": 0.0,
+            "bundle_location_match": 0.0,
+            "bundle_operation_match": 0.0
+          },
+          "notes": [
+            "bundle_id=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏 > 偏差分析与门控纠偏（Gated Rectification）::blk_40",
+            "bundle_llm_relation=irrelevant",
+            "bundle_llm_rerank",
+            "bundle_llm_role=background",
+            "bundle_neural_recall",
+            "bundle_view=summary",
+            "bundle_view_coverage=1"
+          ],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:",
+          "new_text": "Gate-A：符号一致性（Sign Consistency） 定义格点符号一致比例SC为",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "61"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "52",
+            "53"
+          ]
+        }
+      ]
+    }
+  ]
+}

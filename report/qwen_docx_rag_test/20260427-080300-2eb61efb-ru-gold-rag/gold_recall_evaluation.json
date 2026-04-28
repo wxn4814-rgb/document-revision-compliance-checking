@@ -1,0 +1,737 @@
+{
+  "source": {
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_target_explicit_location_explicit_02.json",
+    "eu_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\retrieve_target_explicit_location_explicit_02.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-172810-recovered-ru-eu\\evidence_units.json"
+  },
+  "counts": {
+    "gold_request_units": 18,
+    "evaluated_request_units": 18,
+    "evidence_units": 275,
+    "missing_gold_evidence_id_requests": 0
+  },
+  "summary": {
+    "macro_candidate_union_recall": 1.0,
+    "macro_verified_recall": 0.944444,
+    "macro_verified_recall_at_20": 0.833333,
+    "macro_verified_recall_at_50": 0.944444,
+    "macro_verified_precision": 0.058081,
+    "macro_relevant_evidence_recall": 0.527778,
+    "macro_relevant_evidence_precision": 0.179894,
+    "avg_relevant_evidence_count": 6.166667,
+    "avg_verified_count": 32.555556,
+    "empty_but_should_hit_rate": 0.0,
+    "avg_layered_recall_seconds": 19.077654,
+    "avg_recall_union_seconds": 0.038659,
+    "avg_link_verify_seconds": 21.61483,
+    "avg_pairwise_verify_seconds": 0.011096,
+    "avg_relevant_select_seconds": 0.01253,
+    "avg_total_seconds": 40.754771
+  },
+  "timings": {
+    "load_ru_gold_seconds": 0.00074,
+    "load_eu_gold_seconds": 0.000184,
+    "load_evidence_units_seconds": 0.00537,
+    "build_rag_retriever_seconds": 0.000122,
+    "build_evidence_index_seconds": 0.035653,
+    "retrieval_loop_seconds": 733.629752,
+    "evaluation_seconds": 0.001669,
+    "write_outputs_seconds": 0.067424,
+    "total_test_seconds": 733.741573
+  },
+  "missing_gold_evidence_ids": {},
+  "per_request": [
+    {
+      "request_id": "TEL201-RU01",
+      "request_text": "2节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除。",
+      "gold_relevant_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "candidate_union_count": 52,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 7,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 0.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 7,
+      "relevant_false_positive_ids": [
+        "BLK-13",
+        "BLK-17",
+        "SEC-9",
+        "SPN-57",
+        "SPN-68",
+        "SPN-70",
+        "SPN-77"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "timings": {
+        "layered_recall_seconds": 214.990614,
+        "recall_union_seconds": 0.068733,
+        "link_verify_seconds": 22.296111,
+        "pairwise_verify_seconds": 0.019944,
+        "relevant_select_seconds": 0.023309,
+        "total_seconds": 237.398715
+      }
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "gold_relevant_evidence_ids": [
+        "BLK-9"
+      ],
+      "candidate_union_count": 69,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 0.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.030303,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-63",
+        "BLK-65",
+        "SPN-127",
+        "SPN-131",
+        "SPN-134",
+        "SPN-137"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-9"
+      ],
+      "timings": {
+        "layered_recall_seconds": 4.055773,
+        "recall_union_seconds": 0.053661,
+        "link_verify_seconds": 34.078888,
+        "pairwise_verify_seconds": 0.015543,
+        "relevant_select_seconds": 0.017212,
+        "total_seconds": 38.22108
+      }
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "gold_relevant_evidence_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "candidate_union_count": 64,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.333333,
+      "relevant_false_positive_count": 4,
+      "relevant_false_positive_ids": [
+        "BLK-10",
+        "MM-12",
+        "SPN-134",
+        "SPN-50"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 7.894999,
+        "recall_union_seconds": 0.018259,
+        "link_verify_seconds": 36.066655,
+        "pairwise_verify_seconds": 0.005672,
+        "relevant_select_seconds": 0.007643,
+        "total_seconds": 43.993229
+      }
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "request_text": "引言最后一段需要改写为中文的章节安排说明。",
+      "gold_relevant_evidence_ids": [
+        "BLK-8"
+      ],
+      "candidate_union_count": 68,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 0.0,
+      "verified_recall_at_20": 0.0,
+      "verified_recall_at_50": 0.0,
+      "verified_precision": 0.0,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-25",
+        "BLK-64",
+        "BLK-65",
+        "MM-2",
+        "SPN-125",
+        "SPN-134"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [
+        "BLK-8"
+      ],
+      "missed_by_relevant_evidence": [
+        "BLK-8"
+      ],
+      "timings": {
+        "layered_recall_seconds": 3.35028,
+        "recall_union_seconds": 0.00768,
+        "link_verify_seconds": 32.635489,
+        "pairwise_verify_seconds": 0.00247,
+        "relevant_select_seconds": 0.002837,
+        "total_seconds": 35.998757
+      }
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "request_text": "2.2节开头需要先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "gold_relevant_evidence_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "candidate_union_count": 51,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-30",
+        "BLK-37",
+        "BLK-44",
+        "SEC-9",
+        "SPN-77",
+        "SPN-81"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "timings": {
+        "layered_recall_seconds": 35.563741,
+        "recall_union_seconds": 0.047646,
+        "link_verify_seconds": 16.558319,
+        "pairwise_verify_seconds": 0.013411,
+        "relevant_select_seconds": 0.015095,
+        "total_seconds": 52.198215
+      }
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "request_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "gold_relevant_evidence_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "candidate_union_count": 63,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.333333,
+      "relevant_false_positive_count": 4,
+      "relevant_false_positive_ids": [
+        "SEC-8",
+        "SEC-9",
+        "SPN-79",
+        "SPN-80"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 7.092753,
+        "recall_union_seconds": 0.043404,
+        "link_verify_seconds": 19.848442,
+        "pairwise_verify_seconds": 0.012239,
+        "relevant_select_seconds": 0.013799,
+        "total_seconds": 27.010639
+      }
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "request_text": "2.2.1节后文需要整理为三条独立规律。",
+      "gold_relevant_evidence_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79"
+      ],
+      "candidate_union_count": 53,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.090909,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.5,
+      "relevant_false_positive_count": 3,
+      "relevant_false_positive_ids": [
+        "SEC-8",
+        "SEC-9",
+        "SPN-80"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 2.54297,
+        "recall_union_seconds": 0.039069,
+        "link_verify_seconds": 25.059607,
+        "pairwise_verify_seconds": 0.011026,
+        "relevant_select_seconds": 0.012535,
+        "total_seconds": 27.665209
+      }
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "request_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "gold_relevant_evidence_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "candidate_union_count": 59,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.333333,
+      "relevant_false_positive_count": 4,
+      "relevant_false_positive_ids": [
+        "BLK-25",
+        "SEC-9",
+        "SPN-79",
+        "SPN-80"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 4.463949,
+        "recall_union_seconds": 0.040831,
+        "link_verify_seconds": 19.60638,
+        "pairwise_verify_seconds": 0.011609,
+        "relevant_select_seconds": 0.013701,
+        "total_seconds": 24.136472
+      }
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "request_text": "2.3节首段需要改成以“本文采用迁移学习策略”开头的正式表述。",
+      "gold_relevant_evidence_ids": [
+        "BLK-48",
+        "SPN-109"
+      ],
+      "candidate_union_count": 55,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.333333,
+      "relevant_false_positive_count": 4,
+      "relevant_false_positive_ids": [
+        "BLK-49",
+        "BLK-51",
+        "SEC-12",
+        "SPN-111"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 9.98268,
+        "recall_union_seconds": 0.044316,
+        "link_verify_seconds": 24.743358,
+        "pairwise_verify_seconds": 0.012407,
+        "relevant_select_seconds": 0.013827,
+        "total_seconds": 34.79659
+      }
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "request_text": "2.3节首段中的“输入变量：包括...”需要改成“输入变量：...”。",
+      "gold_relevant_evidence_ids": [
+        "BLK-50",
+        "SPN-112"
+      ],
+      "candidate_union_count": 50,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.333333,
+      "relevant_false_positive_count": 4,
+      "relevant_false_positive_ids": [
+        "BLK-17",
+        "BLK-71",
+        "SPN-146",
+        "SPN-70"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 8.18605,
+        "recall_union_seconds": 0.048974,
+        "link_verify_seconds": 15.493234,
+        "pairwise_verify_seconds": 0.013924,
+        "relevant_select_seconds": 0.01577,
+        "total_seconds": 23.757953
+      }
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "request_text": "3.2节首段需要将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”。",
+      "gold_relevant_evidence_ids": [
+        "BLK-63",
+        "SPN-129"
+      ],
+      "candidate_union_count": 41,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-64",
+        "BLK-65",
+        "SPN-130",
+        "SPN-131",
+        "SPN-133",
+        "SPN-134"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-63",
+        "SPN-129"
+      ],
+      "timings": {
+        "layered_recall_seconds": 4.730213,
+        "recall_union_seconds": 0.042024,
+        "link_verify_seconds": 8.795917,
+        "pairwise_verify_seconds": 0.011664,
+        "relevant_select_seconds": 0.012785,
+        "total_seconds": 13.592605
+      }
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "request_text": "3.4节首段需要明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”。",
+      "gold_relevant_evidence_ids": [
+        "BLK-69",
+        "SPN-140"
+      ],
+      "candidate_union_count": 49,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.333333,
+      "relevant_false_positive_count": 4,
+      "relevant_false_positive_ids": [
+        "BLK-67",
+        "SEC-19",
+        "SPN-137",
+        "SPN-139"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 4.318155,
+        "recall_union_seconds": 0.040101,
+        "link_verify_seconds": 23.022584,
+        "pairwise_verify_seconds": 0.011446,
+        "relevant_select_seconds": 0.012396,
+        "total_seconds": 27.404684
+      }
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "request_text": "3.4节首段中关于扰乱模式的说明需要拆成两句。",
+      "gold_relevant_evidence_ids": [
+        "BLK-69",
+        "SPN-140"
+      ],
+      "candidate_union_count": 50,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-67",
+        "BLK-70",
+        "SEC-19",
+        "SPN-137",
+        "SPN-142",
+        "SPN-143"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-69",
+        "SPN-140"
+      ],
+      "timings": {
+        "layered_recall_seconds": 4.30138,
+        "recall_union_seconds": 0.035481,
+        "link_verify_seconds": 22.110611,
+        "pairwise_verify_seconds": 0.009955,
+        "relevant_select_seconds": 0.010804,
+        "total_seconds": 26.468233
+      }
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "request_text": "2.3.2节首句需要将模型公式说明和网络结构说明拆成两句。",
+      "gold_relevant_evidence_ids": [
+        "BLK-52",
+        "SPN-115"
+      ],
+      "candidate_union_count": 54,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 7,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.285714,
+      "relevant_false_positive_count": 5,
+      "relevant_false_positive_ids": [
+        "BLK-25",
+        "BLK-53",
+        "BLK-55",
+        "SPN-117",
+        "SPN-120"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 7.587482,
+        "recall_union_seconds": 0.037615,
+        "link_verify_seconds": 38.24456,
+        "pairwise_verify_seconds": 0.010336,
+        "relevant_select_seconds": 0.011447,
+        "total_seconds": 45.891441
+      }
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "request_text": "2.3.2节首句中的“环境—作物的非线性响应”需要改成“从输入到产量的非线性映射”。",
+      "gold_relevant_evidence_ids": [
+        "BLK-52",
+        "SPN-115"
+      ],
+      "candidate_union_count": 61,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 7,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 1.0,
+      "relevant_evidence_precision": 0.285714,
+      "relevant_false_positive_count": 5,
+      "relevant_false_positive_ids": [
+        "BLK-12",
+        "BLK-54",
+        "BLK-55",
+        "SPN-118",
+        "SPN-120"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [],
+      "timings": {
+        "layered_recall_seconds": 6.0479,
+        "recall_union_seconds": 0.044611,
+        "link_verify_seconds": 40.515996,
+        "pairwise_verify_seconds": 0.01173,
+        "relevant_select_seconds": 0.012691,
+        "total_seconds": 46.632929
+      }
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "request_text": "3.2节结果段中的“全部20组实验均顺利通过”需要改写为包含“零误差检验”的具体表述，例如“20组实验均顺利通过零误差检验”。",
+      "gold_relevant_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "candidate_union_count": 55,
+      "verified_candidate_count": 33,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.060606,
+      "relevant_evidence_recall": 0.5,
+      "relevant_evidence_precision": 0.166667,
+      "relevant_false_positive_count": 5,
+      "relevant_false_positive_ids": [
+        "BLK-65",
+        "SPN-131",
+        "SPN-132",
+        "SPN-133",
+        "SPN-134"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-64"
+      ],
+      "timings": {
+        "layered_recall_seconds": 5.028811,
+        "recall_union_seconds": 0.042772,
+        "link_verify_seconds": 9.986068,
+        "pairwise_verify_seconds": 0.012188,
+        "relevant_select_seconds": 0.013652,
+        "total_seconds": 15.083493
+      }
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "gold_relevant_evidence_ids": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "candidate_union_count": 32,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-63",
+        "BLK-64",
+        "SPN-129",
+        "SPN-130",
+        "SPN-131",
+        "SPN-134"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "timings": {
+        "layered_recall_seconds": 7.959178,
+        "recall_union_seconds": 0.019926,
+        "link_verify_seconds": 0.002305,
+        "pairwise_verify_seconds": 0.00696,
+        "relevant_select_seconds": 0.007953,
+        "total_seconds": 7.996324
+      }
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "request_text": "“机制参考下界（MRLB）”一节首句需要将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出。",
+      "gold_relevant_evidence_ids": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "candidate_union_count": 33,
+      "verified_candidate_count": 32,
+      "relevant_evidence_count": 6,
+      "candidate_union_recall": 1.0,
+      "verified_recall": 1.0,
+      "verified_recall_at_20": 1.0,
+      "verified_recall_at_50": 1.0,
+      "verified_precision": 0.0625,
+      "relevant_evidence_recall": 0.0,
+      "relevant_evidence_precision": 0.0,
+      "relevant_false_positive_count": 6,
+      "relevant_false_positive_ids": [
+        "BLK-63",
+        "BLK-65",
+        "SPN-129",
+        "SPN-131",
+        "SPN-132",
+        "SPN-134"
+      ],
+      "missed_by_candidate_union": [],
+      "missed_by_verified": [],
+      "missed_by_relevant_evidence": [
+        "BLK-17",
+        "SPN-70"
+      ],
+      "timings": {
+        "layered_recall_seconds": 5.300841,
+        "recall_union_seconds": 0.020762,
+        "link_verify_seconds": 0.002417,
+        "pairwise_verify_seconds": 0.007199,
+        "relevant_select_seconds": 0.008088,
+        "total_seconds": 5.33931
+      }
+    }
+  ]
+}

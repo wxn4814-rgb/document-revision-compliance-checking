@@ -21,7 +21,7 @@ def unique_texts(values: Iterable[Any]) -> list[str]:
 
 
 @dataclass
-class RevisionDiffBundle:
+class RevisionAlignmentPayload:
     """Container for raw model_revision_align outputs."""
 
     section_alignments: Sequence[object] = field(default_factory=list)

@@ -1,0 +1,29 @@
+{
+  "request_count": 18,
+  "request_ids": [
+    "TEL201-RU01",
+    "TEL201-RU02",
+    "TEL202-RU01",
+    "TEL202-RU02",
+    "TEL203-RU01",
+    "TEL204-RU01",
+    "TEL204-RU02",
+    "TEL204-RU03",
+    "TEL205-RU01",
+    "TEL205-RU02",
+    "TEL206-RU01",
+    "TEL207-RU01",
+    "TEL207-RU02",
+    "TEL208-RU01",
+    "TEL208-RU02",
+    "TEL209-RU01",
+    "TEL210-RU01",
+    "TEL210-RU02"
+  ],
+  "bundle_example_count": 504,
+  "bundle_distill_example_count": 0,
+  "eu_example_count": 18,
+  "eu_distill_example_count": 0,
+  "bundle_examples_file": "E:\\pythonProjects\\documnet_compare\\report\\rag_training_export\\20260427-120011-57009c39-rag-training-export\\bundle_reranker_examples.jsonl",
+  "eu_examples_file": "E:\\pythonProjects\\documnet_compare\\report\\rag_training_export\\20260427-120011-57009c39-rag-training-export\\eu_selector_examples.jsonl"
+}
