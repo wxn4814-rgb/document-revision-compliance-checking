@@ -3335,6 +3335,469 @@
         "SPN-127": "primary",
         "BLK-62": "support"
       }
+    },
+    "ca4411e76e4508942e4314d607850b4465bc464b1b0f10b98cbf61aba67fdeac": {
+      "selected_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "primary_evidence_ids": [
+        "BLK-3"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确指向‘引言中’关于‘高质量田间观测数据获取成本高昂且周期漫长’的论断缺少文献依据，需补充引用。BLK-3 和 SPN-18 同属 family blk_2，均位于 Introduction 下、精确匹配目标文本与位置（location_hard_filter_pass），且 BLK-3 展示了完整上下文及新增引用[4]（edit_type=match, new_text contains [4]），SPN-18 提供精准目标句级变更（span-level edit showing insertion of [4]）。二者共同构成最小充分证据集：BLK-3 为结构化上下文证据，SPN-18 为操作级定位证据；其余候选或位置不符、或未覆盖 aspect（文献依据）、或未发生引用添加（edit_type=match but no citation added），故排除。",
+      "evidence_roles": {
+        "BLK-3": "primary",
+        "SPN-18": "support"
+      }
+    },
+    "903bd12d121e0a19fd00d8d88c18bbe96992ce09e742d5267822b8e8ed569e79": {
+      "selected_evidence_ids": [
+        "SEC-3"
+      ],
+      "primary_evidence_ids": [
+        "SEC-3"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求清理第2节标题中的‘待定’编辑痕迹；SEC-3是唯一匹配‘研究问题与总体框架（待定）’这一第2节标题且保留‘待定’字样的未修改（match）证据，直接体现目标文本、精确位置（structural_location_candidate=true, location_anchors包含‘第2节标题’）和需执行的删除/重写操作；其余候选（如SEC-7/SEC-9）虽位于同节标题层级但已移除‘待定’，属于已修复结果，不构成对‘仍保留’这一现状的证据；位置是硬过滤条件，故排除所有非标题级或非第2节的证据。",
+      "evidence_roles": {
+        "SEC-3": "primary"
+      }
+    },
+    "38508103991370d9d37961a8fb5a415fb3ec8c054d959bdcdd84b42d92f8e374": {
+      "selected_evidence_ids": [
+        "BLK-23"
+      ],
+      "primary_evidence_ids": [
+        "BLK-23"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘2.2节一开始’补充‘偏差分解动机’说明，属body-location（开头）+ add/rewrite操作。BLK-23是structural_location候选（notes包含'evidence_view=structural_section_start'和'structure_position=23'），其new_path含'2.2'对应节号，且location_anchors explicitly match '2.2 节一开始'和'2.2 节开头'，通过location硬过滤；其edit_type=rewrite、target_resolved='偏差分解'语义覆盖充分，且作为block级证据能承载‘动机说明’这一aspect所需的上下文完整性。SPN-76虽同属blk_23家族，但为span粒度且non-structural_location，不满足精确位置证据要求；按structural_location_policy，仅BLK-23足以提供位置+操作+目标+方面四重证据，符合最小充分原则。",
+      "evidence_roles": {
+        "BLK-23": "primary"
+      }
+    },
+    "f425cc1355931e194909972153ce1261cc1ef88d495f11ffe9c130c15366c6f2": {
+      "selected_evidence_ids": [
+        "SPN-57",
+        "BLK-13"
+      ],
+      "primary_evidence_ids": [
+        "SPN-57"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘ε₂首次出现处’对‘ε₂的定义’作更明确解释（即rewrite操作），且强调定义不清晰。SPN-57是ε₂首次出现的公式及上下文所在span，其old_text中ε₂定义紧随ε₁之后、缺乏独立阐释；new_text虽微调（‘定义两种误差’→‘定义了两次校准的误差’），但未实质性增强ε₂定义的明确性——这正是修订需求所在。BLK-13是同一语义块的block级证据，提供完整上下文（含y₀说明、ε₁/ε₂对比、不可见性影响等），支撑对‘首次出现处’定义不足的判断。二者同属family blk_13，位置精准（均位于‘2.1.1完美校准与零误差检验’节内），满足location硬约束；其他候选如SPN-131/BLK-64位于Results节，位置不符；SPN-60为match型且无改写，不承载操作证据。故SPN-57+BLK-13构成最小充分集。",
+      "evidence_roles": {
+        "SPN-57": "primary",
+        "BLK-13": "support"
+      }
+    },
+    "9b7dd4037cd779a2aa48f268f69c932035e8a61d24037fdb0d1c7191c6a262d2": {
+      "selected_evidence_ids": [
+        "SPN-57",
+        "BLK-13"
+      ],
+      "primary_evidence_ids": [
+        "SPN-57"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘ε₂ 首次出现处’作更明确解释，属精确body位置（首次出现）+ rewrite操作。SPN-57是ε₂首次定义的span级证据（含公式ε₂(x)=|y₂(x)−y₁(x)|及上下文解释），位于‘2.1.1完美校准与零误差检验’节，完全匹配location_resolved。BLK-13是其同家族block级证据，覆盖同一首次定义段落，提供完整上下文（含ε₁/ε₂对比、y₀说明等），符合‘same_family_block_span_policy’：span提供精准操作位点，block提供必要解释性上下文。其余候选或位置不符（如SPN-131/BLK-64在Results节，属ε₂后续使用而非首次）、或未覆盖location（如SPN-93/BLK-37无ε₂）、或为unchanged/match型（如SPN-59/SPN-74）不满足rewrite需求。",
+      "evidence_roles": {
+        "SPN-57": "primary",
+        "BLK-13": "support"
+      }
+    },
+    "1e1c3dbcb2ce28b6f90e58ff039fe7924b7566ac0b4801fe7d72030c0a2bbef5": {
+      "selected_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "primary_evidence_ids": [
+        "SPN-146"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在第5.5节补充对‘各基线方法本身’的介绍（target+location+aspect），且操作为add；SPN-146是该节内唯一发生rewrite的span级证据，其old_text仅简略列出基线名称（如‘R’‘CM’），new_text虽未新增方法说明但已重构句式、显化指标与对比逻辑，构成最直接的‘待补充内容的上下文源’；BLK-71是同一改写家族的block级对应项，覆盖完整基线列表及原始简略描述，提供必要结构化上下文；二者共同满足target（基线方法）、aspect（方法介绍）、location（第5.5节）和operation（add所需源位置）四要素；其余候选或为match（无变更，不支撑add）、或属blk_80家族（讨论性能结论而非方法本身）、或仅为section标题（SEC-20，不满足body-location要求），均不符合最小充分性。",
+      "evidence_roles": {
+        "SPN-146": "primary",
+        "BLK-71": "support"
+      }
+    },
+    "5824554a6b312a0facc1d16e048c2b2c8997837d2af645f2fc1bec978d690622": {
+      "selected_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "primary_evidence_ids": [
+        "SPN-146"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.95,
+      "reason": "请求明确要求在‘MAE 首次出现处’（位于‘结果部分’）补充定义，属于精确body位置+add/rewrite操作。SPN-146是span级证据，精准锚定MAE首次出现的句子（‘评价指标：采用MAE、MRE、RMSE、R²四类指标’），且为rewrite编辑，直接对应‘补充说明’操作；BLK-71是其同家族block级上下文，提供完整段落支撑，符合same_family_block_span_policy。二者均位于‘Results & Discussion > 5.5 迁移性能对比’，通过location_hard_filter_pass；其余候选虽含MAE且在结果部分，但均为match（未改动）、非首次出现、或位置不精确（如3.4节、5.6节），不满足‘首次出现处’这一硬性location约束。",
+      "evidence_roles": {
+        "SPN-146": "primary",
+        "BLK-71": "support"
+      }
+    },
+    "bdd003413595b042fed03b760e296988fcc00c43d3037507032ef0048f851de2": {
+      "selected_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "primary_evidence_ids": [
+        "SPN-146"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确指向‘结果部分’中‘MRE 首次出现处’，要求对‘MRE’的‘定义’进行‘补充说明’（add/rewrite）。SPN-146 是 span 级别证据，精准定位在‘Results & Discussion > 5.5 迁移性能对比’中 MRE 首次出现的句子（old_text 含‘MAE、MRE、RMSE、R²’并列列举），且 edit_type=rewrite 体现此处为定义缺位需补充的典型位置；其 same_family_evidence_ids 包含 BLK-71（对应 block 级上下文），符合‘同一变更家族中 span+block 共选’策略。其余候选均未在 MRE 首次出现处（如 SPN-134/129 出现在 MRLB 段，SPN-155–159 出现在后文 MRLB 多次复现处），违反 location_is_hard_filter。虽 aspect=‘定义’未被显式覆盖（所有 candidates 的 slot_scores.aspect=0.0），但 SPN-146 的 old_text 仅罗列缩写而无解释，new_text 亦未补定义——这正印证‘定义缺失’这一问题本身，故该 span 即是定义应插入的精确位置证据，满足最小充分性。",
+      "evidence_roles": {
+        "SPN-146": "primary",
+        "BLK-71": "support"
+      }
+    },
+    "c9dec59a01e7da19688335d92a8e8c5aaf6e5f572158ad7bcc7f535c9fd6ae50": {
+      "selected_evidence_ids": [
+        "SPN-130",
+        "BLK-64"
+      ],
+      "primary_evidence_ids": [
+        "SPN-130"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘结果部分’且‘RMSE 首次出现处’补充RMSE定义，属精确body位置+add/rewrite操作。SPN-130是span粒度、位于‘Results & Discussion/3.2...’节、RMSE首次出现的句子（‘加权RMSE趋近于0’），edit_type=rewrite，覆盖target+location+operation；BLK-64是其同家族block级上下文，提供完整语境支撑，符合same_family_block_span_policy。其余候选如SPN-146/BLK-71出现在5.5节（非首次出现处），违反location_is_hard_filter；其他低rank项未覆盖target或aspect（定义缺失），或仅覆盖location/operation。故SPN-130+BLK-64为最小充分集。",
+      "evidence_roles": {
+        "SPN-130": "primary",
+        "BLK-64": "support"
+      }
+    },
+    "2475439039fc00f2fd0a32d901f447c790f062f8630fd1270992c1acc501a9f1": {
+      "selected_evidence_ids": [
+        "SPN-127",
+        "BLK-62"
+      ],
+      "primary_evidence_ids": [
+        "SPN-127"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.95,
+      "reason": "请求明确指向‘结果部分’中‘R² 首次出现处’，要求在首次出现时补充定义（aspect=定义，operation=add/rewrite）。SPN-127 是 R² 在结果部分首次出现的精确 span 级证据（位于 3.1 节，含 ‘R²则显著提升’），且其 edit_type=rewrite reflects a change at that exact location — satisfying target+location+operation directly. BLK-62 是其同家族 block 级上下文，提供完整语境（含前句‘结果显示…’及后句统计基础说明），符合 same_family_block_span_policy：当 span 和 block 同属一个 changed family 且均相关时，保留两者以兼顾精确位置与必要上下文。其余候选（如 SPN-146/BLK-71）对应 R² 的第二次或后续出现（5.5节），违反 location_is_hard_filter；其余未覆盖 target 或 aspect（slot_scores[aspect]=0.0），且无 structural_location evidence 表明其为‘首次出现’锚点。因此 SPN-127 + BLK-62 构成最小充分集。",
+      "evidence_roles": {
+        "SPN-127": "primary",
+        "BLK-62": "support"
+      }
+    },
+    "c89bb11aeaa02324627365495b178594392b6d42e271293a6489ac859175bc4f": {
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "primary_evidence_ids": [
+        "BLK-9"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "BLK-9 是 structural_location 标记的块级证据，位于‘研究问题与总体框架（待定）’节（即第2节），old_text 明确包含目标英文残留句且处于首段末尾位置，edit_type=rewrite 表明该块被重写（隐含删除操作），完整覆盖 target、location、operation；SPN-49 是同一 family 的精确 span 级匹配证据，直接提取出目标字符串 'Detailed information refers to Sections 2.1-2.3.'，提供 target 和 aspect 的原子级确认。二者共同构成最小充分集：BLK-9 satisfies location+operation+context，SPN-49 satisfies target+aspect precisely。其他候选（如 SPN-48/SPN-47/BLK-10/SPN-50）或未覆盖 target（SPN-48/SPN-47），或 location 不精确（BLK-10/SPN-50 属于不同 block family blk_10，且非目标所在段），均不满足 location 硬过滤或 minimality 要求。",
+      "evidence_roles": {
+        "BLK-9": "primary",
+        "SPN-49": "support"
+      }
+    },
+    "0453d5752535577fd46f657e128b3eaa7fe6421e7e6176e1ec3a525562a01e7e": {
+      "selected_evidence_ids": [
+        "BLK-23"
+      ],
+      "primary_evidence_ids": [
+        "BLK-23"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘2.2节开头’添加动机说明，属精确body位置（非标题、非邻近节）；BLK-23是唯一标记structural_location=true的候选，且其location_anchors和structure_position confirm它对应2.2节起始块；SPN-76虽同家族但仅为span粒度，不满足structural_location硬过滤要求；二者edit_type均为rewrite，但请求本质是add+rewrite（在空缺处补一句），而BLK-23作为节首块提供必要上下文锚点，足以支撑在该位置插入新动机句——无需同时选SPN-76，因span未定位到‘开头’这一结构边界，且最小充分集只需一个structural_location证据。",
+      "evidence_roles": {
+        "BLK-23": "primary"
+      }
+    },
+    "6556a8f07f16294a16c07e8d373b740dd43b6511c85e33f77dd78ee3e1016b19": {
+      "selected_evidence_ids": [
+        "BLK-24"
+      ],
+      "primary_evidence_ids": [
+        "BLK-24"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.95,
+      "reason": "请求明确要求在‘2.2.1节开头’添加总述句，属精确body位置（非标题、非模糊段落），需structural_location evidence；BLK-24是唯一标记structural_location_candidate=true的候选，且其new_path和location_anchors confirm它锚定在2.2.1节结构起始处；虽其内容为rewrite而非add，但作为该节首块（block-level structural start），它 serves as the exact location context where the new sentence must be inserted — satisfying location (hard filter), operation (add/rewrite at that spot), and target (the block’s opening is where the summary must appear). Span-level candidates (SPN-77 etc.) are redundant given BLK-24 already covers the full block context and satisfies all required slots with higher structural fidelity.",
+      "evidence_roles": {
+        "BLK-24": "primary"
+      }
+    },
+    "60a9b56717860a99accb5dc444e508febaa575e0224537d77d7b534caf7bd6f1": {
+      "selected_evidence_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "primary_evidence_ids": [
+        "BLK-24"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.95,
+      "reason": "请求明确要求‘2.2.1节后文’整理为三条独立规律，属body-location rewrite操作。BLK-24是该节后文的完整块级改写证据（edit_type=rewrite, location_hard_filter_pass），覆盖全部四类偏差模式（含目标‘三条独立规律’的原始结构），是唯一满足location+operation+target+aspect四重覆盖的块级证据，作为primary。SPN-77是其内部首条规律的span级改写，提供细粒度rewrite证据与语义锚点，与BLK-24同属blk_27家族，符合same_family_block_span_policy——需同时保留块上下文与关键span。其余候选：SPN-79/78/80仅为部分span且多为match（未改写），SEC-9/SEC-8是节标题变更或删除，不位于‘后文’体内容位置，违反location_is_hard_filter；故最小充分集为BLK-24+SPN-77。",
+      "evidence_roles": {
+        "BLK-24": "primary",
+        "SPN-77": "support"
+      }
+    },
+    "9a98409bb1a939b26ae0dac2af82e46d301bbe1d0ffaf917829f3865c7c20200": {
+      "selected_evidence_ids": [
+        "BLK-48",
+        "SPN-109"
+      ],
+      "primary_evidence_ids": [
+        "BLK-48"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.97,
+      "reason": "请求明确要求修改‘2.3节首段’（解析为2.3.1节首段）的开头表述，且需以‘本文采用迁移学习策略’起始。BLK-48是structural_location_candidate=true的块级证据，位于准确位置（location_anchors含‘2.3.1节首段’），完整覆盖首段内容，new_text以目标短语开头并完成rewrite操作，满足target+location+operation+aspect（首段开头）全部硬性槽位；SPN-109是同一改写家族的精确span级证据，展示目标短语插入的局部变化，提供细粒度操作证据，与BLK-48构成最小充分集。其他候选或为未改写（match）、或位置虽在2.3.1但属后续子节（如‘2.3.1数据定义’）、或缺乏开头/首段语义锚点，不满足body-location_policy和location_is_hard_filter。",
+      "evidence_roles": {
+        "BLK-48": "primary",
+        "SPN-109": "support"
+      }
+    },
+    "ebe73c9d2bee1b2fa521284a62c4ea60710827a573ca2695fe1ff8f2d97ef28b": {
+      "selected_evidence_ids": [
+        "SPN-112",
+        "BLK-50"
+      ],
+      "primary_evidence_ids": [
+        "SPN-112"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "SPN-112 是精确匹配请求目标（'输入变量：包括...' → '输入变量：...'）的 span 级别变更证据，位于明确指定的 '2.3.1节首段'（location_hard_filter_pass），覆盖 target、location、aspect；BLK-50 是其同 family 的 block 级证据，提供上下文完整性，符合 same_family_block_span_policy；其余候选或位置不符（如 SPN-109/BLK-48 属于同一 section 但不同 paragraph/blk，且未涉及目标措辞）、或未覆盖 target（如 SPN-111/BLK-49）、或 edit_type 不匹配（rewrite vs match 要求），故最小充分集为 SPN-112 + BLK-50。",
+      "evidence_roles": {
+        "SPN-112": "primary",
+        "BLK-50": "support"
+      }
+    },
+    "7247e014ed838a5a268b13e7e38b27375e47a951c1d6ea7ed5cd09e830ab1b32": {
+      "selected_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "primary_evidence_ids": [
+        "SPN-129"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "SPN-129 是精确匹配请求的 span-level rewrite：位于 3.2 节首段，原句含目标术语‘机制参考下界（MRLB）’，新句已按要求改写为‘机制参考下界（MRLB）的正确性’，完整覆盖 target/operation/location；BLK-63 是其同家族 block-level 证据，structural_location_candidate=true 且 location_hard_filter_pass，提供上下文完整性与结构定位保障；二者共同满足最小充分集：SPN-129 为直接改写证据，BLK-63 为必要结构位置锚点；其余候选或不包含目标术语（如 SPN-134/BLK-65），或未改写目标（如 SPN-133/BLK-64），或无 target 覆盖（如 SPN-131/130/132），故排除。",
+      "evidence_roles": {
+        "SPN-129": "primary",
+        "BLK-63": "support"
+      }
+    },
+    "140e1ec39036c60acc479f05ed6558b33b80ed2442178db23de35c31054eac69": {
+      "selected_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "primary_evidence_ids": [
+        "SPN-140"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "请求明确要求在‘3.4节首段’添加/重写指定范围限定语句；SPN-140是精准span级rewrite证据，直接插入‘不包括扰乱对照组SYs’，完全覆盖target、location、operation三要素；BLK-69是同一改写家族的structural_location block级证据，提供上下文锚点与位置确证，符合structural_location_policy和same_family_block_span_policy；二者共同构成最小充分集——SPN-140为直接操作证据，BLK-69为位置强化证据；其余候选或未覆盖target（如SPN-137/BLK-67中target_match仅0.09）、或为unchanged/match型（SPN-138/BLK-68/SPN-139），不满足rewrite/add操作要求。",
+      "evidence_roles": {
+        "SPN-140": "primary",
+        "BLK-69": "support"
+      }
+    },
+    "f0c07348ff540fda31175ed9f40dbc9e47a0d51afd5d03ab28e46d7a3de537f7": {
+      "selected_evidence_ids": [
+        "BLK-69"
+      ],
+      "primary_evidence_ids": [
+        "BLK-69"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘3.4节首段’对‘关于扰乱模式的说明’进行句子拆分（rewrite操作），BLK-69是唯一标记structural_location=true且位于3.4节首段的rewrite证据，精准匹配location（硬过滤通过）和operation；其old_text含‘扰乱模式’相关表述（目标覆盖），且作为block级证据能提供完整句式上下文以支撑拆句操作；同家族SPN-140为span级，冗余；其他候选或未涉及扰乱模式（如BLK-67/SPN-137）、或为unchanged match（BLK-68/SPN-138/139），不满足rewrite需求。",
+      "evidence_roles": {
+        "BLK-69": "primary"
+      }
+    },
+    "d05f83f3d21f11dea28fb486945d56a88a9b20f1eb4c84627d11f3e01135f433": {
+      "selected_evidence_ids": [
+        "SPN-130",
+        "BLK-64"
+      ],
+      "primary_evidence_ids": [
+        "SPN-130"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "SPN-130 is the precise span-level rewrite evidence containing the exact target phrase '全部20组实验均顺利通过' and its rewritten form '20组实验均顺利通过零误差检验' — directly satisfying target, operation (rewrite), and aspect (result表述). BLK-64 is the structural_location block-level evidence from the same family (blk_68) and same location ('3.2 零误差检验与机制参考下界（MRLB）验证结果'), providing full context and confirming the body-location scope; it is required per same_family_block_span_policy to accompany the precise span. All other candidates either lack the target phrase (SPN-129/BLK-63 refer to zero-error test introduction, not the result sentence), belong to irrelevant families (blk_69), or are add-only noise (SPN-132). Location is strictly enforced: only evidence anchored to '3.2节结果段' qualifies.",
+      "evidence_roles": {
+        "SPN-130": "primary",
+        "BLK-64": "support"
+      }
+    },
+    "33296701ca2707cc14a84cdc18092d07dc3a5632a09e168009580082e989fb28": {
+      "selected_evidence_ids": [
+        "SPN-70"
+      ],
+      "primary_evidence_ids": [
+        "SPN-70"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.904,
+      "reason": "SPN-70 is a span-level rewrite evidence located precisely in the '机制参考下界（MRLB）' section’s first sentence (confirmed by path and location_anchors), contains the exact target text '（及ZET检验通过后）', and reflects the delete/rewrite operation — satisfying all hard constraints: location match, target presence, and operation alignment. BLK-17 belongs to the same family but is coarser (block-level) and redundant given SPN-70 already provides precise span + location + operation evidence; minimality policy excludes it. Other candidates lack target or operation coverage (SPN-71/72/BLK-18/19 are 'match' with no edit, and do not contain the target). Structural location is not flagged for any candidate, but SPN-70’s path and lexical anchors confirm exact body-location fidelity.",
+      "evidence_roles": {
+        "SPN-70": "primary"
+      }
+    },
+    "41adcd3c9a3aa1a58685f8c94aef2157c3770c8ae7abcaaf86c7bae9d49d209c": {
+      "selected_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "primary_evidence_ids": [
+        "SPN-70"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "请求明确要求在‘机制参考下界（MRLB）’一节首句将‘在 ZET 检验通过后再讨论 MRLB’作为句子主干直接写出（add/rewrite），属精确body位置（首句）+主干重构操作。SPN-70和BLK-17同属blk_17家族，均为该节首句的rewrite证据，且old_path/new_path均锚定至‘机制参考下界（MRLB）’子路径下；SPN-70为span级精准定位，含目标短语‘ZET 检验通过后’并体现主干重构（从括号插入改为前置主干），满足target+location+operation三重硬约束；BLK-17提供块级上下文支持，符合same_family_block_span_policy。其余候选（SPN-71/72等）仅为match且无目标短语或主干改写，仅覆盖location，不满足target/operation证据要求；location_is_hard_filter排除跨节证据。最小充分集即SPN-70（核心改写）+BLK-17（同家族块级支撑）",
+      "evidence_roles": {
+        "SPN-70": "primary",
+        "BLK-17": "support"
+      }
     }
   }
 }
