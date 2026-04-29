@@ -1,0 +1,57 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-122948-47581f90-ru-gold-rag\\request_units_from_gold.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-122948-47581f90-ru-gold-rag\\evidence_units.json"
+  },
+  "note": "Final relevant EvidenceUnits selected for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "relevant_evidence_count": 1,
+      "selected_evidence_ids": {
+        "support": [
+          "SEC-3"
+        ],
+        "contradict": []
+      },
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "直接呈现第2节标题原文“研究问题与总体框架（待定）”，其中明确包含请求所指的编辑痕迹‘待定’，且位于请求指定的‘第2节标题中’，是目标文本在精确位置上的原始证据。",
+          "selection_reason": "SEC-3是唯一匹配target（‘待定’）且structural_location=true、location_hard_filter_pass的未修改标题证据；它提供请求所质疑的原始状态，是判断‘是否仍保留’的前提依据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "candidate_score": 0.715143,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "request_candidate_pools": [
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SEC-9",
+        "SEC-7",
+        "SEC-14",
+        "SEC-5",
+        "SEC-8",
+        "SEC-4",
+        "SEC-12",
+        "SEC-13",
+        "SEC-3",
+        "SEC-10",
+        "SEC-11",
+        "SEC-6"
+      ],
+      "precision_input_eu_ids": [
+        "SEC-9",
+        "SEC-7",
+        "SEC-14",
+        "SEC-5",
+        "SEC-8",
+        "SEC-4",
+        "SEC-12",
+        "SEC-13",
+        "SEC-3",
+        "SEC-10",
+        "SEC-11",
+        "SEC-6"
+      ],
+      "final_selected_evidence_ids": [
+        "SEC-3"
+      ],
+      "primary_evidence_ids": [
+        "SEC-3"
+      ],
+      "context_evidence_ids": [],
+      "contradicting_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "primary",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "直接出现在第2节标题中，且文本包含明确的'待定'字样，是请求中'编辑痕迹'的原始载体和位置锚点",
+          "selection_reason": "SEC-3 是唯一一个在 structural_location 上精确匹配'第2节标题'、且 old_text/new_text 均为'研究问题与总体框架（待定）'的证据；它显式包含目标字符串'待定'，覆盖 RU 的 target 和 location 两个硬性字段；其他候选（如 SEC-7/SEC-9）虽位于第2节标题层级，但已将'待定'移除或未保留该字符串，无法作为'仍保留'这一状态的证据",
+          "sufficiency": "strong",
+          "confidence": 0.715
+        }
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 4.347323,
+        "evidence_select_seconds": 0.00866,
+        "total_seconds": 4.355985
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-9",
+          "score": 0.76483,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-7",
+          "score": 0.738377,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "偏差刻画与门控纠偏（Gated Rectification）",
+          "new_text": "偏差分析与门控纠偏（Gated Rectification）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SEC-14",
+          "score": 0.73649,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.3.3概率化预测与置信区间",
+          "new_text": "2.3.3概率化预测与置信区间",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.3概率化预测与置信区间"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.3概率化预测与置信区间"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SEC-5",
+          "score": 0.735899,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.1.1完美校准与零误差检验",
+          "new_text": "2.1.1完美校准与零误差检验",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SEC-8",
+          "score": 0.731466,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SEC-4",
+          "score": 0.720271,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.1机理模型校准与风险评估",
+          "new_text": "2.1机理模型校准与风险评估",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SEC-12",
+          "score": 0.720271,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.3.1数据定义",
+          "new_text": "2.3.1数据定义",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SEC-13",
+          "score": 0.720271,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.3.2迁移器结构",
+          "new_text": "2.3.2迁移器结构",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SEC-3",
+          "score": 0.715143,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）",
+          "old_path": [
+            "研究问题与总体框架（待定）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SEC-10",
+          "score": 0.7127,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.2.2 门控纠偏",
+          "new_text": "2.2.2 门控纠偏",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SEC-11",
+          "score": 0.712415,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "Mechanistic-Driven Transfer Learning",
+          "new_text": "Mechanistic-Driven Transfer Learning",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SEC-6",
+          "score": 0.712119,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "机制参考下界（MRLB）",
+          "new_text": "机制参考下界（MRLB）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）"
+          ]
+        }
+      ]
+    }
+  ]
+}

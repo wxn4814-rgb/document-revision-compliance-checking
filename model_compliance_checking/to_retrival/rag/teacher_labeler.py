@@ -12,7 +12,7 @@ from typing import Any, Sequence
 
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
-from ..schemas import EvidenceRetrievalHit
+from ..schemas import EvidenceBinding, EvidenceRetrievalHit
 from ..text import normalize_text
 from .evidence_vectorizer import evidence_family_key
 
@@ -21,19 +21,23 @@ from .evidence_vectorizer import evidence_family_key
 class EuSelectionTeacherLabel:
     request_id: str
     selected_evidence_ids: tuple[str, ...]
-    primary_evidence_ids: tuple[str, ...]
+    support_evidence_ids: tuple[str, ...]
     covered_slots: tuple[str, ...]
+    missing_ru_fields: tuple[str, ...]
     sufficient: bool
     confidence: float
     reason: str = ""
     evidence_roles: dict[str, str] = field(default_factory=dict)
+    evidence_bindings: tuple[EvidenceBinding, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)
         payload["selected_evidence_ids"] = list(self.selected_evidence_ids)
-        payload["primary_evidence_ids"] = list(self.primary_evidence_ids)
+        payload["support_evidence_ids"] = list(self.support_evidence_ids)
         payload["covered_slots"] = list(self.covered_slots)
+        payload["missing_ru_fields"] = list(self.missing_ru_fields)
         payload["evidence_roles"] = dict(self.evidence_roles)
+        payload["evidence_bindings"] = [binding.to_dict() for binding in self.evidence_bindings]
         return payload
 
 
@@ -43,7 +47,7 @@ class EuSelectionTeacherLabelerConfig:
     qwen_api_key_env_var: str = "RAG_DASHSCOPE_API_KEY"
     qwen_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     qwen_cache_path: str = "report/rag_llm_cache/qwen_eu_selector_teacher_labels.json"
-    qwen_prompt_version: str = "qwen_eu_selector_teacher_v4_eu_first_location_strict"
+    qwen_prompt_version: str = "qwen_eu_selector_teacher_v8_support_contradict_roles"
     qwen_max_candidates: int = 16
     qwen_candidate_text_chars: int = 360
     qwen_temperature: float = 0.0
@@ -73,12 +77,14 @@ class EuSelectionTeacherLabeler:
             return EuSelectionTeacherLabel(
                 request_id=request_id,
                 selected_evidence_ids=(),
-                primary_evidence_ids=(),
+                support_evidence_ids=(),
                 covered_slots=(),
+                missing_ru_fields=("target", "location", "operation"),
                 sufficient=False,
                 confidence=0.0,
                 reason="",
                 evidence_roles={},
+                evidence_bindings=(),
             )
         key = self._cache_key(request_id, request_unit, selected)
         cached = self._cache_get(key)
@@ -169,18 +175,27 @@ class EuSelectionTeacherLabeler:
                 "structural_location_policy": "Treat structural_location candidates as exact location evidence. Do not infer exact location merely from block/span/paragraph granularity.",
                 "same_family_block_span_policy": "If a block and spans describe the same changed block family and are relevant, select the relevant block/span members together.",
                 "body_location_policy": "For opening sentence, opening paragraph, start, end, or paragraph body requests, section-title evidence alone is insufficient.",
-                "unchanged_context_policy": "If the request asks to rewrite/add at a precise location and the exact-location candidate is an unchanged/match block, select it as the source context to be rewritten.",
+                "unchanged_source_policy": "If the request asks to rewrite/add at a precise location and the exact-location candidate is an unchanged/match block, select it as support evidence to judge the requested location.",
                 "minimality_policy": "Select the smallest set that preserves target, aspect, location, and operation evidence.",
                 "same_family_groups": same_family_groups,
             },
             "output_schema": {
                 "selected_evidence_ids": ["EU-id-1", "EU-id-2"],
-                "primary_evidence_ids": ["EU-id-1"],
+                "support_evidence_ids": ["EU-id-1"],
                 "covered_slots": ["target", "aspect", "location", "operation"],
+                "missing_ru_fields": ["target | aspect | location | operation | reason"],
                 "sufficient": "boolean",
                 "confidence": "number between 0 and 1",
-                "evidence_roles": [
-                    {"evidence_id": "EU-id-1", "role": "primary | support | counter"}
+                "evidence_bindings": [
+                    {
+                        "evidence_id": "EU-id-1",
+                        "role": "support | contradict",
+                        "covered_ru_fields": ["target", "action", "location", "reason"],
+                        "relation_to_ru": "short description of how this EU relates to the RU",
+                        "selection_reason": "short Chinese reason for selecting this EU",
+                        "sufficiency": "strong | partial | weak",
+                        "confidence": "number between 0 and 1",
+                    }
                 ],
                 "reason": "short Chinese reason",
             },
@@ -211,38 +226,49 @@ class EuSelectionTeacherLabeler:
         }
 
     def _normalize_payload(self, payload: dict[str, Any]) -> dict[str, Any]:
+        bindings = _normalize_evidence_bindings(payload.get("evidence_bindings"))
         roles: dict[str, str] = {}
+        for binding in bindings:
+            roles[binding.evidence_id] = binding.role
         for item in payload.get("evidence_roles", []) if isinstance(payload, dict) else []:
             if not isinstance(item, dict):
                 continue
             evidence_id = normalize_text(item.get("evidence_id"))
-            role = normalize_text(item.get("role")).lower()
+            role = _normalize_binding_role(item.get("role"))
             if evidence_id and role:
-                roles[evidence_id] = role
+                roles.setdefault(evidence_id, role)
         return {
             "selected_evidence_ids": _normalize_id_list(payload.get("selected_evidence_ids")),
-            "primary_evidence_ids": _normalize_id_list(payload.get("primary_evidence_ids")),
+            "support_evidence_ids": _normalize_id_list(
+                payload.get("support_evidence_ids") or payload.get("primary_evidence_ids")
+            ),
             "covered_slots": _normalize_slot_list(payload.get("covered_slots")),
+            "missing_ru_fields": _normalize_ru_field_list(payload.get("missing_ru_fields")),
             "sufficient": _as_bool(payload.get("sufficient")),
             "confidence": _clamp(payload.get("confidence", payload.get("score", 0.0))),
             "reason": normalize_text(payload.get("reason")),
             "evidence_roles": roles,
+            "evidence_bindings": [binding.to_dict() for binding in bindings],
         }
 
     def _label_from_cached(self, request_id: str, payload: dict[str, Any]) -> EuSelectionTeacherLabel:
         return EuSelectionTeacherLabel(
             request_id=request_id,
             selected_evidence_ids=tuple(_normalize_id_list(payload.get("selected_evidence_ids"))),
-            primary_evidence_ids=tuple(_normalize_id_list(payload.get("primary_evidence_ids"))),
+            support_evidence_ids=tuple(
+                _normalize_id_list(payload.get("support_evidence_ids") or payload.get("primary_evidence_ids"))
+            ),
             covered_slots=tuple(_normalize_slot_list(payload.get("covered_slots"))),
+            missing_ru_fields=tuple(_normalize_ru_field_list(payload.get("missing_ru_fields"))),
             sufficient=_as_bool(payload.get("sufficient")),
             confidence=_clamp(payload.get("confidence", 0.0)),
             reason=normalize_text(payload.get("reason")),
             evidence_roles={
-                normalize_text(key): normalize_text(value).lower()
+                normalize_text(key): _normalize_binding_role(value)
                 for key, value in dict(payload.get("evidence_roles", {}) or {}).items()
                 if normalize_text(key)
             },
+            evidence_bindings=tuple(_normalize_evidence_bindings(payload.get("evidence_bindings"))),
         )
 
     def _cache_key(
@@ -364,10 +390,15 @@ def _eu_selector_teacher_system_prompt() -> str:
             "Input contains one RequestUnit and candidate EvidenceUnits retrieved by an EU-level retrieval system.",
             "Focus on target/aspect/location/operation evidence, not final compliance judgement.",
             "Select only candidate evidence IDs. Prefer direct changed evidence first.",
+            "For every selected evidence ID, explain why it was selected and how it relates to the RequestUnit.",
+            "Classify selected evidence as support or contradict only. Do not use primary/context/background roles.",
+            "Do not select general nearby edits, same-section edits, or background-only evidence. Every selected EvidenceUnit must be directly useful for compliance judgement.",
+            "Report which RU fields each selected evidence covers: target, action, location, and/or reason.",
+            "Report sufficiency as strong, partial, or weak. Do not mark weak evidence as support unless no stronger evidence exists.",
             "Location is a hard filter: if the request names a section/path/body position, reject candidates from other locations even when their content looks relevant.",
             "For precise body locations, candidates marked structural_location are location evidence; plain block/span granularity is not enough.",
-            "If the exact-location candidate is unchanged but the request asks to rewrite/add there, select it as source context rather than selecting a changed candidate from a wrong location.",
-            "When block/span evidence from the same changed family are both relevant, keep the precise span and the context block.",
+            "If the exact-location candidate is unchanged but the request asks to rewrite/add there, select it as support source evidence rather than selecting a changed candidate from a wrong location.",
+            "When block/span evidence from the same changed family are both directly relevant, keep both as support evidence.",
             "For body-location requests such as opening sentence/paragraph/start/end, section-title evidence alone is insufficient.",
             "Return only one JSON object.",
         ]
@@ -390,6 +421,30 @@ def _normalize_slot_list(value: object) -> list[str]:
     return out
 
 
+def _normalize_ru_field_list(value: object) -> list[str]:
+    alias = {
+        "target": "target",
+        "aspect": "target",
+        "action": "action",
+        "operation": "action",
+        "location": "location",
+        "reason": "reason",
+        "reasons": "reason",
+    }
+    if isinstance(value, str):
+        raw_items = re.split(r"[,;\s]+", value)
+    elif isinstance(value, Sequence):
+        raw_items = [str(item) for item in value]
+    else:
+        raw_items = []
+    out: list[str] = []
+    for item in raw_items:
+        field_name = alias.get(normalize_text(item).lower())
+        if field_name and field_name not in out:
+            out.append(field_name)
+    return out
+
+
 def _normalize_id_list(value: object) -> list[str]:
     if isinstance(value, str):
         raw_items = re.split(r"[,;\s]+", value)
@@ -403,6 +458,50 @@ def _normalize_id_list(value: object) -> list[str]:
         if not text or text in out:
             continue
         out.append(text)
+    return out
+
+
+def _normalize_binding_role(value: object) -> str:
+    text = normalize_text(value).lower()
+    if text in {"primary", "support", "supporting", "direct", "positive", "context"}:
+        return "support"
+    if text in {"contradicting", "contradict", "counter", "negative"}:
+        return "contradict"
+    return "support"
+
+
+def _normalize_sufficiency(value: object) -> str:
+    text = normalize_text(value).lower()
+    if text in {"strong", "sufficient", "full", "high"}:
+        return "strong"
+    if text in {"partial", "partially", "medium"}:
+        return "partial"
+    return "weak"
+
+
+def _normalize_evidence_bindings(value: object) -> list[EvidenceBinding]:
+    if not isinstance(value, Sequence) or isinstance(value, (str, bytes)):
+        return []
+    out: list[EvidenceBinding] = []
+    seen: set[str] = set()
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        evidence_id = normalize_text(item.get("evidence_id"))
+        if not evidence_id or evidence_id in seen:
+            continue
+        out.append(
+            EvidenceBinding(
+                evidence_id=evidence_id,
+                role=_normalize_binding_role(item.get("role")),
+                covered_ru_fields=_normalize_ru_field_list(item.get("covered_ru_fields")),
+                relation_to_ru=normalize_text(item.get("relation_to_ru")),
+                selection_reason=normalize_text(item.get("selection_reason") or item.get("reason")),
+                sufficiency=_normalize_sufficiency(item.get("sufficiency")),
+                confidence=_clamp(item.get("confidence", 0.0)),
+            )
+        )
+        seen.add(evidence_id)
     return out
 
 

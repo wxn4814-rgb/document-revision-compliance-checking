@@ -11,13 +11,13 @@ ComplianceVerdict = Literal[
     "insufficient_evidence",
 ]
 
-ComplianceEvidenceRole = Literal["supporting", "contradicting", "context"]
+ComplianceEvidenceRole = Literal["support", "contradict"]
 
 
 @dataclass
 class ComplianceCitation:
     evidence_id: str
-    role: ComplianceEvidenceRole = "context"
+    role: ComplianceEvidenceRole = "support"
     reason: str = ""
     covered_points: list[str] = field(default_factory=list)
 
@@ -54,9 +54,8 @@ class ComplianceDecision:
         return "证据不足"
 
     def to_review_dict(self) -> dict[str, Any]:
-        supporting = [citation for citation in self.citations if citation.role == "supporting"]
-        contradicting = [citation for citation in self.citations if citation.role == "contradicting"]
-        context = [citation for citation in self.citations if citation.role == "context"]
+        support = [citation for citation in self.citations if citation.role == "support"]
+        contradict = [citation for citation in self.citations if citation.role == "contradict"]
         return {
             "request_id": self.request_id,
             "request_text": self.request_text,
@@ -64,9 +63,8 @@ class ComplianceDecision:
             "verdict_label": self.verdict_label,
             "confidence": self.confidence,
             "key_evidence_ids": [citation.evidence_id for citation in self.citations],
-            "supporting_evidence_ids": [citation.evidence_id for citation in supporting],
-            "contradicting_evidence_ids": [citation.evidence_id for citation in contradicting],
-            "context_evidence_ids": [citation.evidence_id for citation in context],
+            "support_evidence_ids": [citation.evidence_id for citation in support],
+            "contradict_evidence_ids": [citation.evidence_id for citation in contradict],
             "satisfied_points": list(self.satisfied_points),
             "unsatisfied_points": list(self.unsatisfied_points),
             "missing_evidence_reason": self.missing_evidence_reason,

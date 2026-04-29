@@ -1,0 +1,5797 @@
+{
+  "request_candidate_pools": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断缺少明确的文献依据，建议补充相应引用。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-18",
+        "BLK-3",
+        "BLK-5",
+        "BLK-7",
+        "SPN-30",
+        "SPN-34",
+        "SPN-44",
+        "BLK-6",
+        "SPN-21",
+        "SPN-28",
+        "SPN-38",
+        "SPN-15",
+        "SPN-45",
+        "SPN-40",
+        "SPN-36",
+        "SPN-16",
+        "SPN-43",
+        "BLK-4",
+        "SPN-42",
+        "SPN-35",
+        "SPN-29",
+        "SPN-26",
+        "SPN-27",
+        "SPN-23",
+        "SPN-32",
+        "SPN-46",
+        "SPN-25",
+        "BLK-8",
+        "SPN-22",
+        "SPN-41",
+        "SEC-2",
+        "SPN-20",
+        "SPN-19",
+        "SPN-39",
+        "SPN-24",
+        "SPN-17",
+        "SPN-37",
+        "SPN-31",
+        "SPN-33"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-18",
+        "BLK-3",
+        "BLK-5",
+        "BLK-7",
+        "SPN-30",
+        "SPN-34",
+        "BLK-6",
+        "SPN-40",
+        "SPN-42",
+        "SPN-45",
+        "SPN-44",
+        "SPN-43",
+        "SPN-36",
+        "SPN-38",
+        "SPN-35",
+        "BLK-4"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "support_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit精确对应引言中目标论断所在段落，且新文本在原论断后新增了文献引用[4]，直接满足‘补充相应引用’的操作要求；旧文本无引用，印证了‘缺少明确文献依据’的判断。",
+          "selection_reason": "BLK-3是包含目标论断的完整段落级证据，位置精准（引言/Introduction），编辑类型为match但新增了[4]，明确体现‘补充引用’操作；其slot_scores显示全覆盖target（0.842）、location（1.0）和aspect（0.333），且structural_location_candidate=false但location_hard_filter_pass，符合结构化位置硬过滤要求。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该span级证据精准定位到目标论断字符串本身（‘获取高质量的田间观测数据通常成本高昂且周期漫长’），且新文本在此处插入[4]，是最细粒度的‘添加引用’操作证据，与BLK-3构成同一变更家族，提供冗余验证。",
+          "selection_reason": "SPN-18与BLK-3同属family_key=blk_2，是对同一论断的span级聚焦；其old_text完全匹配RU中target_resolved，new_text显式添加[4]，直接支撑‘补充引用’操作；虽aspect覆盖得分为0（因未含‘文献依据’语义），但target+location+action三重强对齐，且与BLK-3互补构成block-span双粒度支持。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "missing_ru_fields": [],
+      "timings": {
+        "evidence_recall_seconds": 3.954762,
+        "evidence_select_seconds": 16.869467,
+        "total_seconds": 20.82423
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-18",
+          "score": 0.82514,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.842105
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
+          "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。",
+          "old_path": [
+            "Introduction",
+            "3",
+            "blk_2"
+          ],
+          "new_path": [
+            "Introduction",
+            "3",
+            "blk_2"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-3",
+          "score": 0.794427,
+          "relation": "unverified",
+          "covered_slots": [
+            "aspect",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.333333,
+            "location": 1.0,
+            "target": 0.842105
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "old_path": [
+            "Introduction",
+            "7"
+          ],
+          "new_path": [
+            "Introduction",
+            "7"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-5",
+          "score": 0.727599,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。",
+          "new_text": "此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。",
+          "old_path": [
+            "Introduction",
+            "9"
+          ],
+          "new_path": [
+            "Introduction",
+            "9"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-7",
+          "score": 0.715384,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.157895
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "new_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "11"
+          ],
+          "new_path": [
+            "Introduction",
+            "11"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-30",
+          "score": 0.715338,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。",
+          "new_text": "但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。",
+          "old_path": [
+            "Introduction",
+            "6",
+            "blk_3"
+          ],
+          "new_path": [
+            "Introduction",
+            "6",
+            "blk_3"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-34",
+          "score": 0.715338,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。",
+          "new_text": "相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。",
+          "old_path": [
+            "Introduction",
+            "2",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "2",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "BLK-6",
+          "score": 0.715123,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.086957
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。主要贡献如下：",
+          "new_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。主要贡献如下：",
+          "old_path": [
+            "Introduction",
+            "10"
+          ],
+          "new_path": [
+            "Introduction",
+            "10"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-40",
+          "score": 0.693414,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.086957
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。",
+          "new_text": "针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "blk_5"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_5"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-42",
+          "score": 0.622778,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "主要贡献如下：",
+          "new_text": "主要贡献如下：",
+          "old_path": [
+            "Introduction",
+            "2",
+            "blk_5"
+          ],
+          "new_path": [
+            "Introduction",
+            "2",
+            "blk_5"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SPN-45",
+          "score": 0.699541,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.157895
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "new_text": "（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。",
+          "old_path": [
+            "Introduction",
+            "2",
+            "blk_6"
+          ],
+          "new_path": [
+            "Introduction",
+            "2",
+            "blk_6"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-44",
+          "score": 0.715338,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。",
+          "new_text": "（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。",
+          "old_path": [
+            "Introduction",
+            "1",
+            "blk_6"
+          ],
+          "new_path": [
+            "Introduction",
+            "1",
+            "blk_6"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SPN-43",
+          "score": 0.635598,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。",
+          "new_text": "（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。",
+          "old_path": [
+            "Introduction",
+            "blk_6"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_6"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-36",
+          "score": 0.670304,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；",
+          "new_text": "例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；",
+          "old_path": [
+            "Introduction",
+            "4",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "4",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "SPN-38",
+          "score": 0.711786,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。",
+          "new_text": "[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。",
+          "old_path": [
+            "Introduction",
+            "6",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "6",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "SPN-35",
+          "score": 0.618331,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "近年来，混合建模范式已在农业应用中展现出显著潜力。",
+          "new_text": "近年来，混合建模范式已在农业应用中展现出显著潜力。",
+          "old_path": [
+            "Introduction",
+            "3",
+            "blk_4"
+          ],
+          "new_path": [
+            "Introduction",
+            "3",
+            "blk_4"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "BLK-4",
+          "score": 0.628408,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.052632
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。z",
+          "new_text": "而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。",
+          "old_path": [
+            "Introduction",
+            "8"
+          ],
+          "new_path": [
+            "Introduction",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SEC-9",
+        "SEC-7",
+        "SEC-14",
+        "SEC-5",
+        "SEC-8",
+        "SEC-4",
+        "SEC-12",
+        "SEC-13",
+        "SEC-3",
+        "SEC-10",
+        "SEC-11",
+        "SEC-6"
+      ],
+      "precision_input_eu_ids": [
+        "SEC-9",
+        "SEC-7",
+        "SEC-14",
+        "SEC-5",
+        "SEC-8",
+        "SEC-4",
+        "SEC-12",
+        "SEC-13",
+        "SEC-3",
+        "SEC-10",
+        "SEC-11",
+        "SEC-6"
+      ],
+      "final_selected_evidence_ids": [
+        "SEC-3"
+      ],
+      "support_evidence_ids": [
+        "SEC-3"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "该证据直接对应第2节标题（'研究问题与总体框架（待定）'），其中明确包含请求中指出的编辑痕迹'待定'，且为structural_location候选，满足位置硬过滤要求。",
+          "selection_reason": "请求明确要求清理'第2节标题中'的'待定'编辑痕迹；SEC-3是唯一一个在structural_location层面精准锚定'第2节标题'、且old_text/new_text均保留'（待定）'字样的未修改证据单元，可作为判断该位置是否仍含编辑痕迹的直接依据。",
+          "sufficiency": "partial",
+          "confidence": 0.715
+        }
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 3.033646,
+        "evidence_select_seconds": 11.228032,
+        "total_seconds": 14.26168
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-9",
+          "score": 0.76483,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-7",
+          "score": 0.738377,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "偏差刻画与门控纠偏（Gated Rectification）",
+          "new_text": "偏差分析与门控纠偏（Gated Rectification）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SEC-14",
+          "score": 0.73649,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.3.3概率化预测与置信区间",
+          "new_text": "2.3.3概率化预测与置信区间",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.3概率化预测与置信区间"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.3概率化预测与置信区间"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SEC-5",
+          "score": 0.735899,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.1.1完美校准与零误差检验",
+          "new_text": "2.1.1完美校准与零误差检验",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SEC-8",
+          "score": 0.731466,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SEC-4",
+          "score": 0.720271,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.1机理模型校准与风险评估",
+          "new_text": "2.1机理模型校准与风险评估",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SEC-12",
+          "score": 0.720271,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.3.1数据定义",
+          "new_text": "2.3.1数据定义",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SEC-13",
+          "score": 0.720271,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.3.2迁移器结构",
+          "new_text": "2.3.2迁移器结构",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SEC-3",
+          "score": 0.715143,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）",
+          "old_path": [
+            "研究问题与总体框架（待定）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SEC-10",
+          "score": 0.7127,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "2.2.2 门控纠偏",
+          "new_text": "2.2.2 门控纠偏",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SEC-11",
+          "score": 0.712415,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "Mechanistic-Driven Transfer Learning",
+          "new_text": "Mechanistic-Driven Transfer Learning",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SEC-6",
+          "score": 0.712119,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "机制参考下界（MRLB）",
+          "new_text": "机制参考下界（MRLB）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C03-RU01",
+      "request_text": "2.2 节一开始就进入公式推导，阅读上略显突兀，建议先补充关于偏差分解动机的说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-23"
+      ],
+      "support_evidence_ids": [
+        "BLK-23"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit位于'偏差分析与门控纠偏（Gated Rectification）'节（即2.2节），内容涉及对偏差成因的动机性阐释（如'为了进一步研究该失配背后的偏差规律并实施有效干预'），且为rewrite编辑，对应RU中'补充关于偏差分解动机的说明'这一add/rewrite操作请求。",
+          "selection_reason": "BLK-23是structural_location候选，硬位置过滤通过（location_resolved=['2.2 节开头']，new_path含'偏差分析与门控纠偏（Gated Rectification）'，与2.2节严格匹配）；其rewrite编辑直接体现对'偏差分解动机'相关内容的增强，覆盖target（偏差分解）、location（2.2节开头）、operation（rewrite/add）；虽未显式出现'动机说明'字眼，但新增句'为了进一步研究...并实施有效干预'明确承担动机功能，故支持aspect；SPN-76属同一family但仅为span粒度，非structural_location，按策略不单独选；BLK-23已满足最小充分性要求。",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.465338,
+        "evidence_select_seconds": 11.901588,
+        "total_seconds": 14.366927
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-23",
+          "score": 0.8377,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.666667
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "33"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "36"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-76",
+          "score": 0.797019,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.666667
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "blk_23"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2",
+            "blk_26"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C04-RU01",
+      "request_text": "文中对 ε₂ 的定义还不够清楚，建议在首次出现时作更明确的解释。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-133",
+        "BLK-65",
+        "BLK-24",
+        "SPN-60",
+        "SPN-61",
+        "SPN-93",
+        "BLK-37",
+        "SPN-79",
+        "BLK-4",
+        "SPN-134",
+        "BLK-62",
+        "SPN-127",
+        "SPN-121",
+        "BLK-6",
+        "SPN-130",
+        "BLK-58",
+        "SPN-59",
+        "SEC-12",
+        "SPN-111",
+        "BLK-49",
+        "SPN-153",
+        "BLK-5",
+        "SPN-131",
+        "BLK-1",
+        "BLK-75",
+        "SPN-102",
+        "SPN-109",
+        "BLK-43",
+        "SEC-8",
+        "BLK-72",
+        "SPN-35",
+        "BLK-17",
+        "BLK-7",
+        "SPN-70",
+        "BLK-64",
+        "SPN-68",
+        "SPN-45",
+        "SPN-110",
+        "SPN-25",
+        "SPN-28",
+        "SPN-30",
+        "SPN-31",
+        "SPN-113",
+        "SPN-40",
+        "SPN-41",
+        "SPN-42",
+        "SPN-108",
+        "BLK-47",
+        "BLK-16",
+        "SPN-72",
+        "SPN-34",
+        "BLK-19",
+        "BLK-48",
+        "SPN-122",
+        "SPN-162",
+        "BLK-59",
+        "SPN-123",
+        "BLK-60",
+        "SPN-150",
+        "SPN-151",
+        "SPN-152",
+        "SPN-32",
+        "SPN-33",
+        "SPN-36",
+        "SPN-37",
+        "SPN-38",
+        "SPN-132",
+        "SPN-1",
+        "SPN-2",
+        "SPN-3",
+        "SPN-5",
+        "SPN-6",
+        "SPN-160",
+        "SPN-23",
+        "BLK-22",
+        "SPN-75",
+        "SPN-154",
+        "BLK-73",
+        "SPN-55",
+        "SPN-77",
+        "SPN-69",
+        "SPN-114",
+        "SPN-4",
+        "BLK-50",
+        "SPN-74",
+        "BLK-51",
+        "SPN-112",
+        "SPN-48",
+        "SPN-161",
+        "BLK-25",
+        "BLK-21",
+        "SPN-81",
+        "SPN-80",
+        "SPN-27",
+        "SPN-147",
+        "SPN-104",
+        "SPN-44",
+        "SPN-7",
+        "SPN-39",
+        "SPN-17",
+        "MM-2",
+        "BLK-3",
+        "SEC-7",
+        "SEC-16",
+        "SEC-9",
+        "SPN-26",
+        "SPN-146",
+        "SPN-126",
+        "SPN-128",
+        "SPN-15",
+        "SPN-29",
+        "MM-7",
+        "BLK-71",
+        "BLK-20",
+        "SPN-21",
+        "SPN-58",
+        "SPN-22",
+        "BLK-66"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-133",
+        "BLK-65",
+        "BLK-24",
+        "SPN-60",
+        "SPN-131",
+        "SPN-130",
+        "BLK-64",
+        "SPN-72",
+        "BLK-19",
+        "SPN-74",
+        "BLK-21",
+        "BLK-17",
+        "SPN-70",
+        "SPN-55"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-57",
+        "BLK-13"
+      ],
+      "support_evidence_ids": [
+        "SPN-57",
+        "BLK-13"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据对应ε₂首次出现处的公式定义段落，且发生了rewrite编辑，明确修改了ε₂的引入方式（从'定义两种误差'改为'定义了两次校准的误差'），强化其作为独立概念的可识别性，直接响应'在首次出现时作更明确的解释'的要求。",
+          "selection_reason": "SPN-57位于ε₂首次出现的精确位置（blk_13内含[FORMULA_2: ε_2(x)=...]），编辑类型为rewrite，新文本优化了句式结构与概念引导逻辑，属于对定义清晰度的直接增强；覆盖target（ε₂）、aspect（定义）、location（首次出现处）、operation（rewrite）全部RU字段。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该块级证据与SPN-57同属同一语义家族（family_key=blk_13），完整包含ε₂首次定义的上下文段落，其split编辑导致原长段被拆分，客观上提升了ε₂定义的视觉独立性与可定位性，辅助实现‘首次出现时’的显式呈现。",
+          "selection_reason": "BLK-13是SPN-57所在block的原始/改写前整体单元，其edit_type=split表明系统通过结构重组（将原单一段落拆为blk_22/24等）主动强化了ε₂定义的结构性凸显，属于location-aware的rewrite支持证据；与SPN-57互补提供块级上下文完整性，共同满足‘首次出现处’的位置约束和‘更明确解释’的操作意图。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        }
+      ],
+      "missing_ru_fields": [],
+      "timings": {
+        "evidence_recall_seconds": 2.049211,
+        "evidence_select_seconds": 17.399707,
+        "total_seconds": 19.44892
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-57",
+          "score": 0.804415,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 1.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣] 其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_13"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_14",
+            "blk_15",
+            "blk_16"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-13",
+          "score": 0.799353,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 1.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "split",
+          "alignment_type": "block",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣] 其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "21"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "22",
+            "24"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-133",
+          "score": 0.709758,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.25,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-65",
+          "score": 0.698117,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.25,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-24",
+          "score": 0.693793,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 1.0,
+            "location": 0.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-60",
+          "score": 0.687444,
+          "relation": "unverified",
+          "covered_slots": [],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。",
+          "new_text": "它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "3",
+            "blk_13"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "3",
+            "blk_14",
+            "blk_15",
+            "blk_16"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-131",
+          "score": 0.606621,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-130",
+          "score": 0.633164,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "BLK-64",
+          "score": 0.591089,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SPN-72",
+          "score": 0.552116,
+          "relation": "unverified",
+          "covered_slots": [
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_19"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "BLK-19",
+          "score": 0.549649,
+          "relation": "unverified",
+          "covered_slots": [
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "28"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "31"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SPN-74",
+          "score": 0.503296,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "new_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_21"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_24"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "BLK-21",
+          "score": 0.492483,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "new_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "30"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "33"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "BLK-17",
+          "score": 0.594179,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "SPN-70",
+          "score": 0.592071,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "SPN-55",
+          "score": 0.517311,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "1",
+            "blk_12"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C04-RU02",
+      "request_text": "读者不太容易立即理解 ε₂ 与其他符号之间的关系，建议在首次出现时作更明确的解释。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-12",
+        "SPN-55",
+        "SPN-53",
+        "SPN-93",
+        "BLK-4",
+        "BLK-37",
+        "SPN-109",
+        "SPN-133",
+        "SPN-104",
+        "BLK-48",
+        "BLK-65",
+        "SPN-2",
+        "BLK-13",
+        "SPN-134",
+        "SPN-68",
+        "BLK-3",
+        "SPN-19",
+        "SPN-17",
+        "BLK-62",
+        "SPN-121",
+        "BLK-16",
+        "BLK-1",
+        "BLK-58",
+        "SPN-56",
+        "SPN-54",
+        "SPN-25",
+        "SPN-130",
+        "BLK-45",
+        "SPN-57",
+        "SPN-110",
+        "SPN-28",
+        "SPN-31",
+        "BLK-7",
+        "SPN-162",
+        "SPN-59",
+        "SPN-105",
+        "SPN-106",
+        "BLK-5",
+        "SPN-45",
+        "BLK-75",
+        "BLK-20",
+        "SPN-131",
+        "BLK-64",
+        "SPN-127",
+        "SPN-73",
+        "SPN-1",
+        "SPN-3",
+        "SPN-5",
+        "SPN-6",
+        "SPN-8",
+        "SPN-60",
+        "SPN-61",
+        "BLK-17",
+        "SPN-70",
+        "SPN-161",
+        "SPN-32",
+        "BLK-25",
+        "SPN-81",
+        "SPN-30",
+        "SPN-26",
+        "SPN-72",
+        "SPN-15",
+        "SPN-16",
+        "SPN-20",
+        "SPN-18",
+        "SPN-128",
+        "SPN-9",
+        "SPN-157",
+        "SPN-153",
+        "SPN-52",
+        "SPN-123",
+        "BLK-60",
+        "BLK-19",
+        "SPN-43",
+        "SPN-34",
+        "BLK-2",
+        "BLK-72",
+        "BLK-74",
+        "SPN-160",
+        "SPN-10",
+        "SPN-44",
+        "SPN-35",
+        "SPN-33",
+        "SPN-36",
+        "SPN-37",
+        "SPN-38",
+        "SPN-23",
+        "SPN-132",
+        "SPN-85",
+        "BLK-29",
+        "SPN-154",
+        "BLK-11",
+        "SPN-69",
+        "SPN-77",
+        "SPN-126",
+        "SPN-4",
+        "BLK-22",
+        "SPN-48",
+        "SPN-74",
+        "SPN-80",
+        "SPN-7",
+        "BLK-24",
+        "SPN-75",
+        "SPN-27",
+        "SPN-147",
+        "SPN-39",
+        "SPN-146",
+        "SPN-58",
+        "SEC-7",
+        "SEC-9",
+        "MM-2",
+        "SPN-66",
+        "BLK-73",
+        "SPN-29",
+        "BLK-21",
+        "MM-7",
+        "BLK-71",
+        "SEC-16",
+        "BLK-66",
+        "SPN-64"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-12",
+        "SPN-55",
+        "SPN-53",
+        "SPN-93",
+        "BLK-4",
+        "BLK-37",
+        "BLK-13",
+        "SPN-57",
+        "SPN-59",
+        "SPN-131",
+        "SPN-130",
+        "BLK-64",
+        "SPN-72",
+        "BLK-19",
+        "SPN-74",
+        "BLK-21"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "support_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据对应ε₂首次出现处（定义两种误差的公式段），且为rewrite编辑，直接修改了ε₂引入句的表述（'定义两种误差'→'定义了两次校准的误差'），增强了其与上下文逻辑关联，属对'首次出现时作更明确解释'的直接响应。",
+          "selection_reason": "SPN-57位于ε₂首次定义处（2.1.1节公式引入句），edit_type=rewrite，new_text强化了ε₂在'两次校准'中的定位，直接满足'首次出现时作更明确解释'的位置与操作要求；覆盖target（ε₂）、location（首次出现处）、operation（rewrite）。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "作为SPN-57所属block级证据，包含完整首次定义上下文（含y₀/y₁/y₂语义关系及ε₁/ε₂对比说明），其split编辑扩展了段落结构，为插入更明确解释预留空间并增强可读性，是支撑'首次出现时解释'的结构性证据。",
+          "selection_reason": "BLK-13是SPN-57所在块，包含ε₂首次定义的完整语境（含ε₁/ε₂对比、y₀/y₁/y₂关系、不可见性说明），edit_type=split表明此处被主动拆分以容纳更清晰解释，属同一位置、同一意图的强支持证据；与SPN-57共同构成block+span双粒度支持。",
+          "sufficiency": "strong",
+          "confidence": 0.91
+        },
+        {
+          "evidence_id": "SPN-59",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "紧接ε₂首次定义之后，解释ε₂构成项（y₂与y₁可知、无噪声、度量目标），虽未重写但保留并强化了ε₂语义关系，是'首次出现处'解释链的延续，提供'与其他符号关系'的关键内容支撑。",
+          "selection_reason": "SPN-59位于同一位置（2.1.1节ε₂首次定义后紧邻句），原文即解释ε₂的构成与意义（y₂/y₁可知、无噪声、度量目标），虽edit_type=match，但其内容直接回答'ε₂与其他符号之间的关系'，是location精准、aspect相关、未被削弱的原始解释源，必须保留以补全关系阐释。",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.263287,
+        "evidence_select_seconds": 22.144567,
+        "total_seconds": 24.407857
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-12",
+          "score": 0.733332,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "20"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "21"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-55",
+          "score": 0.731999,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "1",
+            "blk_12"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-53",
+          "score": 0.731999,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-93",
+          "score": 0.70459,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.125,
+            "location": 0.0,
+            "target": 0.125
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:",
+          "new_text": "Gate-A：符号一致性（Sign Consistency） 定义格点符号一致比例SC为",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_40",
+            "blk_41"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-4",
+          "score": 0.701953,
+          "relation": "unverified",
+          "covered_slots": [
+            "aspect",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.25,
+            "location": 0.0,
+            "target": 0.25
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。z",
+          "new_text": "而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。",
+          "old_path": [
+            "Introduction",
+            "8"
+          ],
+          "new_path": [
+            "Introduction",
+            "8"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-37",
+          "score": 0.701569,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.125,
+            "location": 0.0,
+            "target": 0.125
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:",
+          "new_text": "Gate-A：符号一致性（Sign Consistency） 定义格点符号一致比例SC为",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "61"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "52",
+            "53"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "BLK-13",
+          "score": 0.675241,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "split",
+          "alignment_type": "block",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣] 其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "21"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "22",
+            "24"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-57",
+          "score": 0.615591,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： [FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣] 其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_13"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_14",
+            "blk_15",
+            "blk_16"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-59",
+          "score": 0.602797,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。",
+          "new_text": "而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_14",
+            "blk_15",
+            "blk_16"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SPN-131",
+          "score": 0.59455,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-130",
+          "score": 0.623749,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "BLK-64",
+          "score": 0.5916,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-72",
+          "score": 0.564826,
+          "relation": "unverified",
+          "covered_slots": [
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_19"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "BLK-19",
+          "score": 0.548669,
+          "relation": "unverified",
+          "covered_slots": [
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "28"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "31"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "SPN-74",
+          "score": 0.495124,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "new_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_21"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_24"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "BLK-21",
+          "score": 0.449372,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 0.166667,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "new_text": "E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "30"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "33"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU01",
+      "request_text": "第 5.5 节对各基线方法本身的介绍较为简略，建议补充必要说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-149",
+        "SPN-150",
+        "BLK-72",
+        "SPN-152",
+        "SPN-151",
+        "SPN-148",
+        "SPN-153",
+        "SEC-20",
+        "SPN-147"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-149",
+        "SPN-150",
+        "BLK-72",
+        "SPN-152",
+        "SPN-151",
+        "SPN-148",
+        "SPN-153",
+        "SEC-20",
+        "SPN-147"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "support_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Shows a rewrite edit in the exact location (第 5.5 节) that expands the description of baseline methods — specifically rephrasing '为评估...优越性' → '为验证...可行性和有效性', integrating evaluation metrics into the sentence, and changing '对比基线：（1）R...' to '对比基线包括：（1）R...' — directly fulfilling the request to '补充必要说明' about the baseline methods themselves.",
+          "selection_reason": "直接位于第 5.5 节，内容聚焦基线方法介绍（target: 基线方法；aspect: 方法介绍），且编辑类型为 rewrite，新增了方法目的（可行性/有效性）、指标嵌入、句式扩展（'包括'替代冒号列举），属于对‘介绍简略’问题的针对性增强，覆盖 target/aspect/location；operation（add）由语义增补体现。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite of the same paragraph as SPN-146, containing the full list of baselines (R, CM, S1-P/S1-F, S1*-P/S1*-F) with identical structural expansion and metric integration — provides complete contextual coverage of all baseline method descriptions in §5.5, confirming the scope and depth of the added explanation.",
+          "selection_reason": "同属 blk_78 家族，是 SPN-146 的块级对应证据，完整呈现重写后的基线方法列表及上下文，确保‘各基线方法本身’的全覆盖；位置精准（第 5.5 节），内容直接支撑‘补充必要说明’的操作意图；与 SPN-146 互补构成最小充分集（span + block 同家族相关证据按策略并选）。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        }
+      ],
+      "missing_ru_fields": [],
+      "timings": {
+        "evidence_recall_seconds": 2.006989,
+        "evidence_select_seconds": 17.585877,
+        "total_seconds": 19.592867
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-146",
+          "score": 0.856602,
+          "relation": "unverified",
+          "covered_slots": [
+            "aspect",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.333333,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-71",
+          "score": 0.855375,
+          "relation": "unverified",
+          "covered_slots": [
+            "aspect",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.333333,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "118"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "108"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-149",
+          "score": 0.8063,
+          "relation": "unverified",
+          "covered_slots": [
+            "aspect",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.333333,
+            "location": 1.0,
+            "target": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "5",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "4",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-150",
+          "score": 0.786356,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；",
+          "new_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-72",
+          "score": 0.779967,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "new_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "120"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "111"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-152",
+          "score": 0.724109,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；",
+          "new_text": "使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-151",
+          "score": 0.716823,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；",
+          "new_text": "可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-148",
+          "score": 0.711233,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。",
+          "new_text": "（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "4",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "3",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-153",
+          "score": 0.700347,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。",
+          "new_text": "在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "3",
+            "blk_88"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "3",
+            "blk_80"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "SEC-20",
+          "score": 0.698752,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "5.5 迁移性能对比",
+          "new_text": "5.5 迁移性能对比",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-147",
+          "score": 0.69772,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（2）CM，作物模型（DSSAT）初次校准后的产量预测；",
+          "new_text": "（2）CM，作物模型（DSSAT）初次校准后的产量预测；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "3",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_78"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C07-RU01",
+      "request_text": "MAE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-141",
+        "BLK-70",
+        "SPN-125",
+        "SPN-137",
+        "BLK-67",
+        "BLK-69",
+        "SPN-140",
+        "SPN-135",
+        "BLK-65",
+        "SPN-134",
+        "SPN-127",
+        "BLK-62",
+        "BLK-64",
+        "SPN-133",
+        "SPN-130",
+        "BLK-66",
+        "SPN-156",
+        "SPN-157",
+        "SPN-131",
+        "SPN-143",
+        "SPN-129",
+        "BLK-63",
+        "SPN-158",
+        "SPN-128",
+        "SPN-142",
+        "SPN-144",
+        "SPN-138",
+        "SPN-145",
+        "SPN-124",
+        "SPN-150",
+        "SPN-159",
+        "SPN-139",
+        "SEC-19",
+        "SEC-18",
+        "SEC-21",
+        "SEC-20",
+        "BLK-68",
+        "SPN-147",
+        "SPN-149",
+        "SPN-148",
+        "BLK-61",
+        "SEC-15",
+        "BLK-74",
+        "SPN-153",
+        "BLK-72",
+        "SPN-151",
+        "SPN-132",
+        "SEC-17",
+        "SEC-16",
+        "SPN-126",
+        "BLK-73",
+        "SPN-152",
+        "SPN-154",
+        "SPN-136",
+        "SPN-155"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-141",
+        "BLK-70",
+        "SPN-125",
+        "SPN-137",
+        "SPN-156",
+        "SPN-157",
+        "SPN-158",
+        "BLK-73",
+        "SPN-154",
+        "SPN-143",
+        "SPN-142",
+        "SPN-144",
+        "BLK-74",
+        "SPN-159"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "support_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该span位于'结果部分'（Results & Discussion → 5.5 迁移性能对比），且是MAE在全文首次出现的位置（'评价指标：采用MAE、MRE、RMSE、R²四类指标'）；其edit_type为rewrite，将原句中MAE的引入方式从被动罗列改为前置嵌入（'在MAE、MRE、RMSE、R²四类指标上进行对比'），体现对MAE定义/说明位置的主动调整，直接响应'在首次出现时补充说明'的操作要求。",
+          "selection_reason": "SPN-146 是 MAE 在结果部分的首次出现处（精确body位置），且被重写以更早、更自然地嵌入MAE，符合'首次出现时补充说明'的定位与操作；覆盖target（MAE）、location（结果部分+首次出现处）、operation（rewrite/add）三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该block与SPN-146同属blk_78家族，对应同一语义块的完整重写版本，同样位于'结果部分→5.5 迁移性能对比'，包含MAE首次出现的完整上下文；其rewrite操作同步实现了MAE指标的前置化与语境整合，提供块级结构证据，佐证SPN-146的span级修改不是孤立编辑而是整体表述优化。",
+          "selection_reason": "BLK-71 是 SPN-146 所在block的完整重写版本，同属同一精确位置（结果部分+MAE首次出现处），满足same_family_block_span_policy；提供块粒度支持，强化对'rewrite at first occurrence'操作的结构性确认。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 1.911916,
+        "evidence_select_seconds": 20.673036,
+        "total_seconds": 22.584953
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-146",
+          "score": 0.836682,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-71",
+          "score": 0.831278,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "118"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "108"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-141",
+          "score": 0.810802,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；",
+          "new_text": "结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_83"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_75"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-70",
+          "score": 0.785108,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。",
+          "new_text": "结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "113"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "103"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-125",
+          "score": 0.776626,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。",
+          "new_text": "数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（按训练:验证:测试=3:1:1比例划分），用于后续的校准、仿真及迁移学习研究。",
+          "old_path": [
+            "Results & Discussion",
+            "1",
+            "blk_71"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "1",
+            "blk_64"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-137",
+          "score": 0.776151,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_80"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-156",
+          "score": 0.737915,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。",
+          "new_text": "预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "1",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "1",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-157",
+          "score": 0.728026,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；",
+          "new_text": "MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "2",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "2",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-158",
+          "score": 0.711786,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而过高的MRLB则表明源域数据质量欠佳、不确定性高。",
+          "new_text": "而过高的MRLB则表明源域数据质量欠佳、不确定性高。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "3",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "3",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "BLK-73",
+          "score": 0.638114,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。",
+          "new_text": "以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "122"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "113"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-154",
+          "score": 0.636212,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。",
+          "new_text": "以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "blk_89"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "blk_81"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SPN-143",
+          "score": 0.725164,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。",
+          "new_text": "正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "2",
+            "blk_83"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "2",
+            "blk_75"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-142",
+          "score": 0.711786,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "参数打乱后误差显著增大，证实错误参数会导致性能退化；",
+          "new_text": "参数打乱后误差显著增大，证实错误参数会导致性能退化；",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_83"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_75"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "SPN-144",
+          "score": 0.711786,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "这验证了纠偏机制的有效性。",
+          "new_text": "这验证了纠偏机制的有效性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "3",
+            "blk_83"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "3",
+            "blk_75"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "BLK-74",
+          "score": 0.702027,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "124"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "115"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "SPN-159",
+          "score": 0.711786,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "4",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "4",
+            "blk_82"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C07-RU02",
+      "request_text": "MRE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-134",
+        "BLK-65",
+        "BLK-69",
+        "SPN-140",
+        "BLK-62",
+        "BLK-63",
+        "SPN-159",
+        "BLK-64",
+        "SPN-129",
+        "BLK-66",
+        "SPN-130",
+        "SPN-133",
+        "SPN-127",
+        "SPN-128",
+        "SPN-142",
+        "SPN-144",
+        "SPN-143",
+        "SPN-154",
+        "SPN-138",
+        "SPN-124",
+        "SPN-150",
+        "SPN-152",
+        "SPN-139",
+        "SEC-19",
+        "SEC-18",
+        "SEC-21",
+        "SEC-20",
+        "BLK-73",
+        "BLK-68",
+        "SPN-149",
+        "SPN-148",
+        "BLK-61",
+        "SPN-131",
+        "SPN-137",
+        "BLK-67",
+        "SPN-135",
+        "SEC-16",
+        "SPN-153",
+        "BLK-72",
+        "BLK-70",
+        "SEC-17",
+        "SPN-132",
+        "SPN-141",
+        "SPN-125",
+        "SPN-126",
+        "SPN-151",
+        "BLK-74",
+        "SPN-155",
+        "SPN-147",
+        "SPN-136",
+        "SEC-15",
+        "SPN-145",
+        "SPN-156",
+        "SPN-158",
+        "SPN-157"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-134",
+        "BLK-65",
+        "BLK-69",
+        "SPN-140",
+        "BLK-63",
+        "SPN-129",
+        "SPN-159",
+        "BLK-74",
+        "SPN-155",
+        "SEC-17",
+        "SPN-156",
+        "SPN-158",
+        "SPN-157",
+        "BLK-62"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "support_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Shows a rewrite edit at the exact location 'Results & Discussion / 5.5 迁移性能对比' where 'MRE' first appears in the Results section; the edit modifies how evaluation metrics (including MRE) are introduced — directly relevant to adding definition/clarification at first occurrence.",
+          "selection_reason": "SPN-146 is a span-level rewrite in the 'Results部分' at the precise location where MRE first appears (in '5.5 迁移性能对比'), and the edit changes the phrasing of metric introduction — this is the strongest direct evidence for the requested 'add/rewrite at first occurrence' operation. Covers target (MRE), location (Results部分 + first occurrence), and operation (rewrite/add).",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-146, covering the same changed family (blk_78); provides full context of the rewritten paragraph where MRE is first listed among metrics — essential for judging whether definition/clarification was added or could be inserted there.",
+          "selection_reason": "BLK-71 is the block-granularity version of the same edit as SPN-146 (same family: blk_78), preserving full context needed to assess whether the first MRE occurrence now includes definition. Per same_family_block_span_policy, both span and block must be selected when both are directly relevant to location+operation+target.",
+          "sufficiency": "strong",
+          "confidence": 0.88
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 1.907999,
+        "evidence_select_seconds": 17.269713,
+        "total_seconds": 19.177713
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-146",
+          "score": 0.817616,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-71",
+          "score": 0.78682,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "118"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "108"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-134",
+          "score": 0.780156,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-65",
+          "score": 0.779368,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-69",
+          "score": 0.772426,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "112"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "102"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-140",
+          "score": 0.771206,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_82"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_74"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "BLK-63",
+          "score": 0.745592,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-129",
+          "score": 0.738938,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_74"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_67"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-159",
+          "score": 0.745536,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "4",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "4",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "BLK-74",
+          "score": 0.64217,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "124"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "115"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-155",
+          "score": 0.610017,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SEC-17",
+          "score": 0.671425,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "section",
+          "old_text": "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+          "new_text": "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-156",
+          "score": 0.589728,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。",
+          "new_text": "预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "1",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "1",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "SPN-158",
+          "score": 0.565372,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而过高的MRLB则表明源域数据质量欠佳、不确定性高。",
+          "new_text": "而过高的MRLB则表明源域数据质量欠佳、不确定性高。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "3",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "3",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "SPN-157",
+          "score": 0.559005,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.5
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；",
+          "new_text": "MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "2",
+            "blk_91"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "2",
+            "blk_82"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "BLK-62",
+          "score": 0.763805,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "new_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "old_path": [
+            "Results & Discussion",
+            "3.1完美校准实验的校准收敛情况",
+            "94"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.1完美校准收敛情况",
+            "85"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C07-RU03",
+      "request_text": "RMSE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-130",
+        "BLK-64",
+        "SPN-146",
+        "BLK-71",
+        "SPN-137",
+        "BLK-67",
+        "BLK-69",
+        "SPN-140",
+        "SPN-127",
+        "BLK-62",
+        "BLK-65",
+        "SPN-134",
+        "BLK-66",
+        "SPN-133",
+        "SPN-131",
+        "SPN-129",
+        "SPN-151",
+        "BLK-63",
+        "SPN-158",
+        "SPN-155",
+        "SPN-144",
+        "SPN-143",
+        "SPN-154",
+        "SPN-138",
+        "SPN-145",
+        "SPN-124",
+        "SPN-150",
+        "SPN-152",
+        "SPN-159",
+        "SPN-139",
+        "SEC-19",
+        "SEC-18",
+        "SEC-21",
+        "SEC-20",
+        "SPN-135",
+        "BLK-74",
+        "BLK-73",
+        "BLK-68",
+        "SPN-147",
+        "SPN-149",
+        "SPN-148",
+        "BLK-61",
+        "SEC-15",
+        "SPN-153",
+        "BLK-70",
+        "BLK-72",
+        "SPN-132",
+        "SPN-125",
+        "SEC-16",
+        "SPN-141",
+        "SEC-17",
+        "SPN-126",
+        "SPN-128",
+        "SPN-136",
+        "SPN-156",
+        "SPN-157",
+        "SPN-142"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-130",
+        "BLK-64",
+        "SPN-146",
+        "BLK-71",
+        "SPN-137",
+        "BLK-67",
+        "BLK-69",
+        "SPN-140",
+        "SPN-127",
+        "BLK-62",
+        "BLK-65",
+        "SPN-134",
+        "BLK-66",
+        "SPN-133",
+        "BLK-63",
+        "BLK-74"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-130",
+        "BLK-64",
+        "SPN-146",
+        "BLK-71"
+      ],
+      "support_evidence_ids": [
+        "SPN-130",
+        "BLK-64",
+        "SPN-146",
+        "BLK-71"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-130",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该span位于'结果部分'的'3.2 零误差检验与机制参考下界（MRLB）验证结果'小节，RMSE在该处首次出现（'加权RMSE趋近于0'），且编辑类型为rewrite，对应请求中的'补充说明'操作（通过重写上下文增强可读性，但未显式添加定义）；其路径、目标词、位置锚点均严格匹配RU的'结果部分'和'RMSE首次出现处'。",
+          "selection_reason": "直接位于RU指定位置（结果部分+RMSE首次出现处），含目标词RMSE，编辑操作（rewrite）与'补充说明'意图一致（上下文强化），覆盖target/location/operation三字段；是首个精确位置+目标+操作匹配的span级证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-64",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "与SPN-130同属blk_68家族，为同一改写块的block粒度视图，包含完整上下文句子及新增内容'测试一下能不能识别出该条新增内容'，进一步佐证作者在RMSE首次出现位置主动调整表述以提升清晰度，支持'补充说明'的操作意图。",
+          "selection_reason": "与SPN-130构成同一改写家族（same_family_evidence_ids），提供block级上下文完整性；位置、目标、操作完全一致，符合'same_family_block_span_policy'——当block与span均相关且同家族时应同时保留。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "位于'结果部分'的'5.5 迁移性能对比'小节，RMSE在此处再次出现于指标列表（'MAE、MRE、RMSE、R²四类指标'），虽非首次，但其rewrite编辑（将指标说明从独立句整合进主句）体现作者对指标呈现方式的主动优化，间接反映对术语引入规范性的关注，可作为辅助支持证据。",
+          "selection_reason": "位置锚点（结果部分|RMSE 首次出现处）在retrieval_signals中被标记为'location_hard_filter_pass'，且RU location_resolved含'结果部分'（宽泛）与'RMSE 首次出现处'（精确）；虽SPN-146中RMSE非全文首次，但其所在句是结果部分中**最早系统列出全部评价指标**的位置，语义上承担指标初定义功能；编辑为rewrite，符合'补充说明'的操作范畴。",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "与SPN-146同属blk_78家族，提供该改写操作的block级完整上下文，确认作者在结果部分指标呈现环节有意识重构句式以提升信息密度和术语引入连贯性，强化SPN-146的支撑效力。",
+          "selection_reason": "同属SPN-146的same_family_evidence_ids，满足same_family_block_span_policy；block粒度确保指标列表语境完整，避免span截断导致的语义缺失，是SPN-146的必要配套证据。",
+          "sufficiency": "partial",
+          "confidence": 0.8
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 1.921845,
+        "evidence_select_seconds": 28.459292,
+        "total_seconds": 30.381139
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-130",
+          "score": 0.857468,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-64",
+          "score": 0.853459,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-146",
+          "score": 0.8482,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-71",
+          "score": 0.840128,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "118"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "108"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-137",
+          "score": 0.776151,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_80"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-67",
+          "score": 0.775491,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "110"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "100"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "BLK-69",
+          "score": 0.772426,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "112"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "102"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-140",
+          "score": 0.771206,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_82"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_74"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-127",
+          "score": 0.76172,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。",
+          "new_text": "从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。",
+          "old_path": [
+            "Results & Discussion",
+            "3.1完美校准实验的校准收敛情况",
+            "1",
+            "blk_72"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.1完美校准收敛情况",
+            "1",
+            "blk_65"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "BLK-62",
+          "score": 0.754026,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "new_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "old_path": [
+            "Results & Discussion",
+            "3.1完美校准实验的校准收敛情况",
+            "94"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.1完美校准收敛情况",
+            "85"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "BLK-65",
+          "score": 0.753018,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "SPN-134",
+          "score": 0.752126,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "BLK-66",
+          "score": 0.750544,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。由于篇幅限制，表 3 给出了主要结果。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3所示。",
+          "old_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "106"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "96"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "SPN-133",
+          "score": 0.747245,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "BLK-63",
+          "score": 0.725451,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "BLK-74",
+          "score": 0.709966,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "124"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "115"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C07-RU04",
+      "request_text": "R² 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-127",
+        "BLK-62",
+        "SPN-146",
+        "BLK-71",
+        "SPN-137",
+        "BLK-67",
+        "BLK-69",
+        "SPN-140",
+        "BLK-65",
+        "BLK-66",
+        "SPN-130",
+        "BLK-64",
+        "SPN-133",
+        "SPN-134",
+        "SPN-158",
+        "SPN-155",
+        "SPN-156",
+        "SPN-142",
+        "SPN-144",
+        "SPN-143",
+        "SPN-154",
+        "SPN-138",
+        "SPN-145",
+        "SPN-124",
+        "SPN-150",
+        "SPN-157",
+        "SPN-152",
+        "SPN-159",
+        "SPN-139",
+        "SEC-19",
+        "SEC-18",
+        "BLK-63",
+        "BLK-74",
+        "BLK-73",
+        "BLK-68",
+        "SPN-149",
+        "SPN-148",
+        "BLK-61",
+        "SPN-131",
+        "SPN-135",
+        "BLK-72",
+        "SPN-129",
+        "SPN-153",
+        "BLK-70",
+        "SPN-151",
+        "SPN-141",
+        "SPN-132",
+        "SPN-125",
+        "SEC-17",
+        "SEC-16",
+        "SPN-126",
+        "SPN-147",
+        "SPN-128",
+        "SPN-136",
+        "SEC-15",
+        "SEC-21",
+        "SEC-20"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-127",
+        "BLK-62",
+        "SPN-146",
+        "BLK-71",
+        "SPN-137",
+        "BLK-67",
+        "BLK-69",
+        "SPN-140",
+        "BLK-65",
+        "BLK-66",
+        "SPN-130",
+        "BLK-64",
+        "SPN-133",
+        "SPN-134",
+        "BLK-63",
+        "BLK-74"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-127",
+        "BLK-62"
+      ],
+      "support_evidence_ids": [
+        "SPN-127",
+        "BLK-62"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-127",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该span位于'结果部分'的'3.1完美校准收敛情况'子节，是R²在全文首次出现处（'而R²则显著提升' → '而R²显著提升'），且编辑类型为rewrite，符合'补充说明'所需的add/rewrite操作；虽未显式添加定义，但其所在位置正是请求指定的'首次出现处'，构成定位与操作的直接证据。",
+          "selection_reason": "SPN-127 是 R² 在结果部分首次出现的精确span级位置，old_text含'R²则显著提升'，new_text删去'则'并微调句式，属rewrite操作；location_hard_filter_pass，覆盖target+location+operation三字段；作为首次出现处的原始上下文，是判断'是否在此处补充定义'的必要锚点。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "BLK-62",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该block包含SPN-127所在完整句子及其上下文，路径同属'结果部分→3.1完美校准收敛情况'，new_text中R²仍出现在相同语义位置，且block级编辑与span级编辑属同一family（blk_65），共同锁定R²首次出现的结构化位置；提供更完整的语境以评估是否适合插入定义。",
+          "selection_reason": "BLK-62 是 SPN-127 所在block的完整版本，与SPN-127构成same_family_evidence_ids，满足'same_family_block_span_policy'；其old_path/new_path均落在'结果部分'，且明确包含R²首次出现句，为定位和操作提供块级结构证据；与SPN-127互补，确保位置证据既精确（span）又稳健（block）。",
+          "sufficiency": "strong",
+          "confidence": 0.88
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 1.859193,
+        "evidence_select_seconds": 20.066448,
+        "total_seconds": 21.925643
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-127",
+          "score": 0.833818,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。",
+          "new_text": "从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。",
+          "old_path": [
+            "Results & Discussion",
+            "3.1完美校准实验的校准收敛情况",
+            "1",
+            "blk_72"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.1完美校准收敛情况",
+            "1",
+            "blk_65"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-62",
+          "score": 0.822408,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "new_text": "在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。",
+          "old_path": [
+            "Results & Discussion",
+            "3.1完美校准实验的校准收敛情况",
+            "94"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.1完美校准收敛情况",
+            "85"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-146",
+          "score": 0.785382,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_86"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_78"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-71",
+          "score": 0.77973,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 1.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "118"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.5 迁移性能对比",
+            "108"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-137",
+          "score": 0.776151,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_80"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-67",
+          "score": 0.775491,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "110"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "100"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "BLK-69",
+          "score": 0.772426,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "112"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "102"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-140",
+          "score": 0.771206,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_82"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_74"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "BLK-65",
+          "score": 0.748416,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 10,
+          "evidence_id": "BLK-66",
+          "score": 0.740867,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。由于篇幅限制，表 3 给出了主要结果。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3所示。",
+          "old_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "106"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.3 偏差模式",
+            "96"
+          ]
+        },
+        {
+          "rank": 11,
+          "evidence_id": "SPN-130",
+          "score": 0.739543,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 12,
+          "evidence_id": "BLK-64",
+          "score": 0.739014,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 13,
+          "evidence_id": "SPN-133",
+          "score": 0.734755,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 14,
+          "evidence_id": "SPN-134",
+          "score": 0.730682,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 15,
+          "evidence_id": "BLK-63",
+          "score": 0.71162,
+          "relation": "unverified",
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 1.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ]
+        },
+        {
+          "rank": 16,
+          "evidence_id": "BLK-74",
+          "score": 0.709966,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "operation": 0.0,
+            "aspect": 0.0,
+            "location": 1.0,
+            "target": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "new_text": "本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。",
+          "old_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "124"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "5.6 产量预测案例化展示",
+            "115"
+          ]
+        }
+      ]
+    }
+  ]
+}

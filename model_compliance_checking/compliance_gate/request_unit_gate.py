@@ -11,7 +11,7 @@ from typing import Any, Sequence
 
 from model_compliance_checking.to_retrival.index import evidence_unit_from_payload
 from model_compliance_checking.to_retrival.rag.request_utils import request_unit_from_payload
-from model_compliance_checking.to_retrival.schemas import RelevantEvidenceCandidate, RelevantEvidenceSet
+from model_compliance_checking.to_retrival.schemas import EvidenceBinding, RelevantEvidenceCandidate, RelevantEvidenceSet
 from model_compliance_checking.to_retrival.text import normalize_text
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
@@ -48,6 +48,31 @@ def relevant_evidence_candidate_from_payload(payload: dict[str, Any]) -> Relevan
     )
 
 
+def _normalize_string_list(value: object) -> list[str]:
+    if isinstance(value, str):
+        items = re.split(r"[,;\n]+", value)
+    elif isinstance(value, Sequence):
+        items = [str(item) for item in value]
+    else:
+        items = []
+    out: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        text = normalize_text(item)
+        if not text or text in seen:
+            continue
+        out.append(text)
+        seen.add(text)
+    return out
+
+
+def _normalize_binding_role(value: object) -> str:
+    text = normalize_text(value).lower()
+    if text in {"contradict", "contradicting", "counter", "negative"}:
+        return "contradict"
+    return "support"
+
+
 def relevant_evidence_set_from_payload(payload: dict[str, Any]) -> RelevantEvidenceSet:
     return RelevantEvidenceSet(
         request_id=str(payload.get("request_id") or ""),
@@ -56,9 +81,33 @@ def relevant_evidence_set_from_payload(payload: dict[str, Any]) -> RelevantEvide
             relevant_evidence_candidate_from_payload(item)
             for item in payload.get("evidence_units", [])
         ],
+        evidence_bindings=[
+            _evidence_binding_from_payload(item)
+            for item in payload.get("evidence_bindings", [])
+            if isinstance(item, dict)
+        ],
+        support_evidence_ids=_normalize_string_list(
+            payload.get("support_evidence_ids") or payload.get("primary_evidence_ids")
+        ),
+        contradict_evidence_ids=_normalize_string_list(
+            payload.get("contradict_evidence_ids") or payload.get("contradicting_evidence_ids")
+        ),
+        missing_ru_fields=_normalize_string_list(payload.get("missing_ru_fields")),
         coverage=dict(payload.get("coverage") or {}),
         missing_slots=list(payload.get("missing_slots") or []),
         notes=list(payload.get("notes") or []),
+    )
+
+
+def _evidence_binding_from_payload(payload: dict[str, Any]) -> EvidenceBinding:
+    return EvidenceBinding(
+        evidence_id=normalize_text(payload.get("evidence_id")),
+        role=_normalize_binding_role(payload.get("role")),
+        covered_ru_fields=_normalize_string_list(payload.get("covered_ru_fields")),
+        relation_to_ru=normalize_text(payload.get("relation_to_ru")),
+        selection_reason=normalize_text(payload.get("selection_reason")),
+        sufficiency=normalize_text(payload.get("sufficiency")) or "weak",
+        confidence=QwenComplianceGate._clamp(payload.get("confidence", 0.0)),
     )
 
 
@@ -264,6 +313,8 @@ class QwenComplianceGate:
                 "judgement_rules": [
                     "First infer the request obligation from target, action, location, and reasons: e.g. delete/remove, add/explain, rewrite/unify, or a combination.",
                     "Then judge whether the evidence establishes satisfaction of that obligation in the correct scope.",
+                    "Use evidence_bindings to understand why the precision layer selected each EvidenceUnit and which RU fields it covers.",
+                    "If support evidence is weak or key RU fields are listed as missing_ru_fields, be conservative and prefer insufficient_evidence unless other evidence clearly resolves the gap.",
                     "One request may require multiple EvidenceUnits together.",
                     "Paraphrased changes can still count as compliance if the requested intent is clearly satisfied.",
                     "Do not require explicit counter-evidence in every case. If the evidence sufficiently covers the requested scope and shows the required change is absent or not adopted, choose not_complied.",
@@ -298,6 +349,10 @@ class QwenComplianceGate:
             "relevant_evidence_set": {
                 "coverage": dict(relevant_evidence_set.coverage),
                 "missing_slots": list(relevant_evidence_set.missing_slots),
+                "missing_ru_fields": list(relevant_evidence_set.missing_ru_fields),
+                "support_evidence_ids": list(relevant_evidence_set.support_evidence_ids),
+                "contradict_evidence_ids": list(relevant_evidence_set.contradict_evidence_ids),
+                "evidence_bindings": [binding.to_dict() for binding in relevant_evidence_set.evidence_bindings],
                 "evidence_units": [
                     self._candidate_payload(candidate, rank)
                     for rank, candidate in enumerate(relevant_evidence_set.relevant_evidence, start=1)
@@ -313,7 +368,7 @@ class QwenComplianceGate:
                 "citations": [
                     {
                         "evidence_id": "string",
-                        "role": "supporting | contradicting | context",
+                        "role": "support | contradict",
                         "reason": "short Chinese reason",
                         "covered_points": ["string"],
                     }
@@ -350,6 +405,8 @@ class QwenComplianceGate:
                 "Use partially_complied when only some requested points are supported.",
                 "Use not_complied when sufficiently in-scope evidence shows the request obligation is not satisfied.",
                 "Use insufficient_evidence when the evidence is too weak, off-target, or incomplete to decide reliably.",
+                "Use precision-layer evidence_bindings as the explanation of why each EvidenceUnit was selected.",
+                "Only support and contradict evidence roles are available; do not introduce primary/context/background roles.",
                 "Do not assume not_complied requires explicit counter-evidence in every case; what matters is whether the obligation can be judged as unsatisfied within the observed scope.",
                 "A request may be satisfied by multiple EvidenceUnits together; reason over the whole set, not only one unit at a time.",
                 "Return one JSON object only. Explanations and citation reasons must be Chinese.",
@@ -408,6 +465,10 @@ class QwenComplianceGate:
                 }
                 for candidate in relevant_evidence_set.relevant_evidence
             ],
+            "evidence_bindings": [binding.to_dict() for binding in relevant_evidence_set.evidence_bindings],
+            "support_evidence_ids": list(relevant_evidence_set.support_evidence_ids),
+            "contradict_evidence_ids": list(relevant_evidence_set.contradict_evidence_ids),
+            "missing_ru_fields": list(relevant_evidence_set.missing_ru_fields),
         }
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -468,12 +529,7 @@ class QwenComplianceGate:
 
     @staticmethod
     def _normalize_citation_role(value: object) -> str:
-        text = normalize_text(value).lower()
-        if text in {"supporting", "support", "positive"}:
-            return "supporting"
-        if text in {"contradicting", "contradict", "counter", "negative"}:
-            return "contradicting"
-        return "context"
+        return _normalize_binding_role(value)
 
     @staticmethod
     def _normalize_string_list(value: object) -> list[str]:

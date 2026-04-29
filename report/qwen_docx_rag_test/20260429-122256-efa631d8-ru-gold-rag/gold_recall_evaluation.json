@@ -1,0 +1,98 @@
+{
+  "source": {
+    "ru_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU\\request_unit_gold_sample_request_comments.json",
+    "eu_gold_file": "E:\\pythonProjects\\documnet_compare\\data\\gold\\RU_EU_retrival\\evidence_unit_retrieval_gold_sample_request_comments.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260421-172810-recovered-ru-eu\\evidence_units.json"
+  },
+  "counts": {
+    "gold_request_units": 1,
+    "evaluated_request_units": 1,
+    "evidence_units": 275,
+    "missing_gold_evidence_id_requests": 0
+  },
+  "summary": {
+    "macro_internal_recall_eu_recall": 1.0,
+    "macro_precision_input_eu_recall": 1.0,
+    "macro_precision_input_eu_recall_at_20": 1.0,
+    "macro_precision_input_eu_recall_at_50": 1.0,
+    "macro_precision_input_eu_precision": 0.083333,
+    "macro_final_selected_evidence_recall": 1.0,
+    "macro_final_selected_evidence_precision": 1.0,
+    "macro_primary_evidence_recall": 1.0,
+    "macro_primary_evidence_precision": 1.0,
+    "avg_final_selected_evidence_count": 1.0,
+    "avg_precision_input_eu_count": 12.0,
+    "empty_final_selected_evidence_but_should_hit_rate": 0.0,
+    "avg_evidence_recall_seconds": 4.383832,
+    "avg_evidence_select_seconds": 19.867679,
+    "avg_total_seconds": 24.251514
+  },
+  "timings": {
+    "load_ru_gold_seconds": 0.000546,
+    "load_eu_gold_seconds": 0.000146,
+    "load_evidence_units_seconds": 0.005288,
+    "build_rag_retriever_seconds": 0.000108,
+    "build_evidence_index_seconds": 0.033267,
+    "retrieval_loop_seconds": 24.256672,
+    "evaluation_seconds": 8.6e-05,
+    "write_outputs_seconds": 0.028785,
+    "total_test_seconds": 26.150732
+  },
+  "missing_gold_evidence_ids": {},
+  "per_request": [
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "gold_relevant_evidence_ids": [
+        "SEC-3"
+      ],
+      "internal_recall_eu_count": 12,
+      "precision_input_eu_count": 12,
+      "final_selected_evidence_count": 1,
+      "final_selected_evidence_ids": [
+        "SEC-3"
+      ],
+      "primary_evidence_count": 1,
+      "primary_evidence_ids": [
+        "SEC-3"
+      ],
+      "contradicting_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "primary",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "直接对应第2节标题中残留的‘待定’字样（'研究问题与总体框架（待定）'），是请求所指编辑痕迹的原始、未修改的源证据，满足精确位置（第2节标题）和目标文本（‘待定’）双重硬约束。",
+          "selection_reason": "SEC-3 是唯一明确包含‘（待定）’且位于第2节标题层级的 unchanged 匹配证据；其 old_text = new_text = '研究问题与总体框架（待定）'，完整保留请求所指的编辑痕迹，为判断‘是否仍保留’提供不可替代的基线源证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "internal_recall_eu_recall": 1.0,
+      "precision_input_eu_recall": 1.0,
+      "precision_input_eu_recall_at_20": 1.0,
+      "precision_input_eu_recall_at_50": 1.0,
+      "precision_input_eu_precision": 0.083333,
+      "final_selected_evidence_recall": 1.0,
+      "final_selected_evidence_precision": 1.0,
+      "primary_evidence_recall": 1.0,
+      "primary_evidence_precision": 1.0,
+      "final_selected_false_positive_count": 0,
+      "final_selected_false_positive_ids": [],
+      "missed_by_internal_recall": [],
+      "missed_by_precision_input": [],
+      "missed_by_final_selected_evidence": [],
+      "timings": {
+        "evidence_recall_seconds": 4.383832,
+        "evidence_select_seconds": 19.867679,
+        "total_seconds": 24.251514
+      }
+    }
+  ]
+}

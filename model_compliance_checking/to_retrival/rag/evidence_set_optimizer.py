@@ -8,7 +8,7 @@ from typing import Sequence
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
 from ..index import EvidenceIndex
-from ..schemas import EvidenceRetrievalHit, EvidenceUnit, RelevantEvidenceCandidate, RelevantEvidenceSet
+from ..schemas import EvidenceBinding, EvidenceRetrievalHit, EvidenceUnit, RelevantEvidenceCandidate, RelevantEvidenceSet
 from ..text import normalize_text
 from .multi_view_query import build_multi_view_query
 from .relations import CONTEXT_ONLY, COUNTER_EVIDENCE, DIRECT_POSITIVE, PARTIAL_POSITIVE
@@ -23,7 +23,7 @@ class EvidenceSetOptimizerConfig:
     llm_qwen_api_key_env_var: str = "RAG_DASHSCOPE_API_KEY"
     llm_qwen_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     llm_qwen_cache_path: str = "report/rag_llm_cache/qwen_eu_selector_teacher_labels.json"
-    llm_qwen_prompt_version: str = "qwen_eu_selector_teacher_v4_eu_first_location_strict"
+    llm_qwen_prompt_version: str = "qwen_eu_selector_teacher_v8_support_contradict_roles"
     llm_max_candidates: int = 16
     llm_candidate_text_chars: int = 360
     llm_min_confidence: float = 0.45
@@ -112,16 +112,27 @@ class EvidenceSetOptimizer:
                 ],
             )
         selected_hits = self._selected_hits_from_llm_label(candidate_hits, label)
+        evidence_bindings = self._bindings_from_llm_label(label, selected_hits, requested_slots)
+        selected_hits, evidence_bindings, pruned_ids = self._prune_inconsistent_bindings(
+            selected_hits,
+            evidence_bindings,
+        )
+        selected_hit_ids = {hit.evidence_unit.evidence_id for hit in selected_hits}
+        support_evidence_ids = self._role_ids(evidence_bindings, "support", selected_hit_ids)
+        contradict_evidence_ids = self._role_ids(evidence_bindings, "contradict", selected_hit_ids)
+        missing_ru_fields = self._missing_ru_fields_from_bindings(label.missing_ru_fields, evidence_bindings)
         notes = [
             f"requested_slots={','.join(requested_slots)}",
             "retrieval_boundary=evidence_relevance_only",
-            "selection=llm_minimal_evidence_set",
+            "selection=llm_explained_evidence_set",
             "compliance_judgement=not_performed",
             f"llm_selector_confidence={round(float(label.confidence), 6)}",
             f"llm_selector_sufficient={label.sufficient}",
         ]
         if float(label.confidence) < self.config.llm_min_confidence:
             notes.append("llm_selector_below_confidence")
+        if pruned_ids:
+            notes.append(f"pruned_inconsistent_selected_evidence={','.join(pruned_ids)}")
         if not selected_hits:
             if label.reason:
                 notes.append(f"llm_selector_reason={label.reason}")
@@ -146,6 +157,10 @@ class EvidenceSetOptimizer:
             request_id=request_id or request_unit.request_text[:48] or "request_unit",
             request_text=request_unit.request_text,
             relevant_evidence=relevant,
+            evidence_bindings=evidence_bindings,
+            support_evidence_ids=support_evidence_ids,
+            contradict_evidence_ids=contradict_evidence_ids,
+            missing_ru_fields=missing_ru_fields,
             coverage=coverage,
             missing_slots=missing,
             notes=notes,
@@ -190,7 +205,8 @@ class EvidenceSetOptimizer:
     ) -> list[EvidenceRetrievalHit]:
         by_id = {hit.evidence_unit.evidence_id: hit for hit in candidate_hits}
         ordered_ids: list[str] = []
-        for evidence_id in [*label.primary_evidence_ids, *label.selected_evidence_ids]:
+        binding_ids = [binding.evidence_id for binding in label.evidence_bindings]
+        for evidence_id in [*label.support_evidence_ids, *label.selected_evidence_ids, *binding_ids]:
             if evidence_id in by_id and evidence_id not in ordered_ids:
                 ordered_ids.append(evidence_id)
         selected: list[EvidenceRetrievalHit] = []
@@ -211,6 +227,193 @@ class EvidenceSetOptimizer:
                 )
             )
         return selected
+
+    def _bindings_from_llm_label(
+        self,
+        label: EuSelectionTeacherLabel,
+        selected_hits: Sequence[EvidenceRetrievalHit],
+        requested_slots: list[str],
+    ) -> list[EvidenceBinding]:
+        selected_ids = {hit.evidence_unit.evidence_id for hit in selected_hits}
+        by_id = {hit.evidence_unit.evidence_id: hit for hit in selected_hits}
+        bindings: list[EvidenceBinding] = []
+        seen: set[str] = set()
+        for binding in label.evidence_bindings:
+            if binding.evidence_id not in selected_ids or binding.evidence_id in seen:
+                continue
+            bindings.append(
+                EvidenceBinding(
+                    evidence_id=binding.evidence_id,
+                    role=self._normalize_binding_role(binding.role),
+                    covered_ru_fields=self._normalize_covered_ru_fields(binding.covered_ru_fields),
+                    relation_to_ru=normalize_text(binding.relation_to_ru),
+                    selection_reason=normalize_text(binding.selection_reason),
+                    sufficiency=self._normalize_sufficiency(binding.sufficiency),
+                    confidence=max(0.0, min(1.0, float(binding.confidence or 0.0))),
+                )
+            )
+            seen.add(binding.evidence_id)
+
+        for evidence_id in selected_ids:
+            if evidence_id in seen:
+                continue
+            hit = by_id[evidence_id]
+            role = self._normalize_binding_role(label.evidence_roles.get(evidence_id, "support"))
+            fields = self._ru_fields_from_slots(hit.covered_slots or requested_slots)
+            bindings.append(
+                EvidenceBinding(
+                    evidence_id=evidence_id,
+                    role=role,
+                    covered_ru_fields=fields,
+                    relation_to_ru="selected_by_llm_without_detailed_binding",
+                    selection_reason=label.reason,
+                    sufficiency="partial" if fields else "weak",
+                    confidence=round(float(label.confidence), 6),
+                )
+            )
+        return bindings
+
+    def _prune_inconsistent_bindings(
+        self,
+        selected_hits: Sequence[EvidenceRetrievalHit],
+        bindings: Sequence[EvidenceBinding],
+    ) -> tuple[list[EvidenceRetrievalHit], list[EvidenceBinding], list[str]]:
+        by_id = {hit.evidence_unit.evidence_id: hit for hit in selected_hits}
+        normalized_bindings = self._normalize_support_binding_roles(bindings)
+        strong_target_support_ids = {
+            binding.evidence_id
+            for binding in normalized_bindings
+            if binding.role == "support"
+            and "target" in set(binding.covered_ru_fields)
+            and binding.sufficiency == "strong"
+        }
+        support_ids = [binding.evidence_id for binding in normalized_bindings if binding.role == "support"]
+        support_family_keys = {
+            self._family_key_for_unit(by_id[evidence_id].evidence_unit)
+            for evidence_id in support_ids
+            if evidence_id in by_id and self._family_key_for_unit(by_id[evidence_id].evidence_unit)
+        }
+        kept_bindings: list[EvidenceBinding] = []
+        pruned_ids: list[str] = []
+        for binding in normalized_bindings:
+            binding_family_key = self._family_key_for_unit(by_id[binding.evidence_id].evidence_unit) if binding.evidence_id in by_id else ""
+            same_family_support_companion = bool(binding_family_key and binding_family_key in support_family_keys)
+            covers_target = "target" in set(binding.covered_ru_fields)
+            if (
+                strong_target_support_ids
+                and binding.role == "support"
+                and not covers_target
+                and not same_family_support_companion
+            ):
+                pruned_ids.append(binding.evidence_id)
+                continue
+            kept_bindings.append(binding)
+
+        kept_ids = {binding.evidence_id for binding in kept_bindings}
+        kept_hits = [hit for hit in selected_hits if hit.evidence_unit.evidence_id in kept_ids]
+        return kept_hits, kept_bindings, pruned_ids
+
+    @staticmethod
+    def _normalize_support_binding_roles(bindings: Sequence[EvidenceBinding]) -> list[EvidenceBinding]:
+        out: list[EvidenceBinding] = []
+        for binding in bindings:
+            role = "contradict" if binding.role == "contradict" else "support"
+            out.append(
+                EvidenceBinding(
+                    evidence_id=binding.evidence_id,
+                    role=role,
+                    covered_ru_fields=list(binding.covered_ru_fields),
+                    relation_to_ru=binding.relation_to_ru,
+                    selection_reason=binding.selection_reason,
+                    sufficiency=binding.sufficiency,
+                    confidence=binding.confidence,
+                )
+            )
+        return out
+
+    @staticmethod
+    def _missing_ru_fields_from_bindings(
+        llm_missing_fields: Sequence[str],
+        bindings: Sequence[EvidenceBinding],
+    ) -> list[str]:
+        covered = {
+            field_name
+            for binding in bindings
+            for field_name in binding.covered_ru_fields
+        }
+        out: list[str] = []
+        for field_name in llm_missing_fields:
+            clean = normalize_text(field_name).lower()
+            if clean in {"operation"}:
+                clean = "action"
+            if clean in {"aspect"}:
+                clean = "target"
+            if clean in {"reasons"}:
+                clean = "reason"
+            if not clean or clean in covered or clean in out:
+                continue
+            out.append(clean)
+        return out
+
+    @staticmethod
+    def _role_ids(bindings: Sequence[EvidenceBinding], role: str, selected_ids: set[str]) -> list[str]:
+        out: list[str] = []
+        for binding in bindings:
+            if binding.evidence_id not in selected_ids or binding.role != role or binding.evidence_id in out:
+                continue
+            out.append(binding.evidence_id)
+        return out
+
+    @staticmethod
+    def _normalize_binding_role(value: str) -> str:
+        text = normalize_text(value).lower()
+        if text in {"primary", "support", "supporting", "direct", "positive", "context"}:
+            return "support"
+        if text in {"contradicting", "contradict", "counter", "negative"}:
+            return "contradict"
+        return "support"
+
+    @staticmethod
+    def _normalize_sufficiency(value: str) -> str:
+        text = normalize_text(value).lower()
+        if text in {"strong", "sufficient", "full", "high"}:
+            return "strong"
+        if text in {"partial", "partially", "medium"}:
+            return "partial"
+        return "weak"
+
+    @staticmethod
+    def _normalize_covered_ru_fields(values: Sequence[str]) -> list[str]:
+        allowed = {"target", "action", "location", "reason"}
+        out: list[str] = []
+        for value in values:
+            text = normalize_text(value).lower()
+            if text == "operation":
+                text = "action"
+            if text == "aspect":
+                text = "target"
+            if text in {"reasons"}:
+                text = "reason"
+            if text in allowed and text not in out:
+                out.append(text)
+        return out
+
+    @classmethod
+    def _ru_fields_from_slots(cls, slots: Sequence[str]) -> list[str]:
+        out: list[str] = []
+        for slot in slots:
+            text = normalize_text(slot).lower()
+            if text in {"target", "aspect"}:
+                field_name = "target"
+            elif text == "location":
+                field_name = "location"
+            elif text == "operation":
+                field_name = "action"
+            else:
+                continue
+            if field_name not in out:
+                out.append(field_name)
+        return out
 
     def _best_alignment_hit(
         self,
@@ -318,12 +521,16 @@ class EvidenceSetOptimizer:
             request_id=request_id or request_unit.request_text[:48] or "request_unit",
             request_text=request_unit.request_text,
             relevant_evidence=[],
+            evidence_bindings=[],
+            support_evidence_ids=[],
+            contradict_evidence_ids=[],
+            missing_ru_fields=["target", "action", "location"],
             coverage={slot: False for slot in requested_slots},
             missing_slots=list(requested_slots),
             notes=[
                 f"requested_slots={','.join(requested_slots)}",
                 "retrieval_boundary=evidence_relevance_only",
-                "selection=llm_minimal_evidence_set",
+                "selection=llm_explained_evidence_set",
                 "compliance_judgement=not_performed",
                 *list(extra_notes),
             ],

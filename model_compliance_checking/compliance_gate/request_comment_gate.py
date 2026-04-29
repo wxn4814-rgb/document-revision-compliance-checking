@@ -224,7 +224,7 @@ class QwenCommentComplianceGate:
                 "do_not_do": [
                     "Do not perform retrieval.",
                     "Do not re-judge RU-level evidence from scratch.",
-                    "Use the provided RU-level decisions as the primary evidence for comment-level aggregation.",
+                    "Use the provided RU-level decisions as the main input for comment-level aggregation.",
                 ],
                 "judgement_rules": [
                     "The RequestComment is the final judgement unit; RequestUnits are its atomic sub-obligations.",

@@ -5,6 +5,7 @@ from .rag import (
     HybridEvidenceRagRetrieverConfig,
 )
 from .schemas import (
+    EvidenceBinding,
     EvidenceRetrievalHit,
     EvidenceUnit,
     RelevantEvidenceCandidate,
@@ -14,6 +15,7 @@ from .schemas import (
 
 __all__ = [
     "EvidenceIndex",
+    "EvidenceBinding",
     "EvidenceRetrievalHit",
     "EvidenceUnit",
     "HybridEvidenceRagRetriever",

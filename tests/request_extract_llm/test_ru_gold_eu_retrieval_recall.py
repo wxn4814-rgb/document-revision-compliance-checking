@@ -32,7 +32,7 @@ DEFAULT_EU_GOLD_FILE = ROOT / "data" / "gold" / "RU_EU_retrival" / "retrieve_tar
 DEFAULT_EVIDENCE_UNITS_FILE = ROOT / "report" / "qwen_docx_rag_test" / "20260421-172810-recovered-ru-eu" / "evidence_units.json"
 
 RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
-FAST_FAIL_TIMEOUT_SECONDS = "12"
+FAST_FAIL_TIMEOUT_SECONDS = "45"
 FAST_FAIL_MAX_RETRIES = "0"
 _PROXY_ENV_NAMES = ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"]
 
@@ -329,6 +329,17 @@ def _relevant_ids(relevant_set: object) -> list[str]:
     return [candidate.evidence_unit.evidence_id for candidate in relevant_set.relevant_evidence]
 
 
+def _evidence_binding_dicts(relevant_set: object) -> list[dict]:
+    return [
+        binding.to_dict() if hasattr(binding, "to_dict") else dict(binding)
+        for binding in getattr(relevant_set, "evidence_bindings", []) or []
+    ]
+
+
+def _evidence_ids_by_role(relevant_set: object, role_attr: str) -> list[str]:
+    return [str(item) for item in getattr(relevant_set, role_attr, []) or [] if str(item).strip()]
+
+
 def _trace_stage_timings(trace: object) -> dict[str, float]:
     timings = getattr(trace, "stage_timings", {}) or {}
     return {str(key): round(float(value), 6) for key, value in timings.items()}
@@ -343,6 +354,7 @@ def _print_trace_progress(trace: object) -> None:
         for hit in list(getattr(trace, "precision_input_hits", []) or [])[:max_items]
     ]
     final_selected_ids = _relevant_ids(trace.relevant_evidence_set)
+    support_ids = _evidence_ids_by_role(trace.relevant_evidence_set, "support_evidence_ids")
     query_views = list(getattr(trace, "query_view_names", []) or [])
 
     print(f"[RAG] request_id={trace.request_id}")
@@ -357,6 +369,7 @@ def _print_trace_progress(trace: object) -> None:
     )
     print(f"[RAG] precision_input_top={precision_input_summary}")
     print(f"[RAG] final_selected_ids={_short_list(final_selected_ids, limit=max_items)}")
+    print(f"[RAG] support_ids={_short_list(support_ids, limit=max_items)}")
     print(f"[RAG] timings={_trace_stage_timings(trace)}")
 
 
@@ -403,6 +416,9 @@ def _evaluate_traces(
         internal_recall_eu_ids = _internal_recall_eu_ids(trace)
         precision_input_eu_ids = _precision_input_eu_ids(trace)
         final_selected_evidence_ids = _relevant_ids(trace.relevant_evidence_set)
+        support_evidence_ids = _evidence_ids_by_role(trace.relevant_evidence_set, "support_evidence_ids")
+        contradict_evidence_ids = _evidence_ids_by_role(trace.relevant_evidence_set, "contradict_evidence_ids")
+        evidence_bindings = _evidence_binding_dicts(trace.relevant_evidence_set)
         trace_timings = _trace_stage_timings(trace)
 
         per_request.append(
@@ -413,6 +429,12 @@ def _evaluate_traces(
                 "internal_recall_eu_count": len(internal_recall_eu_ids),
                 "precision_input_eu_count": len(precision_input_eu_ids),
                 "final_selected_evidence_count": len(final_selected_evidence_ids),
+                "final_selected_evidence_ids": final_selected_evidence_ids,
+                "support_evidence_count": len(support_evidence_ids),
+                "support_evidence_ids": support_evidence_ids,
+                "contradict_evidence_ids": contradict_evidence_ids,
+                "evidence_bindings": evidence_bindings,
+                "missing_ru_fields": list(getattr(trace.relevant_evidence_set, "missing_ru_fields", []) or []),
                 "internal_recall_eu_recall": round(_recall(internal_recall_eu_ids, relevant), 6),
                 "precision_input_eu_recall": round(_recall(precision_input_eu_ids, relevant), 6),
                 "precision_input_eu_recall_at_20": round(_recall(precision_input_eu_ids[:20], relevant), 6),
@@ -420,6 +442,8 @@ def _evaluate_traces(
                 "precision_input_eu_precision": round(_precision(precision_input_eu_ids, relevant), 6),
                 "final_selected_evidence_recall": round(_recall(final_selected_evidence_ids, relevant), 6),
                 "final_selected_evidence_precision": round(_precision(final_selected_evidence_ids, relevant), 6),
+                "support_evidence_recall": round(_recall(support_evidence_ids, relevant), 6),
+                "support_evidence_precision": round(_precision(support_evidence_ids, relevant), 6),
                 "final_selected_false_positive_count": len(set(final_selected_evidence_ids) - relevant),
                 "final_selected_false_positive_ids": sorted(set(final_selected_evidence_ids) - relevant),
                 "missed_by_internal_recall": sorted(relevant - set(internal_recall_eu_ids)),
@@ -454,6 +478,8 @@ def _evaluate_traces(
             "macro_precision_input_eu_precision": macro("precision_input_eu_precision"),
             "macro_final_selected_evidence_recall": macro("final_selected_evidence_recall"),
             "macro_final_selected_evidence_precision": macro("final_selected_evidence_precision"),
+            "macro_support_evidence_recall": macro("support_evidence_recall"),
+            "macro_support_evidence_precision": macro("support_evidence_precision"),
             "avg_final_selected_evidence_count": round(
                 sum(item["final_selected_evidence_count"] for item in per_request) / max(1, len(per_request)),
                 6,
@@ -474,11 +500,13 @@ def _evaluate_traces(
     }
 
 
-def _compact_evidence_hit(candidate: object, rank: int) -> dict:
+def _compact_evidence_hit(candidate: object, rank: int, binding_by_id: dict[str, dict] | None = None) -> dict:
     evidence_unit = candidate.evidence_unit
+    binding = (binding_by_id or {}).get(evidence_unit.evidence_id, {})
     return {
         "rank": rank,
         "evidence_id": evidence_unit.evidence_id,
+        "role": binding.get("role", ""),
         "edit_type": evidence_unit.edit_type,
         "alignment_type": evidence_unit.alignment_type,
         "candidate_score": candidate.score,
@@ -557,8 +585,21 @@ def _write_outputs(
                     "request_id": trace.request_id,
                     "request_text": trace.request_text,
                     "relevant_evidence_count": len(trace.relevant_evidence_set.relevant_evidence),
+                    "selected_evidence_ids": {
+                        "support": _evidence_ids_by_role(trace.relevant_evidence_set, "support_evidence_ids"),
+                        "contradict": _evidence_ids_by_role(trace.relevant_evidence_set, "contradict_evidence_ids"),
+                    },
+                    "missing_ru_fields": list(getattr(trace.relevant_evidence_set, "missing_ru_fields", []) or []),
+                    "evidence_bindings": _evidence_binding_dicts(trace.relevant_evidence_set),
                     "evidence_units": [
-                        _compact_evidence_hit(candidate, rank)
+                        _compact_evidence_hit(
+                            candidate,
+                            rank,
+                            {
+                                item.get("evidence_id"): item
+                                for item in _evidence_binding_dicts(trace.relevant_evidence_set)
+                            },
+                        )
                         for rank, candidate in enumerate(trace.relevant_evidence_set.relevant_evidence, start=1)
                     ],
                 }
@@ -576,6 +617,11 @@ def _write_outputs(
                     "query_view_names": list(getattr(trace, "query_view_names", []) or []),
                     "internal_recall_eu_ids": _ids(trace.internal_recall_hits),
                     "precision_input_eu_ids": _ids(trace.precision_input_hits),
+                    "final_selected_evidence_ids": _relevant_ids(trace.relevant_evidence_set),
+                    "support_evidence_ids": _evidence_ids_by_role(trace.relevant_evidence_set, "support_evidence_ids"),
+                    "contradict_evidence_ids": _evidence_ids_by_role(trace.relevant_evidence_set, "contradict_evidence_ids"),
+                    "evidence_bindings": _evidence_binding_dicts(trace.relevant_evidence_set),
+                    "missing_ru_fields": list(getattr(trace.relevant_evidence_set, "missing_ru_fields", []) or []),
                     "timings": _trace_stage_timings(trace),
                     "precision_input_eu_candidates": [
                         _compact_precision_input_hit(hit, rank)

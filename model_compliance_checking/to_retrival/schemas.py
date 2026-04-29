@@ -136,10 +136,36 @@ class RelevantEvidenceCandidate:
 
 
 @dataclass
+class EvidenceBinding:
+    evidence_id: str
+    role: str = "support"
+    covered_ru_fields: list[str] = field(default_factory=list)
+    relation_to_ru: str = ""
+    selection_reason: str = ""
+    sufficiency: str = "weak"
+    confidence: float = 0.0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "evidence_id": self.evidence_id,
+            "role": self.role,
+            "covered_ru_fields": list(self.covered_ru_fields),
+            "relation_to_ru": self.relation_to_ru,
+            "selection_reason": self.selection_reason,
+            "sufficiency": self.sufficiency,
+            "confidence": self.confidence,
+        }
+
+
+@dataclass
 class RelevantEvidenceSet:
     request_id: str
     request_text: str
     relevant_evidence: list[RelevantEvidenceCandidate] = field(default_factory=list)
+    evidence_bindings: list[EvidenceBinding] = field(default_factory=list)
+    support_evidence_ids: list[str] = field(default_factory=list)
+    contradict_evidence_ids: list[str] = field(default_factory=list)
+    missing_ru_fields: list[str] = field(default_factory=list)
     coverage: dict[str, bool] = field(default_factory=dict)
     missing_slots: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
@@ -150,6 +176,10 @@ class RelevantEvidenceSet:
             "request_text": self.request_text,
             "coverage": dict(self.coverage),
             "missing_slots": list(self.missing_slots),
+            "missing_ru_fields": list(self.missing_ru_fields),
             "notes": list(self.notes),
+            "support_evidence_ids": list(self.support_evidence_ids),
+            "contradict_evidence_ids": list(self.contradict_evidence_ids),
+            "evidence_bindings": [binding.to_dict() for binding in self.evidence_bindings],
             "relevant_evidence": [candidate.to_dict() for candidate in self.relevant_evidence],
         }
