@@ -1,0 +1,69 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-203305-8640597f4f74-interactive-audit\\request_units.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-203305-8640597f4f74-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-23"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit是位于'偏差分析与门控纠偏（Gated Rectification）'节（即第2.2节）开头位置的重写块，其新文本中明确包含对'为什么先做偏差分析再做纠偏'的动机性陈述（'为了进一步研究该失配背后的偏差规律并实施有效干预...'），且编辑类型为rewrite，符合'先补一句'的add/rewrite操作意图；其structural_location_candidate=true且structure_position=23，被检索系统标记为structural_section_start，满足'第2.2节开头'这一硬性位置约束。",
+          "selection_reason": "BLK-23是唯一满足structural_location_candidate=true且location_hard_filter_pass的候选，直接对应请求指定的精确位置（2.2节开头），其新文本中嵌入了目标动机说明，同时体现rewrite操作，覆盖target、location、operation三要素。",
+          "sufficiency": "partial",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.816158,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_23",
+          "new_id": "blk_26",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "33"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "36"
+          ]
+        }
+      ]
+    }
+  ]
+}

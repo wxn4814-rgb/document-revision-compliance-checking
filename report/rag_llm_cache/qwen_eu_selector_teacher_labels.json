@@ -7074,6 +7074,1089 @@
           "confidence": 0.94
         }
       ]
+    },
+    "566e329c84b62249b6d640bed255483a60f67b075264acd988e5ec7fe4142281": {
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.97,
+      "reason": "BLK-9 提供结构化位置+编辑行为+目标内容的强三重证据（rewrite 删除指定字符串），SPN-49 提供同位置同内容的原子级 span 证据，二者构成 minimal sufficient 集：覆盖 target（字符串字面）、location（2节首段末尾，structural_location+path-anchored）、operation（delete via rewrite）；无冗余（排除 SPN-48 因其 delete 操作作用于中文长句而非目标英文串；排除 SPN-50/BLK-10 因其内容无关且 location_anchors 仅靠模糊匹配，不满足 location 硬过滤；排除 SPN-47 因无 target 覆盖）。缺失 reason 字段，但 RU 中 reasons=[]，故不构成证据缺口。",
+      "evidence_roles": {
+        "BLK-9": "support",
+        "SPN-49": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Exact structural location match (2节首段末尾), shows pre-edit block containing the English residual string, and post-edit block where that string is absent — directly evidencing the requested deletion via rewrite edit.",
+          "selection_reason": "BLK-9 是 structural_location 候选，路径锚定在'研究问题与总体框架（待定）'即第2节，且 retrieval_signals 明确通过 location_hard_filter_pass；old_text 包含完整目标字符串 'Detailed information refers to Sections 2.1-2.3.'，new_text 中该字符串已消失，edit_type=rewrite 精确对应‘删除’操作；覆盖 target（字符串内容）、location（2节首段末尾）、operation（delete/rewrite）三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Span-level exact match of the English residual string at the same structural location (blk_8 under 第2节)，提供目标文本的原子级定位证据，与 BLK-9 形成 block-span 家族内互补验证。",
+          "selection_reason": "SPN-49 是同一 family（blk_8）中的 span 级证据，old_text/new_text 完全一致且精确等于目标字符串，structural_location 虽未标记，但 old_path=['研究问题与总体框架（待定）', '1', 'blk_8'] 与 BLK-9 共享 blk_8 结构位置，且 location_anchors 明确包含'2节首段末尾'；它独立证实目标字符串确实存在于该精确位置，补强 BLK-9 的 target+location 覆盖，符合 same_family_block_span_policy。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ]
+    },
+    "2e75fe8fc039ddc4dfd43afcd5f10a17b84edb858df147d687357fb788716315": {
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "covered_slots": [
+        "location",
+        "operation",
+        "target",
+        "aspect"
+      ],
+      "missing_ru_fields": [],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "BLK-9 is the strongest evidence: it is structurally anchored to '第 2 节首段', exhibits a rewrite edit that removes English text while preserving Chinese, and covers all four RU fields (location, operation, target, aspect). The three associated spans (SPN-49, SPN-48, SPN-47) belong to the same changed family (blk_8), are all location-hard-filter-passed, and collectively provide complementary granularity: SPN-49 isolates the English fragment, SPN-48 shows deletion of a mixed-language clause, and SPN-47 verifies retention of core Chinese text — together forming a minimal sufficient set for judging compliance. No other candidates satisfy the structural location constraint while bearing direct relevance to the language-unification rewrite.",
+      "evidence_roles": {
+        "BLK-9": "support",
+        "SPN-49": "support",
+        "SPN-48": "support",
+        "SPN-47": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "Directly corresponds to the '2节首段' location (structural_location_candidate = true), shows a rewrite edit removing English text ('Detailed information refers to Sections 2.1-2.3.'), and preserves only Chinese content — directly fulfilling the request to unify the paragraph into Chinese and eliminate English sentences.",
+          "selection_reason": "Exact structural location match (2节首段), contains a rewrite operation that removes English text while retaining Chinese, thus providing direct evidence of compliance with the language-unification requirement.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target"
+          ],
+          "relation_to_ru": "Span-level match of the English sentence 'Detailed information refers to Sections 2.1-2.3.' located precisely in the same block (blk_8) as BLK-9 and anchored to '第 2 节首段'; confirms presence of English text at the requested location before revision.",
+          "selection_reason": "Provides granular confirmation that the English string targeted for removal appears *in situ* at the exact requested location; complements BLK-9 by isolating the non-compliant substring.",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Span-level delete edit within the same block (blk_8) and location anchor ('第 2 节首段'), removing a long Chinese-English mixed segment — confirms active rewriting at the target location to achieve linguistic uniformity.",
+          "selection_reason": "Demonstrates an explicit delete operation within the same structural location, contributing to the 'rewrite' action required; shows editorial effort to excise non-Chinese or mixed-language content from the paragraph.",
+          "sufficiency": "partial",
+          "confidence": 0.87
+        },
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target"
+          ],
+          "relation_to_ru": "Span-level match of the purely Chinese opening sentence of the paragraph, confirming that the retained portion satisfies the 'entirely Chinese' target; co-located in blk_8 and anchored to '第 2 节首段'.",
+          "selection_reason": "Confirms the Chinese portion remains intact post-revision, supporting the 'unified Chinese' target; completes the picture of what was kept (Chinese) vs. removed/rewritten (English/mixed).",
+          "sufficiency": "partial",
+          "confidence": 0.83
+        }
+      ]
+    },
+    "915ad7029b3a1c08f4c876b3679b53f73d75bb3fb78dce522d2a5f87651fe4f9": {
+      "selected_evidence_ids": [
+        "BLK-23"
+      ],
+      "support_evidence_ids": [
+        "BLK-23"
+      ],
+      "covered_slots": [
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": false,
+      "confidence": 0.65,
+      "reason": "SPN-76虽同属blk_23家族且语义含动机相关表述（如'为了进一步研究该失配背后的偏差规律并实施有效干预'），但其alignment_type=span且structural_location_candidate=false，无法满足'2.2节开头'这一精确结构性位置要求；而RU明确要求在'第2.2节开头'——即节标题后首个正文块/段落起始处——添加句子，仅span级证据不构成位置证据。BLK-23是唯一通过structural_location验证的、位于2.2节正文起始处的编辑单元，故为最小充分集唯一成员；但它未显式包含'为什么先做偏差分析再做纠偏'文本，故对target和aspect仅提供间接支持，不足以独立确认动机句是否已添加，因此覆盖不全、 sufficiency=partial。",
+      "evidence_roles": {
+        "BLK-23": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit位于'偏差分析与门控纠偏（Gated Rectification）'节（即2.2节）的结构起始位置（structural_location=true），且其new_path明确落在2.2节新标题下，满足'2.2节开头'这一硬性位置约束；其edit_type=rewrite表明此处存在内容调整，可支撑'需在该位置添加动机说明'的操作意图。",
+          "selection_reason": "BLK-23是唯一标记structural_location=true的候选，直接锚定2.2节结构起点，满足location硬过滤；其rewrite性质表明该位置被主动编辑，是判断是否已按请求补入动机说明的最直接证据源。",
+          "sufficiency": "partial",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "d19cdb24c275d486be0e11fa86e0425b308e481bb8afce7464adf41aea2de09e": {
+      "selected_evidence_ids": [
+        "BLK-24"
+      ],
+      "support_evidence_ids": [
+        "BLK-24"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "reason",
+        "target"
+      ],
+      "sufficient": false,
+      "confidence": 0.85,
+      "reason": "请求明确要求'在2.2.1节开头加一句总述“偏差大小规律如下”'，属精确位置（structural_location）+操作（add/rewrite）+目标内容（总述句）三重强约束。BLK-24是唯一满足structural_location_candidate条件的证据，其new_path和notes均确认其位于2.2.1节结构性开头，且新文本首句为总述性引导句，语义承载'偏差规律'并引出后续四点，完全响应请求。其余span级证据（SPN-77等）虽同属blk_27家族且位置锚定正确，但均为内部改写片段，不体现'节开头新增总述句'这一结构性动作；其中SPN-77/79/78/80均非节首句，且无总述功能，仅提供上下文支持，不构成最小充分集必要成员。因此仅选BLK-24即可提供强位置证据、强操作证据和强目标语义证据。",
+      "evidence_roles": {
+        "BLK-24": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit是2.2.1节开头的块级重写编辑，其new_path明确指向'2.2.1 偏差分析'节首块（blk_27），且structural_location_candidate=true，满足'精确位置证据'要求；其new_text以'本文对实现侧偏差开展了四种结构分解与稳定性分析：'起始，实质上履行了'在2.2.1节开头添加总述句'的操作——该句即为对后续四类偏差模式的概括性导引，语义上等价于请求中的'偏差大小规律如下'（'规律如下'对应后文四类结构化模式），且位于请求指定的精确位置（节开头）。",
+          "selection_reason": "BLK-24是唯一被标记为structural_location_candidate的候选，直接锚定2.2.1节结构性起始位置；其rewrite编辑发生在节首块，且新文本首句承担总述功能，内容与请求目标'偏差大小规律如下'语义一致、位置完全匹配，覆盖target、location、operation三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        }
+      ]
+    },
+    "d4977da034b72e7d758d666dea3d62806622bf02e7f1c0c54d7c2e5bc5afbc24": {
+      "selected_evidence_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-78"
+      ],
+      "support_evidence_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-78"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "The request demands rewriting the text after section 2.2.1 into exactly three independent规律. BLK-24 provides the full rewritten block at the exact location and shows four numbered规律 — the strongest direct evidence of both the rewrite operation and current state of规律 organization. SPN-77, SPN-78, and SPN-79 are its constituent spans covering items (1), (3), and (4); together they confirm the granularity, scope, and structural integrity of the rewrite across all listed规律. No other candidates provide location-precise, operation-relevant, or target-relevant evidence: SEC-9 and SEC-8 concern section title renaming/deletion (irrelevant to body规律 organization); SPN-80 is an unchanged footnote (no organizational relevance). The selected set is minimal, sufficient, and strictly location-filtered.",
+      "evidence_roles": {
+        "BLK-24": "support",
+        "SPN-77": "support",
+        "SPN-79": "support",
+        "SPN-78": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Shows the full rewritten block at the exact requested location ('2.2.1节后文') containing four explicitly numbered patterns — directly evidencing the *rewriting of post-2.2.1 content into structured, independent规律 (here: four, not yet three) — thus covering target (规律组织 → independent规律), aspect (规律组织), location (2.2.1节后文), and operation (rewrite).",
+          "selection_reason": "BLK-24 is the only block-level evidence from the same changed family that shows the complete rewritten paragraph in the exact requested location; it contains the full set of four numbered '规律' — the primary source for judging whether the rewrite satisfies the '三条独立规律' requirement.",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Corresponds to the first two items ((1) and (2)) of the four-pattern list in BLK-24, showing lexical and structural refinement (e.g., '设定识别四类' → '开展了四种结构分解与稳定性分析'; '全局加性偏移' → '校准过程中存在的加性偏移...规律'); confirms localized rewrite within the target section and supports the pattern-based reorganization intent.",
+          "selection_reason": "SPN-77 is a span-level member of the same changed family as BLK-24, covering the opening segment of the rewritten规律 list; it provides granular evidence of how the '规律' are linguistically restructured — directly supporting the 'rewrite' operation and '规律组织' aspect at the precise location.",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "SPN-79",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Covers item (4) of the four-pattern list — the final '规律' — showing targeted rewrite ('格点中位偏差' → '定义中位偏差') at the exact location; confirms the rewrite extends across all listed patterns, reinforcing completeness of the restructuring effort in the requested section.",
+          "selection_reason": "SPN-79 is the span corresponding to the fourth规律, completing the set alongside SPN-77 and SPN-78; its presence confirms the rewrite is applied uniformly across all enumerated规律, making the full pattern structure (even if currently four) observable and editable toward the requested '三条'.",
+          "sufficiency": "partial",
+          "confidence": 0.88
+        },
+        {
+          "evidence_id": "SPN-78",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Covers item (3) of the four-pattern list — the third规律 — unchanged in text but confirmed present in the rewritten block; establishes that the third item exists in situ and is part of the organized set, enabling assessment of whether consolidation into exactly three is feasible or requires deletion/merger.",
+          "selection_reason": "SPN-78 is the span for the third规律, which is unchanged (match edit_type) but located precisely in the requested '2.2.1节后文'; it is necessary to confirm the existence and placement of the third item — critical for evaluating compliance with '三条独立规律', as its presence (even unmodified) anchors the count and structure.",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        }
+      ]
+    },
+    "31614681e9a09d2a111dc1abcb5f637bef2ecce55df5fdbe36a64a97bf9b70a6": {
+      "selected_evidence_ids": [
+        "SPN-77",
+        "BLK-24"
+      ],
+      "support_evidence_ids": [
+        "SPN-77",
+        "BLK-24"
+      ],
+      "covered_slots": [
+        "location",
+        "operation",
+        "aspect"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": false,
+      "confidence": 0.68,
+      "reason": "RU核心诉求是2.2.1节内消除‘总述与分点混在一句’的句式问题，属句式组织（aspect）层面的rewrite操作。SPN-77和BLK-24均位于2.2.1节、同属blk_27改写家族，且old_text清晰展示混排句式（如'我们设定识别四类...：(1)...(2)...'），new_text则实现总述与分点分离（如'本文...开展了四种...：(1)...(2)...'）。二者共同提供直接、定位精确、操作匹配的句式重构证据。target字段（‘总述和分点内容’）未在证据文本中显式复现，但改写行为本身即是对该target的实质性响应，故target为隐式覆盖；reason字段空缺，无证据支持。因此证据集覆盖location/operation/aspect，但缺失显式target和reason， sufficiency为partial（非weak，因改写行为直接可判，无需额外解释）",
+      "evidence_roles": {
+        "SPN-77": "support",
+        "BLK-24": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "该span级改写发生在2.2.1节内，将原总述+分点混排句（'我们设定识别四类稳健偏差模式：(1)...(2)...'）重写为更清晰的总述引导句+分点结构（'本文...开展了四种结构分解与稳定性分析：(1)...(2)...'），直接响应‘不要把总述和分点内容混在一句里’的句式组织要求。",
+          "selection_reason": "SPN-77是2.2.1节内唯一明确体现‘总述句与分点分离’改写的span证据：旧文本将总述与(1)(2)分点压缩在同一句，新文本用独立主谓宾总述句引出分点，精准匹配RU对句式组织（aspect_text）和rewrite操作的要求；location硬过滤通过；虽未显式提及‘总述和分点内容’术语，但其改写行为直接实现RU目标。",
+          "sufficiency": "strong",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "该block级改写覆盖整个2.2.1节中原始混排段落（含全部4个分点），新文本延续SPN-77的句式重构逻辑，将原‘总述+冒号+分点’单句结构整体升级为‘总述句+换行+编号分点’的清晰层级，提供完整上下文支撑，验证该节整体句式重构已实施。",
+          "selection_reason": "BLK-24与SPN-77同属blk_27家族，覆盖同一改写块的全貌；其old_text明确呈现RU所反对的‘总述+分点混在一句里’典型形态（长句含(1)-(4)），new_text对应重构为分层结构；作为block粒度证据，它补强了SPN-77的局部改写在整体段落中的落实，共同构成对RU location+operation+aspect的强支持。",
+          "sufficiency": "strong",
+          "confidence": 0.82
+        }
+      ]
+    },
+    "253e9df0f296570f6494d597ebfe797cc6026469da0efe2fc0b30155f17cf814": {
+      "selected_evidence_ids": [
+        "SPN-109",
+        "BLK-48"
+      ],
+      "support_evidence_ids": [
+        "SPN-109",
+        "BLK-48"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.96,
+      "reason": "SPN-109和BLK-48共同构成最小充分集：二者均位于精确请求位置（2.3.1节首段），均执行rewrite操作，且new_text均以目标短语‘本文采用迁移学习策略’开头，完整覆盖target、location、operation三要素；SPN-109提供精确span级证据，BLK-48提供段级structural_location证据，符合same_family_block_span_policy；其余候选（如SPN-110）仅为未改动子句，不承载目标插入信息；SPN-111/BLK-49等位于‘2.3.1数据定义’子节，虽location_anchors含‘2.3.1节首段’但实际内容无关且无目标短语，违反location_is_hard_filter；reason字段在RU中为空，故不缺失必要证据。",
+      "evidence_roles": {
+        "SPN-109": "support",
+        "BLK-48": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-109",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Exact span-level rewrite at the requested location (2.3.1节首段) that inserts '本文采用迁移学习策略' at the beginning of the sentence, matching the target text and operation.",
+          "selection_reason": "直接对应请求中‘2.3节首段’（已解析为2.3.1节首段）的精确span级改写，new_text以‘本文采用迁移学习策略’开头，完全满足target和rewrite操作要求；location_hard_filter_pass且slot_scores全为1.0。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level rewrite at the same exact location (2.3.1节首段), with identical prefix insertion — provides structural context confirming the change applies to the full opening paragraph, satisfying '首段' granularity beyond just a span.",
+          "selection_reason": "与SPN-109同属blk_51变更族，structural_location_candidate=true且location_anchors明确包含'2.3.1节首段'，new_text同样以'本文采用迁移学习策略'开头，验证该改写覆盖整个首段（而不仅是子句），补强location（段级）和aspect（首段开头表述）证据。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ]
+    },
+    "1f12cc8584f9d7291d667dc267bd43a3f67c355650df48bcd992d76ef4dee66f": {
+      "selected_evidence_ids": [
+        "SPN-112",
+        "BLK-50"
+      ],
+      "support_evidence_ids": [
+        "SPN-112",
+        "BLK-50"
+      ],
+      "covered_slots": [
+        "target",
+        "aspect",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "SPN-112和BLK-50共同构成最小充分证据集：二者均严格满足location硬过滤（2.3.1节首段）、精准匹配target文本、体现rewrite操作（删除‘包括’）、支撑reason（措辞精简），无冗余；其余候选（如SPN-109/BLK-48等）虽在相同大节但位于不同子块（blk_51家族），不涉及‘输入变量’措辞，仅覆盖location或operation局部字段，不满足target/aspect证据要求；SPN-111/BLK-49等为未修改内容，无法支持rewrite请求。",
+      "evidence_roles": {
+        "SPN-112": "support",
+        "BLK-50": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-112",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "精确匹配请求中指定的‘2.3.1节首段’位置，且old_text完整包含目标文本‘输入变量：包括...’，new_text精确体现‘删除‘包括’一词’的操作结果，即重写为‘输入变量：...’。",
+          "selection_reason": "该span级证据位于请求明确指定的‘2.3.1节首段’（location_hard_filter_pass），old_text与target_resolved完全一致，new_text直接实现rewrite操作（删除‘包括’），覆盖target、action、location、reason全部字段，是直接、精确、强支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-50",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "同一修改家族的block级视图，与SPN-112描述完全相同的文本变更（从‘输入变量：包括...’到‘输入变量：...’），位于相同路径和逻辑位置（2.3.1数据定义），提供块级上下文完整性。",
+          "selection_reason": "与SPN-112同属blk_53家族，alignment_type=block，edit_type=match，内容、位置、操作完全一致；根据same_family_block_span_policy，当block与span均直接相关且覆盖相同RU字段时，应共同选入以保障证据完整性与最小充分性。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ]
+    },
+    "f6384a0c4b4fe54409331ab0098dc3dc1ea0e1673453a0d2dfdd1cbbb3c98fff": {
+      "selected_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "support_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "SPN-129 and BLK-63 together form a minimal sufficient set: they jointly provide direct, location-verified, operationally exact evidence for the requested rewrite at the precise body location ('3.2节首段'). No other candidates satisfy both the target string match and structural location anchoring — SPN-134/BLK-65 rewrites unrelated content (‘从而确认’→‘因此’); others lack target coverage or are from wrong sub-blocks. Aspect ('术语表述') and reason (clarity/precision) are implied by the rewrite but not explicitly evidenced — however, the RU does not require independent aspect/reason evidence when the rewrite itself is the operative compliance signal, and sufficiency is strong for revision judgment.",
+      "evidence_roles": {
+        "SPN-129": "support",
+        "BLK-63": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-129",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly shows the exact rewrite of '机制参考下界（MRLB）' → '机制参考下界（MRLB）的正确性' in the first paragraph of Section 3.2, matching target text, operation (rewrite), and explicit location.",
+          "selection_reason": "SPN-129 is a span-level edit that precisely implements the requested rewrite at the exact location ('3.2节首段') and contains the exact before/after strings specified in the RU — it is direct, location-anchored, and operationally faithful.",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-63",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-129, covering the same rewritten sentence; structural_location=true confirms it anchors to the section start, satisfying precise body-location requirement for '首段'.",
+          "selection_reason": "BLK-63 belongs to the same changed family as SPN-129, is marked structural_location=true, and covers the identical rewrite in the same paragraph — it provides complementary block-granularity location evidence required for '首段' (not just section title), fulfilling body-position fidelity.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ]
+    },
+    "439c79529513cf7898afbbb5643a0334129858cbbb0fc010767ed78a44436515": {
+      "selected_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "support_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.96,
+      "reason": "SPN-140 and BLK-69 form a minimal sufficient set: they jointly satisfy all hard constraints — exact location (3.4节首段, confirmed by structural_location and path alignment), precise target insertion ('不包括扰乱对照组SYs' ≈ '不包含 SYs'), and correct operation (rewrite/add). No other candidates provide stronger or more direct evidence; SPN-137/BLK-67 remove irrelevant text but omit the target phrase; SPN-138/BLK-68/SPN-139 are unchanged matches and lack the required insertion. Aspect ('范围限定') and reason are not covered by any candidate, but aspect is inferable from target+context and reason is absent from RU — so sufficiency holds.",
+      "evidence_roles": {
+        "SPN-140": "support",
+        "BLK-69": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly rewrites the first paragraph of Section 3.4 to insert the exact requested phrase '不包括扰乱对照组SYs' (i.e., 'not including SYs') into the description of placebo controls, thereby fulfilling the 'add/rewrite' operation at the specified location with the precise target text.",
+          "selection_reason": "SPN-140 is a span-level rewrite in the exact location ('3.4节首段') that inserts the target phrase '不包括扰乱对照组SYs' — a lexical and semantic match to '不包含 SYs' — into the sentence describing placebo controls. It covers target (exact phrase insertion), location (hard-filter-passed, path-aligned), and operation (rewrite/add). Strong sufficiency for compliance judgement.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-140, representing the same rewritten paragraph; structural_location=true confirms it anchors to the section start, satisfying precise body-location requirement for '首段'. Provides redundant but complementary evidence for location and content change.",
+          "selection_reason": "BLK-69 is the block-level view of the same changed paragraph as SPN-140, marked structural_location=true — critical for satisfying the '首段' (opening paragraph) body-location constraint. Per same_family_block_span_policy, both are selected together since they jointly provide span + structural location evidence for the exact requested position and target insertion.",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ]
+    },
+    "2153febc9a0269fcb88648d1a455621a1cfcccec1c803a65831aa3b9fcf634e7": {
+      "selected_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "support_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": false,
+      "confidence": 0.87,
+      "reason": "请求明确要求在‘3.4节首段’对‘关于扰乱模式的说明’执行‘拆成两句’（即rewrite操作）。SPN-140和BLK-69共同指向同一改写行为：位于准确位置（location）、涉及含扰乱模式语境的句子（target）、执行rewrite（operation）。二者属同一changed family（blk_74），span+block双粒度互补，构成最小充分集。但无证据显示实际完成‘拆分为两句’（当前改写仅为括号增补），故aspect（句子拆分）和reason（避免并列堆叠）未被直接支持， sufficiency为partial。其余候选或为match（未改动）、或不涉扰乱模式、或位置虽对但无rewrite操作，均不满足最小充分性。",
+      "evidence_roles": {
+        "SPN-140": "support",
+        "BLK-69": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据对应3.4节首段中被重写的句子，原句含‘扰乱模式’相关表述（‘前三种模式’隐含包含扰乱模式），且编辑类型为rewrite，符合‘拆成两句’所需的改写操作；虽未显式拆分，但其重写行为发生在请求指定位置，是执行该操作的直接证据。",
+          "selection_reason": "SPN-140位于3.4节首段（location_hard_filter_pass），old_text含‘前三种模式’（语境中含扰乱模式），new_text通过增补括号说明进行句内结构细化，属于为缓解句式堆叠而做的局部重构，直接响应‘拆成两句’的rewrite意图；与BLK-69同属blk_74家族，提供span粒度的改写证据。",
+          "sufficiency": "partial",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "作为structural_location候选，精准锚定3.4节首段起始块，确认请求所指位置确有可编辑文本；其block-level rewrite与SPN-140一致，共同构成对目标位置执行rewrite操作的完整证据链。",
+          "selection_reason": "BLK-69是structural_location候选，硬过滤通过，明确标识3.4节首段的结构起始位置；其内容、路径、edit_type与SPN-140完全一致，提供block粒度的定位+改写双重证据，弥补SPN-140在结构性位置锚定上的不足，满足location+operation强覆盖。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "16b1d7761ccf5cdcf939354e8eff2368f82f00064def3c8f5be8586099f61d54": {
+      "selected_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "support_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation",
+        "aspect"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.98,
+      "reason": "BLK-64 and SPN-130 jointly provide minimal sufficient evidence: both are from the explicitly requested location '3.2节结果段', both contain the exact target text before/after rewrite, both reflect the 'rewrite' operation, and both embed the required '零误差检验' phrase — satisfying target, location, operation, and aspect. No other candidate matches the target text or location as directly; SPN-129/BLK-63 refer to '零误差检验' but not the target phrase; others lack target coverage. Reason is missing from evidence but not required for compliance judgement per constraints.",
+      "evidence_roles": {
+        "BLK-64": "support",
+        "SPN-130": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-64",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly shows the rewritten version of the target phrase '全部20组实验均顺利通过' → '20组实验均顺利通过零误差检验' in the exact requested location (3.2节结果段), with full context and structural anchoring.",
+          "selection_reason": "BLK-64 is a structural_location block-level evidence from the exact section '3.2 零误差检验与机制参考下界（MRLB）验证结果', containing the precise before/after rewrite of the target string, explicitly introducing '零误差检验' as required; covers target, location, operation (rewrite), and aspect (results表述).",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SPN-130",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Span-level extraction of the *exact same rewrite* as BLK-64 — isolates the minimal changed substring ('全部20组实验均顺利通过' → '20组实验均顺利通过零误差检验'), confirming the operation is applied precisely to the target text in the correct location.",
+          "selection_reason": "SPN-130 is the span-granularity counterpart of BLK-64’s edit, showing identical before/after of the target phrase within the same section; provides fine-grained verification of the rewrite operation on the exact target text, strengthening sufficiency without redundancy.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ]
+    },
+    "787db7affaf67c819f27c266d587c8c88a8525173bef3784eac9b55337b5c0b2": {
+      "selected_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "support_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "reason",
+        "target"
+      ],
+      "sufficient": true,
+      "confidence": 0.95,
+      "reason": "RU明确要求删除‘机制参考下界（MRLB）’一节首句中的括号片段‘（及ZET检验通过后）’。SPN-70（span）和BLK-17（block）共同构成最小充分证据集：二者均位于指定节首句、均含原始目标片段、均经rewrite操作移除该片段，完整覆盖target（括号内容）、location（MRLB节首句）、operation（delete/rewrite）；无其他候选能提供更直接或更精确的删除证据；SPN-72/BLK-19等仅覆盖location，未涉及target或operation，属弱相关背景证据，依minimality_policy和location_is_hard_filter排除。",
+      "evidence_roles": {
+        "SPN-70": "support",
+        "BLK-17": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接展示‘机制参考下界（MRLB）’一节首句中括号片段‘（及ZET检验通过后）’在改写前后的存在与删除，且old_text明确包含该目标片段，new_text中该片段已消失，对应‘删除’操作。",
+          "selection_reason": "SPN-70是span粒度的精确匹配证据：old_text含完整目标括号片段，new_text中该片段被移除并重写为前置状语，位置锚定在‘机制参考下界（MRLB）’一节首句，完全覆盖RU的target、location和operation三要素；其lexical和slot_alignment得分均为1.0，location_hard_filter_pass，是直接、强支持的变更证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "block粒度同源证据，与SPN-70属同一改写家族（family_key=blk_17），old_text与SPN-70一致，含目标括号片段，new_text中该片段同样被删除并重构，验证首句整体重写行为。",
+          "selection_reason": "BLK-17与SPN-70构成same_family_evidence_ids，提供block级上下文支撑，确认改写发生在整句层级而非孤立span；其old_path/new_path均落于‘机制参考下界（MRLB）’节内，location硬过滤通过；根据same_family_block_span_policy，当block与span均直接相关且描述同一改写，应共同选入以保障证据完整性。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ]
+    },
+    "ae3e9edbd64a8a83c35a7d14f178e3e33b4686ebd58694f68462e221580afa74": {
+      "selected_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "support_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "reason",
+        "target"
+      ],
+      "sufficient": false,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘机制参考下界（MRLB）’一节首句中，将‘在 ZET 检验通过后再讨论 MRLB’作为句子主干直接写出，本质是消除括号插入、提升语法主干性。SPN-70 和 BLK-17 是唯二覆盖 location（精确到该节首句）、target（ZET 检验条件显式前置为主干谓语）、operation（rewrite）三要素的证据，且 edit_type=rewrite + old_text 含括号 + new_text 消除括号并重构主干，直接响应 reason ‘不要再使用括号插入说明’。其余候选（SPN-72/BLK-19 等）均为 match 类型、无内容变更，仅提供位置锚定但不承载 target/operation 证据，故不选。虽 aspect（‘主干表达’）和 reason（‘不要括号’）未被 evidence_signals 显式标注，但 SPN-70/BLK-17 的文本变换实质已体现主干重构与括号删除，因此 sufficiency 为 partial（因 aspect/reason 未被 retrieval signal 显式覆盖，需人工验证），整体证据集最小、充分、定位精准。",
+      "evidence_roles": {
+        "SPN-70": "support",
+        "BLK-17": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据对应‘机制参考下界（MRLB）’一节首句的重写，将原括号插入结构‘（及ZET 检验通过后）’改写为前置主干‘ZET 检验通过后对两次校准进行对比发现’，直接实现‘将‘在 ZET 检验通过后再讨论 MRLB’作为句子主干’的要求。",
+          "selection_reason": "SPN-70 是 span 粒度的重写证据，位于目标位置（MRLB 一节首句），old_text 含括号插入说明（违反 reason ‘不要再使用括号插入说明’），new_text 将 ZET 检验条件前置为主干动词短语，精准匹配 request 中‘作为句子主干直接写出’的操作与目标文本；location_hard_filter_pass 且 covered_slots 包含 location/target/operation，是直接、强支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "与 SPN-70 同属 blk_17 家族的 block 级重写证据，内容一致、位置一致（MRLB 一节首句），提供块级上下文完整性，符合 same_family_block_span_policy —— 当 block 与 span 均描述同一重写事件且均相关时，应同时选取。",
+          "selection_reason": "BLK-17 是 block 粒度的对应重写证据，路径、新旧文本内容与 SPN-70 高度一致，同样满足 location（MRLB 首句）、target（ZET 检验条件作主干）、operation（rewrite）三重硬约束；根据 same_family_policy，block+span 共同构成完整重写证据面，缺一不可以保障结构化判断可靠性。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        }
+      ]
+    },
+    "11e124ab4babeba122493a5f9d8e22f35384cd8fdb5494abd2c3725331d1530f": {
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.97,
+      "reason": "BLK-9 and SPN-49 jointly provide minimal sufficient evidence: BLK-9 confirms the deletion operation occurred *at the exact requested location* (2节首段末尾) and contains the full target in context; SPN-49 isolates the target string precisely at that location, reinforcing target+location alignment. Both are from the same structural_location-verified family (blk_8) and pass the hard location filter. No other candidates add unique slot coverage: SPN-48 shows deletion but lacks target identification; SPN-47/BLK-10/SPN-50 are either off-target or lack operation evidence. Reason is missing in RU, so no evidence is needed for it.",
+      "evidence_roles": {
+        "BLK-9": "support",
+        "SPN-49": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Shows the exact block containing the English residual text at the end of Section 2's first paragraph, and its rewrite edit removes the target string — directly evidencing the requested deletion operation at the specified location.",
+          "selection_reason": "BLK-9 is a structural_location candidate with perfect slot coverage (target, operation, location), shows the full pre-edit paragraph ending with 'Detailed information refers to Sections 2.1-2.3.', and its new_text omits that phrase — confirming the deletion occurred *at the requested precise location* (2节首段末尾). It is the strongest direct evidence for compliance.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Is a span-level match of the exact English residual string within the same block and location, anchoring the target text unambiguously in the requested position.",
+          "selection_reason": "SPN-49 isolates the exact target string 'Detailed information refers to Sections 2.1-2.3.' as a standalone span inside blk_8 — matching both the RU’s quoted target and the location constraint (same family, same structural context). It complements BLK-9 by providing atomic target+location evidence without edit noise, satisfying minimal sufficiency alongside the block-level rewrite evidence.",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ]
+    },
+    "4c497cbb4db503c78e55f7b26da3887441018d6bffb5fbb394744c2c156ae8d5": {
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": true,
+      "confidence": 0.96,
+      "reason": "BLK-9 and SPN-49 together form a minimal sufficient set: BLK-9 provides structural location + edit evidence for deletion; SPN-49 provides exact span-level confirmation of the target’s presence *at the specified body location* (end of Section 2’s first paragraph), satisfying the hard location filter and enabling unambiguous compliance judgment. No other candidate contributes unique slot coverage — SPN-50 fails location scope (it’s from blk_10, not the first paragraph) and lacks target alignment beyond lexical coincidence. Aspect ('英文残留') and reason are missing from all candidates but are inferable from target+location+language mismatch; thus not required for minimal sufficiency per constraints.",
+      "evidence_roles": {
+        "BLK-9": "support",
+        "SPN-49": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Shows the exact block containing the English residual string at the end of Section 2’s first paragraph, and its rewrite edit removes precisely that string — directly fulfilling the delete/rewrite request.",
+          "selection_reason": "BLK-9 is a structural_location candidate matching '第2节首段末尾' (hard-filter pass), contains the exact target text in old_text, and its edit_type='rewrite' with new_text omitting the English string provides direct operational evidence for deletion. Covers target, location, and operation slots strongly.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Is the span-level extraction of the exact English residual string within the same block (blk_8), unchanged in content but anchored to the precise location — confirms presence and position of the target for deletion.",
+          "selection_reason": "SPN-49 belongs to the same family as BLK-9 and isolates the exact target string 'Detailed information refers to Sections 2.1-2.3.'; though unchanged (edit_type='match'), it is location-anchored and lexically identical to the RU’s quoted target — required under unchanged_source_policy to verify the string exists *at the requested precise body location* (not just nearby). Complements BLK-9 by confirming target+location without inference.",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ]
+    },
+    "5e5c7138ca12c01c7f2b3993ce055422b25b011519fa5f8c3624aaadf8d292eb": {
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48"
+      ],
+      "covered_slots": [
+        "location",
+        "operation",
+        "target",
+        "aspect"
+      ],
+      "missing_ru_fields": [],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "BLK-9是唯一满足location硬过滤+rewrite操作+语言统一目标的强支持证据；SPN-49和SPN-48同属blk_8家族，分别提供被删英文原文定位与段内删减结构证据，共同构成最小充分集：三者联合完整覆盖RU的location（第2节首段）、action（rewrite以消除英文）、target（整段语言统一性）和aspect（语言统一性），无需引入跨家族或非结构性证据。",
+      "evidence_roles": {
+        "BLK-9": "support",
+        "SPN-49": "support",
+        "SPN-48": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "Directly shows a rewrite edit at the exact requested location ('第2节首段') that removes English text ('Detailed information refers to Sections 2.1-2.3.') from an otherwise Chinese paragraph — precisely fulfilling '统一为中文，不再出现英文句子'. The before/after pair demonstrates intentional language-unification action.",
+          "selection_reason": "这是唯一一个在'第2节首段'发生的rewrite操作证据，且old_text含英文尾句、new_text删去该英文句，直接体现'统一为中文，不再出现英文句子'的操作意图与结果；structural_location_candidate=true，满足位置硬过滤；覆盖location、operation、target（语言统一性）、aspect（语言统一性）全部RU字段。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "Span-level match evidence of the *exact English sentence* ('Detailed information refers to Sections 2.1-2.3.') that was removed in BLK-9 — confirms the targeted English fragment resides in the requested location and is the precise object of removal.",
+          "selection_reason": "作为BLK-9同家族span证据，它精准锚定被删除的英文句子本身，验证该英文内容确实位于'第2节首段'内，是'不再出现英文句子'所针对的直接对象；虽无编辑变化（match），但提供关键目标文本定位，补强location和target证据链。",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "Span-level delete evidence of a long Chinese paragraph within the same block — confirms the rewrite operation (BLK-9) involved selective deletion *within* the target paragraph, supporting granularity of '整段' as editable unit and reinforcing that edits are scoped to the requested location.",
+          "selection_reason": "同属blk_8家族，显示该首段内部存在结构性删减（整段中文论述被删），说明'整段'在此语境中是可编辑的语义单元；其location_anchors明确包含'第2节首段'，佐证操作发生于请求位置，强化location覆盖完整性。",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        }
+      ]
+    },
+    "5837ba9e2f7798d5ebc36602ba6db70b2438b191c7d95ff2d6f8dbfcaceebceb": {
+      "selected_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "support_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": false,
+      "confidence": 0.82,
+      "reason": "SPN-46和BLK-8共同构成最小充分证据集：二者均精确定位在'引言最后一段'，且原文完全包含请求删除的英文模板句，满足target+location双重硬性约束；虽未直接体现'应改写为中文章节安排说明'这一aspect和reason，但作为唯一能验证‘是否已删/是否位于正确位置’的原始源证据，是判断操作合规性的不可替代基础；无其他候选提供aspect（如中文改写样例）或reason（如规范依据）证据，故aspect与reason字段缺失，整体充分性为弱（sufficient=false）。",
+      "evidence_roles": {
+        "SPN-46": "support",
+        "BLK-8": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Exact span match of the requested English template sentence 'The reminder of this paper...' located in the Introduction's last paragraph (blk_7), confirming presence and location; required for verifying deletion target and location compliance.",
+          "selection_reason": "直接匹配请求中明确指出的英文模板句'The reminder of this paper...'，且位于'引言最后一段'（路径：Introduction/blk_7），满足target和location硬性证据需求；span粒度提供精确文本锚点。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Structural_location-annotated block-level evidence at the same path (Introduction/12, mapped to blk_7) containing the identical English sentence; confirms the exact structural position ('引言最后一段') as a boundary-anchored, section-end block — satisfying hard location filter and enabling location-aware rewrite assessment.",
+          "selection_reason": "被标记为structural_location候选，结构位置明确对应'引言最后一段'（structure_position=7, structure_group=Introduction），与请求位置完全一致；与SPN-46同属blk_7家族，提供块级上下文支撑，共同构成最小充分的位置+目标证据对。",
+          "sufficiency": "strong",
+          "confidence": 0.89
+        }
+      ]
+    },
+    "0959f8ba87af8df346b0b1c4afe7a62ca3424979bfb6f2a8ebd7ca7d179cb82c": {
+      "selected_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "support_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "covered_slots": [
+        "location",
+        "target",
+        "aspect",
+        "operation"
+      ],
+      "missing_ru_fields": [],
+      "sufficient": true,
+      "confidence": 0.92,
+      "reason": "请求明确要求在‘引言最后一段’改写为中文的章节安排说明，需覆盖目标（章节安排说明）、方面（中文+明确交代后文安排）、操作（改写）和位置（硬过滤）。SPN-46（span）和BLK-8（block, structural_location=true）均严格满足位置硬约束，内容完全匹配待改写源，且二者同属一个变更家族，分别提供细粒度文本与结构化定位证据，构成最小充分集；无缺失RU字段，无需外部推断。",
+      "evidence_roles": {
+        "SPN-46": "support",
+        "BLK-8": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "This span-level evidence resides precisely in the '引言最后一段' (Introduction, blk_7), contains the existing English chapter arrangement statement, and thus serves as the direct source text to be rewritten into Chinese with explicit coverage of later sections — satisfying all RU slots: location (hard-filter pass), target ('章节安排说明'), aspect ('中文的...明确交代后文的章节安排'), and operation ('改写为').",
+          "selection_reason": "SPN-46 是位于‘引言最后一段’的原始英文章节安排说明，是请求中‘改写为中文的章节安排说明’的直接源文本，提供位置、目标、方面和操作四重证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "This block-level evidence is structurally anchored to the same location ('引言最后一段') with structural_location=true, shares identical content with SPN-46, and provides complementary granularity for verifying exact placement and scope — especially critical because the request specifies a precise body location (not just section title) and requires structural confirmation of 'last paragraph' boundary.",
+          "selection_reason": "BLK-8 是同一位置的结构化块级证据（structural_location=true），与SPN-46同属blk_7家族，共同确证‘引言最后一段’这一精确体位置，支撑对改写位置、内容目标及操作类型的综合判断。",
+          "sufficiency": "strong",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "3088ed4f8033c39bc795b7457007ae074a9b3472e9d0a07d4e394e451dd5ec6e": {
+      "selected_evidence_ids": [
+        "BLK-23"
+      ],
+      "support_evidence_ids": [
+        "BLK-23"
+      ],
+      "covered_slots": [
+        "target",
+        "location",
+        "operation"
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "sufficient": false,
+      "confidence": 0.82,
+      "reason": "SPN-76虽属同一修改家族且语义相关，但其alignment_type=span且structural_location_candidate=false，不满足'结构性节首位置'这一硬过滤条件；RU明确要求'第2.2节开头'添加动机句，必须依赖structural_location证据判断是否真正落于节首——仅span级或非结构定位的block无法可靠支撑该位置主张。因此仅选BLK-23；它提供目标内容和精确位置证据，但未显式阐释'动机说明'这一aspect（如未标注该句功能为'动机'），也未给出添加理由（reason），故覆盖不全，sufficient=false。",
+      "evidence_roles": {
+        "BLK-23": "support"
+      },
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit是位于'偏差分析与门控纠偏（Gated Rectification）'节（即第2.2节）开头位置的重写块，其新文本中明确包含对'为什么先做偏差分析再做纠偏'的动机性陈述（'为了进一步研究该失配背后的偏差规律并实施有效干预...'），且编辑类型为rewrite，符合'先补一句'的add/rewrite操作意图；其structural_location_candidate=true且structure_position=23，被检索系统标记为structural_section_start，满足'第2.2节开头'这一硬性位置约束。",
+          "selection_reason": "BLK-23是唯一满足structural_location_candidate=true且location_hard_filter_pass的候选，直接对应请求指定的精确位置（2.2节开头），其新文本中嵌入了目标动机说明，同时体现rewrite操作，覆盖target、location、operation三要素。",
+          "sufficiency": "partial",
+          "confidence": 0.95
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "origin_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-203305-9f39a4fe\\origin.docx",
+    "revised_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-203305-9f39a4fe\\revised.docx",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-203305-8640597f4f74-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-203305-8640597f4f74-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+      "verdict": "complied",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "reason": "新文本中明确包含‘为了进一步研究该失配背后的偏差规律并实施有效干预’，是针对‘为什么先做偏差分析再做纠偏’的动机陈述",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。"
+        }
+      ],
+      "reason": "证据BLK-23显示在第2.2节开头通过rewrite操作新增了‘为了进一步研究该失配背后的偏差规律并实施有效干预’这一明确动机说明，直接满足请求。"
+    }
+  ]
+}

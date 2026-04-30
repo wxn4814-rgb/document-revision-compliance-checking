@@ -1,0 +1,101 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 4,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 4,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C07-RU01",
+      "request_text": "MAE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "该span位于结果部分且是MAE全文首次出现处，但仅将MAE从列表式引入改为前置嵌入，未添加任何定义性内容（如全称、解释、公式），不符合‘补充说明’作为定义请求的本质要求。"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "作为SPN-146所在语义块的完整重写版本，同样仅优化句式结构与指标呈现顺序，未插入MAE的定义、全称或语义解释，无法满足‘首次出现时补充说明’中对定义性内容的刚性需求。"
+        }
+      ],
+      "reason": "请求明确要求在 MAE 首次出现时‘补充说明’，即提供定义（如全称、公式、测量语义等），属于典型的定义/含义类请求。但 SPN-146 和 BLK-71 的改写仅将 MAE 从被动罗列（'采用MAE、MRE...'）前置为嵌入式提及（'在MAE、MRE...上进行对比'），仍属指标名称的语法性引入，未给出任何定义性信息（如 'MAE（Mean Absolute Error）' 或 '平均绝对误差' 等）。依据判定规则：仅描述指标用途/上下文/并列关系，不构成定义；函数、角色、使用场景均不满足定义要求。因此，尽管位置与操作（rewrite at first occurrence）符合，但内容未满足‘补充说明（定义）’这一核心语义诉求。"
+    },
+    {
+      "request_id": "C07-RU02",
+      "request_text": "MRE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "该证据显示在 MRE 首次出现处（结果部分 5.5 节）进行了 rewrite 操作，但新旧文本均仅将 MRE 列为指标名称之一，未提供任何定义性内容，故反向证实定义未被补充。"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "作为 SPN-146 的块级上下文，完整呈现了修订前后段落，确认 MRE 仍以无解释的缩写形式首次出现，且全文未见插入定义句、括号注释或脚注等定义载体。"
+        }
+      ],
+      "reason": "请求明确要求在 MRE 首次出现时‘补充说明’其定义，即提供定义性内容（如全称、公式、测量含义等）。但 SPN-146 和 BLK-71 所示的修订仅将‘评价指标：采用MAE、MRE、RMSE、R²四类指标’这一罗列式表述，整合进主句（‘在MAE、MRE、RMSE、R²四类指标上进行对比’），属句式优化与语序重组，未增加任何关于 MRE 的定义信息（如 Mean Relative Error 全称、计算方式、量纲、物理/统计含义等）。该修改仅涉及‘如何提及 MRE’，而非‘解释 MRE 是什么’，不符合‘定义’请求的本质边界。"
+    },
+    {
+      "request_id": "C07-RU03",
+      "request_text": "RMSE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "evidence_id": "SPN-130",
+          "role": "support",
+          "reason": "位于结果部分 RMSE 首次出现处（‘加权RMSE趋近于0’），但仅通过重写上下文增强可读性，未提供任何定义性内容，反向证实定义未被补充。"
+        },
+        {
+          "evidence_id": "BLK-64",
+          "role": "support",
+          "reason": "同属 SPN-130 改写家族，新增句子‘测试一下能不能识别出该条新增内容’为占位测试文本，非定义性内容；整体仍缺乏 RMSE 的名称、公式或语义解释。"
+        },
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "虽在结果部分指标列表中再次出现 RMSE，但改写仅将指标名称并入主句，未对 RMSE 单独给出定义，不符合‘首次出现时补充定义’的核心要求。"
+        }
+      ],
+      "reason": "请求明确要求在 RMSE 首次出现时‘补充说明’其定义，即需提供定义性内容（如全称 Root Mean Square Error、计算公式、误差含义等）。所有支持证据（SPN-130、BLK-64、SPN-146、BLK-71）均为 rewrite 类型编辑，仅优化句式结构或整合信息（如将‘加权RMSE趋近于0’嵌入‘零误差检验’语境，或将指标列表从分句整合进主句），但均未添加任何定义性文字——既无全称展开，无公式，无变量解释，无语义说明。根据定义边界规则，功能描述（如‘作为评价指标’）、上下文强化（如‘加权RMSE趋近于0’）或列表呈现（如‘MAE、MRE、RMSE、R²四类指标’）均不构成定义。因此，在已充分覆盖‘结果部分’及‘RMSE首次出现处’的强证据下，可确证定义缺失，故判定 not_complied。"
+    },
+    {
+      "request_id": "C07-RU04",
+      "request_text": "R² 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-127",
+          "role": "support",
+          "reason": "该span精准定位R²在结果部分的首次出现位置（‘而R²显著提升’），是判断‘是否在此处补充定义’的关键锚点；但其new_text中无任何定义性内容，仅作句式微调，直接证明定义未被补充。"
+        },
+        {
+          "evidence_id": "BLK-62",
+          "role": "support",
+          "reason": "该block提供SPN-127所在完整上下文，确认R²首次出现于结果部分且未伴随任何定义性插入（如括号释义、公式或语义解释），强化了‘首次出现处无定义’这一事实。"
+        }
+      ],
+      "reason": "请求明确要求在R²首次出现时‘补充说明’其定义，即提供定义性内容（如全称、公式、统计含义等）。证据SPN-127与BLK-62均显示R²在‘结果部分→3.1完美校准收敛情况’中首次出现，且编辑为rewrite（删‘则’、调整句式），但new_text中仅保留‘R²显著提升’这一用法性表述，未添加任何定义性语句（如‘R²（决定系数）’‘R² = 1 − SSR/SST’或对其统计意义的解释）。根据定义边界规则，仅呈现术语的使用、位置或句式微调，不构成‘补充说明’；功能/效果描述（如‘显著提升’）不能替代定义。因此，在已充分定位并覆盖首次出现处的前提下，证据明确显示定义缺失，应判为not_complied。"
+    }
+  ]
+}

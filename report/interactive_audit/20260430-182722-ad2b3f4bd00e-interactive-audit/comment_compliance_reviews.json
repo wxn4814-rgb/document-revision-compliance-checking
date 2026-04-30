@@ -1,0 +1,39 @@
+{
+  "source": {
+    "origin_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-192052-a4e2a642\\origin.docx",
+    "revised_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-192052-a4e2a642\\revised.docx",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-182722-ad2b3f4bd00e-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-182722-ad2b3f4bd00e-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "satisfied": [
+          "并将整段统一为中文，不再出现英文句子"
+        ],
+        "not_complied": [
+          "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除"
+        ]
+      },
+      "blocking_ru": [
+        "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除"
+      ],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "reason": "RU01明确要求删除英文残留，但证据显示该字符串仍存在于新文本中，未执行删除操作，构成阻塞性不满足。"
+    }
+  ]
+}

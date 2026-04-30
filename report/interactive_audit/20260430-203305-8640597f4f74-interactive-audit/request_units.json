@@ -1,0 +1,40 @@
+{
+  "source": {
+    "request_comment": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容",
+      "target": {
+        "text_source": "“为什么先做偏差分析再做纠偏”的动机说明",
+        "target_explicit": "为什么先做偏差分析再做纠偏",
+        "target_resolved": null,
+        "aspect_text": "动机说明"
+      },
+      "action": {
+        "text_source": "先补一句",
+        "suggestion_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2.2 节开头",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节开头"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "第 2.2 节开头请先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

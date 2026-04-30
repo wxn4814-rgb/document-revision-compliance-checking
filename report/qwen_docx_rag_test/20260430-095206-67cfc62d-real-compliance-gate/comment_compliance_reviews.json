@@ -1,0 +1,56 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 2,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 2,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "TEL202",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "TEL202-RU01"
+        ]
+      },
+      "blocking_ru_ids": [
+        "TEL202-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "reason": "英文模板句“The reminder of this paper...”在修订后仍保留，删除要求未满足，导致整个评论未被解决。"
+    },
+    {
+      "comment_id": "TEL204",
+      "comment_text": "第 2.2.1 小节开头请先加一句总述“偏差大小规律如下”，再把后文整理为三条独立规律，不要把总述和分点内容混在一句里。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "TEL204-RU03"
+        ]
+      },
+      "blocking_ru_ids": [
+        "TEL204-RU03"
+      ],
+      "key_evidence_ids": [
+        "SPN-77",
+        "BLK-24"
+      ],
+      "reason": "RU03明确要求总述与分点不得混在同一句，但证据显示仍混在同一结构中，该核心要求未满足。"
+    }
+  ]
+}

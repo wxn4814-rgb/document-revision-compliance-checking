@@ -1,0 +1,30 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "counts": {
+    "ru_decisions": 18,
+    "comment_decisions": 10
+  },
+  "ru_summary": {
+    "total_requests": 18,
+    "complied": 8,
+    "partially_complied": 0,
+    "not_complied": 9,
+    "insufficient_evidence": 1
+  },
+  "comment_summary": {
+    "total_comments": 10,
+    "complied": 3,
+    "partially_complied": 1,
+    "not_complied": 6,
+    "insufficient_evidence": 0
+  },
+  "timings": {
+    "load_inputs_seconds": 0.002616,
+    "ru_gate_seconds": 84.523814,
+    "comment_gate_seconds": 36.752337,
+    "total_test_seconds": 123.867266
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "TEL210",
+      "comment_text": "“机制参考下界（MRLB）”一节首句请删除括号片段“（及ZET检验通过后）”，并将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出，不要再使用括号插入说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "TEL210-RU01"
+        ]
+      },
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "reason": "评论要求删除括号片段，RU01确认该片段已被删除且句子主干已按要求重构。"
+    }
+  ]
+}

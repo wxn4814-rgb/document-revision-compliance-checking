@@ -1,0 +1,72 @@
+{
+  "source": {
+    "request_comment": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。"
+  },
+  "counts": {
+    "request_units": 2
+  },
+  "request_units": [
+    {
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式",
+      "target": {
+        "text_source": "“The reminder of this paper...”",
+        "target_explicit": "The reminder of this paper...",
+        "target_resolved": null,
+        "aspect_text": "英文模板句"
+      },
+      "action": {
+        "text_source": "需要删除",
+        "suggestion_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言最后一段",
+        "location_explicit": [
+          "引言"
+        ],
+        "location_resolved": [
+          "引言最后一段"
+        ]
+      },
+      "reasons": [
+        "不应保留该英文句式"
+      ],
+      "comment_id": "C01",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "改写为中文的章节安排说明，明确交代后文的章节安排",
+      "target": {
+        "text_source": "章节安排说明",
+        "target_explicit": "后文的章节安排",
+        "target_resolved": null,
+        "aspect_text": "中文的章节安排说明"
+      },
+      "action": {
+        "text_source": "改写为",
+        "suggestion_text": "改写为中文的章节安排说明，明确交代后文的章节安排",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言最后一段",
+        "location_explicit": [
+          "引言"
+        ],
+        "location_resolved": [
+          "引言最后一段"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "request_id": "C01-RU02"
+    }
+  ]
+}

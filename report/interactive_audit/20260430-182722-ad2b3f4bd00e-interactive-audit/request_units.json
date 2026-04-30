@@ -1,0 +1,69 @@
+{
+  "source": {
+    "request_comment": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。"
+  },
+  "counts": {
+    "request_units": 2
+  },
+  "request_units": [
+    {
+      "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+      "target": {
+        "text_source": "“Detailed information refers to Sections 2.1-2.3.”",
+        "target_explicit": "Detailed information refers to Sections 2.1-2.3.",
+        "target_resolved": null,
+        "aspect_text": "英文残留"
+      },
+      "action": {
+        "text_source": "需要删除",
+        "suggestion_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节首段末尾",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节首段末尾"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "并将整段统一为中文，不再出现英文句子",
+      "target": {
+        "text_source": "整段",
+        "target_explicit": null,
+        "target_resolved": "语言统一性",
+        "aspect_text": "语言统一性"
+      },
+      "action": {
+        "text_source": "统一为中文，不再出现英文句子",
+        "suggestion_text": "将整段统一为中文，不再出现英文句子",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "第 2 节首段",
+        "location_explicit": [
+          "第2节"
+        ],
+        "location_resolved": [
+          "第2节首段"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除，并将整段统一为中文，不再出现英文句子。",
+      "request_id": "C01-RU02"
+    }
+  ]
+}

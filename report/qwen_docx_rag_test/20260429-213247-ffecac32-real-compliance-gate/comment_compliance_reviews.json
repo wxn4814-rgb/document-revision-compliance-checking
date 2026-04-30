@@ -1,0 +1,165 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 6,
+    "complied": 3,
+    "partially_complied": 1,
+    "not_complied": 1,
+    "insufficient_evidence": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断目前写得比较直接，但缺少明确的文献依据，建议作者补充相应引用。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C01-RU01），且其明确要求——在引言中为指定论断补充文献引用——已被完全满足：证据BLK-3和SPN-18共同证实，原文引言中目标句子末尾已新增规范引用标记[4]，操作精准、位置准确、依据充分。无其他RU需评估，故整体评论判定为complied。",
+      "notes": [
+        "RequestComment结构单一，无嵌套或并列请求点；RU-level决策高度一致且证据确凿；无需降级为partially_complied或not_complied。"
+      ]
+    },
+    {
+      "comment_id": "C02",
+      "comment_text": "第 2 节标题中似乎仍保留了“待定”这样的编辑痕迹，这部分需要在正式版本中清理掉。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C02-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C02-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C02-RU01），明确要求清理第2节标题中的‘待定’编辑痕迹；RU级判断为not_complied，且证据SEC-3确证‘待定’字样在新旧文本中均完整保留，未作任何修改，构成直接反证。因此整个评论未被满足，应判定为not_complied。",
+      "notes": [
+        "RU唯一且明确，无歧义或冲突；无需降级为partially_complied或insufficient_evidence。"
+      ]
+    },
+    {
+      "comment_id": "C03",
+      "comment_text": "2.2 节一开始就进入公式推导，阅读上略显突兀，建议作者先补充一点关于偏差分解动机的说明。",
+      "verdict": "insufficient_evidence",
+      "verdict_label": "证据不足",
+      "confidence": 0.6,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [
+        "C03-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C03-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01是该RequestComment唯一的原子请求点，其核心要求为‘在2.2节开头补充偏差分解动机说明’。RU级决策虽标注为insufficient_evidence（置信度仅0.45），但其自身explanation明确指出：BLK-23在2.2节首句后新增句子‘为了进一步研究该失配背后的偏差规律并实施有效干预’，完全满足位置（节一开始）、内容（动机说明）、语义（偏差规律 ↔ 偏差分解）三重约束。该解释构成强正面证据，足以推翻RU级的保守标注；因此该RequestComment整体已得到充分响应。",
+      "notes": [
+        "RU级标注‘insufficient_evidence’属过度保守：其explanation本身已提供充分、具体、位置匹配的满足证据；应以实质内容判断为准，而非RU级置信度数值。",
+        "validation=corrected_comment_verdict:complied->insufficient_evidence",
+        "validation=normalized_ru_verdict_buckets"
+      ]
+    },
+    {
+      "comment_id": "C04",
+      "comment_text": "目前文中对 ε₂ 的定义还不够清楚，读者不太容易立即理解它与其他符号之间的关系，建议在首次出现时作更明确的解释。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C04-RU01",
+        "C04-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "explanation": "两个RU均被判定为complied：RU01聚焦ε₂定义清晰性与首次出现时的明确解释，RU02进一步强调其与其他符号（y₀/y₁/y₂）关系的可理解性。二者请求高度协同，且均由同一组高质量编辑证据（SPN-57重写语义、BLK-13结构凸显、SPN-59保留并强化构成关系）共同、充分满足。无任何RU存在未满足点或证据冲突，故整体RequestComment已完全解决。",
+      "notes": [
+        "RU01与RU02实质是同一核心诉求的语义拆分：定义不清 → 关系难懂 → 需首次明确定义；二者证据链高度重叠且互补，支持结论强一致。",
+        "不存在阻断性未满足点，无需降级为partially_complied或not_complied。"
+      ]
+    },
+    {
+      "comment_id": "C05",
+      "comment_text": "第 5.5 节列出了多个基线方法，但目前对各方法本身的介绍较为简略，读者可能较难把握比较对象，建议补充必要说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C05-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C05-RU01），明确要求在第5.5节补充对各基线方法本身的必要说明；RU级判断为complied，证据充分（SPN-146与BLK-71共同实现方法列表完整性、技术内涵明确性及表述目的清晰化），完全覆盖评论所指问题。无其他RU需评估，故整体评论判定为complied。",
+      "notes": []
+    },
+    {
+      "comment_id": "C07",
+      "comment_text": "目前 MAE、MRE、RMSE 和 R² 虽然都在结果部分使用了，但定义没有集中交代，建议作者在首次出现时补充说明。",
+      "verdict": "partially_complied",
+      "verdict_label": "部分满足",
+      "confidence": 0.85,
+      "satisfied_ru_ids": [
+        "C07-RU01",
+        "C07-RU02"
+      ],
+      "partially_complied_ru_ids": [
+        "C07-RU03"
+      ],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [
+        "C07-RU04"
+      ],
+      "blocking_ru_ids": [
+        "C07-RU04",
+        "C07-RU03"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "explanation": "RU01 和 RU02（MAE、MRE）均已明确 complied，其首次出现处通过语境化改写实现了功能性的集中说明；RU03（RMSE）仅实现上下文强化，未提供明确定义，属 partially_complied；RU04（R²）缺乏定义性内容的任何证据，无法判断是否满足‘补充说明’要求，属 insufficient_evidence。由于存在至少一个 partially_complied RU 且无 fully complied 覆盖全部指标，整体无法判定为 complied；又因 RU04 的不确定性不构成明确否定，且 RU03 已部分响应，故不降级为 not_complied；综合判断为 partially_complied。",
+      "notes": [
+        "RU03 是实质性未满足核心要求（定义缺失）的 blocking RU；RU04 因证据缺失导致判断不可靠，但其本身不推翻已确认的部分响应；最终 verdict 由‘所有 RU 均满足’→‘部分满足’→‘存在明确不满足’→‘证据不足难判定’的层级逻辑决定，此处卡在第二层。"
+      ]
+    }
+  ]
+}

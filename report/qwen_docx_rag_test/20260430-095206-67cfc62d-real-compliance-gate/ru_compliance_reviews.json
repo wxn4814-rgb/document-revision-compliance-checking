@@ -1,0 +1,56 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 2,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 2,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "request_id": "TEL202-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "contradict",
+          "reason": "目标内容在修订后仍保留，删除/清理请求未满足。"
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "contradict",
+          "reason": "目标内容在修订后仍保留，删除/清理请求未满足。"
+        }
+      ],
+      "reason": "目标内容在修订后仍保留，删除/清理请求未满足。"
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "request_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "evidence_id": "SPN-77",
+          "role": "contradict",
+          "reason": "证据仍将总述和分点保留在同一句/同一结构中，拆分请求未满足。"
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "contradict",
+          "reason": "证据仍将总述和分点保留在同一句/同一结构中，拆分请求未满足。"
+        }
+      ],
+      "reason": "证据仍将总述和分点保留在同一句/同一结构中，拆分请求未满足。"
+    }
+  ]
+}

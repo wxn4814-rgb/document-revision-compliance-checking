@@ -44,7 +44,12 @@ CAPTION_RE = re.compile(r"^(?:figure|fig\.?|table)\s*(?:[A-Z]?[- ]?)?\d+[A-Z]?\b
 TOC_ANCHOR_RE = re.compile(r"^(文档结构导览|目录|contents?)$", re.I)
 TOC_ENTRY_RE = re.compile(r"^(?:\d{1,2}(?:\.\d+)?\s+\S.+|附录\s*[A-ZＡ-Ｚ一二三四五六七八九十]\s*\S.*)$")
 LIST_PREFIX_RE = re.compile(r"^((?:\(?\d+[\)）.、])|(?:[（(]?[一二三四五六七八九十]+[)）.、])|(?:[-•●▪◦]))\s*")
-FORMULA_LIKE_RE = re.compile(r"[=≈≤≥∈∑∏√]|\b(?:min|max|argmin|argmax|clip|median|Var|IQR|Spearman)\b", re.I)
+FORMULA_LIKE_RE = re.compile(r"[=≈≤≥∈∑∏√□−⋅∣]|\b(?:min|max|argmin|argmax|clip|median|Var|IQR|Spearman)\b", re.I)
+PDF_MATH_PLACEHOLDER = "□"
+PDF_FORMULA_ARTIFACT_CHARS = {"ᇣ", "ᇤ", "ᇥ", "ᇧ"}
+PDF_PRIVATE_USE_REPLACEMENTS = {
+    "\uf075": "•",
+}
 ENUM_BOUNDARY_RE = re.compile(r"(?:(?<=^)|(?<=[；;。！？!?]))\s*(?=(?:\(\d+\)|（\d+）|\([ivx]+\)|[（(]?[一二三四五六七八九十]+[)）.、]))", re.I)
 
 
@@ -478,6 +483,8 @@ def is_formula_like(text: str) -> bool:
     text = normalize_text(text)
     if not text:
         return False
+    if PDF_MATH_PLACEHOLDER in text and count_natural_chars(text) <= max(18, len(text) // 2):
+        return True
     return bool(FORMULA_LIKE_RE.search(text) and count_natural_chars(text) <= max(14, len(text) // 3))
 
 
@@ -602,6 +609,8 @@ def get_heading_candidate(paragraph: Paragraph) -> Optional[dict]:
     if len(raw) > 120:
         return None
     if re.match(r"^(stage\s*\d+|gate[-\s][A-Z])", raw, re.I):
+        return None
+    if is_formula_like(raw):
         return None
     if ":" in raw or "：" in raw:
         # 非样式标题中，带冒号的行更可能是正文/列表项，而不是 section 标题
@@ -781,12 +790,40 @@ def is_toc_entry_item(item: dict) -> bool:
     return style_name.startswith("List") or bool(TOC_ENTRY_RE.match(txt))
 
 
-def _find_doc_title(raw_items: List[dict]) -> Tuple[str, Optional[int]]:
-    # Prefer first strong title-like paragraph before first heading or table
+def _find_doc_title_indices(raw_items: List[dict]) -> List[int]:
+    # Prefer the first strong title-like paragraph before first heading or table.
+    # PDF titles are often split into two visual lines with the same font.
     for i, item in enumerate(raw_items[:8]):
-        if item["kind"] == "paragraph" and item.get("is_title_candidate") and item["text"]:
-            return item["text"], i
-    return "", None
+        if item["kind"] != "paragraph" or not item.get("is_title_candidate") or not item.get("text"):
+            continue
+
+        indices = [i]
+        base_page = item.get("page")
+        base_font_size = float(item.get("font_size", 0.0) or 0.0)
+        for j in range(i + 1, min(len(raw_items), i + 4)):
+            nxt = raw_items[j]
+            if nxt.get("kind") != "paragraph" or not nxt.get("text"):
+                break
+            if nxt.get("heading_candidate"):
+                break
+            if base_page is not None and nxt.get("page") != base_page:
+                break
+            if not nxt.get("is_title_candidate"):
+                break
+            nxt_font_size = float(nxt.get("font_size", 0.0) or 0.0)
+            if base_font_size and nxt_font_size and abs(nxt_font_size - base_font_size) > 1.5:
+                break
+            indices.append(j)
+        return indices
+    return []
+
+
+def _find_doc_title(raw_items: List[dict]) -> Tuple[str, Optional[int]]:
+    title_indices = _find_doc_title_indices(raw_items)
+    if not title_indices:
+        return "", None
+    title = normalize_text(" ".join(raw_items[idx].get("text", "") for idx in title_indices))
+    return title, title_indices[-1]
 
 
 def find_guide_anchor(raw_items: List[dict]) -> Optional[int]:
@@ -956,10 +993,482 @@ def make_span_block(item: dict, block_counter: int, parent_section: Optional[Sec
     )
 
 
+def _median(values: List[float]) -> float:
+    nums = sorted(value for value in values if value > 0)
+    if not nums:
+        return 0.0
+    mid = len(nums) // 2
+    if len(nums) % 2:
+        return nums[mid]
+    return (nums[mid - 1] + nums[mid]) / 2.0
+
+
+def _pdf_visual_heading_level(font_size: float, body_font_size: float) -> int:
+    delta = font_size - body_font_size
+    if delta >= 5.0:
+        return 1
+    if delta >= 3.0:
+        return 2
+    return 3
+
+
+def _get_pdf_heading_candidate(text: str, font_size: float, body_font_size: float, bold_ratio: float) -> Optional[dict]:
+    raw = normalize_text(text)
+    if not raw or is_caption_like(raw):
+        return None
+    if PURE_YEAR_PREFIX_RE.match(raw) and len(raw) > 18:
+        return None
+    if raw.endswith("。") or raw.endswith("；") or raw.endswith(";"):
+        return None
+    if len(raw) > 120:
+        return None
+    if re.match(r"^(stage\s*\d+|gate[-\s][A-Z])", raw, re.I):
+        return None
+    if is_formula_like(raw):
+        return None
+    if (":" in raw or "：" in raw) and font_size < body_font_size + 1.2 and bold_ratio < 0.6:
+        return None
+
+    numbered_level: Optional[int] = None
+    number_prefix: Optional[str] = None
+    confidence = 0.0
+    reason = ""
+    title_source = TitleSource.UNKNOWN
+    style_level: Optional[int] = None
+
+    if APPENDIX_RE.match(raw):
+        numbered_level = 1
+        number_prefix = re.match(r"^附录\s*[A-ZＡ-Ｚ一二三四五六七八九十]?", raw).group(0)
+        confidence = 0.98
+        reason = "appendix"
+        title_source = TitleSource.NUMBER_PATTERN
+    elif CHAPTER_CN_RE.match(raw):
+        numbered_level = 1
+        number_prefix = CHAPTER_CN_RE.match(raw).group(0).strip()
+        confidence = 0.98
+        reason = "chapter_numbered"
+        title_source = TitleSource.NUMBER_PATTERN
+    else:
+        m = NUM_HEADING_RE.match(raw)
+        if m and not PURE_YEAR_PREFIX_RE.match(raw):
+            candidate_num = m.group("num")
+            rest = (m.group("rest") or "").strip()
+            if "." not in candidate_num:
+                if rest and len(candidate_num) <= 2 and len(raw) <= 70 and count_natural_chars(rest) >= 2:
+                    numbered_level = 1
+                    number_prefix = candidate_num
+                    confidence = 0.97
+                    reason = "numbered_l1"
+                    title_source = TitleSource.NUMBER_PATTERN
+            elif rest and len(raw) <= 90 and count_natural_chars(rest) >= 2 and not re.match(r"^\d", rest):
+                numbered_level = candidate_num.count(".") + 1
+                number_prefix = candidate_num
+                confidence = 0.97
+                reason = "numbered"
+                title_source = TitleSource.NUMBER_PATTERN
+
+    is_major = bool(MAJOR_HEADING_RE.match(raw))
+    punct_count = len(re.findall(r"[，。！？；,:;]", raw))
+    visual_heading = font_size >= body_font_size + 1.2 or bold_ratio >= 0.6
+    if numbered_level is None and not is_major:
+        looks_short = len(raw) <= 60
+        no_sentence_punct = punct_count == 0 or (punct_count == 1 and raw.endswith(":"))
+        if looks_short and count_natural_chars(raw) >= 4 and no_sentence_punct and not is_formula_like(raw) and visual_heading:
+            style_level = _pdf_visual_heading_level(font_size, body_font_size)
+            confidence = max(confidence, 0.78 if bold_ratio >= 0.6 else 0.72)
+            reason = "pdf_visual_heading"
+            title_source = TitleSource.FONT_HEURISTIC
+
+    if is_major and numbered_level is None:
+        confidence = max(confidence, 0.92)
+        reason = reason or "major_heading"
+        title_source = TitleSource.SEMANTIC_GUESS
+
+    if numbered_level is None and style_level is None and not is_major:
+        return None
+
+    return {
+        "title_text": raw,
+        "style_level": style_level,
+        "numbered_level": numbered_level,
+        "number_prefix": number_prefix,
+        "is_major": is_major,
+        "bold_ratio": bold_ratio,
+        "align": None,
+        "confidence": confidence if confidence > 0 else 0.6,
+        "reason": reason or ("pdf_style" if style_level else "pdf_heuristic"),
+        "style_name": "PDF",
+        "title_source": title_source,
+    }
+
+
+def _is_probable_pdf_title(item: dict, body_font_size: float) -> bool:
+    text = normalize_text(item.get("text", ""))
+    if not text or is_caption_like(text):
+        return False
+    if item.get("page") not in (None, 1):
+        return False
+    if NUM_HEADING_RE.match(text) or MAJOR_HEADING_RE.match(text):
+        return False
+    font_size = float(item.get("font_size", 0.0) or 0.0)
+    bold_ratio = float(item.get("bold_ratio", 0.0) or 0.0)
+    return (
+        len(text) <= 220
+        and count_natural_chars(text) >= 8
+        and (font_size >= body_font_size + 2.0 or bold_ratio >= 0.55)
+    )
+
+
+def _sanitize_pdf_text(text: str, normalize_output: bool = True) -> Tuple[str, int, int]:
+    if not text:
+        return "", 0, 0
+    out: List[str] = []
+    replaced = 0
+    removed_artifacts = 0
+    for ch in text:
+        code = ord(ch)
+        if ch in PDF_PRIVATE_USE_REPLACEMENTS:
+            out.append(PDF_PRIVATE_USE_REPLACEMENTS[ch])
+            continue
+        if ch in PDF_FORMULA_ARTIFACT_CHARS:
+            removed_artifacts += 1
+            continue
+        if ch == "\ufffd" or 0xD800 <= code <= 0xDFFF:
+            if not out or out[-1] != PDF_MATH_PLACEHOLDER:
+                out.append(PDF_MATH_PLACEHOLDER)
+            replaced += 1
+            continue
+        out.append(ch)
+    text = "".join(out)
+    if normalize_output:
+        text = normalize_text(text)
+    text = re.sub(rf"{re.escape(PDF_MATH_PLACEHOLDER)}{{2,}}", PDF_MATH_PLACEHOLDER, text)
+    return text, replaced, removed_artifacts
+
+
+def _extract_pdf_raw_line_text(line: dict) -> Tuple[str, int, int, int, int, List[float]]:
+    line_texts: List[str] = []
+    replaced = 0
+    removed_artifacts = 0
+    char_count = 0
+    bold_chars = 0
+    sizes: List[float] = []
+
+    for span in line.get("spans", []) or []:
+        chars = span.get("chars")
+        if chars:
+            span_text = "".join(str(ch.get("c") or "") for ch in chars)
+        else:
+            span_text = str(span.get("text") or "")
+
+        span_text, repl_count, artifact_count = _sanitize_pdf_text(span_text, normalize_output=False)
+        if not span_text:
+            continue
+
+        line_texts.append(span_text)
+        replaced += repl_count
+        removed_artifacts += artifact_count
+
+        size = float(span.get("size", 0.0) or 0.0)
+        if size > 0:
+            sizes.append(size)
+        chars_len = len(span_text.strip())
+        char_count += chars_len
+        font_name = str(span.get("font") or "").lower()
+        if "bold" in font_name or "black" in font_name or "heavy" in font_name:
+            bold_chars += chars_len
+
+    return normalize_text("".join(line_texts)), replaced, removed_artifacts, char_count, bold_chars, sizes
+
+
+def _extract_pdf_raw_items(file_path: str) -> Tuple[List[dict], int, List[str]]:
+    try:
+        import fitz  # PyMuPDF
+    except ImportError as exc:
+        raise ImportError("PDF parsing requires PyMuPDF. Install package 'pymupdf' to parse .pdf files.") from exc
+
+    raw_items: List[dict] = []
+    warnings: List[str] = []
+    font_sizes: List[float] = []
+    try:
+        pdf_doc = fitz.open(file_path)
+    except Exception as exc:
+        raise RuntimeError(f"Failed to open PDF file: {file_path}") from exc
+
+    try:
+        page_count = int(getattr(pdf_doc, "page_count", 0) or len(pdf_doc))
+        block_index = 0
+        paragraph_id = 0
+        glyph_replacement_count = 0
+        formula_artifact_count = 0
+        for page_number, page in enumerate(pdf_doc, start=1):
+            page_dict = page.get_text("rawdict")
+            for block in page_dict.get("blocks", []) or []:
+                if block.get("type") != 0:
+                    continue
+                line_texts: List[str] = []
+                sizes: List[float] = []
+                char_count = 0
+                bold_chars = 0
+                for line in block.get("lines", []) or []:
+                    line_text, repl_count, artifact_count, line_chars, line_bold_chars, line_sizes = _extract_pdf_raw_line_text(line)
+                    if line_text:
+                        line_texts.append(line_text)
+                    glyph_replacement_count += repl_count
+                    formula_artifact_count += artifact_count
+                    char_count += line_chars
+                    bold_chars += line_bold_chars
+                    sizes.extend(line_sizes)
+                    font_sizes.extend(line_sizes)
+                raw_text = " ".join(line_texts)
+                text = normalize_text(raw_text)
+                if not text:
+                    continue
+                font_size = max(sizes) if sizes else 0.0
+                bold_ratio = bold_chars / char_count if char_count > 0 else 0.0
+                raw_items.append(
+                    {
+                        "kind": "paragraph",
+                        "raw_text": raw_text,
+                        "text": text,
+                        "images": [],
+                        "inline_image_caption": None,
+                        "inline_table_caption": None,
+                        "full_text": text,
+                        "heading_candidate": None,
+                        "paragraph_id": paragraph_id,
+                        "block_index": block_index,
+                        "is_empty": False,
+                        "is_title_candidate": False,
+                        "style_name": "PDF",
+                        "page": page_number,
+                        "font_size": font_size,
+                        "bold_ratio": bold_ratio,
+                        "bbox": block.get("bbox"),
+                        "pdf_glyph_replacements": glyph_replacement_count,
+                    }
+                )
+                paragraph_id += 1
+                block_index += 1
+    finally:
+        pdf_doc.close()
+
+    if glyph_replacement_count:
+        warnings.append(
+            f"PDF 数学字体中有 {glyph_replacement_count} 个不可还原字形，已用 {PDF_MATH_PLACEHOLDER} 占位，避免输出 U+FFFD。"
+        )
+    if formula_artifact_count:
+        warnings.append(f"PDF 公式装饰字形中有 {formula_artifact_count} 个布局伪字符已移除。")
+    body_font_size = _median(font_sizes)
+    for item in raw_items:
+        item["heading_candidate"] = _get_pdf_heading_candidate(
+            item.get("text", ""),
+            float(item.get("font_size", 0.0) or 0.0),
+            body_font_size,
+            float(item.get("bold_ratio", 0.0) or 0.0),
+        )
+        item["is_title_candidate"] = _is_probable_pdf_title(item, body_font_size)
+    if not raw_items:
+        warnings.append("PDF 未提取到文本块；如果是扫描件，需要先做 OCR。")
+    return raw_items, page_count, warnings
+
+
+def _init_region_nodes(root: DocumentRoot) -> Dict[RegionType, RegionNode]:
+    region_nodes: Dict[RegionType, RegionNode] = {}
+    for rt in [RegionType.COVER, RegionType.PREFACE, RegionType.TOC, RegionType.BODY, RegionType.APPENDIX, RegionType.UNRESOLVED]:
+        region_nodes[rt] = RegionNode(
+            region_id=f"region_{rt.value}",
+            region_type=rt,
+            order_start=0,
+            order_end=0,
+            confidence=1.0,
+            title_hint=None,
+            trigger_rules=[],
+            raw_block_ids=[],
+        )
+        root.add_region(region_nodes[rt])
+    return region_nodes
+
+
+def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
+    raw_items, page_count, warnings = _extract_pdf_raw_items(file_path)
+    root = DocumentRoot(
+        doc_id=Path(file_path).stem,
+        title="",
+        source_path=file_path,
+        source_type=SourceType.PDF,
+        page_count=page_count,
+    )
+    root.parse_notes.append("PDF 文本由 PyMuPDF 提取，并归一化为 paragraph/block/span 文档树。")
+    root.warnings.extend(warnings)
+    root.global_block_count = len(raw_items)
+
+    title_indices = _find_doc_title_indices(raw_items)
+    title, title_idx = _find_doc_title(raw_items)
+    root.title = title or root.doc_id
+    if title_idx is not None:
+        for idx in title_indices or [title_idx]:
+            raw_items[idx]["consumed_as_doc_title"] = True
+        root.parse_notes.append(f"PDF 文档标题来自 block#{title_idx}: {root.title}")
+    else:
+        root.warnings.append("未可靠识别 PDF 文档标题，使用文件名作为 title")
+
+    region_map = assign_regions(raw_items)
+    if raw_items and not any(value in (RegionType.BODY, RegionType.APPENDIX) for value in region_map.values()):
+        for idx, item in enumerate(raw_items):
+            region_map[idx] = RegionType.COVER if item.get("consumed_as_doc_title") else RegionType.BODY
+        root.warnings.append("PDF 未识别到明确正文起点，已将非标题文本作为 BODY 处理。")
+    root.meta["region_map"] = {k: v.value for k, v in region_map.items()}
+    region_nodes = _init_region_nodes(root)
+
+    heading_items = []
+    for idx, item in enumerate(raw_items):
+        if region_map.get(idx) not in (RegionType.BODY, RegionType.APPENDIX):
+            continue
+        if item["kind"] == "paragraph" and not item.get("consumed_as_doc_title") and item.get("heading_candidate") and item["text"]:
+            cand = dict(item["heading_candidate"])
+            cand["item_index"] = idx
+            heading_items.append(cand)
+    infer_heading_levels(heading_items)
+    heading_by_idx = {cand["item_index"]: cand for cand in heading_items}
+
+    stacks: Dict[RegionType, List[SectionNode]] = {RegionType.BODY: [], RegionType.APPENDIX: []}
+    sec_counters = {RegionType.BODY: 0, RegionType.APPENDIX: 0}
+    block_counter = 0
+    section_map: Dict[str, SectionNode] = {}
+
+    if not heading_items:
+        first_body_idx = next(
+            (
+                idx
+                for idx, item in enumerate(raw_items)
+                if region_map.get(idx) == RegionType.BODY and not item.get("consumed_as_doc_title")
+            ),
+            None,
+        )
+        if first_body_idx is not None:
+            first_item = raw_items[first_body_idx]
+            sec = SectionNode(
+                section_id="sec_body_0",
+                title_text=root.title or "Document Body",
+                level=1,
+                parent_id=None,
+                order_index=first_item["block_index"],
+                number_prefix=None,
+                page_start=first_item.get("page"),
+                page_end=first_item.get("page"),
+                block_start=first_item["block_index"],
+                block_end=first_item["block_index"],
+                confidence=0.45,
+                title_style="PDF",
+                title_source=TitleSource.UNKNOWN,
+                title_candidates=[],
+                rejected_level_candidates=[],
+                attach_reason="pdf_fallback_body_section",
+            )
+            sec.heading_path = [sec.title_text]
+            region_nodes[RegionType.BODY].add_section(sec)
+            stacks[RegionType.BODY].append(sec)
+            section_map[sec.section_id] = sec
+            sec_counters[RegionType.BODY] = 1
+            root.parse_notes.append("PDF 未识别到章节标题，创建 fallback BODY section 以供对齐。")
+
+    for idx, item in enumerate(raw_items):
+        region_type = region_map.get(idx, RegionType.UNRESOLVED)
+        region = region_nodes[region_type]
+        if item.get("consumed_as_doc_title"):
+            continue
+        text = item.get("text", "")
+        bidx = item["block_index"]
+
+        if region_type in (RegionType.BODY, RegionType.APPENDIX):
+            cand = heading_by_idx.get(idx)
+            final_level = cand.get("final_level") if cand else None
+            if final_level is not None and text:
+                section_stack = stacks[region_type]
+                while section_stack and section_stack[-1].level >= final_level:
+                    section_stack.pop()
+                parent = section_stack[-1] if section_stack else None
+                sec_id = f"sec_{region_type.value}_{sec_counters[region_type]}"
+                sec = SectionNode(
+                    section_id=sec_id,
+                    title_text=text,
+                    level=final_level,
+                    parent_id=parent.section_id if parent else None,
+                    order_index=bidx,
+                    number_prefix=cand.get("number_prefix"),
+                    page_start=item.get("page"),
+                    page_end=item.get("page"),
+                    block_start=bidx,
+                    block_end=bidx,
+                    confidence=cand.get("confidence", 0.8),
+                    title_style=cand.get("style_name"),
+                    title_source=cand.get("title_source", TitleSource.UNKNOWN),
+                    title_candidates=[cand],
+                    rejected_level_candidates=[],
+                    attach_reason=cand.get("reason", "pdf_inferred"),
+                )
+                section_map[sec_id] = sec
+                sec.heading_path = build_heading_path(sec, section_map)
+                if parent is None:
+                    region.add_section(sec)
+                else:
+                    parent.add_child_section(sec)
+                section_stack.append(sec)
+                sec_counters[region_type] += 1
+                continue
+
+            attach_parent = choose_attach_section(stacks[region_type])
+            blk = make_span_block(item, block_counter, attach_parent)
+            if blk is None:
+                continue
+            blk.raw_text = item.get("raw_text", blk.raw_text)
+            blk.normalized_text = item.get("text", blk.normalized_text)
+            if item.get("bbox") is not None:
+                try:
+                    blk.bbox = tuple(float(value) for value in item.get("bbox"))
+                except Exception:
+                    blk.bbox = None
+            if attach_parent is None:
+                blk.attach_reason = AttachReason.FALLBACK_TO_REGION
+                region.add_block(blk)
+            else:
+                blk.attach_reason = AttachReason.DIRECT_UNDER_SECTION
+                attach_parent.add_block(blk)
+        else:
+            blk = make_span_block(item, block_counter, None)
+            if blk is None:
+                continue
+            blk.raw_text = item.get("raw_text", blk.raw_text)
+            blk.normalized_text = item.get("text", blk.normalized_text)
+            if item.get("bbox") is not None:
+                try:
+                    blk.bbox = tuple(float(value) for value in item.get("bbox"))
+                except Exception:
+                    blk.bbox = None
+            blk.attach_reason = AttachReason.DIRECT_UNDER_REGION
+            region.add_block(blk)
+        block_counter += 1
+
+    root.meta["tables"] = []
+    root.meta["images"] = []
+    root.meta.setdefault("formulas", [])
+    return root
+
+
 # -----------------------------
 # Main builder
 # -----------------------------
 def build_document_tree(file_path: str) -> DocumentRoot:
+    suffix = Path(file_path).suffix.lower()
+    if suffix == ".docx":
+        return _build_docx_document_tree(file_path)
+    if suffix == ".pdf":
+        return _build_pdf_document_tree(file_path)
+    raise ValueError(f"Unsupported document type: {file_path}. Expected .docx or .pdf.")
+
+
+def _build_docx_document_tree(file_path: str) -> DocumentRoot:
     doc = Document(file_path)
     root = DocumentRoot(doc_id=Path(file_path).stem, title="", source_path=file_path, source_type=SourceType.DOCX)
 

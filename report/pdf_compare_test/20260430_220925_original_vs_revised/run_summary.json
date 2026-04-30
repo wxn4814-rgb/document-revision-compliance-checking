@@ -1,0 +1,26 @@
+{
+  "old_pdf": "E:\\pythonProjects\\documnet_compare\\docs\\multimodal_testset_20groups\\group_01\\original.pdf",
+  "new_pdf": "E:\\pythonProjects\\documnet_compare\\docs\\multimodal_testset_20groups\\group_01\\revised.pdf",
+  "output_dir": "E:\\pythonProjects\\documnet_compare\\report\\pdf_compare_test\\20260430_220925_original_vs_revised",
+  "outputs": {
+    "old_doctree": "E:\\pythonProjects\\documnet_compare\\report\\pdf_compare_test\\20260430_220925_original_vs_revised\\old_doctree.txt",
+    "new_doctree": "E:\\pythonProjects\\documnet_compare\\report\\pdf_compare_test\\20260430_220925_original_vs_revised\\new_doctree.txt",
+    "old_doctree_json": "E:\\pythonProjects\\documnet_compare\\report\\pdf_compare_test\\20260430_220925_original_vs_revised\\old_doctree.json",
+    "new_doctree_json": "E:\\pythonProjects\\documnet_compare\\report\\pdf_compare_test\\20260430_220925_original_vs_revised\\new_doctree.json",
+    "compare_result": "E:\\pythonProjects\\documnet_compare\\report\\pdf_compare_test\\20260430_220925_original_vs_revised\\compare_result.txt"
+  },
+  "old_stats": {
+    "regions": 6,
+    "sections": 23,
+    "blocks": 306,
+    "spans": 387,
+    "pages": 14
+  },
+  "new_stats": {
+    "regions": 6,
+    "sections": 22,
+    "blocks": 286,
+    "spans": 363,
+    "pages": 14
+  }
+}

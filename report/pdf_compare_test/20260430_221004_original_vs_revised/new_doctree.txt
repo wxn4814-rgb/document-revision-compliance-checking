@@ -1,0 +1,990 @@
+DocumentRoot: Bound the Risk, Gate the Bias: Self-Fitting Error and Mechanistic [doc_id=revised, source=pdf, pages=14]
+source_path: E:\pythonProjects\documnet_compare\docs\multimodal_testset_20groups\group_01\revised.pdf
+parse_notes:
+  - PDF 文本由 PyMuPDF 提取，并归一化为 paragraph/block/span 文档树。
+  - PDF 文档标题来自 block#0: Bound the Risk, Gate the Bias: Self-Fitting Error and Mechanistic
++ Region[cover] id=region_cover order=0-0 page=None-None
++ Region[preface] id=region_preface order=0-1 page=1-1
+  - Block[paragraph] id=blk_0 order=1 page=1
+    text: Lower-Bounds for Sim-to-Real Yield Prediction
+    - Span[sentence] id=blk_0_span_0 idx=0 text=Lower-Bounds for Sim-to-Real Yield Prediction
++ Region[toc] id=region_toc order=0-0 page=None-None
++ Region[body] id=region_body order=0-319 page=1-14
+  + Section[L1] id=sec_body_0 title=Abstract order=2 page=1-1
+    path: Abstract
+    - Block[paragraph] id=blk_1 order=3 page=1
+      text: 精准施肥是农业可持续发展的核心，高度依赖高精度的产量预测。基于作物
+      - Span[sentence] id=blk_1_span_0 idx=0 text=精准施肥是农业可持续发展的核心，高度依赖高精度的产量预测。
+      - Span[sentence] id=blk_1_span_1 idx=1 text=基于作物
+    - Block[paragraph] id=blk_2 order=4 page=1
+      text: 模型的产量预测是实现从“仿真到真实”（sim-to-real）迁移的关键。但在数据稀
+      - Span[sentence] id=blk_2_span_0 idx=0 text=模型的产量预测是实现从“仿真到真实”（sim-to-real）迁移的关键。
+      - Span[sentence] id=blk_2_span_1 idx=1 text=但在数据稀
+    - Block[paragraph] id=blk_3 order=5 page=1
+      text: 缺条件下，其外推能力一般，风险难以量化，预测精度不高。因此，本文提出一
+      - Span[sentence] id=blk_3_span_0 idx=0 text=缺条件下，其外推能力一般，风险难以量化，预测精度不高。
+      - Span[sentence] id=blk_3_span_1 idx=1 text=因此，本文提出一
+    - Block[paragraph] id=blk_4 order=6 page=1
+      text: 种基于“完美校准”的偏差分析方法，实现sim-to-real 迁移学习，旨在获取稳健
+      - Span[sentence] id=blk_4_span_0 idx=0 text=种基于“完美校准”的偏差分析方法，实现sim-to-real 迁移学习，旨在获取稳健
+    - Block[paragraph] id=blk_5 order=7 page=1
+      text: 可靠的产量预测。首先，使用真实数据校准作物模型，生成大量模拟数据作为理
+      - Span[sentence] id=blk_5_span_0 idx=0 text=可靠的产量预测。
+      - Span[sentence] id=blk_5_span_1 idx=1 text=首先，使用真实数据校准作物模型，生成大量模拟数据作为理
+    - Block[paragraph] id=blk_6 order=8 page=1
+      text: 想的产量观测数据（伪观测数据），在受控条件下计算“完美误差”（Perfect Error,
+      - Span[sentence] id=blk_6_span_0 idx=0 text=想的产量观测数据（伪观测数据），在受控条件下计算“完美误差”（Perfect Error,
+    - Block[paragraph] id=blk_7 order=9 page=1
+      text: PE）。随后通过零误差检验（Zero-error Test）与统计分析将PE 作为外推误差的
+      - Span[sentence] id=blk_7_span_0 idx=0 text=PE）。
+      - Span[sentence] id=blk_7_span_1 idx=1 text=随后通过零误差检验（Zero-error Test）与统计分析将PE 作为外推误差的
+    - Block[paragraph] id=blk_8 order=10 page=1
+      text: 机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。
+      - Span[sentence] id=blk_8_span_0 idx=0 text=机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。
+    - Block[paragraph] id=blk_9 order=11 page=1
+      text: 其次，提出PE 的偏差分解模式，设计门控纠偏程序，获得低偏差数据集用以预
+      - Span[sentence] id=blk_9_span_0 idx=0 text=其次，提出PE 的偏差分解模式，设计门控纠偏程序，获得低偏差数据集用以预
+    - Block[paragraph] id=blk_10 order=12 page=1
+      text: 训练神经网络，随后在少量真实数据上进行微调（fine-tuning），实现融合机理知
+      - Span[sentence] id=blk_10_span_0 idx=0 text=训练神经网络，随后在少量真实数据上进行微调（fine-tuning），实现融合机理知
+    - Block[paragraph] id=blk_11 order=13 page=1
+      text: 识的迁移学习产量预测。实验结果表明，在极端数据稀缺情况下，该方法显著优
+      - Span[sentence] id=blk_11_span_0 idx=0 text=识的迁移学习产量预测。
+      - Span[sentence] id=blk_11_span_1 idx=1 text=实验结果表明，在极端数据稀缺情况下，该方法显著优
+    - Block[paragraph] id=blk_12 order=14 page=1
+      text: 于多种基线方法，且能够提供稳健的产量置信区间。该方法通过深度融合机理模
+      - Span[sentence] id=blk_12_span_0 idx=0 text=于多种基线方法，且能够提供稳健的产量置信区间。
+      - Span[sentence] id=blk_12_span_1 idx=1 text=该方法通过深度融合机理模
+    - Block[paragraph] id=blk_13 order=15 page=1
+      text: 型与机器学习，为极端数据稀缺下的农业产量不确定性分析与可信预测提供了新
+      - Span[sentence] id=blk_13_span_0 idx=0 text=型与机器学习，为极端数据稀缺下的农业产量不确定性分析与可信预测提供了新
+    - Block[paragraph] id=blk_14 order=16 page=1
+      text: 思路，并且可以推广到类似数据稀缺条件下的机理模型校准与评估。
+      - Span[sentence] id=blk_14_span_0 idx=0 text=思路，并且可以推广到类似数据稀缺条件下的机理模型校准与评估。
+    - Block[paragraph] id=blk_15 order=17 page=1
+      text: 关键词：模型校准；自拟合误差；混合建模；迁移学习；区间预测；
+      - Span[sentence] id=blk_15_span_0 idx=0 text=关键词：模型校准；
+      - Span[sentence] id=blk_15_span_1 idx=1 text=自拟合误差；
+      - Span[sentence] id=blk_15_span_2 idx=2 text=混合建模；
+      - Span[sentence] id=blk_15_span_3 idx=3 text=迁移学习；
+      - Span[sentence] id=blk_15_span_4 idx=4 text=区间预测；
+  + Section[L1] id=sec_body_1 title=1.Introduction order=18 page=1-3
+    path: 1.Introduction
+    - Block[paragraph] id=blk_16 order=19 page=1
+      text: 精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农
+      - Span[sentence] id=blk_16_span_0 idx=0 text=精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农
+    - Block[paragraph] id=blk_17 order=20 page=1
+      text: 业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量
+      - Span[sentence] id=blk_17_span_0 idx=0 text=业可持续发展具有重要意义[1]。
+      - Span[sentence] id=blk_17_span_1 idx=1 text=然而，精准施肥决策高度依赖于高精度的产量
+    - Block[paragraph] id=blk_18 order=21 page=1
+      text: 预测。作物机理模型（如DSSAT、APSIM 等）因其可解释、可组合等特性，被
+      - Span[sentence] id=blk_18_span_0 idx=0 text=预测。
+      - Span[sentence] id=blk_18_span_1 idx=1 text=作物机理模型（如DSSAT、APSIM 等）因其可解释、可组合等特性，被
+    - Block[paragraph] id=blk_19 order=22 page=1
+      text: 广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量
+      - Span[sentence] id=blk_19_span_0 idx=0 text=广泛用于产量预测与施肥决策支持[2,3]。
+      - Span[sentence] id=blk_19_span_1 idx=1 text=然而，在实际农业生产中，获取高质量
+    - Block[paragraph] id=blk_20 order=23 page=1
+      text: 的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。
+      - Span[sentence] id=blk_20_span_0 idx=0 text=的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。
+    - Block[paragraph] id=blk_21 order=24 page=2
+      text: 在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推
+      - Span[sentence] id=blk_21_span_0 idx=0 text=在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推
+    - Block[paragraph] id=blk_22 order=25 page=2
+      text: （extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近
+      - Span[sentence] id=blk_22_span_0 idx=0 text=（extrapolation）性能[5]。
+      - Span[sentence] id=blk_22_span_1 idx=1 text=针对这种情况，研究者常采用交叉验证等统计手段近
+    - Block[paragraph] id=blk_23 order=26 page=2
+      text: 似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致
+      - Span[sentence] id=blk_23_span_0 idx=0 text=似评估模型外推性能。
+      - Span[sentence] id=blk_23_span_1 idx=1 text=然而这些方法往往难以刻画外推过程中的不确定性，导致
+    - Block[paragraph] id=blk_24 order=27 page=2
+      text: 预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模
+      - Span[sentence] id=blk_24_span_0 idx=0 text=预测结果缺乏可靠的风险评估依据。
+      - Span[sentence] id=blk_24_span_1 idx=1 text=例如[6]，Yang et al.（2024）在作物物候模
+    - Block[paragraph] id=blk_25 order=28 page=2
+      text: 拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不
+      - Span[sentence] id=blk_25_span_0 idx=0 text=拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不
+    - Block[paragraph] id=blk_26 order=29 page=2
+      text: 同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV 上取得
+      - Span[sentence] id=blk_26_span_0 idx=0 text=同模型结构和参数的不确定性。
+      - Span[sentence] id=blk_26_span_1 idx=1 text=研究结果表明，尽管校准模型在LOOCV 上取得
+    - Block[paragraph] id=blk_27 order=30 page=2
+      text: 了不错表现，但在验证集中仍观察到明显更高的误差。
+      - Span[sentence] id=blk_27_span_0 idx=0 text=了不错表现，但在验证集中仍观察到明显更高的误差。
+    - Block[paragraph] id=blk_28 order=31 page=2
+      text: 而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系
+      - Span[sentence] id=blk_28_span_0 idx=0 text=而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系
+    - Block[paragraph] id=blk_29 order=32 page=2
+      text: 统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。
+      - Span[sentence] id=blk_29_span_0 idx=0 text=统性误差[7]。
+      - Span[sentence] id=blk_29_span_1 idx=1 text=该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。
+    - Block[paragraph] id=blk_30 order=33 page=2
+      text: 已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该
+      - Span[sentence] id=blk_30_span_0 idx=0 text=已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该
+    - Block[paragraph] id=blk_31 order=34 page=2
+      text: 差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，
+      - Span[sentence] id=blk_31_span_0 idx=0 text=差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。
+      - Span[sentence] id=blk_31_span_1 idx=1 text=针对上述系统误差，
+    - Block[paragraph] id=blk_32 order=35 page=2
+      text: 在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误
+      - Span[sentence] id=blk_32_span_0 idx=0 text=在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误
+    - Block[paragraph] id=blk_33 order=36 page=2
+      text: 差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域
+      - Span[sentence] id=blk_33_span_0 idx=0 text=差。
+      - Span[sentence] id=blk_33_span_1 idx=1 text=例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域
+    - Block[paragraph] id=blk_34 order=37 page=2
+      text: 尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）
+      - Span[sentence] id=blk_34_span_0 idx=0 text=尺度产量预测的稳健性[10]。
+      - Span[sentence] id=blk_34_span_1 idx=1 text=另一种是采用显式数据驱动的差异（discrepancy）
+    - Block[paragraph] id=blk_35 order=38 page=2
+      text: 建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况
+      - Span[sentence] id=blk_35_span_0 idx=0 text=建模，在贝叶斯标定中并行估计参数与系统误差[11]。
+      - Span[sentence] id=blk_35_span_1 idx=1 text=但在数据极度匮乏的情况
+    - Block[paragraph] id=blk_36 order=39 page=2
+      text: 下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易
+      - Span[sentence] id=blk_36_span_0 idx=0 text=下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易
+    - Block[paragraph] id=blk_37 order=40 page=2
+      text: “对症下药”，从而限制了纠偏措施的有效性与针对性。
+      - Span[sentence] id=blk_37_span_0 idx=0 text=“对症下药”，从而限制了纠偏措施的有效性与针对性。
+    - Block[paragraph] id=blk_38 order=41 page=2
+      text: 此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况
+      - Span[sentence] id=blk_38_span_0 idx=0 text=此外，数据驱动建模也是当前常用的预测方法之一。
+      - Span[sentence] id=blk_38_span_1 idx=1 text=然而，在数据稀缺情况
+    - Block[paragraph] id=blk_39 order=42 page=2
+      text: 下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相
+      - Span[sentence] id=blk_39_span_0 idx=0 text=下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。
+      - Span[sentence] id=blk_39_span_1 idx=1 text=相
+    - Block[paragraph] id=blk_40 order=43 page=2
+      text: 比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验
+      - Span[sentence] id=blk_40_span_0 idx=0 text=比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验
+    - Block[paragraph] id=blk_41 order=44 page=2
+      text: 知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范
+      - Span[sentence] id=blk_41_span_0 idx=0 text=知识和统计规律，被认为是提升预测精度的有效路径[13]。
+      - Span[sentence] id=blk_41_span_1 idx=1 text=近年来，混合建模范
+    - Block[paragraph] id=blk_42 order=45 page=2
+      text: 式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用DSSAT生
+      - Span[sentence] id=blk_42_span_0 idx=0 text=式已在农业应用中展现出显著潜力。
+      - Span[sentence] id=blk_42_span_1 idx=1 text=例如，[14]Saravi et al. (2020)利用DSSAT生
+    - Block[paragraph] id=blk_43 order=46 page=2
+      text: 成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15]
+      - Span[sentence] id=blk_43_span_0 idx=0 text=成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；
+      - Span[sentence] id=blk_43_span_1 idx=1 text=[15]
+    - Block[paragraph] id=blk_44 order=47 page=2
+      text: Tao (2022)将DSSAT作为交互环境，使用DQN与模仿学习联合优化氮肥与灌
+      - Span[sentence] id=blk_44_span_0 idx=0 text=Tao (2022)将DSSAT作为交互环境，使用DQN与模仿学习联合优化氮肥与灌
+    - Block[paragraph] id=blk_45 order=48 page=2
+      text: 溉策略提供了高效且环境友好的管理策略。[16]Lietal.(2020)将作物模型
+      - Span[sentence] id=blk_45_span_0 idx=0 text=溉策略提供了高效且环境友好的管理策略。
+      - Span[sentence] id=blk_45_span_1 idx=1 text=[16]Lietal.(2020)将作物模型
+    - Block[paragraph] id=blk_46 order=49 page=2
+      text: APSIM 与机器学习算法结合构建了APSIM-ML 混合模型，并与多个机器学习模
+      - Span[sentence] id=blk_46_span_0 idx=0 text=APSIM 与机器学习算法结合构建了APSIM-ML 混合模型，并与多个机器学习模
+    - Block[paragraph] id=blk_47 order=50 page=2
+      text: 型以及APSIM 进行了综合比较，结果显示APSIM-ML 在小麦产量预测上表现最
+      - Span[sentence] id=blk_47_span_0 idx=0 text=型以及APSIM 进行了综合比较，结果显示APSIM-ML 在小麦产量预测上表现最
+    - Block[paragraph] id=blk_48 order=51 page=2
+      text: 佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不
+      - Span[sentence] id=blk_48_span_0 idx=0 text=佳。
+      - Span[sentence] id=blk_48_span_1 idx=1 text=但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不
+    - Block[paragraph] id=blk_49 order=52 page=2
+      text: 足。
+      - Span[sentence] id=blk_49_span_0 idx=0 text=足。
+    - Block[paragraph] id=blk_50 order=53 page=3
+      text: 针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现
+      - Span[sentence] id=blk_50_span_0 idx=0 text=针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现
+    - Block[paragraph] id=blk_51 order=54 page=3
+      text: sim-to-real 迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产
+      - Span[sentence] id=blk_51_span_0 idx=0 text=sim-to-real 迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产
+    - Block[paragraph] id=blk_52 order=55 page=3
+      text: 量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量
+      - Span[sentence] id=blk_52_span_0 idx=0 text=量预测。
+      - Span[sentence] id=blk_52_span_1 idx=1 text=具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量
+    - Block[paragraph] id=blk_53 order=56 page=3
+      text: 化。主要贡献如下：
+      - Span[sentence] id=blk_53_span_0 idx=0 text=化。
+      - Span[sentence] id=blk_53_span_1 idx=1 text=主要贡献如下：
+    - Block[paragraph] id=blk_54 order=57 page=3
+      text: （1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将
+      - Span[enumeration_item] id=blk_54_span_0 idx=0 text=（1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将
+    - Block[paragraph] id=blk_55 order=58 page=3
+      text: 完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化
+      - Span[sentence] id=blk_55_span_0 idx=0 text=完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化
+    - Block[paragraph] id=blk_56 order=59 page=3
+      text: 模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE
+      - Span[sentence] id=blk_56_span_0 idx=0 text=模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。
+      - Span[enumeration_item] id=blk_56_span_1 idx=1 text=（2）提出PE
+    - Block[paragraph] id=blk_57 order=60 page=3
+      text: 的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为
+      - Span[sentence] id=blk_57_span_0 idx=0 text=的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为
+    - Block[paragraph] id=blk_58 order=61 page=3
+      text: 后续sim-to-real 的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据
+      - Span[sentence] id=blk_58_span_0 idx=0 text=后续sim-to-real 的迁移学习提供优质源域数据。
+      - Span[enumeration_item] id=blk_58_span_1 idx=1 text=（3）提出了集成机理先验与数据
+    - Block[paragraph] id=blk_59 order=62 page=3
+      text: 驱动模式的sim-to-real 迁移学习方法，用（2）中高质量数据训练神经网络，采
+      - Span[sentence] id=blk_59_span_0 idx=0 text=驱动模式的sim-to-real 迁移学习方法，用（2）中高质量数据训练神经网络，采
+    - Block[paragraph] id=blk_60 order=63 page=3
+      text: 用少量真实数据微调，并将新提出的MRLB与已有的MC dropout等不确定性
+      - Span[sentence] id=blk_60_span_0 idx=0 text=用少量真实数据微调，并将新提出的MRLB与已有的MC dropout等不确定性
+    - Block[paragraph] id=blk_61 order=64 page=3
+      text: 评估工具相互配合，为sim-to-real的整个流程提供了连续的、不间断的不确定
+      - Span[sentence] id=blk_61_span_0 idx=0 text=评估工具相互配合，为sim-to-real的整个流程提供了连续的、不间断的不确定
+    - Block[paragraph] id=blk_62 order=65 page=3
+      text: 性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流
+      - Span[sentence] id=blk_62_span_0 idx=0 text=性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流
+    - Block[paragraph] id=blk_63 order=66 page=3
+      text: 程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预
+      - Span[sentence] id=blk_63_span_0 idx=0 text=程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预
+    - Block[paragraph] id=blk_64 order=67 page=3
+      text: 测。
+      - Span[sentence] id=blk_64_span_0 idx=0 text=测。
+    - Block[paragraph] id=blk_65 order=68 page=3
+      text: Thereminderofthispaperincludesfiveparts.Thestandardofenergy
+      - Span[sentence] id=blk_65_span_0 idx=0 text=Thereminderofthispaperincludesfiveparts.Thestandardofenergy
+    - Block[paragraph] id=blk_66 order=69 page=3
+      text: performance certificate for buildings is in- troduced in Section 2. Energy modeling of
+      - Span[sentence] id=blk_66_span_0 idx=0 text=performance certificate for buildings is in- troduced in Section 2. Energy modeling of
+    - Block[paragraph] id=blk_67 order=70 page=3
+      text: the building is presented in Section 3. The formulation of the optimization problem is
+      - Span[sentence] id=blk_67_span_0 idx=0 text=the building is presented in Section 3. The formulation of the optimization problem is
+    - Block[paragraph] id=blk_68 order=71 page=3
+      text: showninSection4,followedbyacasestudypro-videdinSection5.Conclusionis
+      - Span[sentence] id=blk_68_span_0 idx=0 text=showninSection4,followedbyacasestudypro-videdinSection5.Conclusionis
+    - Block[paragraph] id=blk_69 order=72 page=3
+      text: drawn in Section 6.
+      - Span[sentence] id=blk_69_span_0 idx=0 text=drawn in Section 6.
+  + Section[L1] id=sec_body_2 title=2.研究问题与总体框架（待定） order=73 page=3-7
+    path: 2.研究问题与总体框架（待定）
+    - Block[paragraph] id=blk_70 order=74 page=3
+      text: 为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱
+      - Span[sentence] id=blk_70_span_0 idx=0 text=为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱
+    - Block[paragraph] id=blk_71 order=75 page=3
+      text: 动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。
+      - Span[sentence] id=blk_71_span_0 idx=0 text=动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。
+    - Block[paragraph] id=blk_72 order=76 page=3
+      text: Detailed information refers to Sections 2.1-2.3.
+      - Span[sentence] id=blk_72_span_0 idx=0 text=Detailed information refers to Sections 2.1-2.3.
+    - Block[caption] id=blk_73 order=77 page=4
+      text: Figure 1：We presentthe integrated crop modeland transfer learning framework for yieldprediction, whichconsistsof four parts:Ⅰ.
+      - Span[sentence] id=blk_73_span_0 idx=0 text=Figure 1：We presentthe integrated crop modeland transfer learning framework for yieldprediction, whichconsistsof four parts:Ⅰ.
+    - Block[paragraph] id=blk_74 order=78 page=4
+      text: DataPre-processing,Ⅱ.CropModelCalibrationandDataGeneration,Ⅲ.BiasProcessing,andⅣ.TransferLearningPrediction.
+      - Span[sentence] id=blk_74_span_0 idx=0 text=DataPre-processing,Ⅱ.CropModelCalibrationandDataGeneration,Ⅲ.BiasProcessing,andⅣ.TransferLearningPrediction.
+    - Block[paragraph] id=blk_75 order=79 page=4
+      text: framework
+      - Span[sentence] id=blk_75_span_0 idx=0 text=framework
+    + Section[L2] id=sec_body_3 title=2.1 机理模型校准与风险评估 order=80 page=4-6
+      path: 2.研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估
+      - Block[paragraph] id=blk_76 order=81 page=4
+        text: 数据稀缺条件下，模型校准外推风险难以量化。设计“完美校准”实验和零
+        - Span[sentence] id=blk_76_span_0 idx=0 text=数据稀缺条件下，模型校准外推风险难以量化。
+        - Span[sentence] id=blk_76_span_1 idx=1 text=设计“完美校准”实验和零
+      - Block[paragraph] id=blk_77 order=82 page=4
+        text: 误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程
+        - Span[sentence] id=blk_77_span_0 idx=0 text=误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程
+      - Block[paragraph] id=blk_78 order=83 page=4
+        text: 的期望下界（MRLB），为决策者提供外推风险量化支持。
+        - Span[sentence] id=blk_78_span_0 idx=0 text=的期望下界（MRLB），为决策者提供外推风险量化支持。
+      + Section[L3] id=sec_body_4 title=2.1.1 完美校准与零误差检验 order=84 page=5-6
+        path: 2.研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.1 完美校准与零误差检验
+        - Block[paragraph] id=blk_79 order=85 page=5
+          text: 完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配
+          - Span[sentence] id=blk_79_span_0 idx=0 text=完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配
+        - Block[paragraph] id=blk_80 order=86 page=5
+          text: 置�∈{1,…,�}，对每组配置�校准作物模型�，得到校准参数�₁及产量函数
+          - Span[sentence] id=blk_80_span_0 idx=0 text=置�∈{1,…,�}，对每组配置�校准作物模型�，得到校准参数�₁及产量函数
+        - Block[paragraph] id=blk_81 order=87 page=5
+          text: �1(�) = �(�; �1) ，其中�为输入变量（包括施肥、气象等）。然后，通过仿真获
+          - Span[sentence] id=blk_81_span_0 idx=0 text=�1(�) = �(�; �1) ，其中�为输入变量（包括施肥、气象等）。
+          - Span[sentence] id=blk_81_span_1 idx=1 text=然后，通过仿真获
+        - Block[paragraph] id=blk_82 order=88 page=5
+          text: 得模拟数据集�₁。从�₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测
+          - Span[sentence] id=blk_82_span_0 idx=0 text=得模拟数据集�₁。
+          - Span[sentence] id=blk_82_span_1 idx=1 text=从�₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测
+        - Block[paragraph] id=blk_83 order=89 page=5
+          text: 数据”，进行重复相同的校准流程，得到参数�₂与产量函数�2(�) = �(�; �2)及模
+          - Span[sentence] id=blk_83_span_0 idx=0 text=数据”，进行重复相同的校准流程，得到参数�₂与产量函数�2(�) = �(�; �2)及模
+        - Block[paragraph] id=blk_84 order=90 page=5
+          text: 拟数据集�₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为
+          - Span[sentence] id=blk_84_span_0 idx=0 text=拟数据集�₂。
+          - Span[sentence] id=blk_84_span_1 idx=1 text=因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为
+        - Block[paragraph] id=blk_85 order=91 page=5
+          text: “完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析
+          - Span[sentence] id=blk_85_span_0 idx=0 text=“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析
+        - Block[paragraph] id=blk_86 order=92 page=5
+          text: 工具。
+          - Span[sentence] id=blk_86_span_0 idx=0 text=工具。
+        - Block[paragraph] id=blk_87 order=93 page=5
+          text: 在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差：
+          - Span[sentence] id=blk_87_span_0 idx=0 text=在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差：
+        - Block[paragraph] id=blk_88 order=95 page=5
+          text: 其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实
+          - Span[sentence] id=blk_88_span_0 idx=0 text=其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实
+        - Block[paragraph] id=blk_89 order=96 page=5
+          text: 误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产
+          - Span[sentence] id=blk_89_span_0 idx=0 text=误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产
+        - Block[paragraph] id=blk_90 order=97 page=6
+          text: 量函数。由于y0 的“不可见”，ε1 的误差分析难以进行。而ε2 的构成项y2 与y1
+          - Span[sentence] id=blk_90_span_0 idx=0 text=量函数。
+          - Span[sentence] id=blk_90_span_1 idx=1 text=由于y0 的“不可见”，ε1 的误差分析难以进行。
+          - Span[sentence] id=blk_90_span_2 idx=2 text=而ε2 的构成项y2 与y1
+        - Block[paragraph] id=blk_91 order=98 page=6
+          text: 均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，
+          - Span[sentence] id=blk_91_span_0 idx=0 text=均可知，且由确定性采样获得，不含观测噪声。
+          - Span[sentence] id=blk_91_span_1 idx=1 text=它度量了“在相同校准条件下，
+        - Block[paragraph] id=blk_92 order=99 page=6
+          text: 完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情
+          - Span[sentence] id=blk_92_span_0 idx=0 text=完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情
+        - Block[paragraph] id=blk_93 order=100 page=6
+          text: 景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差
+          - Span[sentence] id=blk_93_span_0 idx=0 text=景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。
+          - Span[sentence] id=blk_93_span_1 idx=1 text=上述两种误差
+        - Block[paragraph] id=blk_94 order=101 page=6
+          text: 的可能构成包括：
+          - Span[sentence] id=blk_94_span_0 idx=0 text=的可能构成包括：
+        - Block[paragraph] id=blk_95 order=102 page=6
+          text: (i)结构侧误差：模型结构简化导致与校准数据的失配；
+          - Span[sentence] id=blk_95_span_0 idx=0 text=(i)结构侧误差：模型结构简化导致与校准数据的失配；
+        - Block[paragraph] id=blk_96 order=103 page=6
+          text: (ii)实现侧误差：模型校准算法未找到全局最优解，进而导致的模型局
+          - Span[sentence] id=blk_96_span_0 idx=0 text=(ii)实现侧误差：模型校准算法未找到全局最优解，进而导致的模型局
+        - Block[paragraph] id=blk_97 order=104 page=6
+          text: 部失配；
+          - Span[sentence] id=blk_97_span_0 idx=0 text=部失配；
+        - Block[paragraph] id=blk_98 order=105 page=6
+          text: (iii)两者共同作用。
+          - Span[sentence] id=blk_98_span_0 idx=0 text=(iii)两者共同作用。
+        - Block[paragraph] id=blk_99 order=106 page=6
+          text: 在完美校准中，模型结构与待校准数据结构天然匹配。这使得我们可以在无
+          - Span[sentence] id=blk_99_span_0 idx=0 text=在完美校准中，模型结构与待校准数据结构天然匹配。
+          - Span[sentence] id=blk_99_span_1 idx=1 text=这使得我们可以在无
+        - Block[paragraph] id=blk_100 order=107 page=6
+          text: 观测噪声与无结构侧误差干扰的前提下，单独刻画“实现侧误差”，从而分析误差
+          - Span[sentence] id=blk_100_span_0 idx=0 text=观测噪声与无结构侧误差干扰的前提下，单独刻画“实现侧误差”，从而分析误差
+        - Block[paragraph] id=blk_101 order=108 page=6
+          text: 规律和降低ε1 大小。
+          - Span[sentence] id=blk_101_span_0 idx=0 text=规律和降低ε1 大小。
+        - Block[paragraph] id=blk_102 order=109 page=6
+          text: 为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干
+          - Span[sentence] id=blk_102_span_0 idx=0 text=为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干
+        - Block[paragraph] id=blk_103 order=110 page=6
+          text: 扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参
+          - Span[sentence] id=blk_103_span_0 idx=0 text=扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参
+        - Block[paragraph] id=blk_104 order=111 page=6
+          text: 数不同，该检验直接以θ1 热启动作物模型的校准。由于校准数据与模型自洽，
+          - Span[sentence] id=blk_104_span_0 idx=0 text=数不同，该检验直接以θ1 热启动作物模型的校准。
+          - Span[sentence] id=blk_104_span_1 idx=1 text=由于校准数据与模型自洽，
+        - Block[paragraph] id=blk_105 order=112 page=6
+          text: 理论上校准模型应能完全复现自身。若多次校准中�₂ ≤�tol（如10⁻⁶），则表明“完
+          - Span[sentence] id=blk_105_span_0 idx=0 text=理论上校准模型应能完全复现自身。
+          - Span[sentence] id=blk_105_span_1 idx=1 text=若多次校准中�₂ ≤�tol（如10⁻⁶），则表明“完
+        - Block[paragraph] id=blk_106 order=113 page=6
+          text: 美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。
+          - Span[sentence] id=blk_106_span_0 idx=0 text=美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。
+      + Section[L3] id=sec_body_5 title=2.1.2机制参考下界（MRLB） order=114 page=6-7
+        path: 2.研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2机制参考下界（MRLB）
+        - Block[paragraph] id=blk_107 order=115 page=6
+          text: ZET检验通过后对两次校准进行对比发现，�1除了包含实现侧误差，结构
+          - Span[sentence] id=blk_107_span_0 idx=0 text=ZET检验通过后对两次校准进行对比发现，�1除了包含实现侧误差，结构
+        - Block[paragraph] id=blk_108 order=116 page=6
+          text: 侧误差外，还包括噪声侧误差。因此其主要构成为：
+          - Span[sentence] id=blk_108_span_0 idx=0 text=侧误差外，还包括噪声侧误差。
+          - Span[sentence] id=blk_108_span_1 idx=1 text=因此其主要构成为：
+        - Block[formula] id=blk_109 order=117 page=6
+          text: �1(�) =�impl (�) ᇣᇤᇥ ᇧᇧ
+          - Span[inline_formula_ref] id=blk_109_span_0 idx=0 text=�1(�) =�impl (�) ᇣᇤᇥ ᇧᇧ
+        - Block[paragraph] id=blk_110 order=118 page=6
+          text: 实现侧误差
+          - Span[sentence] id=blk_110_span_0 idx=0 text=实现侧误差
+        - Block[paragraph] id=blk_111 order=119 page=6
+          text: +�struct (�) ᇣᇤᇥ ᇧᇧ
+          - Span[sentence] id=blk_111_span_0 idx=0 text=+�struct (�) ᇣᇤᇥ ᇧᇧ
+        - Block[paragraph] id=blk_112 order=120 page=6
+          text: 结构侧偏差
+          - Span[sentence] id=blk_112_span_0 idx=0 text=结构侧偏差
+        - Block[paragraph] id=blk_113 order=121 page=6
+          text: + �noise (�) ᇣᇤᇥ ᇧᇧ
+          - Span[sentence] id=blk_113_span_0 idx=0 text=+ �noise (�) ᇣᇤᇥ ᇧᇧ
+        - Block[paragraph] id=blk_114 order=122 page=6
+          text: 观测/标注噪声
+          - Span[sentence] id=blk_114_span_0 idx=0 text=观测/标注噪声
+        - Block[paragraph] id=blk_115 order=123 page=6
+          text: 而完美校准误差�2(�)由于直接消除了观测噪声与排除了结构侧误差，因此
+          - Span[sentence] id=blk_115_span_0 idx=0 text=而完美校准误差�2(�)由于直接消除了观测噪声与排除了结构侧误差，因此
+        - Block[paragraph] id=blk_116 order=124 page=6
+          text: 主要包含实现侧误差：
+          - Span[sentence] id=blk_116_span_0 idx=0 text=主要包含实现侧误差：
+        - Block[formula] id=blk_117 order=125 page=6
+          text: �2(�) =�impl (�) ᇣᇤᇥ ᇧᇧ
+          - Span[inline_formula_ref] id=blk_117_span_0 idx=0 text=�2(�) =�impl (�) ᇣᇤᇥ ᇧᇧ
+        - Block[paragraph] id=blk_118 order=126 page=6
+          text: 实现侧误差
+          - Span[sentence] id=blk_118_span_0 idx=0 text=实现侧误差
+        - Block[paragraph] id=blk_119 order=127 page=6
+          text: 由于真实产量结构与模型结构的失配程度高于完美校准情景，且�₁还包含其
+          - Span[sentence] id=blk_119_span_0 idx=0 text=由于真实产量结构与模型结构的失配程度高于完美校准情景，且�₁还包含其
+        - Block[paragraph] id=blk_120 order=128 page=7
+          text: 他误差项，因此在相同输入分布�∼��下可推导期望下界：
+          - Span[sentence] id=blk_120_span_0 idx=0 text=他误差项，因此在相同输入分布�∼��下可推导期望下界：
+        - Block[formula] id=blk_121 order=129 page=7
+          text: E[ε1(x)] ≥E[ε2(x)] =:�����ℎ
+          - Span[inline_formula_ref] id=blk_121_span_0 idx=0 text=E[ε1(x)] ≥E[ε2(x)] =:�����ℎ
+        - Block[paragraph] id=blk_122 order=131 page=7
+          text: 其中LBmech为机制参考下界（MRLB），它是统计意义上的期望下界，可将专
+          - Span[sentence] id=blk_122_span_0 idx=0 text=其中LBmech为机制参考下界（MRLB），它是统计意义上的期望下界，可将专
+        - Block[paragraph] id=blk_123 order=132 page=7
+          text: 家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条
+          - Span[sentence] id=blk_123_span_0 idx=0 text=家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条
+        - Block[paragraph] id=blk_124 order=133 page=7
+          text: 件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。
+          - Span[sentence] id=blk_124_span_0 idx=0 text=件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。
+    + Section[L2] id=sec_body_6 title=2.2偏差分析与门控纠偏（Gated Rectification） order=134 page=7-7
+      path: 2.研究问题与总体框架（待定） > 2.2偏差分析与门控纠偏（Gated Rectification）
+      - Block[paragraph] id=blk_125 order=135 page=7
+        text: 在3.1 节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全
+        - Span[sentence] id=blk_125_span_0 idx=0 text=在3.1 节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全
+      - Block[paragraph] id=blk_126 order=136 page=7
+        text: 局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施
+        - Span[sentence] id=blk_126_span_0 idx=0 text=局最优进而导致的模型局部失配。
+        - Span[sentence] id=blk_126_span_1 idx=1 text=为了进一步研究该失配背后的偏差规律并实施
+      - Block[paragraph] id=blk_127 order=137 page=7
+        text: 有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。
+        - Span[sentence] id=blk_127_span_0 idx=0 text=有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。
+      - Block[paragraph] id=blk_128 order=138 page=7
+        text: 结构侧误差无法单独隔离，因此不在本研究范围内。
+        - Span[sentence] id=blk_128_span_0 idx=0 text=结构侧误差无法单独隔离，因此不在本研究范围内。
+      + Section[L3] id=sec_body_7 title=2.2.1偏差分析 order=139 page=7-7
+        path: 2.研究问题与总体框架（待定） > 2.2偏差分析与门控纠偏（Gated Rectification） > 2.2.1偏差分析
+        - Block[paragraph] id=blk_129 order=140 page=7
+          text: 本文对实现侧偏差开展了四种结构分解与稳定性分析：
+          - Span[sentence] id=blk_129_span_0 idx=0 text=本文对实现侧偏差开展了四种结构分解与稳定性分析：
+        - Block[list] id=blk_130 order=141 page=7
+          text: (1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏
+          - Span[enumeration_item] id=blk_130_span_0 idx=0 text=(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏
+        - Block[paragraph] id=blk_131 order=142 page=7
+          text: 移��
+          - Span[sentence] id=blk_131_span_0 idx=0 text=移��
+        - Block[paragraph] id=blk_132 order=143 page=7
+          text: →与乘性缩放规律��
+          - Span[sentence] id=blk_132_span_0 idx=0 text=→与乘性缩放规律��
+        - Block[list] id=blk_133 order=145 page=7
+          text: (2) 结构单调性：分析Spearman 系数��, ��表征偏差沿氮肥、磷肥( �, �)方向的
+          - Span[enumeration_item] id=blk_133_span_0 idx=0 text=(2) 结构单调性：分析Spearman 系数��, ��表征偏差沿氮肥、磷肥( �, �)方向的
+        - Block[paragraph] id=blk_134 order=146 page=7
+          text: 单调趋势；
+          - Span[sentence] id=blk_134_span_0 idx=0 text=单调趋势；
+        - Block[list] id=blk_135 order=147 page=7
+          text: (3) 年度效应：年份�的中心偏差��= median(�,�) �(�, �, �) ，方差占比R2year=
+          - Span[enumeration_item] id=blk_135_span_0 idx=0 text=(3) 年度效应：年份�的中心偏差��= median(�,�) �(�, �, �) ，方差占比R2year=
+        - Block[paragraph] id=blk_136 order=148 page=7
+          text: Var(μyear)/Var(Bias)量化年际影响；
+          - Span[sentence] id=blk_136_span_0 idx=0 text=Var(μyear)/Var(Bias)量化年际影响；
+        - Block[list] id=blk_137 order=149 page=7
+          text: (4) �× �耦合热点：定义中位偏差���(�, �, �) = median�(�, �, �) ，以四分位
+          - Span[enumeration_item] id=blk_137_span_0 idx=0 text=(4) �× �耦合热点：定义中位偏差���(�, �, �) = median�(�, �, �) ，以四分位
+        - Block[paragraph] id=blk_138 order=150 page=7
+          text: 距IQR��表征局部不确定性。
+          - Span[sentence] id=blk_138_span_0 idx=0 text=距IQR��表征局部不确定性。
+        - Block[paragraph] id=blk_139 order=151 page=7
+          text: （注：� = �2−�1为每组实验前后两次校准的差值，� = �/(�1+ �) 则
+          - Span[sentence] id=blk_139_span_0 idx=0 text=（注：� = �2−�1为每组实验前后两次校准的差值，� = �/(�1+ �) 则
+        - Block[paragraph] id=blk_140 order=152 page=7
+          text: 为相对偏差，�= 10−6为数值稳定项，Var 为样本方差操作）
+          - Span[sentence] id=blk_140_span_0 idx=0 text=为相对偏差，�= 10−6为数值稳定项，Var 为样本方差操作）
+      + Section[L3] id=sec_body_8 title=2.2.2门控纠偏 order=153 page=7-9
+        path: 2.研究问题与总体框架（待定） > 2.2偏差分析与门控纠偏（Gated Rectification） > 2.2.2门控纠偏
+        - Block[paragraph] id=blk_141 order=154 page=7
+          text: 基于2.2.1 章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标
+          - Span[sentence] id=blk_141_span_0 idx=0 text=基于2.2.1 章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标
+        - Block[paragraph] id=blk_142 order=155 page=7
+          text: 及两段式纠偏方法：
+          - Span[sentence] id=blk_142_span_0 idx=0 text=及两段式纠偏方法：
+        - Block[paragraph] id=blk_143 order=156 page=7
+          text:  Stage 1：年度仿射对齐（global, year-wise affine）
+          - Span[sentence] id=blk_143_span_0 idx=0 text= Stage 1：年度仿射对齐（global, year-wise affine）
+        - Block[paragraph] id=blk_144 order=157 page=8
+          text: 若年度效应�t
+          - Span[sentence] id=blk_144_span_0 idx=0 text=若年度效应�t
+        - Block[paragraph] id=blk_145 order=158 page=8
+          text: 2显著，则对年份�稳健地回归拟合:
+          - Span[sentence] id=blk_145_span_0 idx=0 text=2显著，则对年份�稳健地回归拟合:
+        - Block[paragraph] id=blk_146 order=162 page=8
+          text: 再将其转为用于“反向修正”模拟数据�1的逆变换系数：
+          - Span[sentence] id=blk_146_span_0 idx=0 text=再将其转为用于“反向修正”模拟数据�1的逆变换系数：
+        - Block[paragraph] id=blk_147 order=169 page=8
+          text: 据此对原模拟数据按年做仿射对齐：
+          - Span[sentence] id=blk_147_span_0 idx=0 text=据此对原模拟数据按年做仿射对齐：
+        - Block[formula] id=blk_148 order=170 page=8
+          text: �1,aff(�, �, �) =��+ ��⋅�1(�, �, �).
+          - Span[inline_formula_ref] id=blk_148_span_0 idx=0 text=�1,aff(�, �, �) =��+ ��⋅�1(�, �, �).
+        - Block[paragraph] id=blk_149 order=171 page=8
+          text:  Stage 2：局部乘性修正（local, gated multiplicative）
+          - Span[sentence] id=blk_149_span_0 idx=0 text= Stage 2：局部乘性修正（local, gated multiplicative）
+        - Block[paragraph] id=blk_150 order=172 page=8
+          text: 在通过门控的格点上，使用稳健偏差场做局部修正：
+          - Span[sentence] id=blk_150_span_0 idx=0 text=在通过门控的格点上，使用稳健偏差场做局部修正：
+        - Block[formula] id=blk_151 order=174 page=8
+          text: ∗(�, �, �) = �1,aff(�, �, �) 1 + �(�, �, �) ⋅���(�, �, �) .
+          - Span[inline_formula_ref] id=blk_151_span_0 idx=0 text=∗(�, �, �) = �1,aff(�, �, �) 1 + �(�, �, �) ⋅���(�, �, �) .
+        - Block[paragraph] id=blk_152 order=175 page=8
+          text: 其中�(�, �, �) ∈[0,1]是门控强度，由以下三个“决策逻辑指标”共同决定：
+          - Span[sentence] id=blk_152_span_0 idx=0 text=其中�(�, �, �) ∈[0,1]是门控强度，由以下三个“决策逻辑指标”共同决定：
+        - Block[paragraph] id=blk_153 order=176 page=8
+          text: Gate-A：符号一致性（Sign Consistency）
+          - Span[sentence] id=blk_153_span_0 idx=0 text=Gate-A：符号一致性（Sign Consistency）
+        - Block[paragraph] id=blk_154 order=177 page=8
+          text: 定义格点符号一致比例SC 为
+          - Span[sentence] id=blk_154_span_0 idx=0 text=定义格点符号一致比例SC 为
+        - Block[formula] id=blk_155 order=178 page=8
+          text: SC(�, �, �) =1
+          - Span[inline_formula_ref] id=blk_155_span_0 idx=0 text=SC(�, �, �) =1
+        - Block[formula] id=blk_156 order=182 page=8
+          text: �(sign ( ෍ ��(�, �, �)) =sign (���(�, �, �))).
+          - Span[inline_formula_ref] id=blk_156_span_0 idx=0 text=�(sign ( ෍ ��(�, �, �)) =sign (���(�, �, �))).
+        - Block[paragraph] id=blk_157 order=183 page=8
+          text: 并用二项检验�SC评估其偏离随机一致的显著性。直观上：若多组配置的偏差方
+          - Span[sentence] id=blk_157_span_0 idx=0 text=并用二项检验�SC评估其偏离随机一致的显著性。
+          - Span[sentence] id=blk_157_span_1 idx=1 text=直观上：若多组配置的偏差方
+        - Block[paragraph] id=blk_158 order=184 page=8
+          text: 向高度一致，才认为“有稳定结构”。
+          - Span[sentence] id=blk_158_span_0 idx=0 text=向高度一致，才认为“有稳定结构”。
+        - Block[paragraph] id=blk_159 order=185 page=8
+          text: Gate-B：结构稳定性（Structural Stability）
+          - Span[sentence] id=blk_159_span_0 idx=0 text=Gate-B：结构稳定性（Structural Stability）
+        - Block[paragraph] id=blk_160 order=186 page=8
+          text: 用IQR ��(�, �, �)衡量该格点偏差在重复配置中的离散程度；离散大意味着证据
+          - Span[sentence] id=blk_160_span_0 idx=0 text=用IQR ��(�, �, �)衡量该格点偏差在重复配置中的离散程度；
+          - Span[sentence] id=blk_160_span_1 idx=1 text=离散大意味着证据
+        - Block[paragraph] id=blk_161 order=187 page=8
+          text: 不稳定。我们将其转为稳定性权重ST（越稳定越接近1）：
+          - Span[sentence] id=blk_161_span_0 idx=0 text=不稳定。
+          - Span[sentence] id=blk_161_span_1 idx=1 text=我们将其转为稳定性权重ST（越稳定越接近1）：
+        - Block[formula] id=blk_162 order=188 page=8
+          text: ST(�, �, �) =clip ( ∣���(�, �, �)∣
+          - Span[inline_formula_ref] id=blk_162_span_0 idx=0 text=ST(�, �, �) =clip ( ∣���(�, �, �)∣
+        - Block[formula] id=blk_163 order=189 page=8
+          text: IQR ��(�, �, �) + �
+          - Span[inline_formula_ref] id=blk_163_span_0 idx=0 text=IQR ��(�, �, �) + �
+        - Block[paragraph] id=blk_164 order=191 page=8
+          text: 其中clip 为截断操作。
+          - Span[sentence] id=blk_164_span_0 idx=0 text=其中clip 为截断操作。
+        - Block[paragraph] id=blk_165 order=192 page=8
+          text: Gate-C：热点触发（Hotspot Trigger）
+          - Span[sentence] id=blk_165_span_0 idx=0 text=Gate-C：热点触发（Hotspot Trigger）
+        - Block[paragraph] id=blk_166 order=193 page=9
+          text: 将满足“统计显著+实际显著”的格点集合定义为热点候选：
+          - Span[sentence] id=blk_166_span_0 idx=0 text=将满足“统计显著+实际显著”的格点集合定义为热点候选：
+        - Block[formula] id=blk_167 order=194 page=9
+          text: ℋ= {(�, �, �): SC ≥�ss, �SC< �, ∣���∣≥�local},
+          - Span[inline_formula_ref] id=blk_167_span_0 idx=0 text=ℋ= {(�, �, �): SC ≥�ss, �SC< �, ∣���∣≥�local},
+        - Block[paragraph] id=blk_168 order=195 page=9
+          text: 其中�ss为符号一致性阈值，α为显著性水平，�local为局部阈值，并要求候选集在
+          - Span[sentence] id=blk_168_span_0 idx=0 text=其中�ss为符号一致性阈值，α为显著性水平，�local为局部阈值，并要求候选集在
+        - Block[paragraph] id=blk_169 order=196 page=9
+          text: �× �邻域中形成连通块（避免孤立点触发）。是否属于热点用指示函数
+          - Span[sentence] id=blk_169_span_0 idx=0 text=�× �邻域中形成连通块（避免孤立点触发）。
+          - Span[sentence] id=blk_169_span_1 idx=1 text=是否属于热点用指示函数
+        - Block[formula] id=blk_170 order=197 page=9
+          text: HT(�, �, �) ∈{0,1}表示。最终门控强度组合�为：
+          - Span[inline_formula_ref] id=blk_170_span_0 idx=0 text=HT(�, �, �) ∈{0,1}表示。
+          - Span[sentence] id=blk_170_span_1 idx=1 text=最终门控强度组合�为：
+        - Block[formula] id=blk_171 order=198 page=9
+          text: �(N,P,t) = HT(�, �, �) ⋅clip (SC −�ss
+          - Span[sentence] id=blk_171_span_0 idx=0 text=�(N,P,t) = HT(�, �, �) ⋅clip (SC −�ss
+  + Section[L1] id=sec_body_9 title=1 −�ss order=199 page=9-9
+    path: 1 −�ss
+    - Block[paragraph] id=blk_172 order=200 page=9
+      text: , 0,1) ⋅ST(�, �, �).
+      - Span[sentence] id=blk_172_span_0 idx=0 text=, 0,1) ⋅ST(�, �, �).
+    + Section[L2] id=sec_body_10 title=2.3Mechanistic-Driven Transfer Learning order=201 page=9-10
+      path: 1 −�ss > 2.3Mechanistic-Driven Transfer Learning
+      - Block[paragraph] id=blk_173 order=202 page=9
+        text: 本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取
+        - Span[sentence] id=blk_173_span_0 idx=0 text=本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取
+      - Block[paragraph] id=blk_174 order=203 page=9
+        text: 稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出
+        - Span[sentence] id=blk_174_span_0 idx=0 text=稳健的机理先验；
+        - Span[sentence] id=blk_174_span_1 idx=1 text=然后在真实数据上采用小学习率进行端到端微调，并同时输出
+      - Block[paragraph] id=blk_175 order=204 page=9
+        text: 点预测与置信区间的量化结果。
+        - Span[sentence] id=blk_175_span_0 idx=0 text=点预测与置信区间的量化结果。
+      + Section[L3] id=sec_body_11 title=2.3.1 数据定义 order=205 page=9-9
+        path: 1 −�ss > 2.3Mechanistic-Driven Transfer Learning > 2.3.1 数据定义
+        - Block[paragraph] id=blk_176 order=206 page=9
+          text: 域定义：真实目标域R与纠偏后模拟域S1*。
+          - Span[sentence] id=blk_176_span_0 idx=0 text=域定义：真实目标域R与纠偏后模拟域S1*。
+        - Block[paragraph] id=blk_177 order=207 page=9
+          text: 输入变量：管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、
+          - Span[sentence] id=blk_177_span_0 idx=0 text=输入变量：管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、
+        - Block[paragraph] id=blk_178 order=208 page=9
+          text: 总辐射、生长度日GDD）。
+          - Span[sentence] id=blk_178_span_0 idx=0 text=总辐射、生长度日GDD）。
+        - Block[paragraph] id=blk_179 order=209 page=9
+          text: 数据划分：S1*按8:2划分为训练集与验证集，采用年度分层抽样以保持N、P
+          - Span[sentence] id=blk_179_span_0 idx=0 text=数据划分：S1*按8:2划分为训练集与验证集，采用年度分层抽样以保持N、P
+        - Block[paragraph] id=blk_180 order=210 page=9
+          text: 梯度与年度气象分布一致性；R 同样按年份以3:1:1 划分训练、验证与测试集。
+          - Span[sentence] id=blk_180_span_0 idx=0 text=梯度与年度气象分布一致性；
+          - Span[sentence] id=blk_180_span_1 idx=1 text=R 同样按年份以3:1:1 划分训练、验证与测试集。
+      + Section[L3] id=sec_body_12 title=2.3.2 迁移器结构 order=211 page=9-10
+        path: 1 −�ss > 2.3Mechanistic-Driven Transfer Learning > 2.3.2 迁移器结构
+        - Block[paragraph] id=blk_181 order=212 page=9
+          text: 学习器为前馈回归模型fθ: ℝ⁵ →ℝ，以两层表征学习环境—作物的非线性响应：
+          - Span[sentence] id=blk_181_span_0 idx=0 text=学习器为前馈回归模型fθ: ℝ⁵ →ℝ，以两层表征学习环境—作物的非线性响应：
+        - Block[paragraph] id=blk_182 order=213 page=9
+          text:  表示层：5→256→128 的逐层映射，采用ReLU激活函数；
+          - Span[sentence] id=blk_182_span_0 idx=0 text= 表示层：5→256→128 的逐层映射，采用ReLU激活函数；
+        - Block[paragraph] id=blk_183 order=214 page=9
+          text:  正则化：在表示层引入Dropout 与Layer Normalization，以增强小样本下
+          - Span[sentence] id=blk_183_span_0 idx=0 text= 正则化：在表示层引入Dropout 与Layer Normalization，以增强小样本下
+        - Block[paragraph] id=blk_184 order=215 page=9
+          text: 的训练稳定性；
+          - Span[sentence] id=blk_184_span_0 idx=0 text=的训练稳定性；
+        - Block[paragraph] id=blk_185 order=216 page=9
+          text:  回归头：将128维潜在表示映射至产量标量；
+          - Span[sentence] id=blk_185_span_0 idx=0 text= 回归头：将128维潜在表示映射至产量标量；
+        - Block[paragraph] id=blk_186 order=217 page=9
+          text:  目标函数与优化：采用Huber损失提升对异常值的鲁棒性，使用Adam
+          - Span[sentence] id=blk_186_span_0 idx=0 text= 目标函数与优化：采用Huber损失提升对异常值的鲁棒性，使用Adam
+        - Block[paragraph] id=blk_187 order=218 page=10
+          text: 优化器配合学习率调度与早停策略，共同约束训练过程。
+          - Span[sentence] id=blk_187_span_0 idx=0 text=优化器配合学习率调度与早停策略，共同约束训练过程。
+        - Block[paragraph] id=blk_188 order=219 page=10
+          text: 该中等复杂度结构在S1*提供的高覆盖模拟场景中具备充分拟合能力，同
+          - Span[sentence] id=blk_188_span_0 idx=0 text=该中等复杂度结构在S1*提供的高覆盖模拟场景中具备充分拟合能力，同
+        - Block[paragraph] id=blk_189 order=220 page=10
+          text: 时在目标域R 的微调中通过多重正则化保持稳定，避免因模型复杂度过高而导
+          - Span[sentence] id=blk_189_span_0 idx=0 text=时在目标域R 的微调中通过多重正则化保持稳定，避免因模型复杂度过高而导
+        - Block[paragraph] id=blk_190 order=221 page=10
+          text: 致泛化性能下降。
+          - Span[sentence] id=blk_190_span_0 idx=0 text=致泛化性能下降。
+      + Section[L3] id=sec_body_13 title=2.3.3 概率化预测与置信区间 order=222 page=10-10
+        path: 1 −�ss > 2.3Mechanistic-Driven Transfer Learning > 2.3.3 概率化预测与置信区间
+        - Block[paragraph] id=blk_191 order=223 page=10
+          text: 为量化预测不确定性，采用蒙特卡洛Dropout进行分布估计，并结合
+          - Span[sentence] id=blk_191_span_0 idx=0 text=为量化预测不确定性，采用蒙特卡洛Dropout进行分布估计，并结合
+        - Block[paragraph] id=blk_192 order=224 page=10
+          text: Bootstrap重采样以构建更保守可靠的置信区间：
+          - Span[sentence] id=blk_192_span_0 idx=0 text=Bootstrap重采样以构建更保守可靠的置信区间：
+        - Block[paragraph] id=blk_193 order=225 page=10
+          text: （1）MC Dropout：在推断阶段保持Dropout激活，对每一样本进行M ≈
+          - Span[enumeration_item] id=blk_193_span_0 idx=0 text=（1）MC Dropout：在推断阶段保持Dropout激活，对每一样本进行M ≈
+        - Block[paragraph] id=blk_194 order=226 page=10
+          text: 500次随机前向传播，得到样本集合{y(m)}，以样本均值μ(x)作为点估计，样
+          - Span[sentence] id=blk_194_span_0 idx=0 text=500次随机前向传播，得到样本集合{y(m)}，以样本均值μ(x)作为点估计，样
+        - Block[paragraph] id=blk_195 order=227 page=10
+          text: 本标准差σ(x)度量认知不确定性，并构建名义95%区间[μ ± 1.96σ]。
+          - Span[sentence] id=blk_195_span_0 idx=0 text=本标准差σ(x)度量认知不确定性，并构建名义95%区间[μ ± 1.96σ]。
+        - Block[paragraph] id=blk_196 order=228 page=10
+          text: （2）Bootstrap校准：在验证集上评估预测区间覆盖概率（PICP）与平均
+          - Span[enumeration_item] id=blk_196_span_0 idx=0 text=（2）Bootstrap校准：在验证集上评估预测区间覆盖概率（PICP）与平均
+        - Block[paragraph] id=blk_197 order=229 page=10
+          text: 区间宽度（MPIW），通过搜索最小膨胀因子k，使校准区间[μ ± kσ]达到目标
+          - Span[sentence] id=blk_197_span_0 idx=0 text=区间宽度（MPIW），通过搜索最小膨胀因子k，使校准区间[μ ± kσ]达到目标
+        - Block[paragraph] id=blk_198 order=230 page=10
+          text: 覆盖水平，并将该因子应用于测试集，形成保守可解释的区间输出。
+          - Span[sentence] id=blk_198_span_0 idx=0 text=覆盖水平，并将该因子应用于测试集，形成保守可解释的区间输出。
+  + Section[L1] id=sec_body_14 title=3 Results & Discussion order=231 page=10-13
+    path: 3 Results & Discussion
+    - Block[paragraph] id=blk_199 order=232 page=10
+      text: 实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15
+      - Span[sentence] id=blk_199_span_0 idx=0 text=实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15
+    - Block[paragraph] id=blk_200 order=233 page=10
+      text: 组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，
+      - Span[sentence] id=blk_200_span_0 idx=0 text=组玉米产量记录及配套的气象与施肥数据。
+      - Span[sentence] id=blk_200_span_1 idx=1 text=数据按DSSAT（v4.8.5）规范整理，
+    - Block[paragraph] id=blk_201 order=234 page=10
+      text: 并以“年”为单位划分为20 组独立配置（按训练:验证:测试=3:1:1 比例划分），用
+      - Span[sentence] id=blk_201_span_0 idx=0 text=并以“年”为单位划分为20 组独立配置（按训练:验证:测试=3:1:1 比例划分），用
+    - Block[paragraph] id=blk_202 order=235 page=10
+      text: 于后续的校准、仿真及迁移学习研究。
+      - Span[sentence] id=blk_202_span_0 idx=0 text=于后续的校准、仿真及迁移学习研究。
+    + Section[L2] id=sec_body_15 title=3.1 完美校准收敛情况 order=236 page=10-11
+      path: 3 Results & Discussion > 3.1 完美校准收敛情况
+      - Block[paragraph] id=blk_203 order=237 page=10
+        text: 在20 组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收
+        - Span[sentence] id=blk_203_span_0 idx=0 text=在20 组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收
+      - Block[paragraph] id=blk_204 order=238 page=10
+        text: 敛，总体表现如表1 所示。从表1 可以看出，基于伪观测数据的“完美校准”各项
+        - Span[sentence] id=blk_204_span_0 idx=0 text=敛，总体表现如表1 所示。
+        - Span[sentence] id=blk_204_span_1 idx=1 text=从表1 可以看出，基于伪观测数据的“完美校准”各项
+      - Block[paragraph] id=blk_205 order=239 page=10
+        text: 误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。这表明完美校
+        - Span[sentence] id=blk_205_span_0 idx=0 text=误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。
+        - Span[sentence] id=blk_205_span_1 idx=1 text=这表明完美校
+      - Block[paragraph] id=blk_206 order=240 page=10
+        text: 准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与
+        - Span[sentence] id=blk_206_span_0 idx=0 text=准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与
+      - Block[paragraph] id=blk_207 order=241 page=10
+        text: 下界推导奠定了统计基础。
+        - Span[sentence] id=blk_207_span_0 idx=0 text=下界推导奠定了统计基础。
+      - Block[paragraph] id=blk_208 order=242 page=10
+        text: 表1两次校准在20 组校准集上的总体表现情况
+        - Span[sentence] id=blk_208_span_0 idx=0 text=表1两次校准在20 组校准集上的总体表现情况
+      - Block[paragraph] id=blk_209 order=243 page=11
+        text: 校准过程 MAE MRE RMSE R2
+        - Span[sentence] id=blk_209_span_0 idx=0 text=校准过程 MAE MRE RMSE R2
+      - Block[paragraph] id=blk_210 order=244 page=11
+        text: First Calibration 766.3 0.1310 987.2663 0.7938
+        - Span[sentence] id=blk_210_span_0 idx=0 text=First Calibration 766.3 0.1310 987.2663 0.7938
+      - Block[paragraph] id=blk_211 order=245 page=11
+        text: Perfect Calibration 256.8800 0.0452 363.7283 0.9708
+        - Span[sentence] id=blk_211_span_0 idx=0 text=Perfect Calibration 256.8800 0.0452 363.7283 0.9708
+      - Block[paragraph] id=blk_212 order=246 page=11
+        text: 性能提升Δ 66.48% 65.50 63.16% 22.30%
+        - Span[sentence] id=blk_212_span_0 idx=0 text=性能提升Δ 66.48% 65.50 63.16% 22.30%
+    + Section[L2] id=sec_body_16 title=3.2零误差检验与机制参考下界（MRLB）验证结果 order=247 page=11-11
+      path: 3 Results & Discussion > 3.2零误差检验与机制参考下界（MRLB）验证结果
+      - Block[paragraph] id=blk_213 order=248 page=11
+        text: 为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误
+        - Span[sentence] id=blk_213_span_0 idx=0 text=为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误
+      - Block[paragraph] id=blk_214 order=249 page=11
+        text: 差检验并统计了误差期望，结果如下：
+        - Span[sentence] id=blk_214_span_0 idx=0 text=差检验并统计了误差期望，结果如下：
+      - Block[paragraph] id=blk_215 order=250 page=11
+        text: （1）20 组实验均顺利通过零误差检验（加权RMSE 趋近于0），表明DSSAT 模
+        - Span[enumeration_item] id=blk_215_span_0 idx=0 text=（1）20 组实验均顺利通过零误差检验（加权RMSE 趋近于0），表明DSSAT 模
+      - Block[paragraph] id=blk_216 order=251 page=11
+        text: 型在自拟合框架下结构完全自洽。结合3.1 结果，可以确认完美误差ε₂主要反映
+        - Span[sentence] id=blk_216_span_0 idx=0 text=型在自拟合框架下结构完全自洽。
+        - Span[sentence] id=blk_216_span_1 idx=1 text=结合3.1 结果，可以确认完美误差ε₂主要反映
+      - Block[paragraph] id=blk_217 order=252 page=11
+        text: 实现侧误差。测试一下能不能识别出该条新增内容。
+        - Span[sentence] id=blk_217_span_0 idx=0 text=实现侧误差。
+        - Span[sentence] id=blk_217_span_1 idx=1 text=测试一下能不能识别出该条新增内容。
+      - Block[paragraph] id=blk_218 order=253 page=11
+        text: （2）如表2 所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次
+        - Span[enumeration_item] id=blk_218_span_0 idx=0 text=（2）如表2 所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次
+      - Block[paragraph] id=blk_219 order=254 page=11
+        text: 校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB 作为首次校准误
+        - Span[sentence] id=blk_219_span_0 idx=0 text=校准的误差期望（E₁）。
+        - Span[sentence] id=blk_219_span_1 idx=1 text=这与理论推导一致，因此，可将MRLB 作为首次校准误
+      - Block[paragraph] id=blk_220 order=255 page=11
+        text: 差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。
+        - Span[sentence] id=blk_220_span_0 idx=0 text=差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。
+      - Block[paragraph] id=blk_221 order=256 page=11
+        text: 表2二次校准与初次校准的误差期望值及改善情况（横着放）
+        - Span[sentence] id=blk_221_span_0 idx=0 text=表2二次校准与初次校准的误差期望值及改善情况（横着放）
+    + Section[L2] id=sec_body_17 title=3.3偏差模式 order=257 page=11-11
+      path: 3 Results & Discussion > 3.3偏差模式
+      - Block[paragraph] id=blk_222 order=258 page=11
+        text: 通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了
+        - Span[sentence] id=blk_222_span_0 idx=0 text=通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了
+      - Block[paragraph] id=blk_223 order=259 page=11
+        text: 实现侧偏差中存在的可重复的偏差模式，主要结果如表3 所示。
+        - Span[sentence] id=blk_223_span_0 idx=0 text=实现侧偏差中存在的可重复的偏差模式，主要结果如表3 所示。
+    + Section[L2] id=sec_body_18 title=3.4纠偏有效性与安慰剂对照 order=260 page=12-13
+      path: 3 Results & Discussion > 3.4纠偏有效性与安慰剂对照
+      - Block[paragraph] id=blk_224 order=261 page=12
+        text: 为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏
+        - Span[sentence] id=blk_224_span_0 idx=0 text=为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏
+      - Block[paragraph] id=blk_225 order=262 page=12
+        text: 门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：
+        - Span[sentence] id=blk_225_span_0 idx=0 text=门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：
+      - Block[paragraph] id=blk_226 order=263 page=12
+        text:  四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结
+        - Span[sentence] id=blk_226_span_0 idx=0 text= 四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结
+      - Block[paragraph] id=blk_227 order=264 page=12
+        text: 构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法
+        - Span[sentence] id=blk_227_span_0 idx=0 text=构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。
+        - Span[sentence] id=blk_227_span_1 idx=1 text=采用留一法
+      - Block[paragraph] id=blk_228 order=265 page=12
+        text: （LOSO）验证其可迁移性。
+        - Span[sentence] id=blk_228_span_0 idx=0 text=（LOSO）验证其可迁移性。
+      - Block[paragraph] id=blk_229 order=266 page=12
+        text:  安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换
+        - Span[sentence] id=blk_229_span_0 idx=0 text= 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换
+      - Block[paragraph] id=blk_230 order=267 page=12
+        text: （-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。
+        - Span[sentence] id=blk_230_span_0 idx=0 text=（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。
+      - Block[paragraph] id=blk_231 order=268 page=12
+        text: 结果（见表4）表明：恒等变换下MAE 几无变化，排除偶然改善；参数打乱后
+        - Span[sentence] id=blk_231_span_0 idx=0 text=结果（见表4）表明：恒等变换下MAE 几无变化，排除偶然改善；
+        - Span[sentence] id=blk_231_span_1 idx=1 text=参数打乱后
+      - Block[paragraph] id=blk_232 order=269 page=12
+        text: 误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE 普遍下降，
+        - Span[sentence] id=blk_232_span_0 idx=0 text=误差显著增大，证实错误参数会导致性能退化；
+        - Span[sentence] id=blk_232_span_1 idx=1 text=正常纠偏模式下MAE 普遍下降，
+      - Block[paragraph] id=blk_233 order=270 page=12
+        text: 其中YSc 模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh 模式在
+        - Span[sentence] id=blk_233_span_0 idx=0 text=其中YSc 模式改善最显著且最稳定。
+        - Span[sentence] id=blk_233_span_1 idx=1 text=这验证了纠偏机制的有效性。
+        - Span[sentence] id=blk_233_span_2 idx=2 text=Sc-sh 模式在
+      - Block[paragraph] id=blk_234 order=271 page=12
+        text: 个别组表现异常，提示具体应用需结合场景进一步优化。
+        - Span[sentence] id=blk_234_span_0 idx=0 text=个别组表现异常，提示具体应用需结合场景进一步优化。
+      - Block[paragraph] id=blk_235 order=272 page=12
+        text: 门控指标（含用途） 阈值要求 指标解释
+        - Span[sentence] id=blk_235_span_0 idx=0 text=门控指标（含用途） 阈值要求 指标解释
+      - Block[paragraph] id=blk_236 order=273 page=12
+        text: 相对偏差均值绝对值（全
+        - Span[sentence] id=blk_236_span_0 idx=0 text=相对偏差均值绝对值（全
+      - Block[paragraph] id=blk_237 order=274 page=12
+        text: 局规模偏移）
+        - Span[sentence] id=blk_237_span_0 idx=0 text=局规模偏移）
+      - Block[paragraph] id=blk_238 order=275 page=12
+        text: ∣RelBias∣≥3 5%的系统偏差在农业产量量级上具备可感知/可
+        - Span[sentence] id=blk_238_span_0 idx=0 text=∣RelBias∣≥3 5%的系统偏差在农业产量量级上具备可感知/可
+      - Block[paragraph] id=blk_239 order=276 page=12
+        text: 经营意义
+        - Span[sentence] id=blk_239_span_0 idx=0 text=经营意义
+      - Block[paragraph] id=blk_240 order=277 page=12
+        text: 偏差与产量的线性回归
+        - Span[sentence] id=blk_240_span_0 idx=0 text=偏差与产量的线性回归
+      - Block[paragraph] id=blk_241 order=278 page=12
+        text: 斜率（乘性趋势）
+        - Span[sentence] id=blk_241_span_0 idx=0 text=斜率（乘性趋势）
+      - Block[paragraph] id=blk_242 order=279 page=12
+        text: ∣slope(Bias∼S1)∣≥0.1 斜率偏离0.10 表示Bias 随S1 每单位变动产生
+        - Span[sentence] id=blk_242_span_0 idx=0 text=∣slope(Bias∼S1)∣≥0.1 斜率偏离0.10 表示Bias 随S1 每单位变动产生
+      - Block[formula] id=blk_243 order=280 page=12
+        text: ≥10%的系统趋势，属中等强度效应
+        - Span[sentence] id=blk_243_span_0 idx=0 text=≥10%的系统趋势，属中等强度效应
+      - Block[paragraph] id=blk_244 order=281 page=12
+        text: 回归决定系数（线性解释
+        - Span[sentence] id=blk_244_span_0 idx=0 text=回归决定系数（线性解释
+      - Block[paragraph] id=blk_245 order=282 page=12
+        text: 度）
+        - Span[sentence] id=blk_245_span_0 idx=0 text=度）
+      - Block[paragraph] id=blk_246 order=283 page=12
+        text: R2≥0.2 0.25 为经验分层中“中等可解释度”下限，作为
+        - Span[sentence] id=blk_246_span_0 idx=0 text=R2≥0.2 0.25 为经验分层中“中等可解释度”下限，作为
+      - Block[paragraph] id=blk_247 order=284 page=12
+        text: 乘性/加性证据辅助门槛，降低弱线性误触发
+        - Span[sentence] id=blk_247_span_0 idx=0 text=乘性/加性证据辅助门槛，降低弱线性误触发
+      - Block[formula] id=blk_248 order=285 page=12
+        text: Spearman 相关系数（结
+        - Span[sentence] id=blk_248_span_0 idx=0 text=Spearman 相关系数（结
+      - Block[paragraph] id=blk_249 order=286 page=12
+        text: 构单调性）
+        - Span[sentence] id=blk_249_span_0 idx=0 text=构单调性）
+      - Block[paragraph] id=blk_250 order=287 page=12
+        text: max ρ�, ρ� ≥0.50 相关系数绝对值0.5 通常视为中等以上的单调相
+        - Span[sentence] id=blk_250_span_0 idx=0 text=max ρ�, ρ� ≥0.50 相关系数绝对值0.5 通常视为中等以上的单调相
+      - Block[paragraph] id=blk_251 order=288 page=12
+        text: 关
+        - Span[sentence] id=blk_251_span_0 idx=0 text=关
+      - Block[paragraph] id=blk_252 order=289 page=13
+        text: N×P 热区触发（结构纠
+        - Span[sentence] id=blk_252_span_0 idx=0 text=N×P 热区触发（结构纠
+      - Block[paragraph] id=blk_253 order=290 page=13
+        text: 偏项筛选）
+        - Span[sentence] id=blk_253_span_0 idx=0 text=偏项筛选）
+      - Block[formula] id=blk_254 order=291 page=13
+        text: 同向比例≥0.70 且
+        - Span[inline_formula_ref] id=blk_254_span_0 idx=0 text=同向比例≥0.70 且
+      - Block[formula] id=blk_255 order=292 page=13
+        text: ∣median(RelBias)∣≥2
+        - Span[sentence] id=blk_255_span_0 idx=0 text=∣median(RelBias)∣≥2
+      - Block[paragraph] id=blk_256 order=293 page=13
+        text: 跨组或跨年达到70%的“强多数派一致”，才认
+        - Span[sentence] id=blk_256_span_0 idx=0 text=跨组或跨年达到70%的“强多数派一致”，才认
+      - Block[paragraph] id=blk_257 order=294 page=13
+        text: 定为稳定结构
+        - Span[sentence] id=blk_257_span_0 idx=0 text=定为稳定结构
+    + Section[L2] id=sec_body_19 title=5.5迁移性能对比 order=295 page=13-13
+      path: 3 Results & Discussion > 5.5迁移性能对比
+      - Block[paragraph] id=blk_258 order=296 page=13
+        text: 为为验证本文迁移学习框架的可行性和有效性，在20 组独立测试集上将其与多
+        - Span[sentence] id=blk_258_span_0 idx=0 text=为为验证本文迁移学习框架的可行性和有效性，在20 组独立测试集上将其与多
+      - Block[paragraph] id=blk_259 order=297 page=13
+        text: 种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5 所示。
+        - Span[sentence] id=blk_259_span_0 idx=0 text=种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5 所示。
+      - Block[paragraph] id=blk_260 order=298 page=13
+        text: 对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型
+        - Span[sentence] id=blk_260_span_0 idx=0 text=对比基线包括：（1）R，仅使用真实数据训练的神经网络；
+        - Span[enumeration_item] id=blk_260_span_1 idx=1 text=（2）CM，作物模型
+      - Block[paragraph] id=blk_261 order=299 page=13
+        text: （DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）
+        - Span[sentence] id=blk_261_span_0 idx=0 text=（DSSAT）初次校准后的产量预测；
+        - Span[enumeration_item] id=blk_261_span_1 idx=1 text=（3）S1-P / S1-F：基于未纠偏模拟数据（S1）
+      - Block[paragraph] id=blk_262 order=300 page=13
+        text: 的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟
+        - Span[sentence] id=blk_262_span_0 idx=0 text=的预训练模型及其微调版本。
+        - Span[enumeration_item] id=blk_262_span_1 idx=1 text=（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟
+      - Block[paragraph] id=blk_263 order=301 page=13
+        text: 数据（S1*）的预训练模型及其微调版本。
+        - Span[sentence] id=blk_263_span_0 idx=0 text=数据（S1*）的预训练模型及其微调版本。
+      - Block[caption] id=blk_264 order=302 page=13
+        text: 【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，
+        - Span[sentence] id=blk_264_span_0 idx=0 text=【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，
+      - Block[paragraph] id=blk_265 order=303 page=13
+        text: our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微
+        - Span[sentence] id=blk_265_span_0 idx=0 text=our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；
+        - Span[sentence] id=blk_265_span_1 idx=1 text=可以得出以下结论：微
+      - Block[paragraph] id=blk_266 order=304 page=13
+        text: 调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠
+        - Span[sentence] id=blk_266_span_0 idx=0 text=调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；
+        - Span[sentence] id=blk_266_span_1 idx=1 text=使用纠
+      - Block[paragraph] id=blk_267 order=305 page=13
+        text: 偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有
+        - Span[sentence] id=blk_267_span_0 idx=0 text=偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有
+      - Block[paragraph] id=blk_268 order=306 page=13
+        text: 效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练
+        - Span[sentence] id=blk_268_span_0 idx=0 text=效性；
+        - Span[sentence] id=blk_268_span_1 idx=1 text=在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练
+      - Block[paragraph] id=blk_269 order=307 page=13
+        text: 分布，导致基础模型性能下降，进而限制了迁移效果。。
+        - Span[sentence] id=blk_269_span_0 idx=0 text=分布，导致基础模型性能下降，进而限制了迁移效果。
+        - Span[sentence] id=blk_269_span_1 idx=1 text=。
+    + Section[L2] id=sec_body_20 title=5.6产量预测案例化展示 order=308 page=13-14
+      path: 3 Results & Discussion > 5.6产量预测案例化展示
+      - Block[paragraph] id=blk_270 order=309 page=13
+        text: 以1992 年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha 时，本文
+        - Span[sentence] id=blk_270_span_0 idx=0 text=以1992 年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha 时，本文
+      - Block[paragraph] id=blk_271 order=310 page=13
+        text: 迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实
+        - Span[sentence] id=blk_271_span_0 idx=0 text=迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实
+      - Block[paragraph] id=blk_272 order=311 page=14
+        text: 际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实
+        - Span[sentence] id=blk_272_span_0 idx=0 text=际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实
+      - Block[paragraph] id=blk_273 order=312 page=14
+        text: 践上可接受。
+        - Span[sentence] id=blk_273_span_0 idx=0 text=践上可接受。
+      - Block[paragraph] id=blk_274 order=313 page=14
+        text: 本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。
+        - Span[sentence] id=blk_274_span_0 idx=0 text=本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。
+      - Block[paragraph] id=blk_275 order=314 page=14
+        text: 预测MAE 低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移
+        - Span[sentence] id=blk_275_span_0 idx=0 text=预测MAE 低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移
+      - Block[paragraph] id=blk_276 order=315 page=14
+        text: 的价值。MRLB 为评估改进可靠性提供了关键基准：若MAE 远小于MRLB，可
+        - Span[sentence] id=blk_276_span_0 idx=0 text=的价值。
+        - Span[sentence] id=blk_276_span_1 idx=1 text=MRLB 为评估改进可靠性提供了关键基准：若MAE 远小于MRLB，可
+      - Block[paragraph] id=blk_277 order=316 page=14
+        text: 能提示性能评估过于乐观；而过高的MRLB 则表明源域数据质量欠佳、不确定
+        - Span[sentence] id=blk_277_span_0 idx=0 text=能提示性能评估过于乐观；
+        - Span[sentence] id=blk_277_span_1 idx=1 text=而过高的MRLB 则表明源域数据质量欠佳、不确定
+      - Block[paragraph] id=blk_278 order=317 page=14
+        text: 性高。通过结合MRLB 与区间预测，本文方法为数据稀缺条件下的产量预测与
+        - Span[sentence] id=blk_278_span_0 idx=0 text=性高。
+        - Span[sentence] id=blk_278_span_1 idx=1 text=通过结合MRLB 与区间预测，本文方法为数据稀缺条件下的产量预测与
+      - Block[paragraph] id=blk_279 order=318 page=14
+        text: 决策提供了贯穿全程的风险量化支撑。
+        - Span[sentence] id=blk_279_span_0 idx=0 text=决策提供了贯穿全程的风险量化支撑。
+  + Section[L1] id=sec_body_21 title=4 Conclusion order=319 page=14-14
+    path: 4 Conclusion
+    - Block[paragraph] id=blk_280 order=320 page=14
+      text: 本研究面向有限数据样本条件下的校准迁移任务，构建了一套机理驱动的迁
+      - Span[sentence] id=blk_280_span_0 idx=0 text=本研究面向有限数据样本条件下的校准迁移任务，构建了一套机理驱动的迁
+    - Block[paragraph] id=blk_281 order=321 page=14
+      text: 移学习框架。整体思路是利用作物机理模型的自身机制特性设计完美校准实验，
+      - Span[sentence] id=blk_281_span_0 idx=0 text=移学习框架。
+      - Span[sentence] id=blk_281_span_1 idx=1 text=整体思路是利用作物机理模型的自身机制特性设计完美校准实验，
+    - Block[paragraph] id=blk_282 order=322 page=14
+      text: 系统识别并治理校准偏差，随后将经纠偏的机理先验与小样本真实数据稳健融合
+      - Span[sentence] id=blk_282_span_0 idx=0 text=系统识别并治理校准偏差，随后将经纠偏的机理先验与小样本真实数据稳健融合
+    - Block[paragraph] id=blk_283 order=323 page=14
+      text: 迁移，最终实现了同时输出点预测、置信区间及理论风险下界的产量预估。实验
+      - Span[sentence] id=blk_283_span_0 idx=0 text=迁移，最终实现了同时输出点预测、置信区间及理论风险下界的产量预估。
+      - Span[sentence] id=blk_283_span_1 idx=1 text=实验
+    - Block[paragraph] id=blk_284 order=324 page=14
+      text: 表明，该方法在提升预测精度的同时，能系统量化外推不确定性，为数据稀缺场
+      - Span[sentence] id=blk_284_span_0 idx=0 text=表明，该方法在提升预测精度的同时，能系统量化外推不确定性，为数据稀缺场
+    - Block[paragraph] id=blk_285 order=325 page=14
+      text: 景下的精准施肥提供了兼具效率与可靠性的决策支持。
+      - Span[sentence] id=blk_285_span_0 idx=0 text=景下的精准施肥提供了兼具效率与可靠性的决策支持。
++ Region[appendix] id=region_appendix order=0-0 page=None-None
++ Region[unresolved] id=region_unresolved order=0-0 page=None-None

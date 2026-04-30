@@ -1,0 +1,63 @@
+{
+  "source": {
+    "origin_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-200443-82c1cc9c\\origin.docx",
+    "revised_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-200443-82c1cc9c\\revised.docx",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-200443-3391643b1243-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-200443-3391643b1243-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 2,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 2
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全相同，仍含 'The reminder of this paper...' 英文句",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "块级内容未变，无删除或中文改写痕迹",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ],
+      "reason": "所有证据均显示 old_text 与 new_text 完全相同，仍保留原英文句，且无任何中文改写内容；"
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "改写为中文的章节安排说明，明确交代后文的章节安排",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "原文为英文，new_text 与 old_text 完全一致，无中文改写",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "块级内容同为未修改的英文段落，未体现中文改写动作",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ],
+      "reason": "所有证据中 old_text 和 new_text 完全相同，均为英文段落，未出现任何中文改写内容，无法证明‘改写为中文的章节安排说明’这一核心要求已被满足。"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 10,
+    "complied": 5,
+    "partially_complied": 0,
+    "not_complied": 5,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断缺少明确的文献依据，建议补充相应引用。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "引言段落中论断后新增[4]，精准对应补充引用操作"
+        },
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "论断字符串级新增[4]，提供细粒度支持"
+        }
+      ],
+      "reason": "旧文本中该论断后无引用，新文本在相同位置明确添加了[4]，直接满足补充文献依据的要求。"
+    },
+    {
+      "request_id": "C02-RU01",
+      "request_text": "第 2 节标题中仍保留了“待定”这样的编辑痕迹，需要在正式版本中清理掉。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "contradict",
+          "reason": "目标内容在修订后仍保留，删除/清理请求未满足。"
+        }
+      ],
+      "reason": "目标内容在修订后仍保留，删除/清理请求未满足。"
+    },
+    {
+      "request_id": "C03-RU01",
+      "request_text": "2.2 节一开始就进入公式推导，阅读上略显突兀，建议先补充关于偏差分解动机的说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.82,
+      "evidence": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "reason": "新增句明确阐释偏差分解的研究动机"
+        }
+      ],
+      "reason": "BLK-23在2.2节开头通过rewrite新增‘为了进一步研究该失配背后的偏差规律并实施有效干预’，明确提供了偏差分解的动机说明。"
+    },
+    {
+      "request_id": "C04-RU01",
+      "request_text": "文中对 ε₂ 的定义还不够清楚，建议在首次出现时作更明确的解释。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "rewrite编辑将‘定义两种误差’改为‘定义了两次校准的误差’，强化ε₂的独立概念定位"
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "split编辑通过段落结构重组，提升ε₂定义的视觉独立性与可定位性"
+        }
+      ],
+      "reason": "SPN-57和BLK-13共同表明，ε₂首次出现时的定义句式被重写为‘定义了两次校准的误差’，并辅以结构拆分，显著提升了其作为独立概念的可识别性与定义清晰度。"
+    },
+    {
+      "request_id": "C04-RU02",
+      "request_text": "读者不太容易立即理解 ε₂ 与其他符号之间的关系，建议在首次出现时作更明确的解释。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "rewrite编辑将‘定义两种误差’改为‘定义了两次校准的误差’，强化ε₂定位"
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "block级split编辑为插入清晰解释预留结构空间"
+        },
+        {
+          "evidence_id": "SPN-59",
+          "role": "support",
+          "reason": "保留并明确ε₂由y₂与y₁构成，直接阐明其与其他符号关系"
+        }
+      ],
+      "reason": "SPN-57重写引入句强化ε₂与‘两次校准’的逻辑定位，BLK-13拆分结构支撑解释扩展，SPN-59保留并明确ε₂由y₂和y₁构成，共同满足首次出现时对关系的明确解释要求。"
+    },
+    {
+      "request_id": "C05-RU01",
+      "request_text": "第 5.5 节对各基线方法本身的介绍较为简略，建议补充必要说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.94,
+      "evidence": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "重写后明确基线方法的验证目的和指标上下文"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "完整呈现所有基线方法的扩展化描述"
+        }
+      ],
+      "reason": "证据SPN-146和BLK-71共同显示第5.5节已重写，将原简略介绍扩展为包含方法目的、指标融合与结构化列举的必要说明。"
+    },
+    {
+      "request_id": "C07-RU01",
+      "request_text": "MAE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "contradict",
+          "reason": "证据仅展示术语使用或语境调整，未新增定义性内容。"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "contradict",
+          "reason": "证据仅展示术语使用或语境调整，未新增定义性内容。"
+        }
+      ],
+      "reason": "证据仅展示术语使用或语境调整，未新增定义性内容。"
+    },
+    {
+      "request_id": "C07-RU02",
+      "request_text": "MRE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "contradict",
+          "reason": "仅重组句式，未添加MRE定义"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "contradict",
+          "reason": "全段重写但仍未解释MRE含义"
+        }
+      ],
+      "reason": "修订仅将MRE从‘评价指标：采用...’句式移入对比描述中，未提供其含义、公式或任何定义性内容。"
+    },
+    {
+      "request_id": "C07-RU03",
+      "request_text": "RMSE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "evidence_id": "SPN-130",
+          "role": "support",
+          "reason": "仅将‘全部’改为‘零误差检验’，未定义RMSE"
+        },
+        {
+          "evidence_id": "BLK-64",
+          "role": "support",
+          "reason": "新增测试语句，未包含RMSE定义"
+        },
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "仅将指标列表整合进句子，未解释RMSE含义"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "同SPN-146，属同一改写块，无定义内容"
+        }
+      ],
+      "reason": "所有证据均显示RMSE在首次出现处仅被重写上下文（如添加‘零误差检验’），但未提供任何定义性内容（如公式、含义、计算方式等）。"
+    },
+    {
+      "request_id": "C07-RU04",
+      "request_text": "R² 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-127",
+          "role": "contradict",
+          "reason": "仅删减虚词，未添加R²定义"
+        },
+        {
+          "evidence_id": "BLK-62",
+          "role": "contradict",
+          "reason": "上下文完整保留，仍无R²定义"
+        }
+      ],
+      "reason": "证据显示R²首次出现处仅做句式微调（删'则'），未添加任何定义性内容，不符合‘补充说明’要求。"
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-125925-81da924a-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 18,
+    "complied": 9,
+    "partially_complied": 0,
+    "not_complied": 9
+  },
+  "reviews": [
+    {
+      "request_id": "TEL201-RU01",
+      "request_text": "2节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text 末尾仍保留目标英文句子"
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "contradict",
+          "reason": "old_text 与 new_text 完全相同，含目标英文句子"
+        }
+      ],
+      "reason": "BLK-9 的 new_text 仍包含 'Detailed information refers to Sections 2.1-2.3.'，SPN-49 显示该字符串在新旧文本中均完整保留，未发生删除。"
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text仍包含英文句子'Detailed information refers to Sections 2.1-2.3.'"
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "contradict",
+          "reason": "确认该英文句位于第2节首段且未被移除"
+        }
+      ],
+      "reason": "证据BLK-9的new_text中仍保留英文句'Detailed information refers to Sections 2.1-2.3.'，未删除或改写，违反‘不再出现英文句子’要求。"
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "contradict",
+          "reason": "old_text 与 new_text 完全相同，目标句仍存在"
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "contradict",
+          "reason": "块级内容未变化，模板句未被移除"
+        }
+      ],
+      "reason": "所有证据均显示 old_text 与 new_text 完全相同，目标句仍完整保留，无任何删除或改写痕迹；"
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "request_text": "引言最后一段需要改写为中文的章节安排说明。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "contradict",
+          "reason": "old_text与new_text完全相同且为英文，未出现中文章节安排说明"
+        },
+        {
+          "evidence_id": "SPN-46",
+          "role": "contradict",
+          "reason": "span级文本同为未修改的英文段落，无中文改写内容"
+        }
+      ],
+      "reason": "所有证据均显示 old_text 和 new_text 完全相同，且全文为英文，无任何中文内容或改写痕迹，无法证明请求已被满足"
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "request_text": "2.2节开头需要先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "contradict",
+          "reason": "修改位置在3.1节而非2.2节开头"
+        },
+        {
+          "evidence_id": "BLK-23",
+          "role": "contradict",
+          "reason": "新增句未说明‘先分析后纠偏’的因果动机"
+        }
+      ],
+      "reason": "证据BLK-23的old_text和new_text均属于3.1节内容，与请求指定位置‘2.2节开头’不符；"
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "request_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "reason": "节首块重写新增总述句，概括四类偏差模式，位置与语义均满足请求"
+        }
+      ],
+      "reason": "证据BLK-24显示2.2.1节开头已重写为'本文对实现侧偏差开展了四种结构分解与稳定性分析：'，该句明确总述后续四类偏差模式，语义上等价于'偏差大小规律如下'且位置精准匹配。"
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "request_text": "2.2.1节后文需要整理为三条独立规律。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "reason": "新文本明确列出(1)(2)(3)(4)四条规律，未减少至三条"
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "reason": "仅覆盖前两条规律的润色，未改变四条结构"
+        },
+        {
+          "evidence_id": "SPN-78",
+          "role": "support",
+          "reason": "第三条规律原文未变，确认其仍独立存在"
+        },
+        {
+          "evidence_id": "SPN-79",
+          "role": "support",
+          "reason": "第四条规律仍完整保留，编号与内容均未删并"
+        }
+      ],
+      "reason": "请求明确要求整理为‘三条’独立规律，但所有证据一致显示新文本仍保留四条编号规律，无合并、删减或重构为三条的修改痕迹。"
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "request_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.84,
+      "evidence": [
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "reason": "旧文本‘我们设定识别四类...：(1)...(2)...’为混排句，新文本改为‘本文开展了四种...：(1)...(2)...’并分层呈现"
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "reason": "覆盖全部4个分点的block级改写，旧文本为单句混排结构，新文本明确采用总述句+换行+编号分点格式"
+        }
+      ],
+      "reason": "证据SPN-77和BLK-24共同显示：2.2.1节中原文将总述与(1)-(4)分点压缩在同一长句，改写后均采用独立总述句+换行编号分点结构，彻底实现‘不混在一句里’的要求。"
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "request_text": "2.3节首段需要改成以“本文采用迁移学习策略”开头的正式表述。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.975,
+      "evidence": [
+        {
+          "evidence_id": "SPN-109",
+          "role": "support",
+          "reason": "span级改写，new_text以‘本文采用迁移学习策略’开头"
+        },
+        {
+          "evidence_id": "BLK-48",
+          "role": "support",
+          "reason": "block级改写，确认整段首句按要求重写"
+        }
+      ],
+      "reason": "SPN-109和BLK-48均显示2.3.1节首段已被重写，new_text均以‘本文采用迁移学习策略’开头，且上下文为正式学术表述，完全满足请求。"
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "request_text": "2.3节首段中的“输入变量：包括...”需要改成“输入变量：...”。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "evidence_id": "SPN-112",
+          "role": "support",
+          "reason": "old_text含‘输入变量：包括...’，new_text删去‘包括’变为‘输入变量：...’"
+        },
+        {
+          "evidence_id": "BLK-50",
+          "role": "support",
+          "reason": "块级视图确认同一位置发生相同删除操作"
+        }
+      ],
+      "reason": "证据SPN-112和BLK-50均显示在2.3.1节首段将‘输入变量：包括...’准确重写为‘输入变量：...’，明确删除了‘包括’一词，完全满足请求。"
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "request_text": "3.2节首段需要将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "SPN-129",
+          "role": "support",
+          "reason": "旧文本含‘机制参考下界（MRLB）’，新文本增补‘的正确性’形成完整改写"
+        },
+        {
+          "evidence_id": "BLK-63",
+          "role": "support",
+          "reason": "块级证据确认同一改写发生于3.2节首段正文起始位置"
+        }
+      ],
+      "reason": "证据SPN-129和BLK-63均显示3.2节首段中“机制参考下界（MRLB）”被精确改写为“机制参考下界（MRLB）的正确性”，完全满足请求的术语、动作、位置要求。"
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "request_text": "3.4节首段需要明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "reason": "在首段原句中插入‘（不包括扰乱对照组SYs）’"
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "reason": "块级视图确认首段位置与相同内容修改"
+        }
+      ],
+      "reason": "证据SPN-140和BLK-69均显示在3.4节首段原句中精准插入‘（不包括扰乱对照组SYs）’，语义等价于请求的‘不包含 SYs’，且位置、动作、目标完全匹配。"
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "request_text": "3.4节首段中关于扰乱模式的说明需要拆成两句。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "reason": "在原句中插入括号说明，未拆分句子"
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "reason": "block级rewrite仍保持单句结构，未拆分"
+        }
+      ],
+      "reason": "证据仅显示在原句中添加括号解释，未实现‘拆成两句’这一结构性改写要求；"
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "request_text": "2.3.2节首句需要将模型公式说明和网络结构说明拆成两句。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-115",
+          "role": "support",
+          "reason": "old_text与new_text完全相同，未拆分"
+        },
+        {
+          "evidence_id": "BLK-52",
+          "role": "support",
+          "reason": "块级内容未变，仍为单句"
+        }
+      ],
+      "reason": "所有证据均显示 old_text 与 new_text 完全一致，仍为单句，未发生任何拆分操作；"
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "request_text": "2.3.2节首句中的“环境—作物的非线性响应”需要改成“从输入到产量的非线性映射”。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-115",
+          "role": "support",
+          "reason": "old_text与new_text完全一致，未出现目标改写内容"
+        },
+        {
+          "evidence_id": "BLK-52",
+          "role": "support",
+          "reason": "block级证据同样证实原文未变，无重写痕迹"
+        }
+      ],
+      "reason": "所有证据均显示 old_text 与 new_text 完全相同，未发生任何修改，'环境—作物的非线性响应' 仍存在，未替换为'从输入到产量的非线性映射'"
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "request_text": "3.2节结果段中的“全部20组实验均顺利通过”需要改写为包含“零误差检验”的具体表述，例如“20组实验均顺利通过零误差检验”。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "evidence_id": "BLK-64",
+          "role": "support",
+          "reason": "块级证据显示整句在3.2节中被重写为含'零误差检验'的准确表述"
+        },
+        {
+          "evidence_id": "SPN-130",
+          "role": "support",
+          "reason": "片段级证据确认目标短语被精确替换，仅添加'零误差检验'并删除'全部'"
+        }
+      ],
+      "reason": "证据BLK-64和SPN-130共同证明原句'全部20组实验均顺利通过'已被精准替换为'20组实验均顺利通过零误差检验'，且位于3.2节结果段，完全满足改写要求。"
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "support",
+          "reason": "old_text含完整括号片段，new_text中该片段被移除并重写为前置状语"
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "reason": "同源block证据确认整句重写，目标括号片段在新文本中不复存在"
+        }
+      ],
+      "reason": "SPN-70和BLK-17均显示原句含目标括号片段，改写后该片段消失且句子重构，明确完成删除操作。"
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "request_text": "“机制参考下界（MRLB）”一节首句需要将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.94,
+      "evidence": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "support",
+          "reason": "旧文本含括号‘（及ZET 检验通过后）’，新文本将其前置为主干‘ZET 检验通过后对两次校准进行对比发现’"
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "reason": "块级重写证据，新旧文本与 SPN-70 一致，确认首句主干重构完成"
+        }
+      ],
+      "reason": "证据 SPN-70 和 BLK-17 均显示原括号插入结构被重写为‘ZET 检验通过后对两次校准进行对比发现’，使‘ZET 检验通过后’成为首句主干，且位置、动作、去括号要求全部满足。"
+    }
+  ]
+}

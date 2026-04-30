@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
@@ -15,6 +14,11 @@ from model_compliance_checking.to_retrival.schemas import EvidenceBinding, Relev
 from model_compliance_checking.to_retrival.text import normalize_text
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
+from .request_unit_payload import (
+    build_request_unit_compliance_cache_key,
+    build_request_unit_compliance_payload,
+    request_unit_compliance_system_prompt,
+)
 from .schemas import ComplianceCitation, ComplianceDecision
 
 
@@ -137,7 +141,6 @@ def build_compliance_review_report(
         "complied": sum(1 for decision in decisions if decision.verdict == "complied"),
         "partially_complied": sum(1 for decision in decisions if decision.verdict == "partially_complied"),
         "not_complied": sum(1 for decision in decisions if decision.verdict == "not_complied"),
-        "insufficient_evidence": sum(1 for decision in decisions if decision.verdict == "insufficient_evidence"),
     }
     return {
         "source": source or {},
@@ -173,10 +176,10 @@ class QwenComplianceGate:
             return ComplianceDecision(
                 request_id=final_request_id,
                 request_text=request_unit.request_text,
-                verdict="insufficient_evidence",
+                verdict="not_complied",
                 confidence=1.0,
                 missing_evidence_reason="No relevant evidence was retrieved for this request.",
-                explanation="The evidence set is empty, so compliance cannot be established.",
+                explanation="没有检索到相关证据，无法证明请求已满足。",
                 notes=["empty_relevant_evidence_set"],
             )
 
@@ -188,10 +191,10 @@ class QwenComplianceGate:
             return ComplianceDecision(
                 request_id=final_request_id,
                 request_text=request_unit.request_text,
-                verdict="insufficient_evidence",
+                verdict="not_complied",
                 confidence=0.0,
                 missing_evidence_reason=f"Compliance gate failed: {type(exc).__name__}",
-                explanation="Compliance judgement failed because the LLM gate did not return a usable decision.",
+                explanation="合规门未返回可用结果，无法证明请求已满足。",
                 notes=[f"qwen_compliance_failed={type(exc).__name__}"],
             )
         return self._decision_from_payload(final_request_id, request_unit.request_text, relevant_evidence_set, payload)
@@ -213,6 +216,10 @@ class QwenComplianceGate:
         payload: dict[str, Any],
     ) -> ComplianceDecision:
         valid_ids = {candidate.evidence_unit.evidence_id for candidate in relevant_evidence_set.relevant_evidence}
+        unit_by_id = {
+            candidate.evidence_unit.evidence_id: candidate.evidence_unit
+            for candidate in relevant_evidence_set.relevant_evidence
+        }
         citations: list[ComplianceCitation] = []
         for item in payload.get("citations", []):
             if not isinstance(item, dict):
@@ -223,12 +230,15 @@ class QwenComplianceGate:
             role = self._normalize_citation_role(item.get("role"))
             reason = normalize_text(item.get("reason"))
             covered_points = self._normalize_string_list(item.get("covered_points"))
+            unit = unit_by_id.get(evidence_id)
             citations.append(
                 ComplianceCitation(
                     evidence_id=evidence_id,
                     role=role,
                     reason=reason,
                     covered_points=covered_points,
+                    old_text=normalize_text(unit.old_text) if unit is not None else "",
+                    new_text=normalize_text(unit.new_text) if unit is not None else "",
                 )
             )
 
@@ -262,11 +272,16 @@ class QwenComplianceGate:
                 response = self._client_instance().chat.completions.create(
                     model=self.config.qwen_model,
                     messages=[
-                        {"role": "system", "content": self._system_prompt()},
+                        {"role": "system", "content": request_unit_compliance_system_prompt()},
                         {
                             "role": "user",
                             "content": json.dumps(
-                                self._payload(request_id, request_unit, relevant_evidence_set),
+                                build_request_unit_compliance_payload(
+                                    request_id,
+                                    request_unit,
+                                    relevant_evidence_set,
+                                    candidate_text_chars=self.config.qwen_candidate_text_chars,
+                                ),
                                 ensure_ascii=False,
                             ),
                         },
@@ -288,131 +303,6 @@ class QwenComplianceGate:
                 time.sleep(self.config.qwen_retry_sleep_seconds)
         raise last_exc or RuntimeError("Qwen compliance gate failed.")
 
-    def _payload(
-        self,
-        request_id: str,
-        request_unit: CoreRequestUnit,
-        relevant_evidence_set: RelevantEvidenceSet,
-    ) -> dict[str, Any]:
-        return {
-            "task": "compliance_gate",
-            "request_id": request_id,
-            "decision_boundary": {
-                "goal": "Decide whether the retrieved evidence set jointly shows that the revision addressed the request.",
-                "do_not_do": [
-                    "Do not perform retrieval again.",
-                    "Do not rely on retrieval score alone.",
-                    "Do not judge the whole paper beyond the provided evidence.",
-                ],
-                "verdicts": {
-                    "complied": "The evidence set clearly shows that the request has been addressed.",
-                    "partially_complied": "The evidence set addresses only part of the request.",
-                    "not_complied": "Within a sufficiently observed target scope, the evidence shows that the request obligation is not satisfied.",
-                    "insufficient_evidence": "The evidence set is too weak, indirect, or incomplete to make a reliable judgement.",
-                },
-                "judgement_rules": [
-                    "First infer the request obligation from target, action, location, and reasons: e.g. delete/remove, add/explain, rewrite/unify, or a combination.",
-                    "Then judge whether the evidence establishes satisfaction of that obligation in the correct scope.",
-                    "Use evidence_bindings to understand why the precision layer selected each EvidenceUnit and which RU fields it covers.",
-                    "If support evidence is weak or key RU fields are listed as missing_ru_fields, be conservative and prefer insufficient_evidence unless other evidence clearly resolves the gap.",
-                    "One request may require multiple EvidenceUnits together.",
-                    "Paraphrased changes can still count as compliance if the requested intent is clearly satisfied.",
-                    "Do not require explicit counter-evidence in every case. If the evidence sufficiently covers the requested scope and shows the required change is absent or not adopted, choose not_complied.",
-                    "If the evidence is off-target, indirect, scope-mismatched, or too incomplete to support either satisfaction or non-satisfaction, choose insufficient_evidence.",
-                    "For add/explain/clarify requests, absence in a sufficiently observed target scope can justify not_complied; but weak or nearby evidence only justifies insufficient_evidence.",
-                    "For delete/remove requests, persistence of the problematic content in the requested scope can justify not_complied.",
-                    "For rewrite/unify/rename requests, retention of the old disallowed wording or failure to adopt the requested direction in the requested scope can justify not_complied.",
-                    "Use partially_complied only when some requested points are satisfied and others are not.",
-                    "Use citations to explain which evidence supports, contradicts, or only contextualizes the judgement.",
-                ],
-            },
-            "request_unit": {
-                "request_text": request_unit.request_text,
-                "target": {
-                    "text_source": request_unit.target.text_source,
-                    "target_explicit": request_unit.target.target_explicit,
-                    "target_resolved": request_unit.target.target_resolved,
-                    "aspect_text": request_unit.target.aspect_text,
-                },
-                "action": {
-                    "text_source": request_unit.action.text_source,
-                    "suggestion_text": request_unit.action.suggestion_text,
-                    "operations": list(request_unit.action.operations),
-                },
-                "location": {
-                    "text_source": request_unit.location.text_source,
-                    "location_explicit": list(request_unit.location.location_explicit or []),
-                    "location_resolved": list(request_unit.location.location_resolved or []),
-                },
-                "reasons": list(request_unit.reasons or []),
-            },
-            "relevant_evidence_set": {
-                "coverage": dict(relevant_evidence_set.coverage),
-                "missing_slots": list(relevant_evidence_set.missing_slots),
-                "missing_ru_fields": list(relevant_evidence_set.missing_ru_fields),
-                "support_evidence_ids": list(relevant_evidence_set.support_evidence_ids),
-                "contradict_evidence_ids": list(relevant_evidence_set.contradict_evidence_ids),
-                "evidence_bindings": [binding.to_dict() for binding in relevant_evidence_set.evidence_bindings],
-                "evidence_units": [
-                    self._candidate_payload(candidate, rank)
-                    for rank, candidate in enumerate(relevant_evidence_set.relevant_evidence, start=1)
-                ],
-            },
-            "output_schema": {
-                "verdict": "complied | partially_complied | not_complied | insufficient_evidence",
-                "confidence": "number between 0 and 1",
-                "satisfied_points": ["string"],
-                "unsatisfied_points": ["string"],
-                "missing_evidence_reason": "string | null",
-                "explanation": "short Chinese explanation",
-                "citations": [
-                    {
-                        "evidence_id": "string",
-                        "role": "support | contradict",
-                        "reason": "short Chinese reason",
-                        "covered_points": ["string"],
-                    }
-                ],
-                "notes": ["string"],
-            },
-        }
-
-    def _candidate_payload(self, candidate: RelevantEvidenceCandidate, rank: int) -> dict[str, Any]:
-        unit = candidate.evidence_unit
-        return {
-            "rank": rank,
-            "evidence_id": unit.evidence_id,
-            "edit_type": unit.edit_type,
-            "alignment_type": unit.alignment_type,
-            "old_path": list(unit.old_path),
-            "new_path": list(unit.new_path),
-            "covered_slots": list(candidate.covered_slots),
-            "missing_slots": list(candidate.missing_slots),
-            "candidate_score": candidate.score,
-            "relation": candidate.relation,
-            "old_text": self._truncate(unit.old_text),
-            "new_text": self._truncate(unit.new_text),
-        }
-
-    @staticmethod
-    def _system_prompt() -> str:
-        return "\n".join(
-            [
-                "You are the final compliance gate in a document revision auditing system.",
-                "Input contains exactly one RequestUnit and one already-retrieved relevant evidence set.",
-                "Your job is not retrieval. Your job is to decide whether the evidence set jointly proves that the request has been addressed.",
-                "Be conservative: only output complied when the requested change is clearly supported by the evidence set.",
-                "Use partially_complied when only some requested points are supported.",
-                "Use not_complied when sufficiently in-scope evidence shows the request obligation is not satisfied.",
-                "Use insufficient_evidence when the evidence is too weak, off-target, or incomplete to decide reliably.",
-                "Use precision-layer evidence_bindings as the explanation of why each EvidenceUnit was selected.",
-                "Only support and contradict evidence roles are available; do not introduce primary/context/background roles.",
-                "Do not assume not_complied requires explicit counter-evidence in every case; what matters is whether the obligation can be judged as unsatisfied within the observed scope.",
-                "A request may be satisfied by multiple EvidenceUnits together; reason over the whole set, not only one unit at a time.",
-                "Return one JSON object only. Explanations and citation reasons must be Chinese.",
-            ]
-        )
-
     def _client_instance(self) -> Any:
         if self._client is not None:
             return self._client
@@ -433,45 +323,12 @@ class QwenComplianceGate:
         return self._client
 
     def _cache_key(self, request_unit: CoreRequestUnit, relevant_evidence_set: RelevantEvidenceSet) -> str:
-        payload = {
-            "model": self.config.qwen_model,
-            "request_text": request_unit.request_text,
-            "target": {
-                "text_source": request_unit.target.text_source,
-                "target_explicit": request_unit.target.target_explicit,
-                "target_resolved": request_unit.target.target_resolved,
-                "aspect_text": request_unit.target.aspect_text,
-            },
-            "action": {
-                "text_source": request_unit.action.text_source,
-                "suggestion_text": request_unit.action.suggestion_text,
-                "operations": list(request_unit.action.operations),
-            },
-            "location": {
-                "text_source": request_unit.location.text_source,
-                "location_explicit": list(request_unit.location.location_explicit or []),
-                "location_resolved": list(request_unit.location.location_resolved or []),
-            },
-            "reasons": list(request_unit.reasons or []),
-            "evidence": [
-                {
-                    "evidence_id": candidate.evidence_unit.evidence_id,
-                    "edit_type": candidate.evidence_unit.edit_type,
-                    "alignment_type": candidate.evidence_unit.alignment_type,
-                    "old_text": self._truncate(candidate.evidence_unit.old_text),
-                    "new_text": self._truncate(candidate.evidence_unit.new_text),
-                    "old_path": list(candidate.evidence_unit.old_path),
-                    "new_path": list(candidate.evidence_unit.new_path),
-                }
-                for candidate in relevant_evidence_set.relevant_evidence
-            ],
-            "evidence_bindings": [binding.to_dict() for binding in relevant_evidence_set.evidence_bindings],
-            "support_evidence_ids": list(relevant_evidence_set.support_evidence_ids),
-            "contradict_evidence_ids": list(relevant_evidence_set.contradict_evidence_ids),
-            "missing_ru_fields": list(relevant_evidence_set.missing_ru_fields),
-        }
-        raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
-        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        return build_request_unit_compliance_cache_key(
+            model=self.config.qwen_model,
+            request_unit=request_unit,
+            relevant_evidence_set=relevant_evidence_set,
+            candidate_text_chars=self.config.qwen_candidate_text_chars,
+        )
 
     def _cache_get(self, key: str) -> dict[str, Any] | None:
         self._load_cache()
@@ -525,7 +382,7 @@ class QwenComplianceGate:
             return "partially_complied"
         if text in {"not_complied", "not_satisfied", "rejected", "failed"}:
             return "not_complied"
-        return "insufficient_evidence"
+        return "not_complied"
 
     @staticmethod
     def _normalize_citation_role(value: object) -> str:
@@ -574,13 +431,6 @@ class QwenComplianceGate:
             marker in text
             for marker in ["arrearage", "access denied", "invalid api key", "missing api key", "401", "403"]
         )
-
-    def _truncate(self, text: object) -> str:
-        value = normalize_text(text)
-        if len(value) <= self.config.qwen_candidate_text_chars:
-            return value
-        return value[: self.config.qwen_candidate_text_chars] + "..."
-
 
 def _openai_timeout_seconds(component_env_var: str, *, default: float) -> float:
     raw = os.getenv(component_env_var) or os.getenv("DOC_COMPARE_OPENAI_TIMEOUT_SECONDS") or str(default)

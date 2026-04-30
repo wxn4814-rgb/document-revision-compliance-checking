@@ -1,0 +1,70 @@
+{
+  "source": {
+    "origin_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-192052-a4e2a642\\origin.docx",
+    "revised_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-192052-a4e2a642\\revised.docx",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-182722-ad2b3f4bd00e-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-182722-ad2b3f4bd00e-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 2,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+      "verdict": "not_complied",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "new_text 末尾仍保留 'Detailed information refers to Sections 2.1-2.3.'",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "reason": "新旧文本完全一致，证实英文残留未被移除",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        }
+      ],
+      "reason": "BLK-9 的 new_text 仍包含 'Detailed information refers to Sections 2.1-2.3.'，与 old_text 相比未删除该字符串；"
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "并将整段统一为中文，不再出现英文句子",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "rewrite操作删除英文尾句，使整段纯中文",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "reason": "精准定位被删英文句在第2节首段内",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "reason": "证实首段为可编辑语义单元，支持整段修改范围",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": ""
+        }
+      ],
+      "reason": "BLK-9显示第2节首段通过rewrite删除了唯一英文句，SPN-49和SPN-48共同确认该英文句位于请求位置且修改针对整段语言统一性，完全满足‘统一为中文，不再出现英文句子’的要求。"
+    }
+  ]
+}

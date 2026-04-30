@@ -1,0 +1,30 @@
+{
+  "source": {
+    "origin_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-200443-82c1cc9c\\origin.docx",
+    "revised_docx": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit_uploads\\20260430-200443-82c1cc9c\\revised.docx",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-200443-3391643b1243-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-200443-3391643b1243-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式。",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "not_complied": [
+          "引言最后一段中的英文模板句“The reminder of this paper...”需要删除，并改写为中文的章节安排说明，明确交代后文的章节安排，不要再保留该英文句式",
+          "改写为中文的章节安排说明，明确交代后文的章节安排"
+        ]
+      },
+      "reason": "两个RU均显示英文句未删除、未改写为中文且未明确交代章节安排，请求完全未落实。"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 6,
+    "complied": 4,
+    "partially_complied": 1,
+    "not_complied": 1,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "引言中关于“高质量田间观测数据获取成本高昂且周期漫长”的论断目前写得比较直接，但缺少明确的文献依据，建议作者补充相应引用。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "C01-RU01"
+        ]
+      },
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "reason": "唯一请求单元C01-RU01已通过添加文献[4]完全满足，论断获得明确引用支持。"
+    },
+    {
+      "comment_id": "C02",
+      "comment_text": "第 2 节标题中似乎仍保留了“待定”这样的编辑痕迹，这部分需要在正式版本中清理掉。",
+      "verdict": "not_complied",
+      "verdict_label": "未满足",
+      "confidence": 0.715,
+      "ru_status": {
+        "not_complied": [
+          "C02-RU01"
+        ]
+      },
+      "blocking_ru_ids": [
+        "C02-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "reason": "RU01明确指出第2节标题仍含‘待定’编辑痕迹，且证据SEC-3证实未清理，故整条评论未被满足。"
+    },
+    {
+      "comment_id": "C03",
+      "comment_text": "2.2 节一开始就进入公式推导，阅读上略显突兀，建议作者先补充一点关于偏差分解动机的说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.82,
+      "ru_status": {
+        "satisfied": [
+          "C03-RU01"
+        ]
+      },
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "reason": "RU01明确要求补充偏差分解动机说明，修订稿在2."
+    },
+    {
+      "comment_id": "C04",
+      "comment_text": "目前文中对 ε₂ 的定义还不够清楚，读者不太容易立即理解它与其他符号之间的关系，建议在首次出现时作更明确的解释。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.95,
+      "ru_status": {
+        "satisfied": [
+          "C04-RU01",
+          "C04-RU02"
+        ]
+      },
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "reason": "两个RU均被明确满足：ε₂首次出现时既强化了自身定义，也阐明了其与y₀/y₁/y₂的关系。"
+    },
+    {
+      "comment_id": "C05",
+      "comment_text": "第 5.5 节列出了多个基线方法，但目前对各方法本身的介绍较为简略，读者可能较难把握比较对象，建议补充必要说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.94,
+      "ru_status": {
+        "satisfied": [
+          "C05-RU01"
+        ]
+      },
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "reason": "唯一RU请求已满足，第5."
+    },
+    {
+      "comment_id": "C07",
+      "comment_text": "目前 MAE、MRE、RMSE 和 R² 虽然都在结果部分使用了，但定义没有集中交代，建议作者在首次出现时补充说明。",
+      "verdict": "partially_complied",
+      "verdict_label": "部分满足",
+      "confidence": 0.94,
+      "ru_status": {
+        "satisfied": [
+          "C07-RU01"
+        ],
+        "not_complied": [
+          "C07-RU02",
+          "C07-RU03",
+          "C07-RU04"
+        ]
+      },
+      "blocking_ru_ids": [
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "reason": "仅MAE的定义被补充，MRE、RMSE和R²在首次出现处均未提供定义，因此评论部分满足。"
+    }
+  ]
+}

@@ -1,0 +1,5050 @@
+{
+  "request_candidate_pools": [
+    {
+      "request_id": "TEL201-RU01",
+      "request_text": "2节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-49",
+        "BLK-9",
+        "BLK-10",
+        "SPN-50",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-49",
+        "BLK-9",
+        "BLK-10",
+        "SPN-50",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Exact structural location match (2节首段末尾), shows pre-edit block containing the English residual string, and post-edit block where that string is absent — directly evidencing the requested deletion via rewrite edit.",
+          "selection_reason": "BLK-9 是 structural_location 候选，路径锚定在'研究问题与总体框架（待定）'即第2节，且 retrieval_signals 明确通过 location_hard_filter_pass；old_text 包含完整目标字符串 'Detailed information refers to Sections 2.1-2.3.'，new_text 中该字符串已消失，edit_type=rewrite 精确对应‘删除’操作；覆盖 target（字符串内容）、location（2节首段末尾）、operation（delete/rewrite）三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Span-level exact match of the English residual string at the same structural location (blk_8 under 第2节)，提供目标文本的原子级定位证据，与 BLK-9 形成 block-span 家族内互补验证。",
+          "selection_reason": "SPN-49 是同一 family（blk_8）中的 span 级证据，old_text/new_text 完全一致且精确等于目标字符串，structural_location 虽未标记，但 old_path=['研究问题与总体框架（待定）', '1', 'blk_8'] 与 BLK-9 共享 blk_8 结构位置，且 location_anchors 明确包含'2节首段末尾'；它独立证实目标字符串确实存在于该精确位置，补强 BLK-9 的 target+location 覆盖，符合 same_family_block_span_policy。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 4.436264,
+        "evidence_select_seconds": 18.859851,
+        "total_seconds": 23.296116
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-49",
+          "score": 0.83227,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-9",
+          "score": 0.8155,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-10",
+          "score": 0.772466,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.714286,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "new_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "16"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "16"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-50",
+          "score": 0.6788,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.714286,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "new_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "blk_10"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_10"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-48",
+          "score": 0.648086,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-47",
+          "score": 0.548702,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL201-RU02",
+      "request_text": "2节首段需要统一为中文，不再出现英文句子。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-10",
+        "BLK-9",
+        "SPN-50",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-10",
+        "BLK-9",
+        "SPN-50",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48",
+        "SPN-47"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "Directly corresponds to the '2节首段' location (structural_location_candidate = true), shows a rewrite edit removing English text ('Detailed information refers to Sections 2.1-2.3.'), and preserves only Chinese content — directly fulfilling the request to unify the paragraph into Chinese and eliminate English sentences.",
+          "selection_reason": "Exact structural location match (2节首段), contains a rewrite operation that removes English text while retaining Chinese, thus providing direct evidence of compliance with the language-unification requirement.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target"
+          ],
+          "relation_to_ru": "Span-level match of the English sentence 'Detailed information refers to Sections 2.1-2.3.' located precisely in the same block (blk_8) as BLK-9 and anchored to '第 2 节首段'; confirms presence of English text at the requested location before revision.",
+          "selection_reason": "Provides granular confirmation that the English string targeted for removal appears *in situ* at the exact requested location; complements BLK-9 by isolating the non-compliant substring.",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Span-level delete edit within the same block (blk_8) and location anchor ('第 2 节首段'), removing a long Chinese-English mixed segment — confirms active rewriting at the target location to achieve linguistic uniformity.",
+          "selection_reason": "Demonstrates an explicit delete operation within the same structural location, contributing to the 'rewrite' action required; shows editorial effort to excise non-Chinese or mixed-language content from the paragraph.",
+          "sufficiency": "partial",
+          "confidence": 0.87
+        },
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target"
+          ],
+          "relation_to_ru": "Span-level match of the purely Chinese opening sentence of the paragraph, confirming that the retained portion satisfies the 'entirely Chinese' target; co-located in blk_8 and anchored to '第 2 节首段'.",
+          "selection_reason": "Confirms the Chinese portion remains intact post-revision, supporting the 'unified Chinese' target; completes the picture of what was kept (Chinese) vs. removed/rewritten (English/mixed).",
+          "sufficiency": "partial",
+          "confidence": 0.83
+        }
+      ],
+      "missing_ru_fields": [],
+      "timings": {
+        "evidence_recall_seconds": 2.691641,
+        "evidence_select_seconds": 22.221916,
+        "total_seconds": 24.913559
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-10",
+          "score": 0.729013,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "new_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "16"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "16"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-9",
+          "score": 0.715303,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-50",
+          "score": 0.632967,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "new_text": "Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "blk_10"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_10"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-49",
+          "score": 0.632717,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-48",
+          "score": 0.582967,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-47",
+          "score": 0.5591,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL202-RU01",
+      "request_text": "引言最后一段中的英文模板句“The reminder of this paper...”需要删除。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "support_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "精确匹配请求中指定的英文模板句“The reminder of this paper...”且位于‘引言最后一段’（对应路径 ['Introduction', 'blk_7']），为该句在原文中的直接出处。",
+          "selection_reason": "span粒度精准定位目标文本，且location_hard_filter_pass，满足target+location双硬性证据需求；虽未体现删除操作或原因，但作为被删对象的原始存在证据，是判断‘是否需删除此处’的必要支持。",
+          "sufficiency": "strong",
+          "confidence": 0.91
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target"
+          ],
+          "relation_to_ru": "selected_by_llm_without_detailed_binding",
+          "selection_reason": "RU明确要求删除‘引言最后一段’中的特定英文句，location是硬过滤条件。SPN-46（span）和BLK-8（structural block）均严格落在‘Introduction’节内、且内容完全包含目标句，二者协同提供强目标+强位置证据；但候选集中无任何体现‘删除’操作（action）或‘避免英文模板句’理由（reason）的已变更证据（如delete/rewrite edit），故action与reason字段缺失，整体证据集不充分（sufficient=false），但已是最小充分支持集（minimal sufficient for target+location judgment）",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        }
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.002791,
+        "evidence_select_seconds": 0.001015,
+        "total_seconds": 2.003806
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-8",
+          "score": 0.769355,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "12"
+          ],
+          "new_path": [
+            "Introduction",
+            "12"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-46",
+          "score": 0.744703,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "blk_7"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_7"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL202-RU02",
+      "request_text": "引言最后一段需要改写为中文的章节安排说明。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "support_evidence_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "该EvidenceUnit被标记为structural_location_candidate且位于Introduction最后一块（structure_position=7），与请求中'引言最后一段'严格匹配，是定位目标位置的直接结构证据。",
+          "selection_reason": "作为structural_location候选，精准锚定'引言最后一段'的结构位置，满足location硬过滤要求，是判断改写操作发生位置的必要依据。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "与BLK-8同属blk_7家族，span粒度对齐同一内容块，提供相同位置的细粒度文本视图，辅助确认该位置当前内容状态（未变），支撑'需改写'的判定基础。",
+          "selection_reason": "与BLK-8同家族且粒度互补（span+block），共同确证'引言最后一段'当前存在且内容未变，为'需改写为中文章节安排说明'提供位置与现状双重支持。",
+          "sufficiency": "partial",
+          "confidence": 0.78
+        }
+      ],
+      "missing_ru_fields": [
+        "target",
+        "action",
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.160184,
+        "evidence_select_seconds": 0.000785,
+        "total_seconds": 2.16097
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-8",
+          "score": 0.649532,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "12"
+          ],
+          "new_path": [
+            "Introduction",
+            "12"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-46",
+          "score": 0.630586,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "blk_7"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_7"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL203-RU01",
+      "request_text": "2.2节开头需要先补一句“为什么先做偏差分析再做纠偏”的动机说明，再进入 2.2.1 和 2.2.2 的具体内容。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-23",
+        "SPN-76"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-23"
+      ],
+      "support_evidence_ids": [
+        "BLK-23"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-23",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit位于'偏差分析与门控纠偏（Gated Rectification）'节（即2.2节）的结构起始位置（structural_location=true），且其new_path明确落在2.2节新标题下，满足'2.2节开头'这一硬性位置约束；其edit_type=rewrite表明此处存在内容调整，可支撑'需在该位置添加动机说明'的操作意图。",
+          "selection_reason": "BLK-23是唯一标记structural_location=true的候选，直接锚定2.2节结构起点，满足location硬过滤；其rewrite性质表明该位置被主动编辑，是判断是否已按请求补入动机说明的最直接证据源。",
+          "sufficiency": "partial",
+          "confidence": 0.65
+        }
+      ],
+      "missing_ru_fields": [
+        "target",
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.969392,
+        "evidence_select_seconds": 29.574034,
+        "total_seconds": 32.543427
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-23",
+          "score": 0.816158,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "33"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "36"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-76",
+          "score": 0.756604,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。",
+          "new_text": "在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。 为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。 结构侧误差无法单独隔离，因此不在本研究范围内。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "blk_23"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2",
+            "blk_26"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL204-RU01",
+      "request_text": "2.2.1节开头需要先加一句总述“偏差大小规律如下”。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-80",
+        "SPN-78"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-80",
+        "SPN-78"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-24"
+      ],
+      "support_evidence_ids": [
+        "BLK-24"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit是2.2.1节开头的块级重写编辑，其new_path明确指向'2.2.1 偏差分析'节首块（blk_27），且structural_location_candidate=true，满足'精确位置证据'要求；其new_text以'本文对实现侧偏差开展了四种结构分解与稳定性分析：'起始，实质上履行了'在2.2.1节开头添加总述句'的操作——该句即为对后续四类偏差模式的概括性导引，语义上等价于请求中的'偏差大小规律如下'（'规律如下'对应后文四类结构化模式），且位于请求指定的精确位置（节开头）。",
+          "selection_reason": "BLK-24是唯一被标记为structural_location_candidate的候选，直接锚定2.2.1节结构性起始位置；其rewrite编辑发生在节首块，且新文本首句承担总述功能，内容与请求目标'偏差大小规律如下'语义一致、位置完全匹配，覆盖target、location、operation三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.329571,
+        "evidence_select_seconds": 16.820442,
+        "total_seconds": 19.150016
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-24",
+          "score": 0.842172,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.285714,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-77",
+          "score": 0.808354,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.285714,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "1",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "1",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-79",
+          "score": 0.735805,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.142857,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。",
+          "new_text": "(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "3",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "3",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-80",
+          "score": 0.689737,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.142857,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "4",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "4",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-78",
+          "score": 0.68143,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.142857,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "new_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "2",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "2",
+            "blk_27"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL204-RU02",
+      "request_text": "2.2.1节后文需要整理为三条独立规律。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-77",
+        "BLK-24",
+        "SPN-79",
+        "SEC-9",
+        "SPN-80",
+        "SPN-78",
+        "SEC-8"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-77",
+        "BLK-24",
+        "SPN-79",
+        "SEC-9",
+        "SPN-80",
+        "SPN-78",
+        "SEC-8"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-78"
+      ],
+      "support_evidence_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-79",
+        "SPN-78"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Shows the full rewritten block at the exact requested location ('2.2.1节后文') containing four explicitly numbered patterns — directly evidencing the *rewriting of post-2.2.1 content into structured, independent规律 (here: four, not yet three) — thus covering target (规律组织 → independent规律), aspect (规律组织), location (2.2.1节后文), and operation (rewrite).",
+          "selection_reason": "BLK-24 is the only block-level evidence from the same changed family that shows the complete rewritten paragraph in the exact requested location; it contains the full set of four numbered '规律' — the primary source for judging whether the rewrite satisfies the '三条独立规律' requirement.",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Corresponds to the first two items ((1) and (2)) of the four-pattern list in BLK-24, showing lexical and structural refinement (e.g., '设定识别四类' → '开展了四种结构分解与稳定性分析'; '全局加性偏移' → '校准过程中存在的加性偏移...规律'); confirms localized rewrite within the target section and supports the pattern-based reorganization intent.",
+          "selection_reason": "SPN-77 is a span-level member of the same changed family as BLK-24, covering the opening segment of the rewritten规律 list; it provides granular evidence of how the '规律' are linguistically restructured — directly supporting the 'rewrite' operation and '规律组织' aspect at the precise location.",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "SPN-79",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Covers item (4) of the four-pattern list — the final '规律' — showing targeted rewrite ('格点中位偏差' → '定义中位偏差') at the exact location; confirms the rewrite extends across all listed patterns, reinforcing completeness of the restructuring effort in the requested section.",
+          "selection_reason": "SPN-79 is the span corresponding to the fourth规律, completing the set alongside SPN-77 and SPN-78; its presence confirms the rewrite is applied uniformly across all enumerated规律, making the full pattern structure (even if currently four) observable and editable toward the requested '三条'.",
+          "sufficiency": "partial",
+          "confidence": 0.88
+        },
+        {
+          "evidence_id": "SPN-78",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Covers item (3) of the four-pattern list — the third规律 — unchanged in text but confirmed present in the rewritten block; establishes that the third item exists in situ and is part of the organized set, enabling assessment of whether consolidation into exactly three is feasible or requires deletion/merger.",
+          "selection_reason": "SPN-78 is the span for the third规律, which is unchanged (match edit_type) but located precisely in the requested '2.2.1节后文'; it is necessary to confirm the existence and placement of the third item — critical for evaluating compliance with '三条独立规律', as its presence (even unmodified) anchors the count and structure.",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        }
+      ],
+      "missing_ru_fields": [],
+      "timings": {
+        "evidence_recall_seconds": 2.222552,
+        "evidence_select_seconds": 53.423341,
+        "total_seconds": 55.645895
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-77",
+          "score": 0.810352,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.2,
+            "operation": 1.0,
+            "aspect": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "1",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "1",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-24",
+          "score": 0.80993,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.2,
+            "operation": 1.0,
+            "aspect": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-79",
+          "score": 0.738442,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。",
+          "new_text": "(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "3",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "3",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SEC-9",
+          "score": 0.716632,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-80",
+          "score": 0.69021,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "4",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "4",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-78",
+          "score": 0.673999,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "new_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "2",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "2",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SEC-8",
+          "score": 0.657261,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        }
+      ]
+    },
+    {
+      "request_id": "TEL204-RU03",
+      "request_text": "2.2.1节中不要把总述和分点内容混在一句里。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-79",
+        "BLK-24",
+        "SPN-77",
+        "SEC-9",
+        "SPN-78",
+        "SPN-80",
+        "SEC-8"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-79",
+        "BLK-24",
+        "SPN-77",
+        "SEC-9",
+        "SPN-78",
+        "SPN-80",
+        "SEC-8"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-77",
+        "BLK-24"
+      ],
+      "support_evidence_ids": [
+        "SPN-77",
+        "BLK-24"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "该span级改写发生在2.2.1节内，将原总述+分点混排句（'我们设定识别四类稳健偏差模式：(1)...(2)...'）重写为更清晰的总述引导句+分点结构（'本文...开展了四种结构分解与稳定性分析：(1)...(2)...'），直接响应‘不要把总述和分点内容混在一句里’的句式组织要求。",
+          "selection_reason": "SPN-77是2.2.1节内唯一明确体现‘总述句与分点分离’改写的span证据：旧文本将总述与(1)(2)分点压缩在同一句，新文本用独立主谓宾总述句引出分点，精准匹配RU对句式组织（aspect_text）和rewrite操作的要求；location硬过滤通过；虽未显式提及‘总述和分点内容’术语，但其改写行为直接实现RU目标。",
+          "sufficiency": "strong",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "该block级改写覆盖整个2.2.1节中原始混排段落（含全部4个分点），新文本延续SPN-77的句式重构逻辑，将原‘总述+冒号+分点’单句结构整体升级为‘总述句+换行+编号分点’的清晰层级，提供完整上下文支撑，验证该节整体句式重构已实施。",
+          "selection_reason": "BLK-24与SPN-77同属blk_27家族，覆盖同一改写块的全貌；其old_text明确呈现RU所反对的‘总述+分点混在一句里’典型形态（长句含(1)-(4)），new_text对应重构为分层结构；作为block粒度证据，它补强了SPN-77的局部改写在整体段落中的落实，共同构成对RU location+operation+aspect的强支持。",
+          "sufficiency": "strong",
+          "confidence": 0.82
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.368972,
+        "evidence_select_seconds": 158.851813,
+        "total_seconds": 161.220786
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-79",
+          "score": 0.754803,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。",
+          "new_text": "(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "3",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "3",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-24",
+          "score": 0.754536,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-77",
+          "score": 0.717716,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "1",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "1",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SEC-9",
+          "score": 0.712743,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-78",
+          "score": 0.667033,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "new_text": "(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "2",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "2",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-80",
+          "score": 0.650218,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "4",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "4",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SEC-8",
+          "score": 0.637821,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        }
+      ]
+    },
+    {
+      "request_id": "TEL205-RU01",
+      "request_text": "2.3节首段需要改成以“本文采用迁移学习策略”开头的正式表述。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-48",
+        "SPN-109",
+        "BLK-49",
+        "SPN-111",
+        "SPN-112",
+        "BLK-50",
+        "SPN-110"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-48",
+        "SPN-109",
+        "BLK-49",
+        "SPN-111",
+        "SPN-112",
+        "BLK-50",
+        "SPN-110"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-109",
+        "BLK-48"
+      ],
+      "support_evidence_ids": [
+        "SPN-109",
+        "BLK-48"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-109",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Exact span-level rewrite at the requested location (2.3.1节首段) that inserts '本文采用迁移学习策略' at the beginning of the sentence, matching the target text and operation.",
+          "selection_reason": "直接对应请求中‘2.3节首段’（已解析为2.3.1节首段）的精确span级改写，new_text以‘本文采用迁移学习策略’开头，完全满足target和rewrite操作要求；location_hard_filter_pass且slot_scores全为1.0。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level rewrite at the same exact location (2.3.1节首段), with identical prefix insertion — provides structural context confirming the change applies to the full opening paragraph, satisfying '首段' granularity beyond just a span.",
+          "selection_reason": "与SPN-109同属blk_51变更族，structural_location_candidate=true且location_anchors明确包含'2.3.1节首段'，new_text同样以'本文采用迁移学习策略'开头，验证该改写覆盖整个首段（而不仅是子句），补强location（段级）和aspect（首段开头表述）证据。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.507785,
+        "evidence_select_seconds": 16.771677,
+        "total_seconds": 19.279463
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-48",
+          "score": 0.916747,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "74"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "65"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-109",
+          "score": 0.854642,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "blk_58"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "blk_51"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-49",
+          "score": 0.698448,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "new_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "76"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "67"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-111",
+          "score": 0.672505,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "new_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_59"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_52"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-112",
+          "score": 0.667221,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_60"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_53"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-50",
+          "score": 0.664114,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "77"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "68"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-110",
+          "score": 0.657913,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.222222,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "1",
+            "blk_58"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "1",
+            "blk_51"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL205-RU02",
+      "request_text": "2.3节首段中的“输入变量：包括...”需要改成“输入变量：...”。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-112",
+        "BLK-50",
+        "BLK-48",
+        "BLK-49",
+        "SPN-109",
+        "SPN-111",
+        "SPN-110"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-112",
+        "BLK-50",
+        "BLK-48",
+        "BLK-49",
+        "SPN-109",
+        "SPN-111",
+        "SPN-110"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-112",
+        "BLK-50"
+      ],
+      "support_evidence_ids": [
+        "SPN-112",
+        "BLK-50"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-112",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "精确匹配请求中指定的‘2.3.1节首段’位置，且old_text完整包含目标文本‘输入变量：包括...’，new_text精确体现‘删除‘包括’一词’的操作结果，即重写为‘输入变量：...’。",
+          "selection_reason": "该span级证据位于请求明确指定的‘2.3.1节首段’（location_hard_filter_pass），old_text与target_resolved完全一致，new_text直接实现rewrite操作（删除‘包括’），覆盖target、action、location、reason全部字段，是直接、精确、强支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-50",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "同一修改家族的block级视图，与SPN-112描述完全相同的文本变更（从‘输入变量：包括...’到‘输入变量：...’），位于相同路径和逻辑位置（2.3.1数据定义），提供块级上下文完整性。",
+          "selection_reason": "与SPN-112同属blk_53家族，alignment_type=block，edit_type=match，内容、位置、操作完全一致；根据same_family_block_span_policy，当block与span均直接相关且覆盖相同RU字段时，应共同选入以保障证据完整性与最小充分性。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "missing_ru_fields": [],
+      "timings": {
+        "evidence_recall_seconds": 2.3598,
+        "evidence_select_seconds": 15.517092,
+        "total_seconds": 17.876893
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-112",
+          "score": 0.876154,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.6
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_60"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_53"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-50",
+          "score": 0.860022,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.6
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "77"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "68"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-48",
+          "score": 0.767722,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "74"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "65"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-49",
+          "score": 0.679109,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "new_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "76"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "67"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-109",
+          "score": 0.666757,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；",
+          "new_text": "本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "blk_58"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "blk_51"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-111",
+          "score": 0.651743,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "new_text": "域定义：真实目标域 R 与纠偏后模拟域 S1*。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_59"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.1数据定义",
+            "blk_52"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-110",
+          "score": 0.630402,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "new_text": "然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "1",
+            "blk_58"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "1",
+            "blk_51"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL206-RU01",
+      "request_text": "3.2节首段需要将“机制参考下界（MRLB）”改写为“机制参考下界（MRLB）的正确性”。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-63",
+        "BLK-65",
+        "SPN-129",
+        "SPN-134",
+        "BLK-64",
+        "SPN-131",
+        "SPN-130",
+        "SPN-133",
+        "SPN-132"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-63",
+        "BLK-65",
+        "SPN-129",
+        "SPN-134",
+        "BLK-64",
+        "SPN-131",
+        "SPN-130",
+        "SPN-133",
+        "SPN-132"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "support_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-129",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly shows the exact rewrite of '机制参考下界（MRLB）' → '机制参考下界（MRLB）的正确性' in the first paragraph of Section 3.2, matching target text, operation (rewrite), and explicit location.",
+          "selection_reason": "SPN-129 is a span-level edit that precisely implements the requested rewrite at the exact location ('3.2节首段') and contains the exact before/after strings specified in the RU — it is direct, location-anchored, and operationally faithful.",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-63",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-129, covering the same rewritten sentence; structural_location=true confirms it anchors to the section start, satisfying precise body-location requirement for '首段'.",
+          "selection_reason": "BLK-63 belongs to the same changed family as SPN-129, is marked structural_location=true, and covers the identical rewrite in the same paragraph — it provides complementary block-granularity location evidence required for '首段' (not just section title), fulfilling body-position fidelity.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.467617,
+        "evidence_select_seconds": 15.511401,
+        "total_seconds": 17.979019
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-63",
+          "score": 0.947153,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-65",
+          "score": 0.945847,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-129",
+          "score": 0.91435,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_74"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_67"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-134",
+          "score": 0.914163,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-64",
+          "score": 0.873249,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-131",
+          "score": 0.846009,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-130",
+          "score": 0.837747,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-133",
+          "score": 0.836017,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-132",
+          "score": 0.729591,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "add",
+          "alignment_type": "span",
+          "old_text": "",
+          "new_text": "测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "2",
+            "blk_68"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL207-RU01",
+      "request_text": "3.4节首段需要明确写出“仅使用前三种彩票扰乱模式，不包含 SYs”。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-69",
+        "SPN-140",
+        "BLK-67",
+        "BLK-68",
+        "SPN-137",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-69",
+        "SPN-140",
+        "BLK-67",
+        "BLK-68",
+        "SPN-137",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "support_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly rewrites the first paragraph of Section 3.4 to insert the exact requested phrase '不包括扰乱对照组SYs' (i.e., 'not including SYs') into the description of placebo controls, thereby fulfilling the 'add/rewrite' operation at the specified location with the precise target text.",
+          "selection_reason": "SPN-140 is a span-level rewrite in the exact location ('3.4节首段') that inserts the target phrase '不包括扰乱对照组SYs' — a lexical and semantic match to '不包含 SYs' — into the sentence describing placebo controls. It covers target (exact phrase insertion), location (hard-filter-passed, path-aligned), and operation (rewrite/add). Strong sufficiency for compliance judgement.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-140, representing the same rewritten paragraph; structural_location=true confirms it anchors to the section start, satisfying precise body-location requirement for '首段'. Provides redundant but complementary evidence for location and content change.",
+          "selection_reason": "BLK-69 is the block-level view of the same changed paragraph as SPN-140, marked structural_location=true — critical for satisfying the '首段' (opening paragraph) body-location constraint. Per same_family_block_span_policy, both are selected together since they jointly provide span + structural location evidence for the exact requested position and target insertion.",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.452796,
+        "evidence_select_seconds": 17.338061,
+        "total_seconds": 19.790858
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-69",
+          "score": 0.92449,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "112"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "102"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-140",
+          "score": 0.892544,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_82"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_74"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-67",
+          "score": 0.818673,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.090909,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "110"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "100"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-68",
+          "score": 0.81144,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.5,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。",
+          "new_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "111"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "101"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-137",
+          "score": 0.783202,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.090909,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_80"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-138",
+          "score": 0.780367,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.5,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。",
+          "new_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_81"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_73"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-139",
+          "score": 0.670592,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "采用留一法（LOSO）验证其可迁移性。",
+          "new_text": "采用留一法（LOSO）验证其可迁移性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_81"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_73"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL207-RU02",
+      "request_text": "3.4节首段中关于扰乱模式的说明需要拆成两句。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-69",
+        "BLK-67",
+        "SPN-140",
+        "SPN-137",
+        "BLK-68",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-69",
+        "BLK-67",
+        "SPN-140",
+        "SPN-137",
+        "BLK-68",
+        "SPN-138",
+        "SPN-139"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "support_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据对应3.4节首段中被重写的句子，原句含‘扰乱模式’相关表述（‘前三种模式’隐含包含扰乱模式），且编辑类型为rewrite，符合‘拆成两句’所需的改写操作；虽未显式拆分，但其重写行为发生在请求指定位置，是执行该操作的直接证据。",
+          "selection_reason": "SPN-140位于3.4节首段（location_hard_filter_pass），old_text含‘前三种模式’（语境中含扰乱模式），new_text通过增补括号说明进行句内结构细化，属于为缓解句式堆叠而做的局部重构，直接响应‘拆成两句’的rewrite意图；与BLK-69同属blk_74家族，提供span粒度的改写证据。",
+          "sufficiency": "partial",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "作为structural_location候选，精准锚定3.4节首段起始块，确认请求所指位置确有可编辑文本；其block-level rewrite与SPN-140一致，共同构成对目标位置执行rewrite操作的完整证据链。",
+          "selection_reason": "BLK-69是structural_location候选，硬过滤通过，明确标识3.4节首段的结构起始位置；其内容、路径、edit_type与SPN-140完全一致，提供block粒度的定位+改写双重证据，弥补SPN-140在结构性位置锚定上的不足，满足location+operation强覆盖。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.200143,
+        "evidence_select_seconds": 28.668898,
+        "total_seconds": 30.869042
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-69",
+          "score": 0.849329,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "112"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "102"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-67",
+          "score": 0.835296,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.125,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "110"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "100"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-140",
+          "score": 0.815444,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": "安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_82"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_74"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-137",
+          "score": 0.80183,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.125,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_80"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-68",
+          "score": 0.76769,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.125,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。",
+          "new_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "111"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "101"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-138",
+          "score": 0.739605,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.125,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。",
+          "new_text": "四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_81"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_73"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-139",
+          "score": 0.668244,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "采用留一法（LOSO）验证其可迁移性。",
+          "new_text": "采用留一法（LOSO）验证其可迁移性。",
+          "old_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_81"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "1",
+            "blk_73"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL208-RU01",
+      "request_text": "2.3.2节首句需要将模型公式说明和网络结构说明拆成两句。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "SPN-117",
+        "BLK-53",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "SPN-117",
+        "BLK-53",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "support_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-115",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "该证据精准定位在2.3.2节首句（structural_location_candidate=true，location_anchors包含'2.3.2节首句'），且old_text/new_text内容明确包含'模型公式说明'（fθ: ℝ⁵ → ℝ）和'网络结构说明'（两层表征学习环境—作物的非线性响应），直接对应RU中需拆分的复合成分；虽未发生编辑（edit_type=match），但作为原位未改的源句，是判断‘是否需拆分’及‘如何拆分’的必要基础证据。",
+          "selection_reason": "SPN-115是structural_location候选，硬位置过滤通过（路径含'2.3.2迁移器结构'且notes中标记structural_section_start/location_scope_boundary），文本内容完整覆盖RU指定的‘模型公式说明和网络结构说明’这一目标短语，是判断该句是否符合‘一句一义’要求的唯一直接依据。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "BLK-52",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "target"
+          ],
+          "relation_to_ru": "与SPN-115同属blk_55家族，block粒度覆盖同一物理块（old_path/new_path均指向2.3.2节首句所在块），提供块级上下文一致性验证；虽无额外语义信息，但与SPN-115共同构成‘同一位置、同一内容、双粒度锚定’的强位置证据链，满足minimal sufficient中对location+target的鲁棒覆盖要求。",
+          "selection_reason": "BLK-52与SPN-115同family且同location_hard_filter_pass，block粒度补全span粒度的结构性定位证据，符合same_family_block_span_policy——当block与span共同描述同一精确位置且均相关时，应同时选取以强化位置可信度。",
+          "sufficiency": "partial",
+          "confidence": 0.88
+        }
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.157592,
+        "evidence_select_seconds": 0.006775,
+        "total_seconds": 2.164368
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-115",
+          "score": 0.782666,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.2,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_62"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_55"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-52",
+          "score": 0.752445,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.2,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "80"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "71"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-116",
+          "score": 0.728569,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "new_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_63"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_56"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-117",
+          "score": 0.721917,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "new_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_64"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_57"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-53",
+          "score": 0.68862,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "new_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "81"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "72"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-54",
+          "score": 0.686113,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "new_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "82"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "73"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-108",
+          "score": 0.580586,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "old_text": "这一定义体现了我们的原则：纠偏不是“越多越好”，而是“证据越强，纠得越多；证据不足，宁可不纠”。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_57"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "BLK-47",
+          "score": 0.580586,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "block",
+          "old_text": "这一定义体现了我们的原则：纠偏不是“越多越好”，而是“证据越强，纠得越多；证据不足，宁可不纠”。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "71"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL208-RU02",
+      "request_text": "2.3.2节首句中的“环境—作物的非线性响应”需要改成“从输入到产量的非线性映射”。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "BLK-53",
+        "SPN-117",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-115",
+        "BLK-52",
+        "SPN-116",
+        "BLK-53",
+        "SPN-117",
+        "BLK-54",
+        "SPN-108",
+        "BLK-47"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "support_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-115",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "精确匹配请求中指定的‘2.3.2节首句’位置，且原文片段完整包含目标短语‘环境—作物的非线性响应’，是重写操作的直接源文本依据。",
+          "selection_reason": "structural_location_candidate为true，location_hard_filter_pass，old_text明确包含target_resolved，且路径锚定在'2.3.2迁移器结构'下首个blk（blk_62→blk_55），符合‘首句’结构性定位；span粒度提供精准术语上下文，支撑rewrite操作判断。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "BLK-52",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "与SPN-115同属blk_55变更家族，block粒度复现相同原文内容，提供段落级上下文和结构稳定性证据，验证该位置确为2.3.2节起始内容块。",
+          "selection_reason": "same_family_evidence_ids与SPN-115一致，alignment_type=block，覆盖相同old_path/new_path和old_text，满足‘same_family_block_span_policy’——当block与span共同描述同一精确位置的未变源内容时，二者均需保留以完整锚定位置与目标。",
+          "sufficiency": "partial",
+          "confidence": 0.88
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.439958,
+        "evidence_select_seconds": 0.006956,
+        "total_seconds": 2.446915
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-115",
+          "score": 0.860221,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_62"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_55"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-52",
+          "score": 0.8305,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "new_text": "学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "80"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "71"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-116",
+          "score": 0.73494,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.090909,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "new_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_63"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_56"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-53",
+          "score": 0.695959,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.090909,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "new_text": "表示层：5→256→128的逐层映射，采用 ReLU 激活函数；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "81"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "72"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-117",
+          "score": 0.674785,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "new_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_64"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "blk_57"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-54",
+          "score": 0.61625,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "new_text": "正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "82"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "Mechanistic-Driven Transfer Learning",
+            "2.3.2迁移器结构",
+            "73"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-108",
+          "score": 0.580586,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "old_text": "这一定义体现了我们的原则：纠偏不是“越多越好”，而是“证据越强，纠得越多；证据不足，宁可不纠”。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_57"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "BLK-47",
+          "score": 0.580586,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "delete",
+          "alignment_type": "block",
+          "old_text": "这一定义体现了我们的原则：纠偏不是“越多越好”，而是“证据越强，纠得越多；证据不足，宁可不纠”。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "71"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL209-RU01",
+      "request_text": "3.2节结果段中的“全部20组实验均顺利通过”需要改写为包含“零误差检验”的具体表述，例如“20组实验均顺利通过零误差检验”。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "BLK-64",
+        "BLK-63",
+        "SPN-129",
+        "SPN-130",
+        "SPN-131",
+        "BLK-65",
+        "SPN-133",
+        "SPN-134",
+        "SPN-132"
+      ],
+      "precision_input_eu_ids": [
+        "BLK-64",
+        "BLK-63",
+        "SPN-129",
+        "SPN-130",
+        "SPN-131",
+        "BLK-65",
+        "SPN-133",
+        "SPN-134",
+        "SPN-132"
+      ],
+      "final_selected_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "support_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-64",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly shows the rewritten version of the target phrase '全部20组实验均顺利通过' → '20组实验均顺利通过零误差检验' in the exact requested location (3.2节结果段), with full context and structural anchoring.",
+          "selection_reason": "BLK-64 is a structural_location block-level evidence from the exact section '3.2 零误差检验与机制参考下界（MRLB）验证结果', containing the precise before/after rewrite of the target string, explicitly introducing '零误差检验' as required; covers target, location, operation (rewrite), and aspect (results表述).",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SPN-130",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Span-level extraction of the *exact same rewrite* as BLK-64 — isolates the minimal changed substring ('全部20组实验均顺利通过' → '20组实验均顺利通过零误差检验'), confirming the operation is applied precisely to the target text in the correct location.",
+          "selection_reason": "SPN-130 is the span-granularity counterpart of BLK-64’s edit, showing identical before/after of the target phrase within the same section; provides fine-grained verification of the rewrite operation on the exact target text, strengthening sufficiency without redundancy.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.829412,
+        "evidence_select_seconds": 16.741175,
+        "total_seconds": 19.570589
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-64",
+          "score": 0.977448,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "100"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "91"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-63",
+          "score": 0.969211,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "99"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "90"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-129",
+          "score": 0.941789,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_74"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_67"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-130",
+          "score": 0.933835,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "new_text": "（1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-131",
+          "score": 0.893236,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.333333
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "结合3.1结果，确认完美误差ε₂主要反映实现侧误差。",
+          "new_text": "结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-65",
+          "score": 0.884788,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "101"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "92"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-133",
+          "score": 0.86176,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 8,
+          "evidence_id": "SPN-134",
+          "score": 0.858681,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.25,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_76"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "1",
+            "blk_69"
+          ]
+        },
+        {
+          "rank": 9,
+          "evidence_id": "SPN-132",
+          "score": 0.734078,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "add",
+          "alignment_type": "span",
+          "old_text": "",
+          "new_text": "测试一下能不能识别出该条新增内容。",
+          "old_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_75"
+          ],
+          "new_path": [
+            "Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "2",
+            "blk_68"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL210-RU01",
+      "request_text": "“机制参考下界（MRLB）”一节首句中的括号片段“（及ZET检验通过后）”需要删除。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-19",
+        "BLK-18"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-19",
+        "BLK-18"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "support_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接展示‘机制参考下界（MRLB）’一节首句中括号片段‘（及ZET检验通过后）’在改写前后的存在与删除，且old_text明确包含该目标片段，new_text中该片段已消失，对应‘删除’操作。",
+          "selection_reason": "SPN-70是span粒度的精确匹配证据：old_text含完整目标括号片段，new_text中该片段被移除并重写为前置状语，位置锚定在‘机制参考下界（MRLB）’一节首句，完全覆盖RU的target、location和operation三要素；其lexical和slot_alignment得分均为1.0，location_hard_filter_pass，是直接、强支持的变更证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "block粒度同源证据，与SPN-70属同一改写家族（family_key=blk_17），old_text与SPN-70一致，含目标括号片段，new_text中该片段同样被删除并重构，验证首句整体重写行为。",
+          "selection_reason": "BLK-17与SPN-70构成same_family_evidence_ids，提供block级上下文支撑，确认改写发生在整句层级而非孤立span；其old_path/new_path均落于‘机制参考下界（MRLB）’节内，location硬过滤通过；根据same_family_block_span_policy，当block与span均直接相关且描述同一改写，应共同选入以保障证据完整性。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.570098,
+        "evidence_select_seconds": 17.192674,
+        "total_seconds": 19.762773
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "score": 0.903947,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-17",
+          "score": 0.897877,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-72",
+          "score": 0.767465,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_19"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-71",
+          "score": 0.765891,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "new_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_18"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_21"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-19",
+          "score": 0.759382,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "28"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "31"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-18",
+          "score": 0.755887,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "new_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "27"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "30"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "TEL210-RU02",
+      "request_text": "“机制参考下界（MRLB）”一节首句需要将“在 ZET 检验通过后再讨论 MRLB”作为句子主干直接写出。",
+      "query_view_names": [
+        "full_request",
+        "request_text",
+        "target_aspect",
+        "target_location",
+        "operation_target",
+        "operation_location",
+        "quoted_target"
+      ],
+      "internal_recall_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-18",
+        "BLK-19"
+      ],
+      "precision_input_eu_ids": [
+        "SPN-70",
+        "BLK-17",
+        "SPN-72",
+        "SPN-71",
+        "BLK-18",
+        "BLK-19"
+      ],
+      "final_selected_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "support_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "contradict_evidence_ids": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-70",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据对应‘机制参考下界（MRLB）’一节首句的重写，将原括号插入结构‘（及ZET 检验通过后）’改写为前置主干‘ZET 检验通过后对两次校准进行对比发现’，直接实现‘将‘在 ZET 检验通过后再讨论 MRLB’作为句子主干’的要求。",
+          "selection_reason": "SPN-70 是 span 粒度的重写证据，位于目标位置（MRLB 一节首句），old_text 含括号插入说明（违反 reason ‘不要再使用括号插入说明’），new_text 将 ZET 检验条件前置为主干动词短语，精准匹配 request 中‘作为句子主干直接写出’的操作与目标文本；location_hard_filter_pass 且 covered_slots 包含 location/target/operation，是直接、强支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "与 SPN-70 同属 blk_17 家族的 block 级重写证据，内容一致、位置一致（MRLB 一节首句），提供块级上下文完整性，符合 same_family_block_span_policy —— 当 block 与 span 均描述同一重写事件且均相关时，应同时选取。",
+          "selection_reason": "BLK-17 是 block 粒度的对应重写证据，路径、新旧文本内容与 SPN-70 高度一致，同样满足 location（MRLB 首句）、target（ZET 检验条件作主干）、operation（rewrite）三重硬约束；根据 same_family_policy，block+span 共同构成完整重写证据面，缺一不可以保障结构化判断可靠性。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        }
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "timings": {
+        "evidence_recall_seconds": 2.646219,
+        "evidence_select_seconds": 21.36928,
+        "total_seconds": 24.0155
+      },
+      "precision_input_eu_candidates": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-70",
+          "score": 0.899446,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。 因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_17"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-17",
+          "score": 0.891716,
+          "relation": "unverified",
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 1.0,
+            "operation": 1.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "old_text": "通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：",
+          "new_text": "ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "26"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-72",
+          "score": 0.760941,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_19"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_22"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-71",
+          "score": 0.759613,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "span",
+          "old_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "new_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_18"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_21"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-18",
+          "score": 0.752183,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "new_text": "[FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "27"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "30"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "BLK-19",
+          "score": 0.744443,
+          "relation": "unverified",
+          "covered_slots": [
+            "location"
+          ],
+          "slot_scores": {
+            "location": 1.0,
+            "target": 0.0,
+            "operation": 0.0,
+            "aspect": 0.0
+          },
+          "verifier_scores": {},
+          "notes": [],
+          "edit_type": "match",
+          "alignment_type": "block",
+          "old_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "new_text": "而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "28"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "31"
+          ]
+        }
+      ]
+    }
+  ]
+}

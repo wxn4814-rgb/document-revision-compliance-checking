@@ -15,6 +15,9 @@ from model_request_extract_llm.request_unit.models import CoreRequestUnit
 from .schemas import CommentComplianceDecision, ComplianceDecision, RuComplianceSummary
 
 
+COMMENT_COMPLIANCE_PROMPT_VERSION = "qwen_comment_compliance_gate_v3_compact_reason"
+
+
 @dataclass
 class RequestUnitRecord:
     request_id: str
@@ -109,7 +112,6 @@ def build_comment_compliance_review_report(
         "complied": sum(1 for decision in decisions if decision.verdict == "complied"),
         "partially_complied": sum(1 for decision in decisions if decision.verdict == "partially_complied"),
         "not_complied": sum(1 for decision in decisions if decision.verdict == "not_complied"),
-        "insufficient_evidence": sum(1 for decision in decisions if decision.verdict == "insufficient_evidence"),
     }
     return {
         "source": source or {},
@@ -131,9 +133,8 @@ class QwenCommentComplianceGate:
             return CommentComplianceDecision(
                 comment_id=item.comment_id,
                 comment_text=item.comment_text,
-                verdict="insufficient_evidence",
+                verdict="not_complied",
                 confidence=1.0,
-                insufficient_ru_ids=[],
                 explanation="没有可用于聚合判定的 RU 级合规结果。",
                 notes=["empty_ru_decisions"],
             )
@@ -146,9 +147,9 @@ class QwenCommentComplianceGate:
             return CommentComplianceDecision(
                 comment_id=item.comment_id,
                 comment_text=item.comment_text,
-                verdict="insufficient_evidence",
+                verdict="not_complied",
                 confidence=0.0,
-                explanation="Comment-level compliance judgement failed because the LLM gate did not return a usable decision.",
+                explanation="评论级合规门未返回可用结果，无法证明评论已满足。",
                 notes=[f"qwen_comment_compliance_failed={type(exc).__name__}"],
             )
         return self._decision_from_payload(item, payload)
@@ -162,21 +163,29 @@ class QwenCommentComplianceGate:
         payload: dict[str, Any],
     ) -> CommentComplianceDecision:
         valid_ru_ids = {summary.request_id for summary in item.ru_summaries}
+        ru_text_by_id = {summary.request_id: summary.request_text for summary in item.ru_summaries}
         valid_evidence_ids = {
             evidence_id
             for summary in item.ru_summaries
             for evidence_id in summary.key_evidence_ids
         }
+        satisfied_ru_ids = self._normalize_id_list(payload.get("satisfied_ru_ids"), valid_ru_ids)
+        partially_complied_ru_ids = self._normalize_id_list(payload.get("partially_complied_ru_ids"), valid_ru_ids)
+        not_complied_ru_ids = self._normalize_id_list(payload.get("not_complied_ru_ids"), valid_ru_ids)
+        blocking_ru_ids = self._normalize_id_list(payload.get("blocking_ru_ids"), valid_ru_ids)
         return CommentComplianceDecision(
             comment_id=item.comment_id,
             comment_text=item.comment_text,
             verdict=self._normalize_verdict(payload.get("verdict")),
             confidence=self._clamp(payload.get("confidence", 0.0)),
-            satisfied_ru_ids=self._normalize_id_list(payload.get("satisfied_ru_ids"), valid_ru_ids),
-            partially_complied_ru_ids=self._normalize_id_list(payload.get("partially_complied_ru_ids"), valid_ru_ids),
-            not_complied_ru_ids=self._normalize_id_list(payload.get("not_complied_ru_ids"), valid_ru_ids),
-            insufficient_ru_ids=self._normalize_id_list(payload.get("insufficient_ru_ids"), valid_ru_ids),
-            blocking_ru_ids=self._normalize_id_list(payload.get("blocking_ru_ids"), valid_ru_ids),
+            satisfied_ru_ids=satisfied_ru_ids,
+            partially_complied_ru_ids=partially_complied_ru_ids,
+            not_complied_ru_ids=not_complied_ru_ids,
+            blocking_ru_ids=blocking_ru_ids,
+            satisfied_ru_texts=[ru_text_by_id[request_id] for request_id in satisfied_ru_ids],
+            partially_complied_ru_texts=[ru_text_by_id[request_id] for request_id in partially_complied_ru_ids],
+            not_complied_ru_texts=[ru_text_by_id[request_id] for request_id in not_complied_ru_ids],
+            blocking_ru_texts=[ru_text_by_id[request_id] for request_id in blocking_ru_ids],
             key_evidence_ids=self._normalize_id_list(payload.get("key_evidence_ids"), valid_evidence_ids),
             explanation=normalize_text(payload.get("explanation")),
             notes=self._normalize_string_list(payload.get("notes")),
@@ -217,6 +226,7 @@ class QwenCommentComplianceGate:
     def _payload(self, item: CommentComplianceInput) -> dict[str, Any]:
         return {
             "task": "comment_level_compliance_gate",
+            "prompt_version": COMMENT_COMPLIANCE_PROMPT_VERSION,
             "comment_id": item.comment_id,
             "comment_text": item.comment_text,
             "decision_boundary": {
@@ -227,12 +237,11 @@ class QwenCommentComplianceGate:
                     "Use the provided RU-level decisions as the main input for comment-level aggregation.",
                 ],
                 "judgement_rules": [
-                    "The RequestComment is the final judgement unit; RequestUnits are its atomic sub-obligations.",
-                    "First check whether all RU obligations are satisfied, then whether only part of them is satisfied, then whether the comment should be judged as not_complied.",
+                    "The RequestComment is the final judgement unit; RequestUnits are its atomic requested points.",
+                    "First check whether all RU requested points are satisfied, then whether only part of them is satisfied, then whether the comment should be judged as not_complied.",
                     "Default to not_complied when the comment cannot be judged as complied or partially_complied and at least one RU is clearly unsatisfied.",
-                    "Use insufficient_evidence only as a narrow fallback when the comment itself is too ambiguous, RU-level conclusions conflict too strongly, or the available RU-level results do not support a reliable final judgement.",
                     "If one RU is satisfied but another RU remains unsatisfied, the final comment verdict is usually partially_complied, not complied.",
-                    "A blocking RU is an unsatisfied or insufficient RU that prevents the whole comment from being judged as complied.",
+                    "A blocking RU is an unsatisfied RU that prevents the whole comment from being judged as complied.",
                     "Use key_evidence_ids to point to the most important evidence ids already surfaced by RU-level decisions.",
                 ],
             },
@@ -251,15 +260,14 @@ class QwenCommentComplianceGate:
                 for summary in item.ru_summaries
             ],
             "output_schema": {
-                "verdict": "complied | partially_complied | not_complied | insufficient_evidence",
+                "verdict": "complied | partially_complied | not_complied",
                 "confidence": "number between 0 and 1",
                 "satisfied_ru_ids": ["string"],
                 "partially_complied_ru_ids": ["string"],
                 "not_complied_ru_ids": ["string"],
-                "insufficient_ru_ids": ["string"],
                 "blocking_ru_ids": ["string"],
                 "key_evidence_ids": ["string"],
-                "explanation": "short Chinese explanation",
+                "explanation": "one short Chinese sentence, max 80 Chinese characters; only explain why the final comment verdict holds",
                 "notes": ["string"],
             },
         }
@@ -272,11 +280,11 @@ class QwenCommentComplianceGate:
                 "Input contains one original RequestComment and multiple RU-level compliance decisions derived from it.",
                 "Your job is to aggregate RU-level decisions into one final comment-level decision.",
                 "Do not redo retrieval and do not ignore the RU-level decisions.",
-                "Prefer complied when all RU obligations are satisfied.",
-                "Prefer partially_complied when some RU obligations are satisfied but not all.",
+                "Prefer complied when all RU requested points are satisfied.",
+                "Prefer partially_complied when some RU requested points are satisfied but not all.",
                 "Prefer not_complied when the comment cannot be judged as complied or partially_complied and at least one RU is clearly unsatisfied.",
-                "Use insufficient_evidence only as a narrow fallback for ambiguity, severe conflict, or unreliable judgement conditions.",
                 "Return one JSON object only. Explanations and notes must be Chinese.",
+                "Keep explanation concise: one sentence only, no long analysis, only say why the final comment is satisfied or unsatisfied.",
             ]
         )
 
@@ -303,6 +311,7 @@ class QwenCommentComplianceGate:
         raw = json.dumps(
             {
                 "model": self.config.qwen_model,
+                "prompt_version": COMMENT_COMPLIANCE_PROMPT_VERSION,
                 "comment_id": item.comment_id,
                 "comment_text": item.comment_text,
                 "ru_decisions": [summary.to_dict() for summary in item.ru_summaries],
@@ -350,7 +359,6 @@ class QwenCommentComplianceGate:
             "satisfied_ru_ids": payload.get("satisfied_ru_ids", []),
             "partially_complied_ru_ids": payload.get("partially_complied_ru_ids", []),
             "not_complied_ru_ids": payload.get("not_complied_ru_ids", []),
-            "insufficient_ru_ids": payload.get("insufficient_ru_ids", []),
             "blocking_ru_ids": payload.get("blocking_ru_ids", []),
             "key_evidence_ids": payload.get("key_evidence_ids", []),
             "explanation": normalize_text(payload.get("explanation")),
@@ -366,7 +374,7 @@ class QwenCommentComplianceGate:
             return "partially_complied"
         if text in {"not_complied", "not_satisfied", "rejected", "failed"}:
             return "not_complied"
-        return "insufficient_evidence"
+        return "not_complied"
 
     @staticmethod
     def _normalize_string_list(value: object) -> list[str]:

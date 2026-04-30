@@ -1,0 +1,252 @@
+{
+  "source": {
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-182722-ad2b3f4bd00e-interactive-audit\\request_units.json",
+    "evidence_units_file": "E:\\pythonProjects\\documnet_compare\\report\\interactive_audit\\20260430-182722-ad2b3f4bd00e-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "第 2 节首段末尾的英文残留“Detailed information refers to Sections 2.1-2.3.”需要删除",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Shows the exact block containing the English residual string at the end of Section 2’s first paragraph, and its rewrite edit removes precisely that string — directly fulfilling the delete/rewrite request.",
+          "selection_reason": "BLK-9 is a structural_location candidate matching '第2节首段末尾' (hard-filter pass), contains the exact target text in old_text, and its edit_type='rewrite' with new_text omitting the English string provides direct operational evidence for deletion. Covers target, location, and operation slots strongly.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Is the span-level extraction of the exact English residual string within the same block (blk_8), unchanged in content but anchored to the precise location — confirms presence and position of the target for deletion.",
+          "selection_reason": "SPN-49 belongs to the same family as BLK-9 and isolates the exact target string 'Detailed information refers to Sections 2.1-2.3.'; though unchanged (edit_type='match'), it is location-anchored and lexically identical to the RU’s quoted target — required under unchanged_source_policy to verify the string exists *at the requested precise body location* (not just nearby). Complements BLK-9 by confirming target+location without inference.",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.8375,
+          "covered_slots": [
+            "target",
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.84578,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "blk_8_span_1",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "并将整段统一为中文，不再出现英文句子",
+      "relevant_evidence_count": 3,
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-49",
+        "SPN-48"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action",
+            "target"
+          ],
+          "relation_to_ru": "Directly shows a rewrite edit at the exact requested location ('第2节首段') that removes English text ('Detailed information refers to Sections 2.1-2.3.') from an otherwise Chinese paragraph — precisely fulfilling '统一为中文，不再出现英文句子'. The before/after pair demonstrates intentional language-unification action.",
+          "selection_reason": "这是唯一一个在'第2节首段'发生的rewrite操作证据，且old_text含英文尾句、new_text删去该英文句，直接体现'统一为中文，不再出现英文句子'的操作意图与结果；structural_location_candidate=true，满足位置硬过滤；覆盖location、operation、target（语言统一性）、aspect（语言统一性）全部RU字段。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "Span-level match evidence of the *exact English sentence* ('Detailed information refers to Sections 2.1-2.3.') that was removed in BLK-9 — confirms the targeted English fragment resides in the requested location and is the precise object of removal.",
+          "selection_reason": "作为BLK-9同家族span证据，它精准锚定被删除的英文句子本身，验证该英文内容确实位于'第2节首段'内，是'不再出现英文句子'所针对的直接对象；虽无编辑变化（match），但提供关键目标文本定位，补强location和target证据链。",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "Span-level delete evidence of a long Chinese paragraph within the same block — confirms the rewrite operation (BLK-9) involved selective deletion *within* the target paragraph, supporting granularity of '整段' as editable unit and reinforcing that edits are scoped to the requested location.",
+          "selection_reason": "同属blk_8家族，显示该首段内部存在结构性删减（整段中文论述被删），说明'整段'在此语境中是可编辑的语义单元；其location_anchors明确包含'第2节首段'，佐证操作发生于请求位置，强化location覆盖完整性。",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.707201,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.632717,
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "blk_8_span_1",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.582967,
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    }
+  ]
+}

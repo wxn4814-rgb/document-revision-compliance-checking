@@ -1,0 +1,36 @@
+{
+  "source": {
+    "retrieved_evidence_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\retrieved_evidence_units.json",
+    "request_units_file": "E:\\pythonProjects\\documnet_compare\\report\\qwen_docx_rag_test\\20260429-123314-7d834969-ru-gold-rag\\request_units_from_gold.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0,
+    "insufficient_evidence": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C07-RU01",
+      "request_text": "MAE 在结果部分使用了，但定义没有集中交代，建议在首次出现时补充说明。",
+      "verdict": "complied",
+      "verdict_label": "已满足",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "MAE首次出现处重写为前置嵌入式表达"
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "同位置块级重写佐证整体定义性调整"
+        }
+      ],
+      "reason": "修订将MAE从被动罗列式定义（‘采用MAE、MRE…’）改为主动嵌入对比语境（‘在MAE、MRE…上进行对比’），在首次出现处完成定义性说明。"
+    }
+  ]
+}

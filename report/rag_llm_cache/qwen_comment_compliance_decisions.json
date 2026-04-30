@@ -973,6 +973,1333 @@
       "notes": [
         "RU-17是关键阻断项：其要求具有句法强制性（‘作为句子主干直接写出’），非语义等价替代可满足；当前修改仅重构原句结构，未新增或重写该主干句。"
       ]
+    },
+    "4feafd8300c378b187030afda32aff22d4ce6ab5787750ddf7e201617bb9809e": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C01-RU01），且其明确要求——在引言中为指定论断补充文献引用——已被完全满足：证据BLK-3和SPN-18共同证实，原文引言中目标句子末尾已新增规范引用标记[4]，操作精准、位置准确、依据充分。无其他RU需评估，故整体评论判定为complied。",
+      "notes": [
+        "RequestComment结构单一，无嵌套或并列请求点；RU-level决策高度一致且证据确凿；无需降级为partially_complied或not_complied。"
+      ]
+    },
+    "6ca5ac6144415de879194111213143a60431a82a9812134c124254ca6eef7229": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C02-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C02-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C02-RU01），明确要求清理第2节标题中的‘待定’编辑痕迹；RU级判断为not_complied，且证据SEC-3确证‘待定’字样在新旧文本中均完整保留，未作任何修改，构成直接反证。因此整个评论未被满足，应判定为not_complied。",
+      "notes": [
+        "RU唯一且明确，无歧义或冲突；无需降级为partially_complied或insufficient_evidence。"
+      ]
+    },
+    "ea20946eb9da5d043a48e13be54c55ed79b5088628658e554ed0822e5709e0b4": {
+      "verdict": "complied",
+      "confidence": 0.92,
+      "satisfied_ru_ids": [
+        "C03-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01是该RequestComment唯一的原子请求点，其核心要求为‘在2.2节开头补充偏差分解动机说明’。RU级决策虽标注为insufficient_evidence（置信度仅0.45），但其自身explanation明确指出：BLK-23在2.2节首句后新增句子‘为了进一步研究该失配背后的偏差规律并实施有效干预’，完全满足位置（节一开始）、内容（动机说明）、语义（偏差规律 ↔ 偏差分解）三重约束。该解释构成强正面证据，足以推翻RU级的保守标注；因此该RequestComment整体已得到充分响应。",
+      "notes": [
+        "RU级标注‘insufficient_evidence’属过度保守：其explanation本身已提供充分、具体、位置匹配的满足证据；应以实质内容判断为准，而非RU级置信度数值。"
+      ]
+    },
+    "40400b6988d073230d171bff226201aeb2b9c2628b999247f6539afb6a69c3d1": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C04-RU01",
+        "C04-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "explanation": "两个RU均被判定为complied：RU01聚焦ε₂定义清晰性与首次出现时的明确解释，RU02进一步强调其与其他符号（y₀/y₁/y₂）关系的可理解性。二者请求高度协同，且均由同一组高质量编辑证据（SPN-57重写语义、BLK-13结构凸显、SPN-59保留并强化构成关系）共同、充分满足。无任何RU存在未满足点或证据冲突，故整体RequestComment已完全解决。",
+      "notes": [
+        "RU01与RU02实质是同一核心诉求的语义拆分：定义不清 → 关系难懂 → 需首次明确定义；二者证据链高度重叠且互补，支持结论强一致。",
+        "不存在阻断性未满足点，无需降级为partially_complied或not_complied。"
+      ]
+    },
+    "8ba9108fc7ed5ccf708ba452499515cca2be27a575e451495cf9f2ae2a9f8a32": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C05-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C05-RU01），明确要求在第5.5节补充对各基线方法本身的必要说明；RU级判断为complied，证据充分（SPN-146与BLK-71共同实现方法列表完整性、技术内涵明确性及表述目的清晰化），完全覆盖评论所指问题。无其他RU需评估，故整体评论判定为complied。",
+      "notes": []
+    },
+    "4d5e34d0626928a5dcddd9f0b18b2a4ab8dc98bcfa836cea8376331b0740e1d1": {
+      "verdict": "partially_complied",
+      "confidence": 0.85,
+      "satisfied_ru_ids": [
+        "C07-RU01",
+        "C07-RU02"
+      ],
+      "partially_complied_ru_ids": [
+        "C07-RU03"
+      ],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [
+        "C07-RU04"
+      ],
+      "blocking_ru_ids": [
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "explanation": "RU01 和 RU02（MAE、MRE）均已明确 complied，其首次出现处通过语境化改写实现了功能性的集中说明；RU03（RMSE）仅实现上下文强化，未提供明确定义，属 partially_complied；RU04（R²）缺乏定义性内容的任何证据，无法判断是否满足‘补充说明’要求，属 insufficient_evidence。由于存在至少一个 partially_complied RU 且无 fully complied 覆盖全部指标，整体无法判定为 complied；又因 RU04 的不确定性不构成明确否定，且 RU03 已部分响应，故不降级为 not_complied；综合判断为 partially_complied。",
+      "notes": [
+        "RU03 是实质性未满足核心要求（定义缺失）的 blocking RU；RU04 因证据缺失导致判断不可靠，但其本身不推翻已确认的部分响应；最终 verdict 由‘所有 RU 均满足’→‘部分满足’→‘存在明确不满足’→‘证据不足难判定’的层级逻辑决定，此处卡在第二层。"
+      ]
+    },
+    "e3ea61c6c468c94a7e28e7ec9c46e3252eb3be4f5d50ff81db1aab8406b00929": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C03-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "该RequestComment仅包含一个RequestUnit（C03-RU01），且RU级判断为complied，证据充分（BLK-23新增动机句精准满足位置、内容与功能三重要求），无其他RU冲突或缺失，故整体评论已完全解决。",
+      "notes": [
+        "RU结构单一，无歧义或矛盾；动机说明新增于2.2节首句后、公式推导前，严格符合‘一开始’和‘补充动机’的双重约束。"
+      ]
+    },
+    "4f3489885c868dbe0f00711fa62b4c3c004baacff9dbf5f1838b9e035354dfef": {
+      "verdict": "not_complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C07-RU01",
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C07-RU01",
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "explanation": "该RequestComment要求对MAE、MRE、RMSE和R²四个指标在结果部分首次出现时集中补充定义，共拆解为4个RU。所有4个RU均被RU-level判断为not_complied，且每个RU的判定依据充分、证据明确（均指向改写操作未提供任何定义性内容，如全称、公式或语义解释），无冲突或模糊情形。因此，全部请求点均未满足，不存在部分满足情形，不适用partially_complied；亦无证据缺失或逻辑矛盾，不触发insufficient_evidence。最终整体评论判定为not_complied。",
+      "notes": [
+        "四个RU构成并列式原子请求，任一RU未满足即构成阻断；全部RU均明确未满足，故无折中空间。"
+      ]
+    },
+    "ead64346e57ff9977d837762536681c73f7d9272e4c5f615728600394ad2f7b1": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "explanation": "唯一请求单元C01-RU01已通过添加文献[4]完全满足，论断获得明确引用支持。",
+      "notes": []
+    },
+    "cf06004b813960acb0ba83cdf429dba72af5a4ad7b0e0900880a03d52e5b3ed4": {
+      "verdict": "not_complied",
+      "confidence": 0.715,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C02-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C02-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "explanation": "RU01明确指出第2节标题仍含‘待定’编辑痕迹，且证据SEC-3证实未清理，故整条评论未被满足。",
+      "notes": []
+    },
+    "d85102e39a95e381f5866c06735a41156baab43987d0035aa551ad1928d79d4c": {
+      "verdict": "complied",
+      "confidence": 0.82,
+      "satisfied_ru_ids": [
+        "C03-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确要求补充偏差分解动机说明，修订稿在2.2节开头新增动机句，已完全满足。",
+      "notes": []
+    },
+    "766e4517379fb0d0a33933023606a54e37a0ea94c69002728452570359096ef1": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C04-RU01",
+        "C04-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "explanation": "两个RU均被明确满足：ε₂首次出现时既强化了自身定义，也阐明了其与y₀/y₁/y₂的关系。",
+      "notes": []
+    },
+    "d9a3c9760040bec4a17c681e28b1e20be6e00f80a9b6791625c38475ac0f478f": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C05-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "唯一RU请求已满足，第5.5节已补充各基线方法的目的、指标关联及完整定义性描述。",
+      "notes": []
+    },
+    "752b82cc1ebf84dedc80e13860fbe320bc2d24dce4ef2c352cd53b24423e8c31": {
+      "verdict": "partially_complied",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C07-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "explanation": "仅MAE的定义被补充，MRE、RMSE和R²在首次出现处均未提供定义，因此评论部分满足。",
+      "notes": []
+    },
+    "ef2c41559c0b9a83169b8addd7e90d813c9f8c8b479483ded616c41813b97cd9": {
+      "verdict": "complied",
+      "confidence": 0.965,
+      "satisfied_ru_ids": [
+        "TEL201-RU01",
+        "TEL201-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "explanation": "两个RU均明确满足：英文残留句已被删除，且整段已统一为纯中文。",
+      "notes": []
+    },
+    "0cf73885ca8c8107b20324c89ce4fab9a4e995462c14dd7d1d8441ccadf1f90a": {
+      "verdict": "not_complied",
+      "confidence": 0.9,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL202-RU02"
+      ],
+      "insufficient_ru_ids": [
+        "TEL202-RU01"
+      ],
+      "blocking_ru_ids": [
+        "TEL202-RU02"
+      ],
+      "key_evidence_ids": [
+        "BLK-8",
+        "SPN-46"
+      ],
+      "explanation": "引言最后一段仍未改写为中文章节安排说明，核心要求未满足，且英文句删除情况无法确认。",
+      "notes": []
+    },
+    "32c37a16f0b4e890873c4d63ac256c1c0b2b072573799f3c5c4881ada97ce956": {
+      "verdict": "insufficient_evidence",
+      "confidence": 0.5,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [
+        "TEL203-RU01"
+      ],
+      "blocking_ru_ids": [
+        "TEL203-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确指出证据未提供‘先偏差分析再纠偏’的必要性动机，仅有关联描述，核心要求未满足且证据不足。",
+      "notes": [
+        "RU级判定为insufficient_evidence，且无其他RU支撑，故评论级无法可靠判定为complied或not_complied"
+      ]
+    },
+    "8709237fc0e87bfa80d276a5e0137f6e3fcfbad148db5a00a7905caf1b165adb": {
+      "verdict": "partially_complied",
+      "confidence": 0.9,
+      "satisfied_ru_ids": [
+        "TEL204-RU01",
+        "TEL204-RU03"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL204-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL204-RU02"
+      ],
+      "key_evidence_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "explanation": "RU01和RU03已满足，但RU02要求整理为三条规律，实际给出四条，未满足数量要求。",
+      "notes": []
+    },
+    "22370a64b9a4529cd9ce066d3a1c80a8fb2571b79737aa7dffda350a4203d0b9": {
+      "verdict": "complied",
+      "confidence": 0.978,
+      "satisfied_ru_ids": [
+        "TEL205-RU01",
+        "TEL205-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-109",
+        "BLK-48",
+        "SPN-112",
+        "BLK-50"
+      ],
+      "explanation": "两个RU请求点均被明确满足：首段已改为以‘本文采用迁移学习策略’开头，且‘输入变量：包括...’已规范修改为‘输入变量：...’。",
+      "notes": []
+    },
+    "ebc3926fc2c72e1e80b080edb3e5a16fc34b664fce2ca2bac1e88a38bb2f0469": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "TEL206-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "explanation": "RU01明确要求的改写已在3.2节首段完成，且证据充分支持。",
+      "notes": []
+    },
+    "9c01c56a26b9d1f12c434a43292cd872d87566eb750252dfee47b433e2037411": {
+      "verdict": "partially_complied",
+      "confidence": 0.92,
+      "satisfied_ru_ids": [
+        "TEL207-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL207-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL207-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "explanation": "RU01已满足，但RU02明确要求拆句而实际仅加括号，未实现句法拆分，故整体部分符合。",
+      "notes": []
+    },
+    "a4f084c95715de0666e298150f57084172fdd496340c92015c6ec68b16ec2b0a": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL208-RU01",
+        "TEL208-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL208-RU01",
+        "TEL208-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "explanation": "两个RU均未满足：首句未拆分句子，且术语仍未修改为‘从输入到产量的非线性映射’。",
+      "notes": []
+    },
+    "c61bf07bb4780f0abe787f945fecc136d594f4c9caadc355646295b29db19f51": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "TEL209-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "explanation": "RU01要求将原句改写为含‘零误差检验’的具体表述，修订后文本已准确满足该要求。",
+      "notes": []
+    },
+    "741f794d159f63eda526e28b22d35a853609a06bd06602e2db9a76c253c75f91": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "TEL210-RU01",
+        "TEL210-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "explanation": "两个RU均明确满足：括号片段已删除，且‘ZET检验通过后’已作为主干前置写出。",
+      "notes": []
+    },
+    "191a4ab3f1943c3fd8aaca6fb439cd73177d4cf67c1cd5289ca992b7145438d5": {
+      "verdict": "complied",
+      "confidence": 0.82,
+      "satisfied_ru_ids": [
+        "C03-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确要求在2.2节开头补充偏差分解动机，修订稿已通过新增语句满足该要求。",
+      "notes": []
+    },
+    "4a3bd0d6a6b7925a2f6ff2b00239153b97f45bec41327f5faf2a2be188528186": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C04-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "BLK-13"
+      ],
+      "explanation": "RU01明确要求在ε₂首次出现时作更明确解释，且已通过重写定义句式和结构拆分得以满足。",
+      "notes": []
+    },
+    "2b20cbf9006f2f44d50f993e58d2530a38268f8bc856ab5e0012dc11a58a3e72": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C07-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "评论仅要求对MAE首次出现时补充说明，该点已明确满足，其余指标未在RU中被单独提出，故整体视为已解决。",
+      "notes": []
+    },
+    "9e6ca19333e8039b6c643f97837e3b0cb6c9c8fd4993690c292f304e16575cb6": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C07-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C07-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "MAE未在首次出现时补充定义，RU01明确不满足，且该RU为唯一请求点，构成阻断性问题。",
+      "notes": []
+    },
+    "85cfdb16bf7c5901afff5821651419ce9916df1c4f0628b9716cc2b1fb6739c2": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL202-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL202-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "explanation": "英文模板句“The reminder of this paper...”在修订后仍保留，删除要求未满足，导致整个评论未被解决。",
+      "notes": []
+    },
+    "3f8956d56616690c7ccb25824da8a90fd157d6c74b09054ff3cb515abd3a9ef4": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL204-RU03"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL204-RU03"
+      ],
+      "key_evidence_ids": [
+        "SPN-77",
+        "BLK-24"
+      ],
+      "explanation": "RU03明确要求总述与分点不得混在同一句，但证据显示仍混在同一结构中，该核心要求未满足。",
+      "notes": []
+    },
+    "88180abaf3aa7b8c4773c4d0ea311bd72f6d7f6b6c38862d8f1c33664b983d9d": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "explanation": "唯一RU要求为补充文献依据，已在引言中对应论断后添加引用[4]，完全满足。",
+      "notes": []
+    },
+    "0ab233e6f12520aaba26423092d958b58eb1ba8a7c24061ca798ae3f171ef330": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C02-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C02-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "explanation": "RU01明确指出第2节标题中“待定”编辑痕迹仍存在且未被清理，该核心请求完全未满足。",
+      "notes": []
+    },
+    "6c73646f9ecfc453468d54852d1abac6ef6f617820889bec14ad90318dd8e621": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C04-RU01",
+        "C04-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "BLK-13",
+        "SPN-59"
+      ],
+      "explanation": "两个RU均被明确满足：ε₂首次出现时既强化了自身定义，也阐明了其与y₀/y₁/y₂的关系。",
+      "notes": []
+    },
+    "89e4b71c97698999c4e5101d2a0a50d96b00eb3d9c63506fc38fe7f15040fb8c": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C05-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "唯一RU请求点已满足：第5.5节已补充基线方法的目的、评价指标嵌入和句式扩展等必要说明。",
+      "notes": []
+    },
+    "e15fb24a2a2e6843318c8b79b165b13551ff410628e23c29ce385a7e9ec08f3a": {
+      "verdict": "not_complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C07-RU01",
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "C07-RU01",
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "explanation": "四个RU均未在首次出现时补充MAE、MRE、RMSE和R²的定义，全部判定为not_complied。",
+      "notes": []
+    },
+    "be23f70b7140af9ddefcea9a7ee5c4594eecd7a87ca8f95e32ca9896b194bc04": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "TEL201-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL201-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL201-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "explanation": "RU01明确要求删除英文残留，但证据显示该句仍保留，构成不可忽略的未满足请求。",
+      "notes": [
+        "RU01与RU02存在表面矛盾，但RU01聚焦具体删除动作，RU02聚焦语言统一结果；RU01未满足即构成阻断性缺陷。"
+      ]
+    },
+    "36468910870211da48b831c9ae74e9a7ec22f54773430b3fedd6faff9eff7bb5": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL202-RU01",
+        "TEL202-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL202-RU01",
+        "TEL202-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "explanation": "两个RU均未满足：英文句仍保留，且未改写为中文的章节安排说明。",
+      "notes": []
+    },
+    "b08973b59beabd607acb9c33a9ab4c4245bcf64fdae41610e7d96fe837c895e4": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL203-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL203-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确指出2.2节开头缺失动机说明，且证据BLK-23位于3.1节、内容不符，故评论未被满足。",
+      "notes": []
+    },
+    "1557fe41c6e3698c6bada6d3d20cdddccabee231bbcf7af70bc97fb99ba71b80": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "TEL204-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL204-RU02",
+        "TEL204-RU03"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL204-RU02",
+        "TEL204-RU03"
+      ],
+      "key_evidence_ids": [
+        "BLK-24",
+        "SPN-77"
+      ],
+      "explanation": "总述句已添加，但后文未整理为三条独立规律，且总述与分点仍混在同一结构中，两个关键要求未满足。",
+      "notes": []
+    },
+    "85992bda33e472b7de20d8db5e1a7af9144121f28381268bd0de41f86170534d": {
+      "verdict": "complied",
+      "confidence": 0.978,
+      "satisfied_ru_ids": [
+        "TEL205-RU01",
+        "TEL205-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-109",
+        "BLK-48",
+        "SPN-112",
+        "BLK-50"
+      ],
+      "explanation": "两个RU请求点均被明确满足：首段已改为以‘本文采用迁移学习策略’开头，且‘输入变量：包括...’已修正为‘输入变量：...’。",
+      "notes": []
+    },
+    "3f61bc49c3554c02e1464b6209e84e300934e6f50a760af78168ac9583541dfe": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "TEL206-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "explanation": "RU01明确要求的改写已在3.2节首段中准确完成，且有双证据支持。",
+      "notes": []
+    },
+    "5d21e828880a45d1e3cdca534f1400521260b88c2f23a5e61a1b293a23743cf4": {
+      "verdict": "partially_complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [
+        "TEL207-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL207-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL207-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "explanation": "RU01已满足，但RU02要求拆成两句未实现，仅插入括号未完成句式分离。",
+      "notes": []
+    },
+    "d25f6fe440b04699428b1789f68a62bbc3c46e06672d288a7653f5dbb6e825ad": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL208-RU01",
+        "TEL208-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL208-RU01",
+        "TEL208-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "explanation": "两个RU均未满足：首句未拆分句子，且术语也未按要求替换。",
+      "notes": []
+    },
+    "5cbb96520dedda3ca7435f68233260f7e7b814c6ea22b3000f4b3104253b553d": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "TEL209-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "explanation": "RU01要求将原句改写为包含‘零误差检验’的具体表述，证据显示已准确改为‘20组实验均顺利通过零误差检验’。",
+      "notes": []
+    },
+    "1703d3add1d7611b3b978bdf8c39f4bfd0319e04ae92864975aa92d13a4d1dbd": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "TEL210-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL210-RU01"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL210-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "explanation": "RU01明确要求删除括号片段，但修订后该片段仍保留，核心删除请求未满足，构成阻断性不合规。",
+      "notes": []
+    },
+    "42e403a039f279c183fb0af4347a88cc137f74481a5748ee075357b71e38bf4b": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "TEL210-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "explanation": "评论要求删除括号片段，RU01确认该片段已被删除且句子主干已按要求重构。",
+      "notes": []
+    },
+    "efba1c39ae65f7e8bff309f812d10106b78c094f71a8ab5954806a0a68f96657": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "TEL210-RU01",
+        "TEL210-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "explanation": "两个RU请求点均被明确满足：括号片段已删除，且‘在ZET检验通过后再讨论MRLB’已作为主干直接写出。",
+      "notes": []
+    },
+    "6ce4f8bbebad0510f09b5bf97a66bcd6b4d18a7c7305e0b822e004daea6cfb67": {
+      "verdict": "not_complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL201-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL201-RU02"
+      ],
+      "key_evidence_ids": [
+        "BLK-9"
+      ],
+      "explanation": "RU02明确指出修订后文本仍含英文句子，中文统一要求未满足，构成阻塞性不合规。",
+      "notes": []
+    },
+    "d0c6d86ebd1e1b71dd29a61368b038bd4ffb0f9c72213bb9fab35850de18f61e": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL201-RU01",
+        "TEL201-RU02"
+      ],
+      "insufficient_ru_ids": [],
+      "blocking_ru_ids": [
+        "TEL201-RU01",
+        "TEL201-RU02"
+      ],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "explanation": "两个RU均未满足：英文残留未删除，且段落仍未统一为中文。",
+      "notes": []
+    },
+    "959748a8239c22bf8675b8bc2fc9e74e7741b9c4b7cfc3df84d799f796ed42ce": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-3",
+        "SPN-18"
+      ],
+      "explanation": "唯一RU请求补充文献依据，已在引言中对应论断后添加引用[4]，完全满足要求。",
+      "notes": []
+    },
+    "18f544ca93263a4764301f5e4ea87c82c3c9a154313f6cbe1d3c53442a615c24": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C02-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C02-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "explanation": "第2节标题中‘待定’编辑痕迹未被清理，RU01明确不满足，导致整个评论未被解决。",
+      "notes": []
+    },
+    "a9d43a4487fa0cf289b69d699707ad553e9ffdc43302f917be5f43fe1260553b": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C03-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确要求补充偏差分解动机，证据BLK-23显示已在2.2节开头新增相关说明，请求完全满足。",
+      "notes": []
+    },
+    "5d65174831c5ce106747145c02a9f8fc2d9c60c11cb5d82889761dff80506080": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C04-RU01",
+        "C04-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-57",
+        "SPN-59",
+        "BLK-13"
+      ],
+      "explanation": "两个RU均被明确满足：ε₂首次出现处定义更清晰，且其与y₁、y₂、ε₁等符号的关系得到同步阐明。",
+      "notes": []
+    },
+    "9c5b38f7b0040dd6d5bafa6cefa9b5f521587aa8aceed9b19ab0ce0425904498": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_ru_ids": [
+        "C05-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71"
+      ],
+      "explanation": "唯一RU（C05-RU01）已明确满足，第5.5节通过重写实质性补充了各基线方法的必要说明。",
+      "notes": []
+    },
+    "49b9cb0e2e1565994536f41e6f4358eab0eeadf5655d6f9268caf88a8deffcac": {
+      "verdict": "not_complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C07-RU01",
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "blocking_ru_ids": [
+        "C07-RU01",
+        "C07-RU02",
+        "C07-RU03",
+        "C07-RU04"
+      ],
+      "key_evidence_ids": [
+        "SPN-146",
+        "BLK-71",
+        "SPN-130",
+        "BLK-64",
+        "SPN-127",
+        "BLK-62"
+      ],
+      "explanation": "四个RU均未在首次出现处补充对应指标的定义，全部判定为not_complied，故整条评论未被满足。",
+      "notes": []
+    },
+    "8460c2d0cd196637fb878f1d41aa0e08107dc82d98c04c946e44d9a5d3fd87e3": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL201-RU01",
+        "TEL201-RU02"
+      ],
+      "blocking_ru_ids": [
+        "TEL201-RU01",
+        "TEL201-RU02"
+      ],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "explanation": "两个RU均未满足：英文残留句未删除，且段落仍未统一为中文。",
+      "notes": []
+    },
+    "c88c46b69f01ed0528232e08ae71ee3d5569b2783dc49689d0ad9d03b3701645": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL202-RU01",
+        "TEL202-RU02"
+      ],
+      "blocking_ru_ids": [
+        "TEL202-RU01",
+        "TEL202-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "explanation": "两个RU均未满足：英文句未删除，且未改写为中文章节安排说明。",
+      "notes": []
+    },
+    "db6f653f195df521dee61a07e7489b7f4ca6ac86303c69291de466c9ab758226": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL203-RU01"
+      ],
+      "blocking_ru_ids": [
+        "TEL203-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确要求在2.2节开头补充‘先分析后纠偏’的动机说明，但实际修改位于3.1节且新增语句未体现该因果逻辑。",
+      "notes": []
+    },
+    "7c6d8141f2a2adc583b77390e3e7a2588f417ec7de1c03b16f9a1826e73ce32e": {
+      "verdict": "not_complied",
+      "confidence": 0.87,
+      "satisfied_ru_ids": [
+        "TEL204-RU01",
+        "TEL204-RU03"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL204-RU02"
+      ],
+      "blocking_ru_ids": [
+        "TEL204-RU02"
+      ],
+      "key_evidence_ids": [
+        "BLK-24",
+        "SPN-77",
+        "SPN-78",
+        "SPN-79"
+      ],
+      "explanation": "RU01和RU03已满足，但RU02要求整理为三条规律，实际仍为四条，未达要求。",
+      "notes": []
+    },
+    "80ddd18da0e9323f7be727a47f84c0f36cf23f2516ac941b8bb6b5657bf4c240": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "TEL205-RU01",
+        "TEL205-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-109",
+        "BLK-48",
+        "SPN-112",
+        "BLK-50"
+      ],
+      "explanation": "两个RU请求点均被完全满足：首段已按要求以‘本文采用迁移学习策略’开头，且‘输入变量：包括...’已准确改为‘输入变量：...’。",
+      "notes": []
+    },
+    "dca94de93e76f5ee9a8d02ad68ab6bcae1e3499b5f5274c8f7787077ec9eb44d": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "TEL206-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-129",
+        "BLK-63"
+      ],
+      "explanation": "唯一RU请求的术语改写、位置和动作均被精准满足，无任何未满足项。",
+      "notes": []
+    },
+    "39cb77460fd52fda4ba3d7e7c3dae6caca1c07aab9d25c5770eed65f7713e487": {
+      "verdict": "partially_complied",
+      "confidence": 0.65,
+      "satisfied_ru_ids": [
+        "TEL207-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL207-RU02"
+      ],
+      "blocking_ru_ids": [
+        "TEL207-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-140",
+        "BLK-69"
+      ],
+      "explanation": "RU01已满足，但RU02要求将说明拆成两句，实际仅在原句加括号，未实现句子层级拆分。",
+      "notes": []
+    },
+    "76809c7d8dd687bd5bed6590ff2e418ff1f0866faa22f2d3b3623eebe9d84aae": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "TEL208-RU01",
+        "TEL208-RU02"
+      ],
+      "blocking_ru_ids": [
+        "TEL208-RU01",
+        "TEL208-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-115",
+        "BLK-52"
+      ],
+      "explanation": "两个RU均未满足：既未将模型公式与网络结构说明拆成两句，也未将指定术语替换为新表述。",
+      "notes": [
+        "两个RU均为硬性修改要求，且均无任何改动痕迹，构成双重阻断。"
+      ]
+    },
+    "c9113fcaf30480c663a33258c1b7c047649035c5553517046def6446c0214eb0": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [
+        "TEL209-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-64",
+        "SPN-130"
+      ],
+      "explanation": "唯一RU要求将原句改写为含‘零误差检验’的具体表述，已完全满足。",
+      "notes": []
+    },
+    "9b17f4f466e7adc77dda15301edd55445a588a1207ccd4d5898ba6c23bef23f2": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "TEL210-RU01",
+        "TEL210-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-70",
+        "BLK-17"
+      ],
+      "explanation": "两个RU均明确满足：括号片段已删除，且‘ZET检验通过后’已作为主干直接写出。",
+      "notes": []
+    },
+    "d3fa5c29f6858bad0f238be737fe8e2db722f73ba22748d29b50bc09be5d82ff": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C01-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-49"
+      ],
+      "explanation": "RU01明确要求删除英文残留，但证据显示该字符串仍存在于新文本中，未执行删除操作，构成阻塞性不满足。",
+      "notes": [
+        "RU02虽已满足，但RU01的未满足直接导致整条评论无法判定为complied或partially_complied"
+      ]
+    },
+    "484b798417b20d232d768ff3497e8c55212a69f8d47799fc5515c7062bbb5a04": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU01",
+        "C01-RU02"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01",
+        "C01-RU02"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "explanation": "两个RU均显示英文句未删除、未改写为中文且未明确交代章节安排，请求完全未落实。",
+      "notes": []
+    },
+    "26b5d8c3420a5758c8d38aa2b4edfc74f0bd6f18904558bdd30383b114ada8fa": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-23"
+      ],
+      "explanation": "RU01明确要求在2.2节开头补充动机说明，证据BLK-23证实已新增符合要求的句子。",
+      "notes": []
     }
   }
 }

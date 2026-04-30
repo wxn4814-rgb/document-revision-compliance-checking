@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+tests/revision_align/.tmp_pdf_document_tree/
 
 report/integration_test/
 config/local_qwen_keys.json
