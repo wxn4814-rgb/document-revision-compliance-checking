@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213125-bb819926ae79-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213125-bb819926ae79-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "satisfied": [
+          "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑"
+        ]
+      },
+      "reason": "唯一RU请求点已全部满足，引言中‘田间观测数据获取困难’句末已添加引用标记[4]，关键事实获得来源支撑。"
+    }
+  ]
+}

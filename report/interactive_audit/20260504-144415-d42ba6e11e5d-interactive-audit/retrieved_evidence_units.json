@@ -1,0 +1,72 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "SPN-68"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action",
+            "reason"
+          ],
+          "relation_to_ru": "Directly shows the exact target sentence before/after rewrite, at the specified location (2.1.1节零误差检验段落), with edit type 'rewrite', and resolves the 'theoretically' repetition issue by replacing it with a natural academic phrasing.",
+          "selection_reason": "SPN-68 is a span-level rewrite edit that precisely matches the RU’s quoted target text, occurs in the explicitly named location ('2.1.1节零误差检验段落'), implements the requested 'rewrite' operation, and directly fixes the stated reason ('理论上'重复) — yielding a more natural academic expression. It covers target, location, operation, and reason fully. Though 'aspect_text' (表述自然性) is not explicitly scored in retrieval_signals, the rewrite outcome inherently addresses naturalness, making aspect coverage implicit and sufficient.",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.930042,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_16_span_1",
+          "new_id": "blk_19_span_1",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "1",
+            "blk_16"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "1",
+            "blk_19"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-113214-c6ef1f3a\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-113214-c6ef1f3a\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验。",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "not_complied": [
+          "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验"
+        ]
+      },
+      "reason": "唯一请求点未满足：原文仍无具体随机种子数值，无法支持实验复现。"
+    }
+  ]
+}

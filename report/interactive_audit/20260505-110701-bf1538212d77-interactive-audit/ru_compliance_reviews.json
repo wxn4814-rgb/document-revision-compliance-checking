@@ -1,0 +1,56 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-110701-b3063752\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-110701-b3063752\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-110701-bf1538212d77-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-110701-bf1538212d77-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 2,
+    "complied": 2,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别",
+      "verdict": "complied",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "BLK-14",
+          "role": "support",
+          "reason": "门控条件拆分为Gate-A/B/C三类并给出每类的可解释定义",
+          "old_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。当前版本采用经验阈值，包括相对偏差均值、R²、Spearman 相关系数和符号一致性比例。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。",
+          "new_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。修订后将门控条件拆分为 Gate-A 符号一致性、Gate-B 结构稳定性和 Gate-C 热点触发三类，其中 Gate-A 关注残差方向是否稳定，Gate-B 关注环境变量与残差之间是否存在稳定相关，Gate-C 用于识别连续年份或连续情景中的高误差区域。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。"
+        }
+      ],
+      "reason": "证据BLK-14显示new_text将‘门控条件’明确拆分为Gate-A/B/C三类，并分别说明其可解释含义，完全替代了old_text中笼统的经验阈值表述，且位置精准匹配请求。"
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "并说明每类门控的作用",
+      "verdict": "complied",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "reason": "新增文本明确说明Gate-A/B/C三类门控各自作用",
+          "old_text": "",
+          "new_text": "修订后将门控条件拆分为 Gate-A 符号一致性、Gate-B 结构稳定性和 Gate-C 热点触发三类，其中 Gate-A 关注残差方向是否稳定，Gate-B 关注环境变量与残差之间是否存在稳定相关，Gate-C 用于识别连续年份或连续情景中的高误差区域。"
+        },
+        {
+          "evidence_id": "BLK-14",
+          "role": "support",
+          "reason": "重写文本内联嵌入三类门控作用说明，强化结构性满足",
+          "old_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。当前版本采用经验阈值，包括相对偏差均值、R²、Spearman 相关系数和符号一致性比例。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。",
+          "new_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。修订后将门控条件拆分为 Gate-A 符号一致性、Gate-B 结构稳定性和 Gate-C 热点触发三类，其中 Gate-A 关注残差方向是否稳定，Gate-B 关注环境变量与残差之间是否存在稳定相关，Gate-C 用于识别连续年份或连续情景中的高误差区域。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。"
+        }
+      ],
+      "reason": "SPN-47新增段落和BLK-14重写段落均明确分述Gate-A/B/C三类门控各自的作用，位置、目标、方面和操作完全匹配请求。"
+    }
+  ]
+}

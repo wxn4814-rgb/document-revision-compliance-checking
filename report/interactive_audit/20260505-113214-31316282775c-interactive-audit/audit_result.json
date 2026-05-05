@@ -1,0 +1,81 @@
+{
+  "run_id": "20260505-113214-31316282775c-interactive-audit",
+  "input_hash": "31316282775c1449cde2fdda47ee6121f950f14dc12235164b91cd4cbbbbc4d3",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-113214-c6ef1f3a\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-113214-c6ef1f3a\\revised.docx",
+    "request_comment": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 227,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 4.950072,
+      "request_unit_extraction_seconds": 8.061962,
+      "evidence_retrieval_seconds": 38.73233,
+      "ru_compliance_seconds": 7.542373,
+      "comment_compliance_seconds": 4.671005,
+      "total_seconds": 64.034119
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "SPN-81",
+          "role": "support",
+          "reason": "原句未变，未补充具体随机种子数值",
+          "old_text": "所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "new_text": "所有随机过程均设置固定随机种子，以保证实验可复现。"
+        },
+        {
+          "evidence_id": "BLK-28",
+          "role": "support",
+          "reason": "上下文完整但同样缺失具体种子值",
+          "old_text": "超参数搜索采用分层网格策略，先确定树深、学习率和最小叶子样本数等主要参数，再在较小范围内微调正则化参数。所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "new_text": "超参数搜索采用分层网格策略，先确定树深、学习率和最小叶子样本数等主要参数，再在较小范围内微调正则化参数。所有随机过程均设置固定随机种子，以保证实验可复现。"
+        }
+      ],
+      "reason": "所有证据中 old_text 和 new_text 均未出现任何具体随机种子数值（如42、1234等），仅保留原声明，未执行‘应给出具体随机种子取值’的 add 或 rewrite 操作"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验。",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "not_complied": [
+          "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验"
+        ]
+      },
+      "reason": "唯一请求点未满足：原文仍无具体随机种子数值，无法支持实验复现。"
+    }
+  ]
+}

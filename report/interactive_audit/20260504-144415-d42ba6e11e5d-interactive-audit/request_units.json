@@ -1,0 +1,41 @@
+{
+  "source": {
+    "request_comment": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
+      "target": {
+        "text_source": "“理论上，因校准数据与模型自洽，理论上应完全复现自身”",
+        "target_explicit": "理论上，因校准数据与模型自洽，理论上应完全复现自身",
+        "target_resolved": null,
+        "aspect_text": "表述自然性"
+      },
+      "action": {
+        "text_source": "应改为更自然的学术表述",
+        "suggestion_text": "应改为更自然的学术表述",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节零误差检验段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节零误差检验段落"
+        ]
+      },
+      "reasons": [
+        "存在“理论上”重复"
+      ],
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

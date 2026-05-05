@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-194628-31198cc9\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-194628-31198cc9\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
+      "verdict": "complied",
+      "confidence": 0.93,
+      "ru_status": {
+        "satisfied": [
+          "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述"
+        ]
+      },
+      "reason": "RU01明确要求删除重复的'理论上'并改写为更自然的学术表述，证据SPN-68已完整满足该要求。"
+    }
+  ]
+}

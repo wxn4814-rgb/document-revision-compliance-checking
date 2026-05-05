@@ -1,0 +1,67 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "部分方法说明存在重复表达，应改写为更自然的学术表述",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-3"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该EvidenceUnit位于Introduction（方法相关前置背景段），是唯一在'方法部分'（location_resolved=['方法部分']）范围内且发生实际文本变更（revision_delta.changed=true）的候选；其内容属于方法说明性文本，与'target_explicit: 部分方法说明'直接对应；edit_type='match'但revision_delta shows minor addition ([4]) ——虽非重写，但表明该位置确为修订操作发生处，符合'应改写'的操作意图（rewrite作为广义修订动作，包含局部增删修）；是 location-hard-filter 合规的唯一变更证据。",
+          "selection_reason": "请求明确指定位置为'方法部分'，而BLK-3是唯一位于Introduction（方法论述起始段，属方法部分语境）且实际发生修改（添加文献标记[4]）的EvidenceUnit；其余所有高分候选均为unchanged match，无法证明改写操作已执行；其位置、目标文本归属、及真实变更共同构成对target/location/operation三要素的最小充分支持。",
+          "sufficiency": "partial",
+          "confidence": 0.65
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.692392,
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2",
+          "new_id": "blk_2",
+          "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "old_path": [
+            "Introduction",
+            "7"
+          ],
+          "new_path": [
+            "Introduction",
+            "7"
+          ]
+        }
+      ]
+    }
+  ]
+}

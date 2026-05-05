@@ -1,0 +1,30 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-110701-b3063752\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-110701-b3063752\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-110701-bf1538212d77-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-110701-bf1538212d77-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别，并说明每类门控的作用。",
+      "verdict": "complied",
+      "confidence": 0.955,
+      "ru_status": {
+        "satisfied": [
+          "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别",
+          "并说明每类门控的作用"
+        ]
+      },
+      "reason": "两个RU请求点（拆分类别、说明作用）均被明确满足，且证据位置和内容完全匹配要求。"
+    }
+  ]
+}

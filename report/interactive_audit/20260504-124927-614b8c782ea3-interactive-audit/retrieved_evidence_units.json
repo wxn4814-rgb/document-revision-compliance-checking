@@ -1,0 +1,311 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-48"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该块级证据直接 shows a rewrite edit at the exact requested location (“研究问题与总体框架”段落)，且新旧文本对比明确体现对‘重复性流程说明’（即被删减的三步逻辑链）的压缩操作，覆盖target（重复性流程说明）、location（段落级定位）、operation（rewrite → compression）。",
+          "selection_reason": "BLK-9 是 structural_location 候选，位于请求指定段落，edit_type=rewrite，old_text 包含完整三步流程说明，new_text 删除了该部分，仅保留首句框架+参考指引，是请求‘压缩重复性流程说明’的直接、精确、 location-aligned 支持证据；slot_alignment 覆盖 location/operation/target，且为 block 粒度的结构化位置证据，满足 location 硬过滤与操作可验证性。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "该 span 级证据精准对应被删除的‘重复性流程说明’原文（三步逻辑链），其 edit_type=delete 与 BLK-9 的 rewrite 一致，构成同一语义单元的细粒度支持；虽不单独体现 operation（因 delete 是 rewrite 的组成部分），但直接锚定 target 内容本身，强化‘重复性流程说明’的指称明确性。",
+          "selection_reason": "SPN-48 是同一 family（blk_8）中唯一 edit_type=delete 的 span，其 old_text 完整匹配请求中‘重复性流程说明’的实质内容（仿真评估→去偏→迁移逻辑链），且 location_hard_filter_pass；根据 same_family_block_span_policy，当 block 与相关 spans 共同刻画同一压缩操作时，应一并选取以提供 target 内容的直接文本证据，弥补 BLK-9 中 target 指称较隐含的不足。",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.796645,
+          "covered_slots": [
+            "location",
+            "operation",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.633634,
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "删除过长的技术路线复述",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SPN-48",
+        "BLK-9"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly shows deletion of a long technical roadmap passage ('仿真内部评估→模拟数据去偏→现实域知识迁移' logic chain) from the exact requested location — '研究问题与总体框架' paragraph — matching both target (technical roadmap repetition) and operation (delete).",
+          "selection_reason": "SPN-48 is a span-level delete edit at the precise structural location ('研究问题与总体框架（待定）', blk_8), removing the exact verbose technical roadmap text described in the request; it covers target (‘技术路线复述’), action (‘删除’), and location (‘研究问题与总体框架’段落) with strong fidelity.",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite that removes the same technical roadmap passage from a broader context within the same paragraph, confirming the intent to eliminate redundancy — complements SPN-48 by showing the same content removal embedded in a larger sentence, reinforcing target/operation/location alignment.",
+          "selection_reason": "BLK-9 is a block-level rewrite in the same paragraph (‘研究问题与总体框架（待定）’, position 14) that deletes the identical technical roadmap clause; per same_family_block_span_policy, it must be selected alongside SPN-48 as co-relevant evidence of the same targeted deletion, strengthening support for target, action, and location.",
+          "sufficiency": "strong",
+          "confidence": 0.88
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.63383,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.73733,
+          "covered_slots": [
+            "location",
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU03",
+      "request_text": "只保留总体框架说明和后续章节指引",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "BLK-9",
+        "SPN-48"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly shows the rewrite operation applied *in the requested location* (“研究问题与总体框架”段落) to retain only the framework description and cross-reference to later sections — matching the request's '只保留总体框架说明和后续章节指引'. The before/after texts confirm removal of detailed procedural content while preserving the high-level framework statement and the 'Detailed information refers to Sections 2.1–2.3' sentence, which constitutes both '总体框架说明' and '后续章节指引'.",
+          "selection_reason": "BLK-9 is a structural_location candidate (exact match on location), has edit_type=rewrite (matches '只保留' → selective retention), and its old_text contains both the retained core framework sentence *and* the deleted procedural elaboration; new_text retains only the framework intro + the section reference — directly realizing the target content composition. Covers location (structural), operation (rewrite), and target (retained fragments).",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Explicitly documents the deletion of the procedural elaboration ('本研究遵循“仿真内部评估→...’') from the same block family and exact location, confirming the '只保留' operation by showing *what was removed* to leave only the framework statement and section reference.",
+          "selection_reason": "SPN-48 is a span-level delete edit within the same structural location and same family (blk_8) as BLK-9; it isolates the exact text segment removed to satisfy the 'only retain' instruction. While not containing the retained target text itself, it provides indispensable operational evidence for *how* the retention was achieved — complementing BLK-9’s before/after view with granular deletion proof. Required for full operation+location coverage.",
+          "sufficiency": "strong",
+          "confidence": 0.88
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.812597,
+          "covered_slots": [
+            "location",
+            "operation",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.572048,
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-113214-c6ef1f3a\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-113214-c6ef1f3a\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "SPN-81",
+          "role": "support",
+          "reason": "原句未变，未补充具体随机种子数值",
+          "old_text": "所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "new_text": "所有随机过程均设置固定随机种子，以保证实验可复现。"
+        },
+        {
+          "evidence_id": "BLK-28",
+          "role": "support",
+          "reason": "上下文完整但同样缺失具体种子值",
+          "old_text": "超参数搜索采用分层网格策略，先确定树深、学习率和最小叶子样本数等主要参数，再在较小范围内微调正则化参数。所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "new_text": "超参数搜索采用分层网格策略，先确定树深、学习率和最小叶子样本数等主要参数，再在较小范围内微调正则化参数。所有随机过程均设置固定随机种子，以保证实验可复现。"
+        }
+      ],
+      "reason": "所有证据中 old_text 和 new_text 均未出现任何具体随机种子数值（如42、1234等），仅保留原声明，未执行‘应给出具体随机种子取值’的 add 或 rewrite 操作"
+    }
+  ]
+}

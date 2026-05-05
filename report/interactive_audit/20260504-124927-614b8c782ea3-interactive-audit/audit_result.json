@@ -1,0 +1,129 @@
+{
+  "run_id": "20260504-124927-614b8c782ea3-interactive-audit",
+  "input_hash": "614b8c782ea3f82dda75193bf05753819a90131a105597c49d4f8de30b9e3ffb",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-124927-ea09a463\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-124927-ea09a463\\revised.docx",
+    "request_comment": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。"
+  },
+  "summary": {
+    "request_units": 3,
+    "evidence_units": 275,
+    "retrieved_sets": 3,
+    "ru_compliance": {
+      "total_requests": 3,
+      "complied": 3,
+      "partially_complied": 0,
+      "not_complied": 0
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 1,
+      "partially_complied": 0,
+      "not_complied": 0
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 23.620212,
+      "request_unit_extraction_seconds": 18.786648,
+      "evidence_retrieval_seconds": 84.974039,
+      "ru_compliance_seconds": 18.098685,
+      "comment_compliance_seconds": 5.57658,
+      "total_seconds": 151.153432
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
+      "verdict": "complied",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "rewrite操作删除整段三步流程说明，仅留框架+参考指引",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "reason": "span级精准删除‘仿真评估→去偏→迁移’逻辑链原文",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": ""
+        }
+      ],
+      "reason": "BLK-9和SPN-48共同证明该段落中冗余的三步流程说明被完整删除，仅保留框架性表述，实质性实现了压缩。"
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "删除过长的技术路线复述",
+      "verdict": "complied",
+      "confidence": 0.94,
+      "evidence": [
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "reason": "在‘研究问题与总体框架’段落中直接删除整段技术路线复述",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": ""
+        },
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "在同一段落中通过重写删除相同技术路线复述，强化删除事实",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        }
+      ],
+      "reason": "SPN-48 和 BLK-9 均明确显示在‘研究问题与总体框架’段落中删除了同一冗长技术路线复述内容，完全满足删除要求。"
+    },
+    {
+      "request_id": "C01-RU03",
+      "request_text": "只保留总体框架说明和后续章节指引",
+      "verdict": "complied",
+      "confidence": 0.94,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "重写后仅存框架描述句与章节指引句",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "reason": "删除了全部 procedural elaboration 冗余内容",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": ""
+        }
+      ],
+      "reason": "BLK-9显示该段落重写后仅保留框架描述句和‘Detailed information refers to Sections 2.1–2.3’这一明确章节指引，SPN-48证实冗余流程描述已被删除，共同证明‘只保留总体框架说明和后续章节指..."
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "verdict": "complied",
+      "confidence": 0.94,
+      "ru_status": {
+        "satisfied": [
+          "“研究问题与总体框架”段落应压缩重复性流程说明",
+          "删除过长的技术路线复述",
+          "只保留总体框架说明和后续章节指引"
+        ]
+      },
+      "reason": "三个RU均被明确判定为complied，分别对应压缩重复流程、删除技术路线复述、仅保留框架与章节指引，全部要求均已满足。"
+    }
+  ]
+}

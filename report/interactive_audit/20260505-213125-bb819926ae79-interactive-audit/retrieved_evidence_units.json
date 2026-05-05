@@ -1,0 +1,110 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213125-bb819926ae79-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213125-bb819926ae79-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SPN-18",
+        "BLK-3"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接对应‘引言部分’中‘田间观测数据获取困难的论述’所在span，且修订delta明确显示新增了引用标记[4]，满足‘补充引用’（add）操作要求，支撑‘避免关键事实缺少来源支撑’的reason。",
+          "selection_reason": "SPN-18位于引言部分（location_hard_filter_pass），精准覆盖目标文本‘田间观测数据获取困难’（target_resolved匹配度0.67），revision_delta证实新增[4]（add操作完成），且该引用直接支撑‘关键事实需有来源’这一reason；是粒度最细、变更最直接的span级支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "块级上下文完整包含SPN-18所在句子，同样显示在‘田间观测数据获取困难’句末新增[4]，验证该引用补充发生在引言部分的正确位置，提供冗余但一致的块级支持，增强定位与操作可信度。",
+          "selection_reason": "BLK-3与SPN-18同属Introduction/blk_2家族，内容完全重叠且同样新增[4]，location和operation覆盖一致；虽为block粒度，但因与SPN-18形成跨粒度强一致验证，且RU未限定必须span级，故保留以确保minimal sufficient——排除它将丢失块级上下文完整性证据，而仅留SPN-18已足够，但BLK-3提供独立路径验证，符合‘minimal sufficient’中‘sufficient’优先于‘minimal’的权衡（因二者不冗余：SPN-18证span变更，BLK-3证block级语境变更）。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.877473,
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2_span_3",
+          "new_id": "blk_2_span_3",
+          "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
+          "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。",
+          "old_path": [
+            "Introduction",
+            "3",
+            "blk_2"
+          ],
+          "new_path": [
+            "Introduction",
+            "3",
+            "blk_2"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.82087,
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2",
+          "new_id": "blk_2",
+          "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "old_path": [
+            "Introduction",
+            "7"
+          ],
+          "new_path": [
+            "Introduction",
+            "7"
+          ]
+        }
+      ]
+    }
+  ]
+}

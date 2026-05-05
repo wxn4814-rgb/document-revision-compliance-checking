@@ -1,0 +1,27 @@
+2026-05-05 12:22:57.612 Did not auto detect external IP.
+Please go to https://docs.streamlit.io/ for debugging hints.
+2026-05-05 13:50:24.123 Uncaught app exception
+Traceback (most recent call last):
+  File "D:\software\anachoda\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 85, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 576, in code_to_exec
+    exec(code, module.__dict__)
+  File "D:\pycharmProjects\scripts\revision_alignment_app.py", line 507, in <module>
+    main()
+  File "D:\pycharmProjects\scripts\revision_alignment_app.py", line 490, in main
+    _render_change_item(item)
+  File "D:\pycharmProjects\scripts\revision_alignment_app.py", line 393, in _render_change_item
+    with st.expander("details", expanded=False):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\streamlit\runtime\metrics_util.py", line 408, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\streamlit\elements\layouts.py", line 545, in expander
+    return self.dg._block(block_proto=block_proto)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\streamlit\delta_generator.py", line 509, in _block
+    _check_nested_element_violation(self, block_type, ancestor_block_types)
+  File "D:\software\anachoda\Lib\site-packages\streamlit\delta_generator.py", line 770, in _check_nested_element_violation
+    raise StreamlitAPIException(
+streamlit.errors.StreamlitAPIException: Expanders may not be nested inside other expanders.

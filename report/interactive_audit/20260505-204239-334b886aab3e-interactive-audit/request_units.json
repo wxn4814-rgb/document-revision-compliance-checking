@@ -1,0 +1,40 @@
+{
+  "source": {
+    "request_comment": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容",
+      "target": {
+        "text_source": "与农业产量预测主题无关的模板化英文内容",
+        "target_explicit": "模板化英文内容",
+        "target_resolved": null,
+        "aspect_text": "主题相关性"
+      },
+      "action": {
+        "text_source": "应删除或替换",
+        "suggestion_text": "应删除或替换为本文相关内容",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "文中",
+        "location_explicit": null,
+        "location_resolved": [
+          "全文"
+        ]
+      },
+      "reasons": [
+        "与农业产量预测主题无关"
+      ],
+      "comment_id": "C01",
+      "comment_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

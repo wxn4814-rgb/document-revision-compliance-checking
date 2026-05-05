@@ -1,0 +1,26 @@
+{
+  "old_pdf": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\original.pdf",
+  "new_pdf": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\revised.pdf",
+  "output_dir": "report\\pdf_compare_test\\codex_group01_display_verify",
+  "outputs": {
+    "old_doctree": "report\\pdf_compare_test\\codex_group01_display_verify\\old_doctree.txt",
+    "new_doctree": "report\\pdf_compare_test\\codex_group01_display_verify\\new_doctree.txt",
+    "old_doctree_json": "report\\pdf_compare_test\\codex_group01_display_verify\\old_doctree.json",
+    "new_doctree_json": "report\\pdf_compare_test\\codex_group01_display_verify\\new_doctree.json",
+    "compare_result": "report\\pdf_compare_test\\codex_group01_display_verify\\compare_result.txt"
+  },
+  "old_stats": {
+    "regions": 6,
+    "sections": 22,
+    "blocks": 126,
+    "spans": 211,
+    "pages": 14
+  },
+  "new_stats": {
+    "regions": 6,
+    "sections": 21,
+    "blocks": 118,
+    "spans": 200,
+    "pages": 14
+  }
+}

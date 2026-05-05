@@ -1,0 +1,67 @@
+{
+  "dataset": "Re3-Sci",
+  "task": "sentence-level revision alignment and EvidenceUnit coverage",
+  "method": "qwen_embedding",
+  "re3_root": "data\\external\\re3_sci\\Re3-Sci_v1\\Re3-Sci_v1",
+  "threshold": 0.62,
+  "max_candidates_per_sentence": 40,
+  "safety_net_min_score": 0.72,
+  "embedding_threshold": 0.74,
+  "doc_limit": 10,
+  "metrics": {
+    "alignment": {
+      "true_positive": 288,
+      "predicted": 596,
+      "gold": 388,
+      "precision": 0.483221,
+      "recall": 0.742268,
+      "f1": 0.585366
+    },
+    "gold_edit_coverage": 0.742268,
+    "action_accuracy_on_matched": 1.0,
+    "action_macro_f1": 0.59059,
+    "per_action": {
+      "Add": {
+        "true_positive": 69,
+        "predicted": 138,
+        "gold": 85,
+        "precision": 0.5,
+        "recall": 0.811765,
+        "f1": 0.618834
+      },
+      "Delete": {
+        "true_positive": 59,
+        "predicted": 127,
+        "gold": 77,
+        "precision": 0.464567,
+        "recall": 0.766234,
+        "f1": 0.578431
+      },
+      "Modify": {
+        "true_positive": 160,
+        "predicted": 331,
+        "gold": 226,
+        "precision": 0.483384,
+        "recall": 0.707965,
+        "f1": 0.574506
+      }
+    },
+    "confusion": {
+      "Add->Add": 69,
+      "Delete->Delete": 59,
+      "Modify->Modify": 160
+    },
+    "counts": {
+      "docs": 10,
+      "gold_edits": 388,
+      "predicted_nonmatch_evidence": 596,
+      "predicted_all_evidence": 1847,
+      "matched_gold_edits": 288,
+      "matched_predicted_evidence": 288
+    }
+  },
+  "qwen_embedding_model": "text-embedding-v4",
+  "qwen_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "qwen_api_key_env_var": "RAG_DASHSCOPE_API_KEY",
+  "qwen_cache_path": "report\\rag_embedding_cache\\re3_qwen_embeddings.json"
+}

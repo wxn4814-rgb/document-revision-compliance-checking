@@ -1,0 +1,178 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-110701-bf1538212d77-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-110701-bf1538212d77-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-14"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-14",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "Directly shows the requested rewrite of '门控条件' into three interpretable categories (Gate-A/B/C), replacing the criticized '笼统列出经验阈值', and is located precisely in '2.2.2 节门控纠偏部分'.",
+          "selection_reason": "BLK-14 是唯一同时覆盖 target（门控条件）、operation（拆成可解释的类别）、location（2.2.2节门控纠偏部分）和 reason（替换经验阈值表述）的证据；其 rewrite 编辑类型与 RU 的 'rewrite' 操作完全匹配，且新旧文本对比清晰体现从笼统阈值到结构化类别的转变。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-14",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.887967,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_14",
+          "new_id": "blk_14",
+          "old_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。当前版本采用经验阈值，包括相对偏差均值、R²、Spearman 相关系数和符号一致性比例。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。",
+          "new_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。修订后将门控条件拆分为 Gate-A 符号一致性、Gate-B 结构稳定性和 Gate-C 热点触发三类，其中 Gate-A 关注残差方向是否稳定，Gate-B 关注环境变量与残差之间是否存在稳定相关，Gate-C 用于识别连续年份或连续情景中的高误差区域。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。",
+          "old_path": [
+            "2 方法",
+            "2.2 偏差刻画",
+            "2.2.2 门控纠偏",
+            "25"
+          ],
+          "new_path": [
+            "2 方法",
+            "2.2 偏差刻画",
+            "2.2.2 门控纠偏",
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "并说明每类门控的作用",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SPN-47",
+        "BLK-14"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接新增了对三类门控（Gate-A/B/C）各自作用的说明，完全覆盖'每类门控的作用'这一目标与'作用'这一方面，位于2.2.2节门控纠偏部分，且编辑类型为add，严格匹配请求的'说明...作用'（rewrite/add）和位置要求。",
+          "selection_reason": "SPN-47是精准定位在2.2.2节门控纠偏部分的新增span，内容明确分述Gate-A/B/C三类门控各自的作用（方向稳定性、结构相关性、热点识别），直接满足'并说明每类门控的作用'的核心诉求；edit_type=add且位置完全匹配，提供强目标+强方面+强位置+强操作证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-14",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "在原段落中内联重写，插入了与SPN-47一致的三类门控作用说明，同时保留上下文逻辑，证明该说明被系统性整合进2.2.2节主体内容，强化了位置真实性与操作意图（rewrite）。",
+          "selection_reason": "BLK-14是同一位置（2.2.2节门控纠偏）的block级rewrite证据，将门控作用说明嵌入原有段落，验证了SPN-47并非孤立添加而是结构性重写的一部分；其内容与SPN-47高度一致，共同构成冗余验证，提升目标/方面/位置/操作四重覆盖的鲁棒性，属强支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "edit_type": "add",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.819546,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "",
+          "new_id": "blk_14_span_1",
+          "old_text": "",
+          "new_text": "修订后将门控条件拆分为 Gate-A 符号一致性、Gate-B 结构稳定性和 Gate-C 热点触发三类，其中 Gate-A 关注残差方向是否稳定，Gate-B 关注环境变量与残差之间是否存在稳定相关，Gate-C 用于识别连续年份或连续情景中的高误差区域。",
+          "old_path": [
+            "2 方法",
+            "2.2 偏差刻画",
+            "2.2.2 门控纠偏",
+            "blk_14"
+          ],
+          "new_path": [
+            "2 方法",
+            "2.2 偏差刻画",
+            "2.2.2 门控纠偏",
+            "1",
+            "blk_14"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-14",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.841701,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_14",
+          "new_id": "blk_14",
+          "old_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。当前版本采用经验阈值，包括相对偏差均值、R²、Spearman 相关系数和符号一致性比例。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。",
+          "new_text": "门控纠偏模块根据残差方向、残差幅度和环境变量状态决定是否触发纠偏。修订后将门控条件拆分为 Gate-A 符号一致性、Gate-B 结构稳定性和 Gate-C 热点触发三类，其中 Gate-A 关注残差方向是否稳定，Gate-B 关注环境变量与残差之间是否存在稳定相关，Gate-C 用于识别连续年份或连续情景中的高误差区域。若多个指标同时满足触发条件，则对相应情景进行残差修正；否则保留原始过程模型输出。",
+          "old_path": [
+            "2 方法",
+            "2.2 偏差刻画",
+            "2.2.2 门控纠偏",
+            "25"
+          ],
+          "new_path": [
+            "2 方法",
+            "2.2 偏差刻画",
+            "2.2.2 门控纠偏",
+            "24"
+          ]
+        }
+      ]
+    }
+  ]
+}

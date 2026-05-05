@@ -1,0 +1,67 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-9"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "This block contains template-like English text ('Detailed information refers to Sections 2.1-2.3.') embedded in a Chinese section titled '研究问题与总体框架（待定）', matching the RU's target '模板化英文内容' and location '文中' (specifically within a body block). Its revision_delta shows deletion of that English phrase — satisfying the 'delete or replace' operation request.",
+          "selection_reason": "BLK-9 是唯一一个在 revision_delta 中明确显示删除了模板化英文内容（'Detailed information refers to Sections 2.1-2.3.'）的证据单元；该内容位于中文上下文中，语义无关且符合 RU 所指的‘与农业产量预测主题无关的模板化英文内容’；位置属于‘文中’（全文范围），满足 location 要求；操作为 rewrite（实际执行了删除），直接响应 delete/rewrite 请求。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.669947,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        }
+      ]
+    }
+  ]
+}

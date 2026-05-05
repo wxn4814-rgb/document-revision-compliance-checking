@@ -1,0 +1,111 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-113214-31316282775c-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SPN-81",
+        "BLK-28"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-81",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "直接包含请求中引用的原句'所有随机过程均设置固定随机种子'，位于'7节模型训练与参数设置'内，且该span是请求所指的具体文本位置（blk_28, 第1子节），内容未变但缺失具体种子值，构成对'应给出具体随机种子取值'这一rewrite/add操作的直接源证据。",
+          "selection_reason": "精准匹配目标文本、位置和语义焦点（随机种子声明），是判断是否需补充具体取值的最直接依据；虽未变更，但作为请求所锚定的原文位置，必须选为支持证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-28",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "块级上下文，完整包含SPN-81所在句子及其前置内容（超参数搜索策略），确认该句处于'7模型训练与参数设置'节的核心方法描述段落，强化位置可信度与技术语境一致性；虽未显式提'具体取值'，但其结构完整性支撑对SPN-81处进行rewrite/add操作的合理性。",
+          "selection_reason": "与SPN-81同属blk_28家族且覆盖更广上下文，验证目标句非孤立陈述而是方法流程的一部分，增强对'需补充具体值'这一操作必要性的支撑；位置严格匹配，内容相关性强。",
+          "sufficiency": "partial",
+          "confidence": 0.82
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-81",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.923893,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "old_id": "blk_28_span_1",
+          "new_id": "blk_28_span_1",
+          "old_text": "所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "new_text": "所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "old_path": [
+            "7 模型训练与参数设置",
+            "1",
+            "blk_28"
+          ],
+          "new_path": [
+            "7 模型训练与参数设置",
+            "1",
+            "blk_28"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-28",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.888806,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "old_id": "blk_28",
+          "new_id": "blk_28",
+          "old_text": "超参数搜索采用分层网格策略，先确定树深、学习率和最小叶子样本数等主要参数，再在较小范围内微调正则化参数。所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "new_text": "超参数搜索采用分层网格策略，先确定树深、学习率和最小叶子样本数等主要参数，再在较小范围内微调正则化参数。所有随机过程均设置固定随机种子，以保证实验可复现。",
+          "old_path": [
+            "7 模型训练与参数设置",
+            "44"
+          ],
+          "new_path": [
+            "7 模型训练与参数设置",
+            "43"
+          ]
+        }
+      ]
+    }
+  ]
+}

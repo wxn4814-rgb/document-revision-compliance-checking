@@ -1,0 +1,129 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213612-16ebfcc94dba-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213612-16ebfcc94dba-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "总体框架说明过于冗长，应压缩重复的技术路线复述",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-12"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "This block is located in '研究问题与总体框架（待定）' — matching the RU's explicit location '总体框架说明'; it contains a technical pathway description ('校准—偏差分析—门控纠偏—迁移学习—不确定性量化') that appears verbatim elsewhere (e.g., BLK-6, SPN-41), constituting '重复的技术路线复述'; and it underwent a 'rewrite' edit that compressed phrasing (e.g., removed '为在小样本下分析系统偏差，我们设计了', added clarifying terms like '其中x为输入变量...' — consistent with compression via tightening and removal of redundant framing). The revision_delta shows actual text removal ('为在小样本下分析系统偏差，我们设计了' → '设计如下'), supporting '压缩' as performed.",
+          "selection_reason": "BLK-12 是唯一位于 '总体框架说明'（即 RU 指定位置）且发生真实 rewrite 的候选；其 old_text 包含冗余引导句，new_text 删除该句并精炼表述，直接响应 '压缩重复的技术路线复述' 请求；覆盖 location（路径匹配）、target（含技术路径复述语境）、operation（rewrite + net removal）三要素。",
+          "sufficiency": "partial",
+          "confidence": 0.65
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.644479,
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "20"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "21"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "只保留必要的框架说明和章节指引",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-9"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly corresponds to the '总体框架说明' location and shows a rewrite that removes redundant explanatory text while retaining only the core framework description and section reference — matching '只保留必要的框架说明和章节指引'.",
+          "selection_reason": "BLK-9 is the only candidate located in '研究问题与总体框架（待定）' (exact match to RU's location_resolved), and its revision_delta shows removal of ~150 characters of elaborative procedural text ('本研究遵循“仿真内部评估→...高可信度的支撑。') while preserving the essential framework statement and the 'Detailed information refers to Sections 2.1-2.3.' — which is precisely the '必要的框架说明和章节指引'. This satisfies target (framework + section指引), location (总体框架说明), and operation ('只保留' via deletion).",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.696618,
+          "covered_slots": [
+            "location",
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        }
+      ]
+    }
+  ]
+}

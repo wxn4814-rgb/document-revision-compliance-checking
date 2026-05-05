@@ -1,0 +1,100 @@
+{
+  "source": {
+    "request_comment": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。"
+  },
+  "counts": {
+    "request_units": 3
+  },
+  "request_units": [
+    {
+      "request_text": "完美校准实验描述还不够清楚，应补充关键变量的定义",
+      "target": {
+        "text_source": "关键变量",
+        "target_explicit": "关键变量",
+        "target_resolved": null,
+        "aspect_text": "定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "应补充关键变量的定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "完美校准实验描述",
+        "location_explicit": null,
+        "location_resolved": [
+          "完美校准实验描述"
+        ]
+      },
+      "reasons": [
+        "完美校准实验描述还不够清楚"
+      ],
+      "comment_id": "C01",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "完美校准实验描述还不够清楚，应补充数据集的定义",
+      "target": {
+        "text_source": "数据集",
+        "target_explicit": "数据集",
+        "target_resolved": null,
+        "aspect_text": "定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "应补充数据集的定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "完美校准实验描述",
+        "location_explicit": null,
+        "location_resolved": [
+          "完美校准实验描述"
+        ]
+      },
+      "reasons": [
+        "完美校准实验描述还不够清楚"
+      ],
+      "comment_id": "C01",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "request_id": "C01-RU02"
+    },
+    {
+      "request_text": "完美校准实验描述还不够清楚，应补充伪观测数据的定义",
+      "target": {
+        "text_source": "伪观测数据",
+        "target_explicit": "伪观测数据",
+        "target_resolved": null,
+        "aspect_text": "定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "应补充伪观测数据的定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "完美校准实验描述",
+        "location_explicit": null,
+        "location_resolved": [
+          "完美校准实验描述"
+        ]
+      },
+      "reasons": [
+        "完美校准实验描述还不够清楚"
+      ],
+      "comment_id": "C01",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "request_id": "C01-RU03"
+    }
+  ]
+}

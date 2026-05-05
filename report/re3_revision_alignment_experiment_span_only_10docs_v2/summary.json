@@ -1,0 +1,63 @@
+{
+  "dataset": "Re3-Sci",
+  "task": "sentence-level revision alignment and EvidenceUnit coverage",
+  "method": "span_only",
+  "re3_root": "data\\external\\re3_sci\\Re3-Sci_v1\\Re3-Sci_v1",
+  "threshold": 0.62,
+  "max_candidates_per_sentence": 40,
+  "safety_net_min_score": 0.72,
+  "embedding_threshold": 0.74,
+  "doc_limit": 10,
+  "metrics": {
+    "alignment": {
+      "true_positive": 246,
+      "predicted": 905,
+      "gold": 388,
+      "precision": 0.271823,
+      "recall": 0.641753,
+      "f1": 0.381891
+    },
+    "gold_edit_coverage": 0.641753,
+    "action_accuracy_on_matched": 1.0,
+    "action_macro_f1": 0.389364,
+    "per_action": {
+      "Add": {
+        "true_positive": 81,
+        "predicted": 373,
+        "gold": 85,
+        "precision": 0.217158,
+        "recall": 0.952941,
+        "f1": 0.353712
+      },
+      "Delete": {
+        "true_positive": 71,
+        "predicted": 364,
+        "gold": 77,
+        "precision": 0.195055,
+        "recall": 0.922078,
+        "f1": 0.321995
+      },
+      "Modify": {
+        "true_positive": 97,
+        "predicted": 168,
+        "gold": 226,
+        "precision": 0.577381,
+        "recall": 0.429204,
+        "f1": 0.492386
+      }
+    },
+    "confusion": {
+      "Add->Add": 81,
+      "Delete->Delete": 71,
+      "Modify->Modify": 97
+    },
+    "counts": {
+      "docs": 10,
+      "gold_edits": 388,
+      "predicted_nonmatch_evidence": 905,
+      "predicted_all_evidence": 905,
+      "matched_gold_edits": 249,
+      "matched_predicted_evidence": 246
+    }
+  }
+}

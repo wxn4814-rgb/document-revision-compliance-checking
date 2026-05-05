@@ -1,0 +1,71 @@
+{
+  "source": {
+    "request_comment": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别，并说明每类门控的作用。"
+  },
+  "counts": {
+    "request_units": 2
+  },
+  "request_units": [
+    {
+      "request_text": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别",
+      "target": {
+        "text_source": "门控条件",
+        "target_explicit": "门控条件",
+        "target_resolved": null,
+        "aspect_text": "可解释的类别"
+      },
+      "action": {
+        "text_source": "拆成",
+        "suggestion_text": "应将门控条件拆成可解释的类别",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.2.2 节门控纠偏部分",
+        "location_explicit": [
+          "2.2.2节"
+        ],
+        "location_resolved": [
+          "2.2.2节门控纠偏部分"
+        ]
+      },
+      "reasons": [
+        "目前只笼统列出经验阈值"
+      ],
+      "comment_id": "C01",
+      "comment_text": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别，并说明每类门控的作用。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "并说明每类门控的作用",
+      "target": {
+        "text_source": "每类门控的作用",
+        "target_explicit": "每类门控",
+        "target_resolved": null,
+        "aspect_text": "作用"
+      },
+      "action": {
+        "text_source": "说明",
+        "suggestion_text": "并说明每类门控的作用",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.2.2 节门控纠偏部分",
+        "location_explicit": [
+          "2.2.2节"
+        ],
+        "location_resolved": [
+          "2.2.2节门控纠偏部分"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.2.2 节门控纠偏部分不应只笼统列出经验阈值，应将门控条件拆成可解释的类别，并说明每类门控的作用。",
+      "request_id": "C01-RU02"
+    }
+  ]
+}

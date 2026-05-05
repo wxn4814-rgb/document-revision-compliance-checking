@@ -1,0 +1,42 @@
+{
+  "source": {
+    "request_comment": "删除 Introduction 第二段末尾误输入字符 z，保持论文正文正式性。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "删除 Introduction 第二段末尾误输入字符 z，保持论文正文正式性",
+      "target": {
+        "text_source": "误输入字符 z",
+        "target_explicit": "z",
+        "target_resolved": null,
+        "aspect_text": "误输入字符"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "删除 Introduction 第二段末尾误输入字符 z",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "Introduction 第二段末尾",
+        "location_explicit": [
+          "Introduction"
+        ],
+        "location_resolved": [
+          "Introduction第二段末尾"
+        ]
+      },
+      "reasons": [
+        "保持论文正文正式性"
+      ],
+      "comment_id": "C01",
+      "comment_text": "删除 Introduction 第二段末尾误输入字符 z，保持论文正文正式性。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

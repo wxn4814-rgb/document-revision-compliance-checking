@@ -1,0 +1,75 @@
+{
+  "run_id": "20260505-215759-0318ae34fa83-interactive-audit",
+  "input_hash": "0318ae34fa833dced90cbe8db14b0f9b402e58a9446fd8bdf36d587a450e68b6",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-215759-ead971cb\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-215759-ead971cb\\revised.docx",
+    "request_comment": "部分方法说明存在重复表达，应改写为更自然的学术表述。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.252982,
+      "request_unit_extraction_seconds": 5.788182,
+      "evidence_retrieval_seconds": 23.827562,
+      "ru_compliance_seconds": 6.334545,
+      "comment_compliance_seconds": 4.043563,
+      "total_seconds": 48.330559
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "部分方法说明存在重复表达，应改写为更自然的学术表述",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "BLK-3",
+          "path": "Introduction > 7",
+          "role": "support",
+          "reason": "仅插入文献标记[4]，无文本重写操作",
+          "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。"
+        }
+      ],
+      "reason": "证据仅在句中插入文献标记[4]，未对任何重复表达进行删减、重组或语言润色；"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "部分方法说明存在重复表达，应改写为更自然的学术表述"
+        ]
+      },
+      "reason": "唯一RU明确未满足‘重复表达改写’和‘学术表述自然化’两项核心要求，属阻塞性不合规。"
+    }
+  ]
+}

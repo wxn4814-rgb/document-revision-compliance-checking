@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-214952-50ec3e49\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-214952-50ec3e49\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容"
+        ]
+      },
+      "reason": "RU01明确指出模板化英文内容未被删除或替换，且证据BLK-9证实该内容仍完整保留在new_text中。"
+    }
+  ]
+}

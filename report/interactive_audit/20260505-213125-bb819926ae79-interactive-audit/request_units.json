@@ -1,0 +1,40 @@
+{
+  "source": {
+    "request_comment": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。\n"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑",
+      "target": {
+        "text_source": "田间观测数据获取困难的论述",
+        "target_explicit": "田间观测数据获取困难",
+        "target_resolved": null,
+        "aspect_text": "文献引用"
+      },
+      "action": {
+        "text_source": "需要补充引用",
+        "suggestion_text": "引言部分关于田间观测数据获取困难的论述需要补充引用",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言部分",
+        "location_explicit": null,
+        "location_resolved": [
+          "引言部分"
+        ]
+      },
+      "reasons": [
+        "避免关键事实缺少来源支撑"
+      ],
+      "comment_id": "C01",
+      "comment_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

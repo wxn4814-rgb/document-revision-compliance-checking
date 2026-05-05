@@ -1,0 +1,94 @@
+{
+  "source": {
+    "request_comment": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。"
+  },
+  "counts": {
+    "request_units": 3
+  },
+  "request_units": [
+    {
+      "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
+      "target": {
+        "text_source": "重复性流程说明",
+        "target_explicit": "重复性流程说明",
+        "target_resolved": null,
+        "aspect_text": "长度/冗余度"
+      },
+      "action": {
+        "text_source": "压缩",
+        "suggestion_text": "应压缩重复性流程说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“研究问题与总体框架”段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "“研究问题与总体框架”段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "删除过长的技术路线复述",
+      "target": {
+        "text_source": "过长的技术路线复述",
+        "target_explicit": "技术路线复述",
+        "target_resolved": null,
+        "aspect_text": "长度/冗余度"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "删除过长的技术路线复述",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“研究问题与总体框架”段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "“研究问题与总体框架”段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "request_id": "C01-RU02"
+    },
+    {
+      "request_text": "只保留总体框架说明和后续章节指引",
+      "target": {
+        "text_source": "总体框架说明和后续章节指引",
+        "target_explicit": null,
+        "target_resolved": "总体框架说明、后续章节指引",
+        "aspect_text": "内容构成"
+      },
+      "action": {
+        "text_source": "只保留",
+        "suggestion_text": "只保留总体框架说明和后续章节指引",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“研究问题与总体框架”段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "“研究问题与总体框架”段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "request_id": "C01-RU03"
+    }
+  ]
+}

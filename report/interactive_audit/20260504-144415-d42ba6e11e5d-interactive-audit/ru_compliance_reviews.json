@@ -1,0 +1,33 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-194628-31198cc9\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-194628-31198cc9\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
+      "verdict": "complied",
+      "confidence": 0.93,
+      "evidence": [
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "reason": "旧文本含重复'理论上'，新文本删去一处并重构为自然学术句式",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。"
+        }
+      ],
+      "reason": "证据SPN-68显示原句中重复的'理论上'已被删除，改写为'由于校准数据与模型自洽，理论上校准模型应能完全复现自身'，消除了冗余，提升了学术自然性。"
+    }
+  ]
+}

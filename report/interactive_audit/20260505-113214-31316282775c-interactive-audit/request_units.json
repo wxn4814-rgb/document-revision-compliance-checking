@@ -1,0 +1,42 @@
+{
+  "source": {
+    "request_comment": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验",
+      "target": {
+        "text_source": "“所有随机过程均设置固定随机种子”",
+        "target_explicit": "所有随机过程均设置固定随机种子",
+        "target_resolved": null,
+        "aspect_text": "具体随机种子取值"
+      },
+      "action": {
+        "text_source": "应给出",
+        "suggestion_text": "应给出具体随机种子取值",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "7 节模型训练与参数设置中",
+        "location_explicit": [
+          "7节"
+        ],
+        "location_resolved": [
+          "7节模型训练与参数设置"
+        ]
+      },
+      "reasons": [
+        "便于复现实验"
+      ],
+      "comment_id": "C01",
+      "comment_text": "7 节模型训练与参数设置中，“所有随机过程均设置固定随机种子”应给出具体随机种子取值，便于复现实验。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

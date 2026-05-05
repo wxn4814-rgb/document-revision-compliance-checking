@@ -1,0 +1,74 @@
+{
+  "run_id": "20260505-204239-334b886aab3e-interactive-audit",
+  "input_hash": "334b886aab3ea27381b169a9ab1323b0e664d119965e41f8ac194f7a1f389d92",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-214952-50ec3e49\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-214952-50ec3e49\\revised.docx",
+    "request_comment": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.321109,
+      "request_unit_extraction_seconds": 6.222686,
+      "evidence_retrieval_seconds": 5.796603,
+      "ru_compliance_seconds": 0.004074,
+      "comment_compliance_seconds": 0.00137,
+      "total_seconds": 20.388486
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-204239-334b886aab3e-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text 仍包含原模板化英文句子，未被删除或替换",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        }
+      ],
+      "reason": "证据 BLK-9 的 revision_delta 显示 removed_text_preview 为中文长段，而 old_text 中待删的 'Detailed information refers to Sections 2.1-2...."
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容"
+        ]
+      },
+      "reason": "RU01明确指出模板化英文内容未被删除或替换，且证据BLK-9证实该内容仍完整保留在new_text中。"
+    }
+  ]
+}

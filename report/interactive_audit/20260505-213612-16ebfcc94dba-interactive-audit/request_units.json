@@ -1,0 +1,69 @@
+{
+  "source": {
+    "request_comment": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。\n"
+  },
+  "counts": {
+    "request_units": 2
+  },
+  "request_units": [
+    {
+      "request_text": "总体框架说明过于冗长，应压缩重复的技术路线复述",
+      "target": {
+        "text_source": "重复的技术路线复述",
+        "target_explicit": "重复的技术路线复述",
+        "target_resolved": null,
+        "aspect_text": "冗余性"
+      },
+      "action": {
+        "text_source": "压缩",
+        "suggestion_text": "应压缩重复的技术路线复述",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "总体框架说明",
+        "location_explicit": null,
+        "location_resolved": [
+          "总体框架说明"
+        ]
+      },
+      "reasons": [
+        "总体框架说明过于冗长"
+      ],
+      "comment_id": "C01",
+      "comment_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "只保留必要的框架说明和章节指引",
+      "target": {
+        "text_source": "必要的框架说明和章节指引",
+        "target_explicit": null,
+        "target_resolved": "框架说明与章节指引",
+        "aspect_text": "必要性"
+      },
+      "action": {
+        "text_source": "只保留",
+        "suggestion_text": "只保留必要的框架说明和章节指引",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "总体框架说明",
+        "location_explicit": null,
+        "location_resolved": [
+          "总体框架说明"
+        ]
+      },
+      "reasons": [
+        "总体框架说明过于冗长"
+      ],
+      "comment_id": "C01",
+      "comment_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
+      "request_id": "C01-RU02"
+    }
+  ]
+}
