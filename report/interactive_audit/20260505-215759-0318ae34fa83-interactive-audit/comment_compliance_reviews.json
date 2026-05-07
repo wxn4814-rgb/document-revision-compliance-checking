@@ -1,29 +1,29 @@
 {
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-215759-ead971cb\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-215759-ead971cb\\revised.docx",
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-120126-f1147cd0\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-120126-f1147cd0\\revised.docx",
     "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\request_units.json",
     "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215759-0318ae34fa83-interactive-audit\\retrieved_evidence_units.json"
   },
   "note": "Compact human-review report over comment-level compliance decisions.",
   "summary": {
     "total_comments": 1,
-    "complied": 0,
+    "complied": 1,
     "partially_complied": 0,
-    "not_complied": 1
+    "not_complied": 0
   },
   "reviews": [
     {
       "comment_id": "C01",
       "comment_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
-      "verdict": "not_complied",
-      "confidence": 0.95,
+      "verdict": "complied",
+      "confidence": 0.94,
       "ru_status": {
-        "not_complied": [
-          "部分方法说明存在重复表达，应改写为更自然的学术表述"
+        "satisfied": [
+          "部分方法说明存在重复表达，应改写为更自然的学术表述。"
         ]
       },
-      "reason": "唯一RU明确未满足‘重复表达改写’和‘学术表述自然化’两项核心要求，属阻塞性不合规。"
+      "reason": "唯一RU请求点（改写重复表达为自然学术表述）已全部满足，且证据充分。"
     }
   ]
 }

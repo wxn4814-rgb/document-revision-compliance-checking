@@ -1,0 +1,81 @@
+{
+  "run_id": "20260506-111821-73f382a3c4b6-interactive-audit",
+  "input_hash": "73f382a3c4b6a64d0c9bfd8107621c6a00e573fde663d7542f2a4b622bf4dc4b",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111821-a9ea8c6d\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111821-a9ea8c6d\\revised.docx",
+    "request_comment": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.451459,
+      "request_unit_extraction_seconds": 7.376362,
+      "evidence_retrieval_seconds": 25.678882,
+      "ru_compliance_seconds": 6.579359,
+      "comment_compliance_seconds": 4.244939,
+      "total_seconds": 52.383867
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "old_text 和 new_text 均包含完整模板句，未删除",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "同 SPN-46，结构块级证据确认该段落原样保留",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ],
+      "reason": "所有证据均显示 old_text 与 new_text 完全相同（edit_type=match，changed=false），未体现任何删除动作；"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "not_complied": [
+          "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容"
+        ]
+      },
+      "reason": "RU01明确要求删除指定英文模板段落，但证据显示该段落未被删除，old_text与new_text完全一致。"
+    }
+  ]
+}

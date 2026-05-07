@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple, Union
 import re
 
+import heading_inducer
+import pdf_table_inducer
 from docx import Document
 from docx.oxml.ns import qn
 from lxml import etree
@@ -28,6 +31,7 @@ from document_tree_nodes import (
     TableNode,
     TitleSource,
 )
+from layout_tree_inducer import reconstruct_paragraph_items
 
 # -----------------------------
 # Regex & heuristics
@@ -704,266 +708,6 @@ def get_heading_candidate(paragraph: Paragraph) -> Optional[dict]:
     }
 
 
-def infer_heading_levels(candidates: List[dict]) -> None:
-    # First pass: fixed levels for numbered and major headings
-    for cand in candidates:
-        if cand.get("numbered_level") is not None:
-            cand["final_level"] = cand["numbered_level"]
-        elif cand.get("is_major"):
-            cand["final_level"] = 1
-        else:
-            cand["final_level"] = None
-
-    # Helpers
-    def next_numbered_level(idx: int, max_ahead: int = 8) -> Optional[int]:
-        for j in range(idx + 1, min(len(candidates), idx + 1 + max_ahead)):
-            nxt = candidates[j]
-            # 如果先遇到另一个无编号强标题，则视为新的分支边界，不再继续向前借子编号
-            if nxt.get("numbered_level") is None and (nxt.get("style_level") is not None or nxt.get("is_major")):
-                break
-            lv = nxt.get("numbered_level")
-            if lv is not None:
-                return lv
-        return None
-
-    def prev_final_level(idx: int, max_back: int = 8) -> Optional[int]:
-        for j in range(idx - 1, max(-1, idx - 1 - max_back), -1):
-            lv = candidates[j].get("final_level")
-            if lv is not None:
-                return lv
-        return None
-
-    for i, cand in enumerate(candidates):
-        if cand.get("final_level") is not None:
-            continue
-        style_lv = cand.get("style_level")
-        next_num = next_numbered_level(i)
-        prev_lv = prev_final_level(i) or 1
-
-        # Strong style headings
-        if style_lv is not None:
-            if style_lv == 1:
-                # if followed by numbered subsection, become its parent
-                if next_num and next_num > 1:
-                    cand["final_level"] = max(1, next_num - 1)
-                    cand["title_source"] = TitleSource.FORWARD_INFERENCE
-                else:
-                    cand["final_level"] = 1
-            else:
-                # if we are inside a deeper numbered subtree, inherit that depth conservatively
-                if prev_lv >= style_lv and next_num is None:
-                    cand["final_level"] = prev_lv
-                    cand["title_source"] = TitleSource.FORWARD_INFERENCE
-                elif next_num and next_num > style_lv:
-                    cand["final_level"] = next_num - 1
-                    cand["title_source"] = TitleSource.FORWARD_INFERENCE
-                else:
-                    cand["final_level"] = style_lv
-            continue
-
-        # Heuristic unnumbered headings
-        if next_num and next_num > 1:
-            cand["final_level"] = next_num - 1
-            cand["title_source"] = TitleSource.FORWARD_INFERENCE
-        else:
-            cand["final_level"] = prev_lv
-            cand["title_source"] = TitleSource.FORWARD_INFERENCE
-
-    # Conservative post-fix: only relax low-confidence unnumbered heuristics; never collapse explicit style>=2 headings.
-    for i, cand in enumerate(candidates[:-1]):
-        if cand.get("numbered_level") is None and not cand.get("is_major") and cand.get("style_level") in (None, 1):
-            nxt = candidates[i + 1]
-            if nxt.get("numbered_level") is not None and cand["final_level"] > max(1, nxt["numbered_level"] - 1):
-                cand["final_level"] = max(1, nxt["numbered_level"] - 1)
-
-
-# -----------------------------
-# Stage recognition / regions
-# -----------------------------
-def is_toc_entry_item(item: dict) -> bool:
-    if item["kind"] != "paragraph":
-        return False
-    txt = item.get("text", "")
-    if not txt:
-        return False
-    style_name = item.get("style_name", "") or ""
-    return style_name.startswith("List") or bool(TOC_ENTRY_RE.match(txt))
-
-
-def _find_doc_title_indices(raw_items: List[dict]) -> List[int]:
-    # Prefer the first strong title-like paragraph before first heading or table.
-    # PDF titles are often split into two visual lines with the same font.
-    for i, item in enumerate(raw_items[:8]):
-        if item["kind"] != "paragraph" or not item.get("is_title_candidate") or not item.get("text"):
-            continue
-
-        indices = [i]
-        base_page = item.get("page")
-        base_font_size = float(item.get("font_size", 0.0) or 0.0)
-        for j in range(i + 1, min(len(raw_items), i + 4)):
-            nxt = raw_items[j]
-            if nxt.get("kind") != "paragraph" or not nxt.get("text"):
-                break
-            if nxt.get("heading_candidate"):
-                break
-            if base_page is not None and nxt.get("page") != base_page:
-                break
-            if not nxt.get("is_title_candidate"):
-                break
-            nxt_font_size = float(nxt.get("font_size", 0.0) or 0.0)
-            if base_font_size and nxt_font_size and abs(nxt_font_size - base_font_size) > 1.5:
-                break
-            indices.append(j)
-        return indices
-    return []
-
-
-def _find_doc_title(raw_items: List[dict]) -> Tuple[str, Optional[int]]:
-    title_indices = _find_doc_title_indices(raw_items)
-    if not title_indices:
-        return "", None
-    title = normalize_text(" ".join(raw_items[idx].get("text", "") for idx in title_indices))
-    return title, title_indices[-1]
-
-
-def find_guide_anchor(raw_items: List[dict]) -> Optional[int]:
-    for i, item in enumerate(raw_items[:40]):
-        if item["kind"] == "paragraph" and TOC_ANCHOR_RE.match(item.get("text", "")):
-            return i
-    return None
-
-
-def _body_heading_score(raw_items: List[dict], i: int) -> int:
-    item = raw_items[i]
-    cand = item.get("heading_candidate")
-    if not cand:
-        return -999
-    score = 0
-    if cand.get("numbered_level") == 1 or cand.get("is_major"):
-        score += 4
-    if cand.get("style_level") == 1:
-        score += 2
-    # lookahead for body-like evidence
-    long_para = 0
-    for j in range(i + 1, min(len(raw_items), i + 8)):
-        nxt = raw_items[j]
-        if nxt["kind"] == "table":
-            score += 1
-        elif nxt["kind"] == "paragraph":
-            ntxt = nxt.get("text", "")
-            if not ntxt:
-                continue
-            nc = nxt.get("heading_candidate")
-            if nc and nc.get("numbered_level") in (2, 3):
-                score += 2
-            elif not nc and len(ntxt) >= 20:
-                long_para += 1
-    score += min(long_para, 3)
-    return score
-
-
-def find_toc_span(raw_items: List[dict], guide_idx: Optional[int]) -> Tuple[Optional[int], Optional[int]]:
-    if guide_idx is None:
-        return None, None
-    toc_indices = [i for i in range(guide_idx + 1, min(len(raw_items), guide_idx + 30)) if is_toc_entry_item(raw_items[i])]
-    if not toc_indices:
-        return None, None
-    runs = []
-    run = [toc_indices[0]]
-    for x in toc_indices[1:]:
-        if x == run[-1] + 1:
-            run.append(x)
-        else:
-            runs.append(run)
-            run = [x]
-    runs.append(run)
-    best = max(runs, key=len)
-    return (best[0], best[-1]) if len(best) >= 4 else (None, None)
-
-
-def find_first_body_heading(raw_items: List[dict], search_start: int = 0) -> Optional[int]:
-    best_idx, best_score = None, -999
-    for i in range(search_start, len(raw_items)):
-        item = raw_items[i]
-        if item["kind"] != "paragraph" or not item.get("text"):
-            continue
-        cand = item.get("heading_candidate")
-        if not cand:
-            continue
-        sc = _body_heading_score(raw_items, i)
-        if sc > best_score:
-            best_idx, best_score = i, sc
-        if sc >= 7:
-            return i
-    return best_idx if best_score >= 4 else None
-
-
-def assign_regions(raw_items: List[dict]) -> Dict[int, RegionType]:
-    title, title_idx = _find_doc_title(raw_items)
-    guide_idx = find_guide_anchor(raw_items)
-    toc_start, toc_end = find_toc_span(raw_items, guide_idx)
-
-    if toc_end is not None:
-        body_search_start = toc_end + 1
-    elif guide_idx is not None:
-        body_search_start = guide_idx + 1
-    elif title_idx is not None:
-        body_search_start = title_idx + 1
-    else:
-        body_search_start = 0
-
-    body_start = find_first_body_heading(raw_items, body_search_start)
-    if body_start is None:
-        # fallback: first heading anywhere after title
-        body_start = find_first_body_heading(raw_items, 0)
-
-    appendix_start = None
-    if body_start is not None:
-        for i in range(body_start, len(raw_items)):
-            item = raw_items[i]
-            if item["kind"] == "paragraph" and APPENDIX_RE.match(item.get("text", "")):
-                appendix_start = i
-                break
-
-    region_map: Dict[int, RegionType] = {}
-    for i in range(len(raw_items)):
-        if body_start is None:
-            region_map[i] = RegionType.UNRESOLVED
-            continue
-        if title_idx is not None and i <= title_idx:
-            region_map[i] = RegionType.COVER
-        elif guide_idx is not None and i < guide_idx:
-            region_map[i] = RegionType.COVER
-        elif guide_idx is not None and i == guide_idx:
-            region_map[i] = RegionType.PREFACE
-        elif toc_start is not None and toc_start <= i <= toc_end:
-            region_map[i] = RegionType.TOC
-        elif i < body_start:
-            region_map[i] = RegionType.PREFACE
-        elif appendix_start is not None and i >= appendix_start:
-            region_map[i] = RegionType.APPENDIX
-        else:
-            region_map[i] = RegionType.BODY
-    return region_map
-
-
-# -----------------------------
-# Tree building helpers
-# -----------------------------
-def build_heading_path(section: SectionNode, section_map: Dict[str, SectionNode]) -> List[str]:
-    path = [section.title_text]
-    cur_parent = section.parent_id
-    while cur_parent:
-        parent = section_map[cur_parent]
-        path.append(parent.title_text)
-        cur_parent = parent.parent_id
-    return list(reversed(path))
-
-
-def choose_attach_section(section_stack: List[SectionNode]) -> Optional[SectionNode]:
-    return section_stack[-1] if section_stack else None
-
-
 def make_span_block(item: dict, block_counter: int, parent_section: Optional[SectionNode]) -> Optional[BlockNode]:
     text = item.get("text", "")
     if not text:
@@ -1181,6 +925,180 @@ def _extract_pdf_raw_line_text(line: dict) -> Tuple[str, int, int, int, int, Lis
     return normalize_text("".join(line_texts)), replaced, removed_artifacts, char_count, bold_chars, sizes
 
 
+def _sanitize_pdf_table_text(text: str) -> str:
+    return _sanitize_pdf_text(text, normalize_output=True)[0]
+
+
+def _pdf_table_to_raw_item(table: pdf_table_inducer.PdfTableCandidate) -> dict:
+    text_rows = [" | ".join(row) for row in table.rows if any(cell for cell in row)]
+    table_text = "\n".join(text_rows)
+    return {
+        "kind": "table",
+        "rows": table.rows,
+        "text": table_text,
+        "raw_text": table_text,
+        "full_text": table_text,
+        "block_index": 0,
+        "paragraph_id": 0,
+        "style_name": "PDFTable",
+        "page": table.page,
+        "bbox": table.bbox,
+        "heading_candidate": None,
+        "is_title_candidate": False,
+        "inline_image_caption": None,
+        "inline_table_caption": None,
+        "images": [],
+        "is_empty": not bool(table_text),
+        "pdf_table_meta": {
+            "source": table.source,
+            "row_count": table.row_count,
+            "col_count": table.col_count,
+            "confidence": table.confidence,
+            "parse_notes": list(table.parse_notes),
+        },
+    }
+
+
+def _remove_items_covered_by_pdf_tables(raw_items: List[dict], tables: List[pdf_table_inducer.PdfTableCandidate]) -> List[dict]:
+    if not tables:
+        return raw_items
+    out: List[dict] = []
+    for item in raw_items:
+        if item.get("kind") != "paragraph":
+            out.append(item)
+            continue
+        if any(_pdf_item_overlaps_table(item, table) for table in tables):
+            continue
+        out.append(item)
+    return out
+
+
+def _pdf_item_overlaps_table(item: dict, table: pdf_table_inducer.PdfTableCandidate) -> bool:
+    if item.get("page") != table.page:
+        return False
+    bbox = _coerce_pdf_bbox(item)
+    if bbox is None:
+        return False
+    cx = (bbox[0] + bbox[2]) / 2.0
+    cy = (bbox[1] + bbox[3]) / 2.0
+    if table.bbox[0] - 2.0 <= cx <= table.bbox[2] + 2.0 and table.bbox[1] - 2.0 <= cy <= table.bbox[3] + 2.0:
+        return True
+    intersection = _bbox_intersection_area(bbox, table.bbox)
+    item_area = max(1.0, (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]))
+    return intersection / item_area >= 0.55
+
+
+def _bbox_intersection_area(left: Tuple[float, float, float, float], right: Tuple[float, float, float, float]) -> float:
+    x0 = max(left[0], right[0])
+    y0 = max(left[1], right[1])
+    x1 = min(left[2], right[2])
+    y1 = min(left[3], right[3])
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    return (x1 - x0) * (y1 - y0)
+
+
+def _sort_and_reindex_pdf_items(raw_items: List[dict]) -> List[dict]:
+    def key(item: dict) -> Tuple[int, float, float, int]:
+        bbox = _coerce_pdf_bbox(item)
+        kind_order = {"paragraph": 0, "table": 1, "image": 2}.get(item.get("kind"), 3)
+        return (
+            int(item.get("page") or 0),
+            bbox[1] if bbox else float(item.get("block_index", 0) or 0),
+            bbox[0] if bbox else 0.0,
+            kind_order,
+        )
+
+    sorted_items = sorted(raw_items, key=key)
+    for idx, item in enumerate(sorted_items):
+        item["block_index"] = idx
+        item["paragraph_id"] = idx
+    return sorted_items
+
+
+def _repair_pdf_math_from_companion_docx(raw_items: List[dict], file_path: str, warnings: List[str]) -> List[dict]:
+    companion_docx = Path(file_path).with_suffix(".docx")
+    if not companion_docx.exists():
+        return raw_items
+    if not any(PDF_MATH_PLACEHOLDER in str(item.get("text") or "") for item in raw_items):
+        return raw_items
+
+    try:
+        docx_tree = _build_docx_document_tree(str(companion_docx))
+    except Exception as exc:
+        warnings.append(f"PDF math repair skipped: failed to parse companion DOCX {companion_docx.name}: {exc}")
+        return raw_items
+
+    docx_blocks = [
+        block
+        for block in docx_tree.all_blocks()
+        if normalize_text(getattr(block, "text", "") or "")
+    ]
+    repaired = 0
+    for item in raw_items:
+        if item.get("kind") != "paragraph":
+            continue
+        pdf_text = normalize_text(item.get("text", ""))
+        if PDF_MATH_PLACEHOLDER not in pdf_text:
+            continue
+        best_text, best_ratio = _best_docx_math_repair_text(pdf_text, docx_blocks)
+        if not best_text or best_ratio < 0.62:
+            continue
+        if _math_richness(best_text) <= _math_richness(pdf_text):
+            continue
+        item["raw_text"] = best_text
+        item["text"] = best_text
+        item["full_text"] = best_text
+        item["pdf_math_repaired_from_docx"] = str(companion_docx)
+        item["pdf_math_repair_score"] = round(best_ratio, 6)
+        repaired += 1
+
+    if repaired:
+        warnings.append(
+            f"PDF math symbols repaired from companion DOCX {companion_docx.name} for {repaired} paragraph(s)."
+        )
+    return raw_items
+
+
+def _best_docx_math_repair_text(pdf_text: str, docx_blocks: List[BlockNode]) -> Tuple[str, float]:
+    pdf_key = _math_repair_key(pdf_text)
+    if not pdf_key:
+        return "", 0.0
+    best_text = ""
+    best_ratio = 0.0
+    for block in docx_blocks:
+        docx_text = normalize_text(block.text)
+        docx_key = _math_repair_key(docx_text)
+        if not docx_key:
+            continue
+        ratio = SequenceMatcher(None, pdf_key[:900], docx_key[:900]).ratio()
+        if pdf_key[:80] and pdf_key[:80] in docx_key:
+            ratio = max(ratio, 0.74)
+        if ratio > best_ratio:
+            best_text = docx_text
+            best_ratio = ratio
+    return best_text, best_ratio
+
+
+def _math_repair_key(text: str) -> str:
+    text = normalize_text(text or "")
+    text = re.sub(r"\[FORMULA_\d+:[^\]]+\]", PDF_MATH_PLACEHOLDER, text)
+    text = re.sub(r"[\U0001D400-\U0001D7FF\u0370-\u03FF]", PDF_MATH_PLACEHOLDER, text)
+    text = re.sub(r"[A-Za-z]_[A-Za-z0-9]+(?:\^[A-Za-z0-9]+)?", PDF_MATH_PLACEHOLDER, text)
+    text = re.sub(r"\s+", "", text)
+    text = re.sub(rf"{re.escape(PDF_MATH_PLACEHOLDER)}+", PDF_MATH_PLACEHOLDER, text)
+    return text
+
+
+def _math_richness(text: str) -> int:
+    text = normalize_text(text or "")
+    return (
+        len(re.findall(r"[\U0001D400-\U0001D7FF\u0370-\u03FF]", text)) * 3
+        + len(re.findall(r"\[FORMULA_\d+:[^\]]+\]", text)) * 6
+        - text.count(PDF_MATH_PLACEHOLDER) * 2
+    )
+
+
 def _extract_pdf_raw_items(file_path: str) -> Tuple[List[dict], int, List[str]]:
     try:
         import fitz  # PyMuPDF
@@ -1204,6 +1122,50 @@ def _extract_pdf_raw_items(file_path: str) -> Tuple[List[dict], int, List[str]]:
         for page_number, page in enumerate(pdf_doc, start=1):
             page_dict = page.get_text("rawdict")
             for block in page_dict.get("blocks", []) or []:
+                if block.get("type") == 1:
+                    image_ext = str(block.get("ext") or "bin").strip(".") or "bin"
+                    image_number = block.get("number", paragraph_id)
+                    image_name = f"pdf_page_{page_number}_image_{image_number}.{image_ext}"
+                    image_bytes = block.get("image") or b""
+                    raw_items.append(
+                        {
+                            "kind": "image",
+                            "raw_text": image_name,
+                            "text": image_name,
+                            "images": [
+                                {
+                                    "image_name": image_name,
+                                    "image_bytes": image_bytes,
+                                    "byte_size": int(block.get("size", 0) or len(image_bytes or b"")),
+                                    "width": block.get("width"),
+                                    "height": block.get("height"),
+                                    "ext": image_ext,
+                                }
+                            ],
+                            "inline_image_caption": None,
+                            "inline_table_caption": None,
+                            "full_text": image_name,
+                            "heading_candidate": None,
+                            "paragraph_id": paragraph_id,
+                            "block_index": block_index,
+                            "is_empty": False,
+                            "is_title_candidate": False,
+                            "style_name": "PDFImage",
+                            "page": page_number,
+                            "font_size": 0.0,
+                            "bold_ratio": 0.0,
+                            "bbox": block.get("bbox"),
+                            "pdf_image_meta": {
+                                "width": block.get("width"),
+                                "height": block.get("height"),
+                                "ext": image_ext,
+                                "size": block.get("size"),
+                            },
+                        }
+                    )
+                    paragraph_id += 1
+                    block_index += 1
+                    continue
                 if block.get("type") != 0:
                     continue
                 line_texts: List[str] = []
@@ -1250,6 +1212,15 @@ def _extract_pdf_raw_items(file_path: str) -> Tuple[List[dict], int, List[str]]:
                 )
                 paragraph_id += 1
                 block_index += 1
+        table_candidates = pdf_table_inducer.extract_pdf_table_candidates(
+            pdf_doc,
+            normalize_text=normalize_text,
+            sanitize_text=_sanitize_pdf_table_text,
+        )
+        if table_candidates:
+            raw_items = _remove_items_covered_by_pdf_tables(raw_items, table_candidates)
+            raw_items.extend(_pdf_table_to_raw_item(table) for table in table_candidates)
+            raw_items = _sort_and_reindex_pdf_items(raw_items)
     finally:
         pdf_doc.close()
 
@@ -1261,13 +1232,37 @@ def _extract_pdf_raw_items(file_path: str) -> Tuple[List[dict], int, List[str]]:
         warnings.append(f"PDF 公式装饰字形中有 {formula_artifact_count} 个布局伪字符已移除。")
     body_font_size = _median(font_sizes)
     for item in raw_items:
-        item["heading_candidate"] = _get_pdf_heading_candidate(
-            item.get("text", ""),
-            float(item.get("font_size", 0.0) or 0.0),
-            body_font_size,
-            float(item.get("bold_ratio", 0.0) or 0.0),
-        )
-        item["is_title_candidate"] = _is_probable_pdf_title(item, body_font_size)
+        if item.get("kind") == "paragraph":
+            item["heading_candidate"] = _get_pdf_heading_candidate(
+                item.get("text", ""),
+                float(item.get("font_size", 0.0) or 0.0),
+                body_font_size,
+                float(item.get("bold_ratio", 0.0) or 0.0),
+            )
+            item["is_title_candidate"] = _is_probable_pdf_title(item, body_font_size)
+        else:
+            item["heading_candidate"] = None
+            item["is_title_candidate"] = False
+    raw_items = reconstruct_paragraph_items(
+        raw_items,
+        body_font_size=body_font_size,
+        normalize_text=normalize_text,
+        is_caption_like=is_caption_like,
+        text_kind="paragraph",
+    )
+    raw_items = _repair_pdf_math_from_companion_docx(raw_items, file_path, warnings)
+    for item in raw_items:
+        if item.get("kind") == "paragraph":
+            item["heading_candidate"] = _get_pdf_heading_candidate(
+                item.get("text", ""),
+                float(item.get("font_size", 0.0) or 0.0),
+                body_font_size,
+                float(item.get("bold_ratio", 0.0) or 0.0),
+            )
+            item["is_title_candidate"] = _is_probable_pdf_title(item, body_font_size)
+        else:
+            item["heading_candidate"] = None
+            item["is_title_candidate"] = False
     if not raw_items:
         warnings.append("PDF 未提取到文本块；如果是扫描件，需要先做 OCR。")
     return raw_items, page_count, warnings
@@ -1290,6 +1285,155 @@ def _init_region_nodes(root: DocumentRoot) -> Dict[RegionType, RegionNode]:
     return region_nodes
 
 
+def _coerce_pdf_bbox(item: dict) -> Optional[Tuple[float, float, float, float]]:
+    if item.get("bbox") is None:
+        return None
+    try:
+        return tuple(float(value) for value in item.get("bbox"))  # type: ignore[return-value]
+    except Exception:
+        return None
+
+
+def _add_pdf_image_blocks(
+    *,
+    item: dict,
+    block_counter: int,
+    region: RegionNode,
+    attach_parent: Optional[SectionNode],
+    image_objs: List[ImageNode],
+    image_caption: Optional[str] = None,
+) -> int:
+    text = item.get("text", "")
+    bidx = item["block_index"]
+    bbox = _coerce_pdf_bbox(item)
+    for img in item.get("images", []) or []:
+        block_id = f"blk_{block_counter}"
+        img_id = f"img_{len(image_objs)}"
+        img_node = ImageNode(
+            image_id=img_id,
+            parent_block_id=block_id,
+            parent_section_id=attach_parent.section_id if attach_parent else None,
+            page=item.get("page"),
+            order_index=bidx,
+            image_name=img.get("image_name") or text,
+            bbox=bbox,
+            heading_path=attach_parent.heading_path.copy() if attach_parent else [],
+            confidence=0.95,
+            caption=image_caption,
+            raw_meta={
+                "byte_size": img.get("byte_size"),
+                "width": img.get("width"),
+                "height": img.get("height"),
+                "ext": img.get("ext"),
+            },
+        )
+        if image_caption:
+            img_node.parse_notes.append("caption_attached")
+        image_objs.append(img_node)
+        blk = BlockNode(
+            block_id=block_id,
+            block_type=BlockType.IMAGE,
+            parent_section_id=attach_parent.section_id if attach_parent else None,
+            text=img_node.image_name or text,
+            order_index=bidx,
+            page=item.get("page"),
+            paragraph_id=item.get("paragraph_id"),
+            block_index=bidx,
+            bbox=bbox,
+            confidence=0.95,
+            attach_reason=AttachReason.DIRECT_UNDER_SECTION if attach_parent else AttachReason.DIRECT_UNDER_REGION,
+            object_ref_ids=[img_id],
+            raw_text=img_node.image_name or text,
+            normalized_text=img_node.image_name or text,
+        )
+        if attach_parent is None:
+            region.add_block(blk)
+        else:
+            attach_parent.add_block(blk)
+        block_counter += 1
+    return block_counter
+
+
+def _add_pdf_table_block(
+    *,
+    item: dict,
+    block_counter: int,
+    region: RegionNode,
+    attach_parent: Optional[SectionNode],
+    table_objs: List[TableNode],
+    table_caption: Optional[str] = None,
+) -> int:
+    block_id = f"blk_{block_counter}"
+    table_id = f"table_{len(table_objs)}"
+    bbox = _coerce_pdf_bbox(item)
+    rows = item.get("rows", []) or []
+    table_meta = item.get("pdf_table_meta", {}) or {}
+    confidence = float(table_meta.get("confidence", 0.9) or 0.9)
+    tnode = TableNode(
+        table_id=table_id,
+        parent_block_id=block_id,
+        parent_section_id=attach_parent.section_id if attach_parent else None,
+        rows=rows,
+        page=item.get("page"),
+        order_index=item["block_index"],
+        caption=table_caption,
+        heading_path=attach_parent.heading_path.copy() if attach_parent else [],
+        bbox=bbox,
+        confidence=confidence,
+        raw_meta={
+            "row_count": len(rows),
+            "col_count": max((len(row) for row in rows), default=0),
+            "caption": table_caption or "",
+            **table_meta,
+        },
+    )
+    if table_caption:
+        tnode.parse_notes.append("caption_attached")
+    table_objs.append(tnode)
+    blk = BlockNode(
+        block_id=block_id,
+        block_type=BlockType.TABLE,
+        parent_section_id=attach_parent.section_id if attach_parent else None,
+        text=item.get("text", ""),
+        order_index=item["block_index"],
+        page=item.get("page"),
+        paragraph_id=item.get("paragraph_id"),
+        block_index=item["block_index"],
+        bbox=bbox,
+        confidence=confidence,
+        attach_reason=AttachReason.DIRECT_UNDER_SECTION if attach_parent else AttachReason.DIRECT_UNDER_REGION,
+        object_ref_ids=[table_id],
+        raw_text=item.get("raw_text", item.get("text", "")),
+        normalized_text=item.get("text", ""),
+    )
+    if attach_parent is None:
+        region.add_block(blk)
+    else:
+        attach_parent.add_block(blk)
+    return block_counter + 1
+
+
+def _add_pdf_formula_meta(root: DocumentRoot, block: BlockNode, item: dict, attach_parent: Optional[SectionNode]) -> None:
+    if block.block_type != BlockType.FORMULA or not block.text.strip():
+        return
+    formula_id = f"formula_{len(root.meta.get('formulas', []))}"
+    fn = FormulaNode(
+        formula_id=formula_id,
+        parent_block_id=block.block_id,
+        parent_section_id=attach_parent.section_id if attach_parent else None,
+        text=block.text,
+        page=block.page,
+        order_index=block.order_index,
+        formula_type=FormulaType.DISPLAY,
+        heading_path=attach_parent.heading_path.copy() if attach_parent else [],
+        confidence=block.confidence,
+        raw_text=item.get("raw_text", block.text),
+        normalized_text=block.normalized_text,
+    )
+    root.meta.setdefault("formulas", []).append(fn)
+    block.object_ref_ids.append(fn.formula_id)
+
+
 def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
     raw_items, page_count, warnings = _extract_pdf_raw_items(file_path)
     root = DocumentRoot(
@@ -1303,8 +1447,8 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
     root.warnings.extend(warnings)
     root.global_block_count = len(raw_items)
 
-    title_indices = _find_doc_title_indices(raw_items)
-    title, title_idx = _find_doc_title(raw_items)
+    title_indices = heading_inducer.find_doc_title_indices(raw_items)
+    title, title_idx = heading_inducer.find_doc_title(raw_items, normalize_text=normalize_text)
     root.title = title or root.doc_id
     if title_idx is not None:
         for idx in title_indices or [title_idx]:
@@ -1313,7 +1457,13 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
     else:
         root.warnings.append("未可靠识别 PDF 文档标题，使用文件名作为 title")
 
-    region_map = assign_regions(raw_items)
+    region_map = heading_inducer.assign_regions(
+        raw_items,
+        normalize_text=normalize_text,
+        toc_anchor_re=TOC_ANCHOR_RE,
+        toc_entry_re=TOC_ENTRY_RE,
+        appendix_re=APPENDIX_RE,
+    )
     if raw_items and not any(value in (RegionType.BODY, RegionType.APPENDIX) for value in region_map.values()):
         for idx, item in enumerate(raw_items):
             region_map[idx] = RegionType.COVER if item.get("consumed_as_doc_title") else RegionType.BODY
@@ -1329,13 +1479,18 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
             cand = dict(item["heading_candidate"])
             cand["item_index"] = idx
             heading_items.append(cand)
-    infer_heading_levels(heading_items)
+    heading_inducer.infer_heading_levels(heading_items)
     heading_by_idx = {cand["item_index"]: cand for cand in heading_items}
 
     stacks: Dict[RegionType, List[SectionNode]] = {RegionType.BODY: [], RegionType.APPENDIX: []}
     sec_counters = {RegionType.BODY: 0, RegionType.APPENDIX: 0}
     block_counter = 0
     section_map: Dict[str, SectionNode] = {}
+    table_objs: List[TableNode] = []
+    image_objs: List[ImageNode] = []
+    root.meta["tables"] = table_objs
+    root.meta["images"] = image_objs
+    root.meta.setdefault("formulas", [])
 
     if not heading_items:
         first_body_idx = next(
@@ -1376,12 +1531,43 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
     for idx, item in enumerate(raw_items):
         region_type = region_map.get(idx, RegionType.UNRESOLVED)
         region = region_nodes[region_type]
-        if item.get("consumed_as_doc_title"):
+        if item.get("consumed_as_doc_title") or item.get("consumed_as_image_caption") or item.get("consumed_as_table_caption"):
             continue
         text = item.get("text", "")
         bidx = item["block_index"]
 
         if region_type in (RegionType.BODY, RegionType.APPENDIX):
+            if item.get("kind") == "image":
+                attach_parent = heading_inducer.choose_attach_section(stacks[region_type])
+                nearby = find_nearby_image_caption(raw_items, idx)
+                image_caption = nearby[1] if nearby is not None else None
+                if nearby is not None:
+                    raw_items[nearby[0]]["consumed_as_image_caption"] = True
+                block_counter = _add_pdf_image_blocks(
+                    item=item,
+                    block_counter=block_counter,
+                    region=region,
+                    attach_parent=attach_parent,
+                    image_objs=image_objs,
+                    image_caption=image_caption,
+                )
+                continue
+            if item.get("kind") == "table":
+                attach_parent = heading_inducer.choose_attach_section(stacks[region_type])
+                nearby_table_cap = find_nearby_table_caption(raw_items, idx)
+                table_caption = nearby_table_cap[1] if nearby_table_cap is not None else None
+                if nearby_table_cap is not None:
+                    raw_items[nearby_table_cap[0]]["consumed_as_table_caption"] = True
+                block_counter = _add_pdf_table_block(
+                    item=item,
+                    block_counter=block_counter,
+                    region=region,
+                    attach_parent=attach_parent,
+                    table_objs=table_objs,
+                    table_caption=table_caption,
+                )
+                continue
+
             cand = heading_by_idx.get(idx)
             final_level = cand.get("final_level") if cand else None
             if final_level is not None and text:
@@ -1409,7 +1595,7 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
                     attach_reason=cand.get("reason", "pdf_inferred"),
                 )
                 section_map[sec_id] = sec
-                sec.heading_path = build_heading_path(sec, section_map)
+                sec.heading_path = heading_inducer.build_heading_path(sec, section_map)
                 if parent is None:
                     region.add_section(sec)
                 else:
@@ -1418,7 +1604,7 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
                 sec_counters[region_type] += 1
                 continue
 
-            attach_parent = choose_attach_section(stacks[region_type])
+            attach_parent = heading_inducer.choose_attach_section(stacks[region_type])
             blk = make_span_block(item, block_counter, attach_parent)
             if blk is None:
                 continue
@@ -1435,7 +1621,29 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
             else:
                 blk.attach_reason = AttachReason.DIRECT_UNDER_SECTION
                 attach_parent.add_block(blk)
+            _add_pdf_formula_meta(root, blk, item, attach_parent)
         else:
+            if item.get("kind") == "image":
+                block_counter = _add_pdf_image_blocks(
+                    item=item,
+                    block_counter=block_counter,
+                    region=region,
+                    attach_parent=None,
+                    image_objs=image_objs,
+                    image_caption=None,
+                )
+                continue
+            if item.get("kind") == "table":
+                block_counter = _add_pdf_table_block(
+                    item=item,
+                    block_counter=block_counter,
+                    region=region,
+                    attach_parent=None,
+                    table_objs=table_objs,
+                    table_caption=None,
+                )
+                continue
+
             blk = make_span_block(item, block_counter, None)
             if blk is None:
                 continue
@@ -1448,11 +1656,9 @@ def _build_pdf_document_tree(file_path: str) -> DocumentRoot:
                     blk.bbox = None
             blk.attach_reason = AttachReason.DIRECT_UNDER_REGION
             region.add_block(blk)
+            _add_pdf_formula_meta(root, blk, item, None)
         block_counter += 1
 
-    root.meta["tables"] = []
-    root.meta["images"] = []
-    root.meta.setdefault("formulas", [])
     return root
 
 
@@ -1534,7 +1740,7 @@ def _build_docx_document_tree(file_path: str) -> DocumentRoot:
             item['is_empty'] = (not body_text and not item.get('images') and not item.get('inline_image_caption'))
 
     root.global_block_count = len(raw_items)
-    title, title_idx = _find_doc_title(raw_items)
+    title, title_idx = heading_inducer.find_doc_title(raw_items, normalize_text=normalize_text)
     root.title = title or root.doc_id
     if title_idx is not None:
         raw_items[title_idx]["consumed_as_doc_title"] = True
@@ -1542,7 +1748,13 @@ def _build_docx_document_tree(file_path: str) -> DocumentRoot:
     else:
         root.warnings.append("未可靠识别文档标题，使用文件名作为 title")
 
-    region_map = assign_regions(raw_items)
+    region_map = heading_inducer.assign_regions(
+        raw_items,
+        normalize_text=normalize_text,
+        toc_anchor_re=TOC_ANCHOR_RE,
+        toc_entry_re=TOC_ENTRY_RE,
+        appendix_re=APPENDIX_RE,
+    )
     root.meta["region_map"] = {k: v.value for k, v in region_map.items()}
 
     region_nodes: Dict[RegionType, RegionNode] = {}
@@ -1567,7 +1779,7 @@ def _build_docx_document_tree(file_path: str) -> DocumentRoot:
             cand = dict(item["heading_candidate"])
             cand["item_index"] = idx
             heading_items.append(cand)
-    infer_heading_levels(heading_items)
+    heading_inducer.infer_heading_levels(heading_items)
     heading_by_idx = {cand["item_index"]: cand for cand in heading_items}
 
     stacks: Dict[RegionType, List[SectionNode]] = {RegionType.BODY: [], RegionType.APPENDIX: []}
@@ -1616,7 +1828,7 @@ def _build_docx_document_tree(file_path: str) -> DocumentRoot:
                         attach_reason=cand.get("reason", "inferred"),
                     )
                     section_map[sec_id] = sec
-                    sec.heading_path = build_heading_path(sec, section_map)
+                    sec.heading_path = heading_inducer.build_heading_path(sec, section_map)
                     if parent is None:
                         region.add_section(sec)
                     else:
@@ -1625,7 +1837,7 @@ def _build_docx_document_tree(file_path: str) -> DocumentRoot:
                     sec_counters[region_type] += 1
                     continue
 
-                attach_parent = choose_attach_section(stacks[region_type])
+                attach_parent = heading_inducer.choose_attach_section(stacks[region_type])
                 nearby_cap = None
                 if imgs and not item.get("inline_image_caption"):
                     nearby = find_nearby_image_caption(raw_items, idx)
@@ -1761,7 +1973,7 @@ def _build_docx_document_tree(file_path: str) -> DocumentRoot:
                 region.add_block(blk)
                 block_counter += 1
         else:
-            attach_parent = choose_attach_section(stacks.get(region_type, [])) if region_type in (RegionType.BODY, RegionType.APPENDIX) else None
+            attach_parent = heading_inducer.choose_attach_section(stacks.get(region_type, [])) if region_type in (RegionType.BODY, RegionType.APPENDIX) else None
             nearby_table_cap = find_nearby_table_caption(raw_items, idx)
             table_caption = nearby_table_cap[1] if nearby_table_cap is not None else None
             if nearby_table_cap is not None:

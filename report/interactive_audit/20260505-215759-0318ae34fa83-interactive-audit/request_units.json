@@ -7,10 +7,10 @@
   },
   "request_units": [
     {
-      "request_text": "部分方法说明存在重复表达，应改写为更自然的学术表述",
+      "request_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
       "target": {
         "text_source": "部分方法说明",
-        "target_explicit": "部分方法说明",
+        "target_explicit": "方法说明",
         "target_resolved": null,
         "aspect_text": "重复表达"
       },
@@ -25,7 +25,7 @@
         "text_source": "部分方法说明",
         "location_explicit": null,
         "location_resolved": [
-          "方法部分"
+          "方法说明部分"
         ]
       },
       "reasons": [

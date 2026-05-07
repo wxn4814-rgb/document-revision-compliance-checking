@@ -1,0 +1,40 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111245-a3ecffc9\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111245-a3ecffc9\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "SPN-73",
+          "role": "support",
+          "reason": "旧文本含‘可推导期望下界：：’，新文本改为‘可推导期望下界：’，删除一个冒号",
+          "old_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：",
+          "new_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界："
+        },
+        {
+          "evidence_id": "BLK-20",
+          "role": "support",
+          "reason": "块级证据复现相同删除操作，确认修改发生在MRLB推导段落且仅删冗余冒号",
+          "old_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：",
+          "new_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界："
+        }
+      ],
+      "reason": "证据SPN-73和BLK-20均显示在MRLB推导段落中，old_text含重复冒号‘：：’，new_text已删去一个冒号变为单冒号，精准满足删除多余标点的请求。"
+    }
+  ]
+}

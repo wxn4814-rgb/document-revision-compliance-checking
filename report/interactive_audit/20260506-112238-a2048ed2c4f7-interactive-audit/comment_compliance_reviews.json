@@ -1,0 +1,34 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112618-6362cc0c\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112618-6362cc0c\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112238-a2048ed2c4f7-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112238-a2048ed2c4f7-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "verdict": "complied",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+          "明确初始配置 g",
+          "明确校准参数 θ₁/θ₂",
+          "明确模拟数据集 S₁/S₂",
+          "明确伪观测数据来源",
+          "明确输入变量含义"
+        ]
+      },
+      "reason": "所有六个RU请求点均被明确满足，包括流程重写、符号g/θ₁/θ₂/S₁/S₂定义、伪观测来源及输入变量含义。"
+    }
+  ]
+}

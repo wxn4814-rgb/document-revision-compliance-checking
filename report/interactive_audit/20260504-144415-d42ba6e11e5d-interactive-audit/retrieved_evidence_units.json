@@ -8,9 +8,10 @@
     {
       "request_id": "C01-RU01",
       "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
-      "relevant_evidence_count": 1,
+      "relevant_evidence_count": 2,
       "support_evidence_ids": [
-        "SPN-68"
+        "SPN-68",
+        "BLK-16"
       ],
       "contradict_evidence_ids": [],
       "missing_ru_fields": [],
@@ -20,14 +21,27 @@
           "role": "support",
           "covered_ru_fields": [
             "target",
-            "location",
             "action",
+            "location",
             "reason"
           ],
-          "relation_to_ru": "Directly shows the exact target sentence before/after rewrite, at the specified location (2.1.1节零误差检验段落), with edit type 'rewrite', and resolves the 'theoretically' repetition issue by replacing it with a natural academic phrasing.",
-          "selection_reason": "SPN-68 is a span-level rewrite edit that precisely matches the RU’s quoted target text, occurs in the explicitly named location ('2.1.1节零误差检验段落'), implements the requested 'rewrite' operation, and directly fixes the stated reason ('理论上'重复) — yielding a more natural academic expression. It covers target, location, operation, and reason fully. Though 'aspect_text' (表述自然性) is not explicitly scored in retrieval_signals, the rewrite outcome inherently addresses naturalness, making aspect coverage implicit and sufficient.",
+          "relation_to_ru": "Direct span-level rewrite of the exact repeated phrase '理论上，因校准数据与模型自洽，理论上应完全复现自身' → '由于校准数据与模型自洽，理论上校准模型应能完全复现自身' — eliminates double '理论上', improves academic flow, and matches RU's request for natural academic phrasing.",
+          "selection_reason": "SPN-68 is a span-level rewrite that precisely targets the duplicated '理论上' in the explicitly quoted target text, located in the 2.1.1节零误差检验段落 (confirmed by old_path), and implements the requested 'rewrite' operation to improve naturalness — it covers target, location, operation, and reason (repetition removal) fully.",
           "sufficiency": "strong",
-          "confidence": 0.93
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-16",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "Block-level context showing the full sentence containing the target phrase in its original and revised forms; confirms the edit occurs *in situ* within the zero-error test paragraph of section 2.1.1, preserving structural and positional fidelity.",
+          "selection_reason": "BLK-16 is the block-level counterpart of SPN-68 (same family, same old/new paths), providing full-sentence context and confirming the exact location ('2.1.1完美校准与零误差检验', '24'→'27') matches RU’s '2.1.1 节零误差检验段落'. Though not a rewrite itself (edit_type=match), it anchors the target phrase in its precise structural location — critical for location evidence per hard-filter policy. It also shows the unchanged surrounding context, verifying the revision is minimal and localized.",
+          "sufficiency": "strong",
+          "confidence": 0.96
         }
       ],
       "evidence_units": [
@@ -38,7 +52,7 @@
           "edit_type": "rewrite",
           "alignment_type": "span",
           "modality_type": "text",
-          "candidate_score": 0.930042,
+          "candidate_score": 0.937491,
           "covered_slots": [
             "operation",
             "location",
@@ -64,6 +78,39 @@
             "2.1.1完美校准与零误差检验",
             "1",
             "blk_19"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-16",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.899916,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_16",
+          "new_id": "blk_19",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "24"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "27"
           ]
         }
       ]

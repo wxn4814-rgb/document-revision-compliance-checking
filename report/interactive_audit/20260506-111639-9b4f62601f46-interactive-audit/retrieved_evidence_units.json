@@ -1,0 +1,67 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-8"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "target",
+        "action",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "location"
+          ],
+          "relation_to_ru": "Provides exact structural location evidence for 'Introduction 第二段末尾' — marked as structural_location_candidate and anchored to 'Introduction第二段末尾', satisfying the hard location filter.",
+          "selection_reason": "该证据是structural_location_candidate，路径明确指向Introduction第二段末尾（structure_position=7, structure_group=Introduction），且通过location_hard_filter_pass验证；虽内容未显示字符'z'（edit_type=match，即未变更），但请求明确要求在该精确位置删除误输字符，因此此未变更块是判断目标是否存在、是否需操作的必要支持证据。",
+          "sufficiency": "partial",
+          "confidence": 0.65
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.627447,
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_7",
+          "new_id": "blk_7",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "12"
+          ],
+          "new_path": [
+            "Introduction",
+            "12"
+          ]
+        }
+      ]
+    }
+  ]
+}

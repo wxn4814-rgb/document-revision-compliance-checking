@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112034-c4e2c376\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112034-c4e2c376\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”"
+        ]
+      },
+      "reason": "RU01明确要求删除‘（待定）’并替换为正式标题，但证据SEC-3显示标题未作任何修改，两项要求均未满足。"
+    }
+  ]
+}

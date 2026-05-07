@@ -1,0 +1,305 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SEC-9",
+        "SEC-8"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接对应请求中‘2.2节中存在两个2.2.1小节标题’的诊断与‘应合并为一个清晰的小节“2.2.1 偏差分析”’的操作：该证据显示原‘2.2.1偏差刻画’被重命名为‘2.2.1 偏差分析’，是目标位置（2.2节）内对2.2.1标题的明确修正，体现rewrite+consolidation意图。",
+          "selection_reason": "SEC-9 是 2.2 节下唯一一个位于 2.2.1 小节层级、发生重命名（edit_type=renamed）的 structural_location 证据，精准覆盖请求指定的位置（location_resolved=['2.2节']）和目标（两个2.2.1标题之一被规范化为‘2.2.1 偏差分析’），且操作（rewrite/consolidation）与请求‘合并为一个清晰的小节’完全一致。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接证实‘存在两个2.2.1小节标题’的事实：该证据是另一个2.2.1子节（‘2.2.1 偏差对象与统计显著性的统一定义’）被整节删除，与SEC-9共同构成‘两个2.2.1标题→仅保留一个’的完整合并动作链。",
+          "selection_reason": "SEC-8 是 2.2 节下另一个 2.2.1 小节的删除操作（edit_type=delete），与 SEC-9 的重命名形成互补——二者合起来完整实现‘两个2.2.1标题合并为一个’的核心操作（delete + rewrite），且均严格位于 2.2 节内，满足 location 是硬过滤条件。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.905274,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "sec_body_8",
+          "new_id": "sec_body_7",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.809892,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "sec_body_7",
+          "new_id": null,
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "relevant_evidence_count": 4,
+      "support_evidence_ids": [
+        "SEC-8",
+        "SEC-9",
+        "BLK-24",
+        "SPN-77"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly corresponds to the deleted section '2.2.1 偏差对象与统计显著性的统一定义', which is one of the two overlapping targets named in the request; confirms deletion as part of merge operation at exact requested location (2.2节 → specifically 2.2.1 subsection)",
+          "selection_reason": "该证据是被删除的原始小节标题，精准匹配请求中明确指出的第一个重叠目标'偏差对象与统计显著性的统一定义'及其位置'2.2.1'，为'合并'操作提供直接的位置与目标证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Represents the renamed section '2.2.1 偏差分析', directly realizing the requested merge outcome: it replaces both original overlapping sections ('偏差对象...' and '偏差刻画') with a single new unified subsection title at the exact same hierarchical location (2.2.1), fulfilling the 'rewrite + move + add' intent via structural renaming.",
+          "selection_reason": "该证据是新命名的小节标题'2.2.1 偏差分析'，精准对应请求中‘合并为一个清晰的小节“2.2.1 偏差分析”’的操作与位置，是合并动作完成的结构性证据，覆盖目标、位置和操作三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Rewritten block from the former '2.2.1偏差刻画' section, now under '2.2.1 偏差分析'; its content revision (e.g., '对实现侧偏差开展了四种结构分解与稳定性分析') reflects consolidation of previously separate '偏差刻画' material into the unified '偏差分析' framework — direct textual evidence of merging the second named target.",
+          "selection_reason": "该块级证据源自原'2.2.1偏差刻画'（即请求中第二个重叠目标），现归属新小节'2.2.1 偏差分析'，其重写内容（如将'设定识别四类...偏差模式'改为'开展了四种结构分解与稳定性分析'）体现概念整合，是'偏差刻画'内容被吸收进统一小节的直接文本证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Span-level rewrite within the same block family as BLK-24, covering the first subpoint of the consolidated analysis; preserves and refines original '偏差刻画' content while aligning terminology ('偏差分析') and framing ('结构分解与稳定性分析'), confirming intra-block unification of the two sources.",
+          "selection_reason": "该span证据与BLK-24同属同一修改家族，位于新小节'2.2.1 偏差分析'内，重写了原'偏差刻画'的第一条内容，术语与逻辑已统一至'偏差分析'框架，是目标内容融合的细粒度支持证据，强化合并的真实性与完整性。",
+          "sufficiency": "partial",
+          "confidence": 0.93
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.84002,
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "sec_body_7",
+          "new_id": null,
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.917701,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "sec_body_8",
+          "new_id": "sec_body_7",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.831754,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_34",
+          "new_id": "blk_27",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "47"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "38"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.803872,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_34_span_0|blk_34_span_1",
+          "new_id": "blk_27_span_0|blk_27_span_1",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1偏差刻画",
+            "1",
+            "blk_34"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "1",
+            "blk_27"
+          ]
+        }
+      ]
+    }
+  ]
+}

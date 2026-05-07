@@ -1,7 +1,7 @@
 {
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-124927-ea09a463\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-124927-ea09a463\\revised.docx",
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-114823-9762d44b\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-114823-9762d44b\\revised.docx",
     "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\request_units.json",
     "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-124927-614b8c782ea3-interactive-audit\\retrieved_evidence_units.json"
   },
@@ -17,70 +17,70 @@
       "request_id": "C01-RU01",
       "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
       "verdict": "complied",
-      "confidence": 0.95,
+      "confidence": 0.94,
       "evidence": [
         {
           "evidence_id": "BLK-9",
           "role": "support",
-          "reason": "rewrite操作删除整段三步流程说明，仅留框架+参考指引",
+          "reason": "删除整段冗余流程逻辑链（仿真→去偏→迁移）及后续展开说明",
           "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
           "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
         },
         {
-          "evidence_id": "SPN-48",
+          "evidence_id": "SPN-55",
           "role": "support",
-          "reason": "span级精准删除‘仿真评估→去偏→迁移’逻辑链原文",
-          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
-          "new_text": ""
+          "reason": "删减‘相同施肥组合规模’等冗余限定语，实现流程描述局部压缩",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。"
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "将冗长实验描述句式压缩为紧凑结构，并合并变量定义",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。"
         }
       ],
-      "reason": "BLK-9和SPN-48共同证明该段落中冗余的三步流程说明被完整删除，仅保留框架性表述，实质性实现了压缩。"
+      "reason": "BLK-9证据显示该段落中冗余的三步流程描述被整体删除，SPN-55和SPN-53进一步佐证局部流程语句被精简，共同证明重复性流程说明已被实质性压缩。"
     },
     {
       "request_id": "C01-RU02",
       "request_text": "删除过长的技术路线复述",
       "verdict": "complied",
-      "confidence": 0.94,
+      "confidence": 0.95,
       "evidence": [
         {
           "evidence_id": "SPN-48",
           "role": "support",
-          "reason": "在‘研究问题与总体框架’段落中直接删除整段技术路线复述",
+          "reason": "删除了5句技术路线复述原文，位于目标段落内",
           "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
           "new_text": ""
         },
         {
           "evidence_id": "BLK-9",
           "role": "support",
-          "reason": "在同一段落中通过重写删除相同技术路线复述，强化删除事实",
+          "reason": "新文本仅保留框架描述与参考指引，印证冗余复述被整体移除",
           "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
           "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
         }
       ],
-      "reason": "SPN-48 和 BLK-9 均明确显示在‘研究问题与总体框架’段落中删除了同一冗长技术路线复述内容，完全满足删除要求。"
+      "reason": "SPN-48和BLK-9共同证明在‘研究问题与总体框架’段落中，一段含三阶段逻辑、共5句的冗余技术路线复述已被完整删除，符合请求要求。"
     },
     {
       "request_id": "C01-RU03",
       "request_text": "只保留总体框架说明和后续章节指引",
       "verdict": "complied",
-      "confidence": 0.94,
+      "confidence": 0.95,
       "evidence": [
         {
           "evidence_id": "BLK-9",
           "role": "support",
-          "reason": "重写后仅存框架描述句与章节指引句",
+          "reason": "删除了‘仿真内部评估→模拟数据去偏→现实域知识迁移’等细节，仅留框架描述和章节指引",
           "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
           "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
-        },
-        {
-          "evidence_id": "SPN-48",
-          "role": "support",
-          "reason": "删除了全部 procedural elaboration 冗余内容",
-          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
-          "new_text": ""
         }
       ],
-      "reason": "BLK-9显示该段落重写后仅保留框架描述句和‘Detailed information refers to Sections 2.1–2.3’这一明确章节指引，SPN-48证实冗余流程描述已被删除，共同证明‘只保留总体框架说明和后续章节指..."
+      "reason": "证据BLK-9显示在指定段落中，已删除详细逻辑链和量化方法等冗余内容，仅保留框架性描述及‘Detailed information refers to Sections 2.1-2.3’的章节指引，完全满足‘只保留总体框架说明和后续章节指..."
     }
   ]
 }

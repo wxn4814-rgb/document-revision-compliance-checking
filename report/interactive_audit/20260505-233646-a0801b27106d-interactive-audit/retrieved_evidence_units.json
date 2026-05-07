@@ -1,0 +1,118 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SPN-73",
+        "BLK-20"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-73",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Exact match of the erroneous target text '可推导期望下界：：' in the MRLB推导段落; shows before/after edit deleting one colon, directly fulfilling '应删除多余标点' operation at the specified location.",
+          "selection_reason": "直接命中请求中明确指出的错误文本‘可推导期望下界：：’，位于‘MRLB推导段落’（路径匹配），且编辑类型为match、操作为删除冗余冒号，完整覆盖target、location、operation三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-20",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level view of the same changed family as SPN-73; contains identical old/new text with the double-colon removal, confirming the edit occurs precisely in the MRLB推导段落 and is not a nearby or section-title-only change.",
+          "selection_reason": "与SPN-73同属blk_20家族，块级粒度提供相同位置（MRLB推导段落）和相同编辑（删除重复冒号）的独立证据，满足‘同一变更家族的block/span均相关则共同保留’策略，强化位置与操作的确定性。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-73",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.884729,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_20_span_0",
+          "new_id": "blk_23_span_0",
+          "old_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：",
+          "new_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_20"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "blk_23"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-20",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.882901,
+          "covered_slots": [
+            "operation",
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_20",
+          "new_id": "blk_23",
+          "old_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：",
+          "new_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "29"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "机制参考下界（MRLB）",
+            "32"
+          ]
+        }
+      ]
+    }
+  ]
+}

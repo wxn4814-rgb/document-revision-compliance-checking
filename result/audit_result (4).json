@@ -1,0 +1,91 @@
+{
+  "run_id": "20260505-233646-a0801b27106d-interactive-audit",
+  "input_hash": "a0801b27106d3983368666de6550a4fc8ec22d6dd8fc39b2f4e13fa1db3f98a6",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-233646-65e22f8e\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-233646-65e22f8e\\revised.docx",
+    "request_comment": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 15.623575,
+      "request_unit_extraction_seconds": 6.740921,
+      "evidence_retrieval_seconds": 38.59916,
+      "ru_compliance_seconds": 10.388152,
+      "comment_compliance_seconds": 5.902881,
+      "total_seconds": 77.359469
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233646-a0801b27106d-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "SPN-134",
+          "path": "old: Results & Discussion / 3.2 零误差检验与机制参考下界（MRLB）验证结果 / 1 / blk_76 | new: Results & Discussion / 3.2 零误差检验与机制参考下界（MRLB）验证结果 / 1 / blk_69",
+          "role": "support",
+          "reason": "old_text为‘从而确认可将MRLB作为……期望下界’，不含‘：：’",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。"
+        },
+        {
+          "evidence_id": "SPN-133",
+          "path": "old: Results & Discussion / 3.2 零误差检验与机制参考下界（MRLB）验证结果 / blk_76 | new: Results & Discussion / 3.2 零误差检验与机制参考下界（MRLB）验证结果 / blk_69",
+          "role": "support",
+          "reason": "old_text删去‘，即E₂≪E₁’，与‘：：’无关",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。"
+        },
+        {
+          "evidence_id": "BLK-65",
+          "path": "old: Results & Discussion / 3.2 零误差检验与机制参考下界（MRLB）验证结果 / 101 | new: Results & Discussion / 3.2 零误差检验与机制参考下界（MRLB）验证结果 / 92",
+          "role": "support",
+          "reason": "old_text含单句号和单冒号，无‘：：’重复标点",
+          "old_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "（2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。"
+        }
+      ],
+      "reason": "所有证据均未在old_text中出现‘可推导期望下界：：’或含双冒号的原始字符串，也未显示该字符串被显式删除或修正；"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "ru_status": {
+        "not_complied": [
+          "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点"
+        ]
+      },
+      "reason": "唯一RU明确指出重复冒号未被定位和删除，且所有证据均未显示该问题被修正。"
+    }
+  ]
+}

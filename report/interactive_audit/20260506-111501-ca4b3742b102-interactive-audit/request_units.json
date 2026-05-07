@@ -1,0 +1,41 @@
+{
+  "source": {
+    "request_comment": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]",
+      "target": {
+        "text_source": "“获取高质量的田间观测数据通常成本高昂且周期漫长”",
+        "target_explicit": "获取高质量的田间观测数据通常成本高昂且周期漫长",
+        "target_resolved": null,
+        "aspect_text": "文献引用"
+      },
+      "action": {
+        "text_source": "应补充文献引用",
+        "suggestion_text": "“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "Introduction 首段",
+        "location_explicit": [
+          "Introduction"
+        ],
+        "location_resolved": [
+          "Introduction首段"
+        ]
+      },
+      "reasons": [
+        "避免引用编号从 [3] 直接跳到 [5]"
+      ],
+      "comment_id": "C01",
+      "comment_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

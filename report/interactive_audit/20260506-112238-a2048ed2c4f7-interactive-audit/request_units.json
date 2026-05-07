@@ -1,0 +1,185 @@
+{
+  "source": {
+    "request_comment": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。"
+  },
+  "counts": {
+    "request_units": 6
+  },
+  "request_units": [
+    {
+      "request_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+      "target": {
+        "text_source": "“完美校准实验”段落",
+        "target_explicit": "完美校准实验",
+        "target_resolved": null,
+        "aspect_text": "流程说明"
+      },
+      "action": {
+        "text_source": "应重写为更可复现的",
+        "suggestion_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "明确初始配置 g",
+      "target": {
+        "text_source": "初始配置 g",
+        "target_explicit": "g",
+        "target_resolved": null,
+        "aspect_text": "初始配置"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确初始配置 g",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C01-RU02"
+    },
+    {
+      "request_text": "明确校准参数 θ₁/θ₂",
+      "target": {
+        "text_source": "校准参数 θ₁/θ₂",
+        "target_explicit": "θ₁/θ₂",
+        "target_resolved": null,
+        "aspect_text": "校准参数"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确校准参数 θ₁/θ₂",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C01-RU03"
+    },
+    {
+      "request_text": "明确模拟数据集 S₁/S₂",
+      "target": {
+        "text_source": "模拟数据集 S₁/S₂",
+        "target_explicit": "S₁/S₂",
+        "target_resolved": null,
+        "aspect_text": "模拟数据集"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确模拟数据集 S₁/S₂",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C01-RU04"
+    },
+    {
+      "request_text": "明确伪观测数据来源",
+      "target": {
+        "text_source": "伪观测数据来源",
+        "target_explicit": "伪观测数据",
+        "target_resolved": null,
+        "aspect_text": "来源"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确伪观测数据来源",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C01-RU05"
+    },
+    {
+      "request_text": "明确输入变量含义",
+      "target": {
+        "text_source": "输入变量含义",
+        "target_explicit": "输入变量",
+        "target_resolved": null,
+        "aspect_text": "含义"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确输入变量含义",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C01-RU06"
+    }
+  ]
+}

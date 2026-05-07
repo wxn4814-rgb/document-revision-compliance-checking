@@ -66,12 +66,12 @@
       "request_text": "只保留总体框架说明和后续章节指引",
       "target": {
         "text_source": "总体框架说明和后续章节指引",
-        "target_explicit": null,
-        "target_resolved": "总体框架说明、后续章节指引",
-        "aspect_text": "内容构成"
+        "target_explicit": "总体框架说明",
+        "target_resolved": null,
+        "aspect_text": "内容保留"
       },
       "action": {
-        "text_source": "只保留",
+        "text_source": "保留",
         "suggestion_text": "只保留总体框架说明和后续章节指引",
         "operations": [
           "add",

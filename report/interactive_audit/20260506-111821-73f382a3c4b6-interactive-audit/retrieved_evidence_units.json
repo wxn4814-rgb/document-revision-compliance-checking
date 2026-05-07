@@ -1,0 +1,108 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容",
+      "relevant_evidence_count": 2,
+      "support_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "该证据精确匹配请求中指定的英文模板文本（'energy performance certificate for buildings / Energy modeling / Section 4 optimization problem'），且位于 Introduction 段落内（old_path: ['Introduction', 'blk_7']），内容完全对应请求所指的‘Introduction 末尾无关英文模板段落’。",
+          "selection_reason": "直接包含请求目标文本，且 location_hard_filter_pass（路径含 'Introduction'），lexical 完全匹配 target，是定位删除对象的核心证据；虽未体现删除操作本身（edit_type=match），但作为 unchanged source，按 unchanged_source_policy 必须选为支持证据以确认该位置存在待删内容。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "与 SPN-46 同属 family_key='blk_7'，为同一语义块的 block-level 表示，old_path=['Introduction', '12'] 明确落在 Introduction 节，且 retrieval_signals 标记 structural_location_candidate=true，满足 structural_location_policy —— 视为对 'Introduction 末尾' 的结构化位置锚定证据。",
+          "selection_reason": "作为 structural_location_candidate，提供比 span 更强的位置确定性（'Introduction末尾'需结构边界支撑），与 SPN-46 构成 block+span 同家族最小充分集，共同覆盖 target 和 location；虽 edit_type=match，但按 unchanged_source_policy 必须保留以验证原位置内容。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.835192,
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_7_span_0",
+          "new_id": "blk_7_span_0",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "blk_7"
+          ],
+          "new_path": [
+            "Introduction",
+            "blk_7"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.861987,
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_7",
+          "new_id": "blk_7",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "Introduction",
+            "12"
+          ],
+          "new_path": [
+            "Introduction",
+            "12"
+          ]
+        }
+      ]
+    }
+  ]
+}

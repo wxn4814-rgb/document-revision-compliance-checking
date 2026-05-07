@@ -1,0 +1,67 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-115330-ebcbae1651c0-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-115330-ebcbae1651c0-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "BLK-9"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "location",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Contains a direct instance of 'template English content' (‘Detailed information refers to Sections 2.1–2.3.’) that is both off-topic (not about agricultural yield prediction) and templated (generic cross-reference phrasing), and was rewritten to remove it — matching the RU’s request to delete/replace such content.",
+          "selection_reason": "BLK-9 is the only candidate where templated English text ('Detailed information refers to Sections 2.1–2.3.') — explicitly irrelevant to agricultural yield prediction — was *removed* (via rewrite), satisfying target, aspect (topic irrelevance), and operation (delete/rewrite). It appears in '研究问题与总体框架（待定）', a section central to the paper’s core contribution, thus plausibly representing '全文' scope. All other candidates either retain English fragments, contain no English, or edit non-templated technical content.",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.669947,
+          "covered_slots": [
+            "operation",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "14"
+          ]
+        }
+      ]
+    }
+  ]
+}

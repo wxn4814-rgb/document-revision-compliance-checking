@@ -1,0 +1,40 @@
+{
+  "source": {
+    "request_comment": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点",
+      "target": {
+        "text_source": "“可推导期望下界：：”",
+        "target_explicit": "可推导期望下界：：",
+        "target_resolved": null,
+        "aspect_text": "标点符号"
+      },
+      "action": {
+        "text_source": "应删除多余标点",
+        "suggestion_text": "应删除多余标点",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "MRLB 推导段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "MRLB推导段落"
+        ]
+      },
+      "reasons": [
+        "存在重复冒号"
+      ],
+      "comment_id": "C01",
+      "comment_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

@@ -14,6 +14,7 @@
       ],
       "contradict_evidence_ids": [],
       "missing_ru_fields": [
+        "location",
         "reason"
       ],
       "evidence_bindings": [
@@ -22,13 +23,12 @@
           "role": "support",
           "covered_ru_fields": [
             "target",
-            "action",
-            "location"
+            "action"
           ],
-          "relation_to_ru": "This block contains template-like English text ('Detailed information refers to Sections 2.1-2.3.') embedded in a Chinese section titled '研究问题与总体框架（待定）', matching the RU's target '模板化英文内容' and location '文中' (specifically within a body block). Its revision_delta shows deletion of that English phrase — satisfying the 'delete or replace' operation request.",
-          "selection_reason": "BLK-9 是唯一一个在 revision_delta 中明确显示删除了模板化英文内容（'Detailed information refers to Sections 2.1-2.3.'）的证据单元；该内容位于中文上下文中，语义无关且符合 RU 所指的‘与农业产量预测主题无关的模板化英文内容’；位置属于‘文中’（全文范围），满足 location 要求；操作为 rewrite（实际执行了删除），直接响应 delete/rewrite 请求。",
-          "sufficiency": "strong",
-          "confidence": 0.95
+          "relation_to_ru": "该EvidenceUnit展示了原文中一段被删除的模板化英文内容（'Detailed information refers to Sections 2.1-2.3.'），其删除行为直接对应RU中'应删除或替换'的操作，且该英文短语与农业产量预测主题无关，符合RU对'模板化英文内容'和'主题无关性'的指称。",
+          "selection_reason": "BLK-9是唯一一个明确体现'删除模板化英文内容'操作的证据：old_text包含无关英文短语，new_text已将其完全移除，且该操作发生在全文范围内（RU location='全文'，无更细粒度位置约束，故无需结构化定位）。其他候选如SPN-81/BLK-25或BLK-71虽为rewrite，但改写的是中文内容，不涉及'模板化英文'；所有match类证据（SPN-1, SPN-16等）均未改动英文，无法支撑'删除或替换'操作。",
+          "sufficiency": "partial",
+          "confidence": 0.72
         }
       ],
       "evidence_units": [

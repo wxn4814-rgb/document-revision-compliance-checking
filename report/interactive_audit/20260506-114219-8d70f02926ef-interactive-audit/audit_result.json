@@ -1,0 +1,119 @@
+{
+  "run_id": "20260506-114219-8d70f02926ef-interactive-audit",
+  "input_hash": "8d70f02926efcb4a6bd5b6985fe9fd9d1457b4c5035664b4e46e8cba20466e47",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-114219-ede1baea\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-114219-ede1baea\\revised.docx",
+    "request_comment": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。"
+  },
+  "summary": {
+    "request_units": 2,
+    "evidence_units": 275,
+    "retrieved_sets": 2,
+    "ru_compliance": {
+      "total_requests": 2,
+      "complied": 2,
+      "partially_complied": 0,
+      "not_complied": 0
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 1,
+      "partially_complied": 0,
+      "not_complied": 0
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.312852,
+      "request_unit_extraction_seconds": 13.203549,
+      "evidence_retrieval_seconds": 60.688766,
+      "ru_compliance_seconds": 16.656817,
+      "comment_compliance_seconds": 4.343048,
+      "total_seconds": 103.255494
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-114219-8d70f02926ef-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "verdict": "complied",
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "将‘2.2.1偏差刻画’重命名为‘2.2.1 偏差分析’",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析"
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除另一‘2.2.1 偏差对象与统计显著性的统一定义’",
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": ""
+        }
+      ],
+      "reason": "SEC-9将原‘2.2.1偏差刻画’重命名为‘2.2.1 偏差分析’，SEC-8删除另一‘2.2.1 偏差对象与统计显著性的统一定义’，二者共同完成‘两个2.2.1标题合并为一个清晰小节’的要求。"
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "verdict": "complied",
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "原小节‘2.2.1 偏差对象与统计显著性的统一定义’被删除",
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": ""
+        },
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "小节标题由‘2.2.1偏差刻画’更名为‘2.2.1 偏差分析’",
+          "old_text": "2.2.1偏差刻画",
+          "new_text": "2.2.1 偏差分析"
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "reason": "原‘偏差刻画’正文内容被重写并归属至新小节‘2.2.1 偏差分析’",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）"
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "reason": "原‘偏差刻画’首段内容在新小节中完成术语与逻辑统一",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；"
+        }
+      ],
+      "reason": "证据显示原‘偏差对象与统计显著性的统一定义’小节被删除，原‘偏差刻画’小节被重命名并重写为‘2.2.1 偏差分析’，且其内容已整合进新小节，完全满足合并要求。"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "verdict": "complied",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+          "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”"
+        ]
+      },
+      "reason": "两个RU均明确满足：重复标题已合并，重叠内容已整合进统一的新小节“2.2.1 偏差分析”。"
+    }
+  ]
+}

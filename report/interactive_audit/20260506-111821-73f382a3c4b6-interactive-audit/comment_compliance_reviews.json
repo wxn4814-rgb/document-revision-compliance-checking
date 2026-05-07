@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111821-a9ea8c6d\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111821-a9ea8c6d\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111821-73f382a3c4b6-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "not_complied": [
+          "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容"
+        ]
+      },
+      "reason": "RU01明确要求删除指定英文模板段落，但证据显示该段落未被删除，old_text与new_text完全一致。"
+    }
+  ]
+}

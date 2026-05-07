@@ -1,0 +1,42 @@
+{
+  "source": {
+    "request_comment": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容",
+      "target": {
+        "text_source": "“energy performance certificate for buildings / Energy modeling / Section 4 optimization problem”",
+        "target_explicit": "energy performance certificate for buildings / Energy modeling / Section 4 optimization problem",
+        "target_resolved": null,
+        "aspect_text": "无关英文模板段落"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "Introduction 末尾",
+        "location_explicit": [
+          "Introduction"
+        ],
+        "location_resolved": [
+          "Introduction末尾"
+        ]
+      },
+      "reasons": [
+        "与本文主题无关"
+      ],
+      "comment_id": "C01",
+      "comment_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

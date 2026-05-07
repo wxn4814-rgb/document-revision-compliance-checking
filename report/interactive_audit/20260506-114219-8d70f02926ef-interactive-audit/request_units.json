@@ -1,0 +1,76 @@
+{
+  "source": {
+    "request_comment": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。"
+  },
+  "counts": {
+    "request_units": 2
+  },
+  "request_units": [
+    {
+      "request_text": "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "target": {
+        "text_source": "两个 2.2.1 小节标题",
+        "target_explicit": null,
+        "target_resolved": "标题重复",
+        "aspect_text": "标题重复"
+      },
+      "action": {
+        "text_source": "应合并",
+        "suggestion_text": "应合并为一个清晰的小节“2.2.1 偏差分析”",
+        "operations": [
+          "delete",
+          "rewrite",
+          "move"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节"
+        ]
+      },
+      "reasons": [
+        "2.2 节中存在两个 2.2.1 小节标题"
+      ],
+      "comment_id": "C01",
+      "comment_text": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "target": {
+        "text_source": "“偏差对象与统计显著性的统一定义”与“偏差刻画”",
+        "target_explicit": "“偏差对象与统计显著性的统一定义”、\"偏差刻画\"",
+        "target_resolved": null,
+        "aspect_text": "内容重叠"
+      },
+      "action": {
+        "text_source": "应合并",
+        "suggestion_text": "应合并为一个清晰的小节“2.2.1 偏差分析”",
+        "operations": [
+          "rewrite",
+          "move",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节"
+        ]
+      },
+      "reasons": [
+        "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠"
+      ],
+      "comment_id": "C01",
+      "comment_text": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "request_id": "C01-RU02"
+    }
+  ]
+}

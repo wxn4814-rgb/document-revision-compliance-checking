@@ -21,11 +21,11 @@
           "role": "support",
           "covered_ru_fields": [
             "target",
-            "location",
-            "action"
+            "action",
+            "location"
           ],
-          "relation_to_ru": "直接对应‘引言部分’中‘田间观测数据获取困难的论述’所在span，且修订delta明确显示新增了引用标记[4]，满足‘补充引用’（add）操作要求，支撑‘避免关键事实缺少来源支撑’的reason。",
-          "selection_reason": "SPN-18位于引言部分（location_hard_filter_pass），精准覆盖目标文本‘田间观测数据获取困难’（target_resolved匹配度0.67），revision_delta证实新增[4]（add操作完成），且该引用直接支撑‘关键事实需有来源’这一reason；是粒度最细、变更最直接的span级支持证据。",
+          "relation_to_ru": "直接对应请求中'引言部分关于田间观测数据获取困难的论述'，且展示了该句在修订后已添加引用[4]，完整覆盖目标文本、操作（add）、位置（引言部分）",
+          "selection_reason": "SPN-18是精确到span粒度的变更证据，位于引言部分（Introduction, 3, blk_2），原句明确包含'田间观测数据获取困难'，修订后新增文献标注[4]，直接满足'补充引用'的操作要求；location_hard_filter_pass，slot_coverage包括target、operation、location，语义与lexical对齐度高，为最强支持证据。",
           "sufficiency": "strong",
           "confidence": 0.98
         },
@@ -34,13 +34,13 @@
           "role": "support",
           "covered_ru_fields": [
             "target",
-            "location",
-            "action"
+            "action",
+            "location"
           ],
-          "relation_to_ru": "块级上下文完整包含SPN-18所在句子，同样显示在‘田间观测数据获取困难’句末新增[4]，验证该引用补充发生在引言部分的正确位置，提供冗余但一致的块级支持，增强定位与操作可信度。",
-          "selection_reason": "BLK-3与SPN-18同属Introduction/blk_2家族，内容完全重叠且同样新增[4]，location和operation覆盖一致；虽为block粒度，但因与SPN-18形成跨粒度强一致验证，且RU未限定必须span级，故保留以确保minimal sufficient——排除它将丢失块级上下文完整性证据，而仅留SPN-18已足够，但BLK-3提供独立路径验证，符合‘minimal sufficient’中‘sufficient’优先于‘minimal’的权衡（因二者不冗余：SPN-18证span变更，BLK-3证block级语境变更）。",
+          "relation_to_ru": "同一变更家族的block级证据，完整呈现含目标句的上下文段落，确认该句处于引言部分核心段落中，且修订前后仅在目标句处新增[4]，佐证SPN-18的局部修改发生于正确位置和语义单元",
+          "selection_reason": "BLK-3与SPN-18同属family_key=blk_2，是同一修订行为的block级视图，路径为['Introduction', '7']，覆盖整段引言内容，其中目标句'获取高质量的田间观测数据通常成本高昂且周期漫长'被清晰定位，且修订仅在此句插入[4]——这双重验证了操作的精准性与位置合规性；虽不新增信息，但提供结构化上下文支撑，属必要协同证据。",
           "sufficiency": "strong",
-          "confidence": 0.92
+          "confidence": 0.96
         }
       ],
       "evidence_units": [
@@ -51,11 +51,11 @@
           "edit_type": "match",
           "alignment_type": "span",
           "modality_type": "text",
-          "candidate_score": 0.877473,
+          "candidate_score": 0.862258,
           "covered_slots": [
+            "operation",
             "location",
-            "target",
-            "operation"
+            "target"
           ],
           "missing_slots": [
             "aspect"
@@ -82,11 +82,11 @@
           "edit_type": "match",
           "alignment_type": "block",
           "modality_type": "text",
-          "candidate_score": 0.82087,
+          "candidate_score": 0.798547,
           "covered_slots": [
+            "operation",
             "location",
-            "target",
-            "operation"
+            "target"
           ],
           "missing_slots": [
             "aspect"

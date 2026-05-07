@@ -15,7 +15,7 @@
         "aspect_text": "表述自然性"
       },
       "action": {
-        "text_source": "应改为更自然的学术表述",
+        "text_source": "存在“理论上”重复，应改为更自然的学术表述",
         "suggestion_text": "应改为更自然的学术表述",
         "operations": [
           "rewrite"

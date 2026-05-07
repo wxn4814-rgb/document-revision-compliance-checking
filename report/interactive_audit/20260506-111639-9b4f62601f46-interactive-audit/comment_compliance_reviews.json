@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111639-1c7068b6\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111639-1c7068b6\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "ru_status": {
+        "not_complied": [
+          "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净"
+        ]
+      },
+      "reason": "RU01明确要求删除误输字符'z'，但证据BLK-8显示该位置未修改且原文无'z'，目标操作未被证实。"
+    }
+  ]
+}

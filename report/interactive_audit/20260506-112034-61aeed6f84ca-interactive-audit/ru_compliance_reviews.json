@@ -1,0 +1,33 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112034-c4e2c376\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112034-c4e2c376\\revised.docx",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "reason": "old_text 与 new_text 均为‘研究问题与总体框架（待定）’，未删除占位词，也未重写为正式标题",
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ],
+      "reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，占位词‘（待定）’仍存在，且无新增正式标题内容"
+    }
+  ]
+}

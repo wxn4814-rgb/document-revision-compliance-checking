@@ -8,10 +8,11 @@
     {
       "request_id": "C01-RU01",
       "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
-      "relevant_evidence_count": 2,
+      "relevant_evidence_count": 3,
       "support_evidence_ids": [
         "BLK-9",
-        "SPN-48"
+        "SPN-55",
+        "SPN-53"
       ],
       "contradict_evidence_ids": [],
       "missing_ru_fields": [
@@ -22,26 +23,39 @@
           "evidence_id": "BLK-9",
           "role": "support",
           "covered_ru_fields": [
-            "target",
             "location",
-            "action"
+            "action",
+            "target"
           ],
-          "relation_to_ru": "该块级证据直接 shows a rewrite edit at the exact requested location (“研究问题与总体框架”段落)，且新旧文本对比明确体现对‘重复性流程说明’（即被删减的三步逻辑链）的压缩操作，覆盖target（重复性流程说明）、location（段落级定位）、operation（rewrite → compression）。",
-          "selection_reason": "BLK-9 是 structural_location 候选，位于请求指定段落，edit_type=rewrite，old_text 包含完整三步流程说明，new_text 删除了该部分，仅保留首句框架+参考指引，是请求‘压缩重复性流程说明’的直接、精确、 location-aligned 支持证据；slot_alignment 覆盖 location/operation/target，且为 block 粒度的结构化位置证据，满足 location 硬过滤与操作可验证性。",
+          "relation_to_ru": "该块级证据位于'研究问题与总体框架（待定）'节内，原文段落明确包含冗余性流程说明（如'仿真内部评估→模拟数据去偏→现实域知识迁移'三步逻辑+后文'Detailed information refers to Sections 2.1–2.3'），且新文本通过删除冗余描述实现压缩，直接响应'压缩重复性流程说明'请求。",
+          "selection_reason": "结构位置精准匹配请求指定的'“研究问题与总体框架”段落'；编辑类型为rewrite且内容删减明显（删除约100字冗余流程展开），覆盖location、operation、target三字段；structural_location_candidate=true，满足精确位置硬过滤要求。",
           "sufficiency": "strong",
           "confidence": 0.95
         },
         {
-          "evidence_id": "SPN-48",
+          "evidence_id": "SPN-55",
           "role": "support",
           "covered_ru_fields": [
-            "target",
-            "location"
+            "location",
+            "action",
+            "target"
           ],
-          "relation_to_ru": "该 span 级证据精准对应被删除的‘重复性流程说明’原文（三步逻辑链），其 edit_type=delete 与 BLK-9 的 rewrite 一致，构成同一语义单元的细粒度支持；虽不单独体现 operation（因 delete 是 rewrite 的组成部分），但直接锚定 target 内容本身，强化‘重复性流程说明’的指称明确性。",
-          "selection_reason": "SPN-48 是同一 family（blk_8）中唯一 edit_type=delete 的 span，其 old_text 完整匹配请求中‘重复性流程说明’的实质内容（仿真评估→去偏→迁移逻辑链），且 location_hard_filter_pass；根据 same_family_block_span_policy，当 block 与相关 spans 共同刻画同一压缩操作时，应一并选取以提供 target 内容的直接文本证据，弥补 BLK-9 中 target 指称较隐含的不足。",
+          "relation_to_ru": "该span证据位于'研究问题与总体框架（待定）'下二级子节'2.1机理模型校准与风险评估'中，原文存在重复性流程描述（如'重复相同校准流程'与前文'校准作物模型M'语义重叠），新文本通过精简措辞（如删除'从中抽取...子集作为'伪观测数据''中的冗余限定语）实现局部压缩，属同一changed family中最具操作粒度的直接支持证据。",
+          "selection_reason": "路径完全落在请求location内；edit_type=rewrite且lexical变化聚焦于冗余短语删减（'相同施肥组合规模'→'相同施肥组合和规模'虽微增但上下文整体压缩）；与BLK-9同属'研究问题与总体框架'主节，且是同一family中span粒度的直接改写证据，按same_family_block_span_policy应并选。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该span证据与SPN-55同属blk_12家族，位于相同location路径下，原文'为在小样本下分析系统偏差，我们设计了完美校准实验：...'句式冗长，新文本改为更紧凑的'完美校准实验设计如下：...'，并合并输入变量定义，体现对流程说明的句法压缩，支撑'压缩'操作在微观层面的执行。",
+          "selection_reason": "与SPN-55同family、同location、同edit_type（rewrite），且span粒度更细地呈现了流程说明的句式精简（如删除'我们'、'首先...进而...'链式连接词），是同一压缩行为在不同文本单元的协同体现；按same_family_block_span_policy必须与SPN-55共选。",
           "sufficiency": "partial",
-          "confidence": 0.82
+          "confidence": 0.88
         }
       ],
       "evidence_units": [
@@ -52,10 +66,10 @@
           "edit_type": "rewrite",
           "alignment_type": "block",
           "modality_type": "text",
-          "candidate_score": 0.796645,
+          "candidate_score": 0.769245,
           "covered_slots": [
-            "location",
             "operation",
+            "location",
             "target"
           ],
           "missing_slots": [
@@ -76,32 +90,70 @@
         },
         {
           "rank": 2,
-          "evidence_id": "SPN-48",
+          "evidence_id": "SPN-55",
           "role": "support",
-          "edit_type": "delete",
+          "edit_type": "rewrite",
           "alignment_type": "span",
           "modality_type": "text",
-          "candidate_score": 0.633634,
+          "candidate_score": 0.752741,
           "covered_slots": [
+            "operation",
             "location",
             "target"
           ],
           "missing_slots": [
-            "aspect",
-            "operation"
+            "aspect"
           ],
-          "old_id": "blk_8_span_1",
-          "new_id": "",
-          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
-          "new_text": "",
+          "old_id": "blk_12_span_1",
+          "new_id": "blk_13_span_2",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
           "old_path": [
             "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
             "1",
-            "blk_8"
+            "blk_12"
           ],
           "new_path": [
             "研究问题与总体框架（待定）",
-            "blk_8"
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.688249,
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）",
+            "2.1机理模型校准与风险评估",
+            "2.1.1完美校准与零误差检验",
+            "blk_13"
           ]
         }
       ]
@@ -121,12 +173,11 @@
           "evidence_id": "SPN-48",
           "role": "support",
           "covered_ru_fields": [
-            "target",
             "action",
             "location"
           ],
-          "relation_to_ru": "Directly shows deletion of a long technical roadmap passage ('仿真内部评估→模拟数据去偏→现实域知识迁移' logic chain) from the exact requested location — '研究问题与总体框架' paragraph — matching both target (technical roadmap repetition) and operation (delete).",
-          "selection_reason": "SPN-48 is a span-level delete edit at the precise structural location ('研究问题与总体框架（待定）', blk_8), removing the exact verbose technical roadmap text described in the request; it covers target (‘技术路线复述’), action (‘删除’), and location (‘研究问题与总体框架’段落) with strong fidelity.",
+          "relation_to_ru": "直接执行了'删除'操作，且位于请求指定的'研究问题与总体框架'段落内；被删内容为一段完整的技术路线复述（含仿真评估→去偏→迁移三阶段逻辑），符合'过长的技术路线复述'的语义与长度冗余特征。",
+          "selection_reason": "SPN-48是唯一明确执行'delete'操作、且位于目标段落内的EvidenceUnit；其old_text完整呈现了请求所指的'过长的技术路线复述'（共5句，含3个递进步骤），操作类型、位置、冗余性均精准匹配RU；edit_type=delete，location_resolved完全一致。",
           "sufficiency": "strong",
           "confidence": 0.96
         },
@@ -134,14 +185,14 @@
           "evidence_id": "BLK-9",
           "role": "support",
           "covered_ru_fields": [
-            "target",
             "action",
-            "location"
+            "location",
+            "target"
           ],
-          "relation_to_ru": "Block-level rewrite that removes the same technical roadmap passage from a broader context within the same paragraph, confirming the intent to eliminate redundancy — complements SPN-48 by showing the same content removal embedded in a larger sentence, reinforcing target/operation/location alignment.",
-          "selection_reason": "BLK-9 is a block-level rewrite in the same paragraph (‘研究问题与总体框架（待定）’, position 14) that deletes the identical technical roadmap clause; per same_family_block_span_policy, it must be selected alongside SPN-48 as co-relevant evidence of the same targeted deletion, strengthening support for target, action, and location.",
+          "relation_to_ru": "同一变更家族（blk_8）的block级视图，展示相同删除行为在更大上下文中的体现：原段落中技术路线复述被整体移除，仅保留首句框架描述与尾句参考指引，直观印证'删除过长复述'的改写意图与冗余削减效果。",
+          "selection_reason": "BLK-9与SPN-48同属family_key=blk_8，是同一删除事件的block粒度证据；new_text中明确剔除了整段技术路线复述，仅保留非复述性主干（'构建框架' + '详见章节'），直接支撑'长度/冗余度'这一aspect及'technical route repetition'这一target；structural_location_candidate=true，强化其作为该段落结构性编辑的定位证据。",
           "sufficiency": "strong",
-          "confidence": 0.88
+          "confidence": 0.94
         }
       ],
       "evidence_units": [
@@ -152,10 +203,10 @@
           "edit_type": "delete",
           "alignment_type": "span",
           "modality_type": "text",
-          "candidate_score": 0.63383,
+          "candidate_score": 0.599291,
           "covered_slots": [
-            "location",
-            "operation"
+            "operation",
+            "location"
           ],
           "missing_slots": [
             "target",
@@ -182,10 +233,10 @@
           "edit_type": "rewrite",
           "alignment_type": "block",
           "modality_type": "text",
-          "candidate_score": 0.73733,
+          "candidate_score": 0.702481,
           "covered_slots": [
-            "location",
-            "operation"
+            "operation",
+            "location"
           ],
           "missing_slots": [
             "target",
@@ -209,10 +260,9 @@
     {
       "request_id": "C01-RU03",
       "request_text": "只保留总体框架说明和后续章节指引",
-      "relevant_evidence_count": 2,
+      "relevant_evidence_count": 1,
       "support_evidence_ids": [
-        "BLK-9",
-        "SPN-48"
+        "BLK-9"
       ],
       "contradict_evidence_ids": [],
       "missing_ru_fields": [
@@ -224,25 +274,13 @@
           "role": "support",
           "covered_ru_fields": [
             "target",
-            "location",
-            "action"
+            "action",
+            "location"
           ],
-          "relation_to_ru": "Directly shows the rewrite operation applied *in the requested location* (“研究问题与总体框架”段落) to retain only the framework description and cross-reference to later sections — matching the request's '只保留总体框架说明和后续章节指引'. The before/after texts confirm removal of detailed procedural content while preserving the high-level framework statement and the 'Detailed information refers to Sections 2.1–2.3' sentence, which constitutes both '总体框架说明' and '后续章节指引'.",
-          "selection_reason": "BLK-9 is a structural_location candidate (exact match on location), has edit_type=rewrite (matches '只保留' → selective retention), and its old_text contains both the retained core framework sentence *and* the deleted procedural elaboration; new_text retains only the framework intro + the section reference — directly realizing the target content composition. Covers location (structural), operation (rewrite), and target (retained fragments).",
+          "relation_to_ru": "Shows a direct rewrite in the '研究问题与总体框架（待定）' section that removes detailed content (e.g., '仿真内部评估→模拟数据去偏→现实域知识迁移' logic, error quantification, uncertainty modeling) while preserving only the high-level framework statement and the cross-reference to后续章节 ('Detailed information refers to Sections 2.1-2.3'), matching the request to '只保留总体框架说明和后续章节指引'.",
+          "selection_reason": "BLK-9 is the only candidate that (1) resides in the exact requested location — '研究问题与总体框架（待定）'段落 (structural_location_candidate = true), (2) exhibits a rewrite edit that demonstrably removes granular explanatory content while retaining only the top-level framework description and explicit forward指引 ('Detailed information refers to Sections 2.1-2.3'), directly fulfilling the '保留' operation on the '总体框架说明和后续章节指引' target. All other candidates either lie outside this section (e.g., Results & Discussion), lack structural location alignment, or modify only formulae/typos without addressing the macro-level content pruning request.",
           "sufficiency": "strong",
-          "confidence": 0.96
-        },
-        {
-          "evidence_id": "SPN-48",
-          "role": "support",
-          "covered_ru_fields": [
-            "location",
-            "action"
-          ],
-          "relation_to_ru": "Explicitly documents the deletion of the procedural elaboration ('本研究遵循“仿真内部评估→...’') from the same block family and exact location, confirming the '只保留' operation by showing *what was removed* to leave only the framework statement and section reference.",
-          "selection_reason": "SPN-48 is a span-level delete edit within the same structural location and same family (blk_8) as BLK-9; it isolates the exact text segment removed to satisfy the 'only retain' instruction. While not containing the retained target text itself, it provides indispensable operational evidence for *how* the retention was achieved — complementing BLK-9’s before/after view with granular deletion proof. Required for full operation+location coverage.",
-          "sufficiency": "strong",
-          "confidence": 0.88
+          "confidence": 0.95
         }
       ],
       "evidence_units": [
@@ -253,10 +291,10 @@
           "edit_type": "rewrite",
           "alignment_type": "block",
           "modality_type": "text",
-          "candidate_score": 0.812597,
+          "candidate_score": 0.777986,
           "covered_slots": [
-            "location",
             "operation",
+            "location",
             "target"
           ],
           "missing_slots": [
@@ -273,36 +311,6 @@
           "new_path": [
             "研究问题与总体框架（待定）",
             "14"
-          ]
-        },
-        {
-          "rank": 2,
-          "evidence_id": "SPN-48",
-          "role": "support",
-          "edit_type": "delete",
-          "alignment_type": "span",
-          "modality_type": "text",
-          "candidate_score": 0.572048,
-          "covered_slots": [
-            "location"
-          ],
-          "missing_slots": [
-            "target",
-            "aspect",
-            "operation"
-          ],
-          "old_id": "blk_8_span_1",
-          "new_id": "",
-          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
-          "new_text": "",
-          "old_path": [
-            "研究问题与总体框架（待定）",
-            "1",
-            "blk_8"
-          ],
-          "new_path": [
-            "研究问题与总体框架（待定）",
-            "blk_8"
           ]
         }
       ]

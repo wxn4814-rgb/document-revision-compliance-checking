@@ -80,6 +80,7 @@ class EvidenceCandidateRetriever:
         query = build_multi_view_query(request_unit, evidence_units)
         vector_index = EvidenceUnitVectorIndex(evidence_units, self.evidence_index_config)
         location_scope = self._resolve_location_scope(query, evidence_index)
+        exact_target_ids: set[str] = set()
 
         by_evidence_id: dict[str, dict] = {}
         for query_view in query.views:
@@ -100,11 +101,12 @@ class EvidenceCandidateRetriever:
         self._add_lexical_safety_net(query, evidence_index, by_evidence_id)
         self._add_structural_location_candidates(query, evidence_index, by_evidence_id)
         self._add_location_scope_candidates(query, evidence_index, by_evidence_id, location_scope)
+        exact_target_ids = self._add_exact_target_candidates(query, evidence_index, by_evidence_id)
         if location_scope.active:
             by_evidence_id = {
                 evidence_id: state
                 for evidence_id, state in by_evidence_id.items()
-                if evidence_id in location_scope.allowed_ids
+                if evidence_id in location_scope.allowed_ids or evidence_id in exact_target_ids
             }
 
         internal_hits = [self._to_hit(query, state, evidence_index) for state in by_evidence_id.values()]
@@ -112,7 +114,10 @@ class EvidenceCandidateRetriever:
         internal_hits = self._expand_same_family(query, evidence_index, internal_hits)
         if location_scope.active:
             internal_hits = [
-                hit for hit in internal_hits if hit.evidence_unit.evidence_id in location_scope.allowed_ids
+                hit
+                for hit in internal_hits
+                if hit.evidence_unit.evidence_id in location_scope.allowed_ids
+                or hit.evidence_unit.evidence_id in exact_target_ids
             ]
         internal_hits.sort(key=self._rank_key, reverse=True)
         internal_hits = internal_hits[: max(1, self.config.max_internal_hits)]
@@ -262,6 +267,8 @@ class EvidenceCandidateRetriever:
         descriptors = set(query.location_descriptor_terms or ())
         if not anchors:
             return _LocationScope(frozenset(), frozenset(), tuple(), "location_scope_no_anchor")
+        if not _location_scope_is_hard(query, evidence_index.evidence_units, anchors):
+            return _LocationScope(frozenset(), frozenset(), tuple(anchors), "location_scope_soft_anchor")
 
         group_matches = _matched_section_groups(evidence_index.evidence_units, anchors)
         if not group_matches:
@@ -372,6 +379,34 @@ class EvidenceCandidateRetriever:
             state["notes"].append("location_hard_filter_pass")
             state["notes"].append(f"location_scope={location_scope.reason}")
             state["notes"].append(f"location_anchors={'|'.join(location_scope.anchors)}")
+
+    def _add_exact_target_candidates(
+        self,
+        query: MultiViewQuery,
+        evidence_index: EvidenceIndex,
+        by_evidence_id: dict[str, dict],
+    ) -> set[str]:
+        terms = _exact_target_terms(query)
+        if not terms:
+            return set()
+
+        protected_ids: set[str] = set()
+        for unit in evidence_index.evidence_units:
+            score = _exact_target_score(unit, terms)
+            if score <= 0.0:
+                continue
+            protected_ids.add(unit.evidence_id)
+            state = self._state_for_unit(by_evidence_id, unit)
+            self._add_state_score(
+                state,
+                query_view_name="exact_target",
+                evidence_view_name="old_new_exact_target",
+                score=score,
+                dense=0.0,
+                sparse=score,
+            )
+            state["notes"].append("exact_target_protected")
+        return protected_ids
 
     @staticmethod
     def _state_for_unit(by_evidence_id: dict[str, dict], unit: EvidenceUnit) -> dict:
@@ -674,6 +709,8 @@ class EvidenceCandidateRetriever:
         slot_scores = self._slot_scores(query, unit, evidence_index)
         if "query_view=structural_location" in set(state["notes"]) or "query_view=location_scope_filter" in set(state["notes"]):
             slot_scores["location"] = max(float(slot_scores.get("location", 0.0) or 0.0), 1.0)
+        if "exact_target_protected" in set(state["notes"]):
+            slot_scores["target"] = max(float(slot_scores.get("target", 0.0) or 0.0), 1.0)
         requested_values = [
             float(slot_scores.get(slot, 0.0) or 0.0)
             for slot in query.requested_slots
@@ -770,6 +807,9 @@ class EvidenceCandidateRetriever:
         rewrite_family = {"rewrite", "modified", "renamed", "split", "merge", "regroup"}
         if actual in rewrite_family and expected & rewrite_family:
             return 0.72
+        if actual in {"match", "matched"} and normalize_text(unit.old_text) != normalize_text(unit.new_text):
+            if expected & (rewrite_family | {"add", "added", "delete", "deleted"}):
+                return 0.78
         return 0.0
 
     @staticmethod
@@ -824,6 +864,103 @@ def _char_ngram_overlap(term: str, text: str) -> float:
         return 0.0
     text_ngrams = {text[index : index + 2] for index in range(len(text) - 1)}
     return len(term_ngrams & text_ngrams) / max(1, len(term_ngrams))
+
+
+def _exact_target_terms(query: MultiViewQuery) -> list[str]:
+    allow_short_delete_target = bool({"delete", "deleted"} & {normalize_text(term).lower() for term in query.operation_terms})
+    terms = [
+        *query.target_terms,
+        *query.slot_terms.get("target", []),
+        *query.quoted_terms,
+    ]
+    out: list[str] = []
+    for term in unique_keep_order(terms):
+        compact = normalize_text(term).replace(" ", "")
+        if not _is_exact_target_term(compact, allow_short_delete_target=allow_short_delete_target):
+            continue
+        out.append(term)
+    return unique_keep_order(out)
+
+
+def _is_exact_target_term(compact: str, *, allow_short_delete_target: bool = False) -> bool:
+    if allow_short_delete_target and _is_short_delete_target_term(compact):
+        return True
+    if len(compact) < 4:
+        return False
+    if re.search(r"[：:；;，,。.!！？?（）()\[\]{}<>《》\"'“”‘’]", compact):
+        return True
+    if re.search(r"[A-Za-z0-9_/\-]{3,}", compact):
+        return True
+    return len(compact) >= 6
+
+
+def _is_short_delete_target_term(compact: str) -> bool:
+    if not compact or len(compact) > 3:
+        return False
+    if re.fullmatch(r"[A-Za-z0-9]", compact):
+        return True
+    if re.fullmatch(r"[\u0370-\u03FF\U0001D400-\U0001D7FF][\u2080-\u2089]?", compact):
+        return True
+    if len(compact) >= 2 and not re.fullmatch(r"\d+(?:\.\d+)*", compact):
+        return True
+    return False
+
+
+def _exact_target_score(unit: EvidenceUnit, terms: list[str]) -> float:
+    old_raw = normalize_text(unit.old_text)
+    new_raw = normalize_text(unit.new_text)
+    old_text = old_raw.replace(" ", "")
+    new_text = new_raw.replace(" ", "")
+    best = 0.0
+    for term in terms:
+        compact = normalize_text(term).replace(" ", "")
+        if not compact:
+            continue
+        if _is_short_delete_target_term(compact):
+            in_old = _contains_short_exact_target(old_raw, compact)
+            in_new = _contains_short_exact_target(new_raw, compact)
+        else:
+            in_old = compact in old_text
+            in_new = compact in new_text
+        if in_old and not in_new:
+            best = max(best, 1.0)
+        elif in_old or in_new:
+            best = max(best, 0.94)
+    return best
+
+
+def _contains_short_exact_target(text: str, compact: str) -> bool:
+    if not text or not compact:
+        return False
+    if re.fullmatch(r"[A-Za-z0-9]", compact):
+        return bool(re.search(rf"(?<![A-Za-z0-9]){re.escape(compact)}(?![A-Za-z0-9])", text))
+    return compact in normalize_text(text).replace(" ", "")
+
+
+def _location_scope_is_hard(
+    query: MultiViewQuery,
+    evidence_units: list[EvidenceUnit],
+    anchors: list[str],
+) -> bool:
+    if query.boundary_hint:
+        return True
+    if set(query.location_descriptor_terms or ()) & {"title"}:
+        return True
+
+    precise_numbers = _section_numbers_from_terms(list(query.precise_location_terms))
+    if precise_numbers:
+        return True
+
+    matched_groups = _all_matched_section_groups(evidence_units, anchors)
+    if len(matched_groups) != 1:
+        return False
+
+    group_key, score = matched_groups[0]
+    if score >= 5.0:
+        return True
+    if score >= 4.4 and len(group_key) >= 2:
+        return True
+    return False
 
 
 def _locator_anchor_terms(query: MultiViewQuery) -> list[str]:
@@ -940,15 +1077,7 @@ def _section_key_matches(group_key: tuple[str, ...], anchors: list[str]) -> bool
 
 
 def _matched_section_groups(evidence_units: list[EvidenceUnit], anchors: list[str]) -> list[tuple[tuple[str, ...], float]]:
-    scored: dict[tuple[str, ...], float] = {}
-    for unit in evidence_units:
-        group_key = _section_group_key(unit)
-        if not group_key:
-            continue
-        score = _section_group_match_score(group_key, anchors)
-        if score <= 0.0:
-            continue
-        scored[group_key] = max(score, scored.get(group_key, 0.0))
+    scored = dict(_all_matched_section_groups(evidence_units, anchors))
     if not scored:
         return []
 
@@ -964,6 +1093,19 @@ def _matched_section_groups(evidence_units: list[EvidenceUnit], anchors: list[st
         for group_key in best_groups
         if len(group_key) == min_depth
     ]
+
+
+def _all_matched_section_groups(evidence_units: list[EvidenceUnit], anchors: list[str]) -> list[tuple[tuple[str, ...], float]]:
+    scored: dict[tuple[str, ...], float] = {}
+    for unit in evidence_units:
+        group_key = _section_group_key(unit)
+        if not group_key:
+            continue
+        score = _section_group_match_score(group_key, anchors)
+        if score <= 0.0:
+            continue
+        scored[group_key] = max(score, scored.get(group_key, 0.0))
+    return sorted(scored.items(), key=lambda item: (item[1], len(item[0])), reverse=True)
 
 
 def _section_group_match_score(group_key: tuple[str, ...], anchors: list[str]) -> float:

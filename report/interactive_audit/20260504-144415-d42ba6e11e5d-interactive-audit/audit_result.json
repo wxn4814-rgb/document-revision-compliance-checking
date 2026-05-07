@@ -3,8 +3,8 @@
   "input_hash": "d42ba6e11e5dc5fe512563534462da7ab0a93bd3fafcf748fb2aed5ec4790dfc",
   "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260504-144415-d42ba6e11e5d-interactive-audit",
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-194628-31198cc9\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260504-194628-31198cc9\\revised.docx",
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-113427-70dc0723\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-113427-70dc0723\\revised.docx",
     "request_comment": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。"
   },
   "summary": {
@@ -24,12 +24,12 @@
       "not_complied": 0
     },
     "timings": {
-      "alignment_and_eu_generation_seconds": 16.689879,
-      "request_unit_extraction_seconds": 8.604898,
-      "evidence_retrieval_seconds": 28.168943,
-      "ru_compliance_seconds": 6.498998,
-      "comment_compliance_seconds": 4.420315,
-      "total_seconds": 64.455441
+      "alignment_and_eu_generation_seconds": 8.306793,
+      "request_unit_extraction_seconds": 7.883715,
+      "evidence_retrieval_seconds": 26.968062,
+      "ru_compliance_seconds": 7.257958,
+      "comment_compliance_seconds": 3.923266,
+      "total_seconds": 54.415112
     }
   },
   "reports": {
@@ -44,17 +44,24 @@
       "request_id": "C01-RU01",
       "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
       "verdict": "complied",
-      "confidence": 0.93,
+      "confidence": 0.97,
       "evidence": [
         {
           "evidence_id": "SPN-68",
           "role": "support",
-          "reason": "旧文本含重复'理论上'，新文本删去一处并重构为自然学术句式",
+          "reason": "将重复'理论上'改为'由于...理论上...'，消除冗余，提升学术自然性",
           "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
           "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。"
+        },
+        {
+          "evidence_id": "BLK-16",
+          "role": "support",
+          "reason": "确认改写发生在2.1.1节零误差检验段落原位，上下文完整保留",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。"
         }
       ],
-      "reason": "证据SPN-68显示原句中重复的'理论上'已被删除，改写为'由于校准数据与模型自洽，理论上校准模型应能完全复现自身'，消除了冗余，提升了学术自然性。"
+      "reason": "证据SPN-68显示原句中重复的'理论上'已被删除，改写为'由于校准数据与模型自洽，理论上校准模型应能完全复现自身'，消除了语病并提升了学术表达自然性。"
     }
   ],
   "comment_reviews": [
@@ -62,13 +69,13 @@
       "comment_id": "C01",
       "comment_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
       "verdict": "complied",
-      "confidence": 0.93,
+      "confidence": 0.97,
       "ru_status": {
         "satisfied": [
           "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述"
         ]
       },
-      "reason": "RU01明确要求删除重复的'理论上'并改写为更自然的学术表述，证据SPN-68已完整满足该要求。"
+      "reason": "唯一请求点RU01已完全满足：重复的'理论上'被删除，且改写后表述更自然、学术规范。"
     }
   ]
 }

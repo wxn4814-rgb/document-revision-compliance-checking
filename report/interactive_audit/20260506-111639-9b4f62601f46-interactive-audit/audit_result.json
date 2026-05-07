@@ -1,0 +1,74 @@
+{
+  "run_id": "20260506-111639-9b4f62601f46-interactive-audit",
+  "input_hash": "9b4f62601f46b5b519c7de33045c3c428bc2644b89f2788dd72c7dceb3970c8b",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111639-1c7068b6\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-111639-1c7068b6\\revised.docx",
+    "request_comment": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.31416,
+      "request_unit_extraction_seconds": 6.085473,
+      "evidence_retrieval_seconds": 16.252751,
+      "ru_compliance_seconds": 5.507371,
+      "comment_compliance_seconds": 3.963238,
+      "total_seconds": 40.172951
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-111639-9b4f62601f46-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "定位准确但内容未变，未体现删除操作",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6."
+        }
+      ],
+      "reason": "证据 BLK-8 显示 Introduction 第二段末尾未发生任何修改（edit_type=match，old_text 与 new_text 完全相同），且文本中未出现字符 'z'，无法证明该误输字符已被删除；"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "ru_status": {
+        "not_complied": [
+          "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净"
+        ]
+      },
+      "reason": "RU01明确要求删除误输字符'z'，但证据BLK-8显示该位置未修改且原文无'z'，目标操作未被证实。"
+    }
+  ]
+}

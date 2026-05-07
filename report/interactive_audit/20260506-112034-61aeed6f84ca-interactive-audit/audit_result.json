@@ -1,0 +1,74 @@
+{
+  "run_id": "20260506-112034-61aeed6f84ca-interactive-audit",
+  "input_hash": "61aeed6f84ca360db506c86da7eb3aebf26eac20b990ff0c9553354a1edcc863",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112034-c4e2c376\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-112034-c4e2c376\\revised.docx",
+    "request_comment": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.305741,
+      "request_unit_extraction_seconds": 6.735033,
+      "evidence_retrieval_seconds": 19.749738,
+      "ru_compliance_seconds": 6.032932,
+      "comment_compliance_seconds": 4.020947,
+      "total_seconds": 44.892126
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "reason": "old_text 与 new_text 均为‘研究问题与总体框架（待定）’，未删除占位词，也未重写为正式标题",
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）"
+        }
+      ],
+      "reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，占位词‘（待定）’仍存在，且无新增正式标题内容"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "not_complied": [
+          "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”"
+        ]
+      },
+      "reason": "RU01明确要求删除‘（待定）’并替换为正式标题，但证据SEC-3显示标题未作任何修改，两项要求均未满足。"
+    }
+  ]
+}

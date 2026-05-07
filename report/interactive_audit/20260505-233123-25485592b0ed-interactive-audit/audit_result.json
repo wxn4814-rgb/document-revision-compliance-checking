@@ -1,0 +1,81 @@
+{
+  "run_id": "20260505-233123-25485592b0ed-interactive-audit",
+  "input_hash": "25485592b0ed5b0013f79fe5025e17c4f76be5670c70ba18a10566d8547a8438",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233123-25485592b0ed-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-114658-27af096d\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-114658-27af096d\\revised.docx",
+    "request_comment": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 275,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 0,
+      "partially_complied": 0,
+      "not_complied": 1
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.327914,
+      "request_unit_extraction_seconds": 6.30607,
+      "evidence_retrieval_seconds": 24.696125,
+      "ru_compliance_seconds": 7.202672,
+      "comment_compliance_seconds": 4.529365,
+      "total_seconds": 51.105926
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233123-25485592b0ed-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233123-25485592b0ed-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233123-25485592b0ed-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233123-25485592b0ed-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-233123-25485592b0ed-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "evidence_id": "SPN-150",
+          "role": "support",
+          "reason": "old_text 与 new_text 均含 'our methond'，未发生替换",
+          "old_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；",
+          "new_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；"
+        },
+        {
+          "evidence_id": "BLK-72",
+          "role": "support",
+          "reason": "全文块中 'our methond' 在修改前后完全保留",
+          "old_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "new_text": "【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。"
+        }
+      ],
+      "reason": "所有证据均显示 old_text 和 new_text 完全一致，'our methond' 在修改前后均未变为 'our method'，无任何 rewrite 操作发生"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "not_complied": [
+          "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method"
+        ]
+      },
+      "reason": "RU01明确指出拼写错误'our methond'未被修正为'our method'，且所有证据均证实该错误依然存在。"
+    }
+  ]
+}

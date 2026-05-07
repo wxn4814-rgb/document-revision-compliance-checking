@@ -5206,6 +5206,4013 @@
         }
       ],
       "notes": []
+    },
+    "1538a315b3f2d46fc44c575e6a2feda07535de9914b13d311f87af157d667079": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "方法说明部分存在重复表达",
+        "已执行改写操作",
+        "改写后表述更自然、更具学术性"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "多处证据显示在‘方法说明部分’（如5.5节、2.2.2节）对重复表达（如‘为评估...优越性’‘对于...能够识别到’）进行了实质性改写，新文本更简洁、逻辑更清晰、符合学术表述规范。",
+      "citations": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "将‘为评估...优越性’改为‘为验证...可行性和有效性’，消除冗余并提升学术性",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "SPN-81",
+          "role": "support",
+          "reason": "将‘对于2.2.1中能够识别到的偏差模式’改为‘基于2.2.1章节中的偏差分析’，消除重复、增强严谨性",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "7f76fca98192a41dca21341b4215e4ef8bdd0742f69a11647512f448955cc5ec": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "关键变量x的定义已补充",
+        "关键变量ε₁、ε₂、y₀的术语性定义已强化"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和BLK-12在指定位置‘完美校准实验描述’中新增‘x为输入变量（包括施肥、气象等）’，明确完成对关键变量x的定义；SPN-57和BLK-13将‘两种误差’改写为‘两次校准的误差’并保持对ε₁、ε₂、y₀的解释性描述，构成对关键变量的术语性定义强化。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增x为输入变量（包括施肥、气象等）的明确定义",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "block级完整呈现x的输入变量定义及上下文",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "将‘两种误差’改为‘两次校准的误差’并保留符号解释",
+          "covered_points": [
+            "aspect",
+            "location",
+            "operation"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "block级支撑ε₁、ε₂、y₀的术语性定义强化",
+          "covered_points": [
+            "aspect",
+            "location",
+            "operation"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "cbf792610a0ba8e50072a48a0cc83ea6fbb882b8737e2537b6e97783f5e314a5": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "在完美校准实验描述中补充了数据集的定义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "两处证据均在指定位置‘完美校准实验描述’内，将原仅符号化提及的'S₁'明确定义为模拟数据集，并补充其输入变量构成（施肥、气象等）及生成逻辑，实质性满足‘补充数据集定义’请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增x为输入变量（包括施肥、气象等），明确数据集构成要素",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "系统阐明S₁为模拟数据集，含生成路径与子集抽取逻辑",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6be7258c22d6c414bc73a3acf9138dd9f69b30c1caa1e15c1e3b336e167fad09": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "伪观测数据未被给出独立、显式的定义"
+      ],
+      "missing_evidence_reason": "证据仅将'伪观测数据'作为术语用于构造ε₂并描述其作用，但未提供其全称、生成方式、数学形式或语义解释等定义性内容",
+      "explanation": "证据中'伪观测数据'仅作为已知术语用于误差公式和功能描述，未给出任何独立、显式的定义性陈述。",
+      "citations": [
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "仅将'伪观测数据'用于定义ε₂，未提供其自身定义",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "上下文说明y0不可见及ε₂用途，仍未定义'伪观测数据'本身",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "9f8ccf594db3602a18c59595eb3cc2e6a2d1a420266a728283e6f236a0b6bd7f": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "压缩重复的技术路线复述",
+        "保留必要的框架说明和章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-9显示在‘总体框架说明’位置，已删除冗长的技术路线复述段落，仅保留核心框架描述及明确章节指引（Sections 2.1-2.3）",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除了三步技术路线详细描述，保留框架主干和章节指引",
+          "covered_points": [
+            "压缩重复的技术路线复述",
+            "保留必要的框架说明和章节指引"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "a755dbad2b1d97af2c629618ecd3e80591ea289c593826f11ba624877bb5d4c3": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "主题无关性未被证实",
+        "删除范围未覆盖全文",
+        "实际修改为保留而非删除"
+      ],
+      "missing_evidence_reason": "证据BLK-9的old_text含'Detailed information refers to Sections 2.1-2.3.'，但new_text中该英文短语仍完整保留，未被删除或替换；且无其他证据显示全文范围内同类模板化英文内容已被清理。",
+      "explanation": "证据显示请求删除的模板化英文内容在new_text中依然存在，未执行删除或替换操作。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text仍保留'Detailed information refers to Sections 2.1-2.3.'，未删除或替换",
+          "covered_points": [
+            "action",
+            "target"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "5d0a6611debf3dd232c28b9b571e8edd229b38fb19c1f7d58f41ff239f824a22": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示在引言部分‘田间观测数据获取困难’原句末尾新增了文献引用[4]，直接满足补充引用要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "在‘成本高昂且周期漫长’后新增[4]，精准补充引用",
+          "covered_points": [
+            "引言部分",
+            "田间观测数据获取困难的论述",
+            "补充引用"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "整段上下文确认[4]插入于目标句子中，强化位置与操作可信度",
+          "covered_points": [
+            "引言部分",
+            "田间观测数据获取困难的论述",
+            "补充引用"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "5fbe816bab0e9f401171c96c19e82dab54325a81878a39b92c61d2ec1a56d239": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误未被修正"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 和 new_text 中仍为 'our methond'，无任何修改痕迹，无法证明已按请求改为 'our method'",
+      "explanation": "证据 SPN-150 和 BLK-72 的 old_text 与 new_text 完全一致，均保留错误拼写 'our methond'，未出现 'our method'，修改未发生。",
+      "citations": [
+        {
+          "evidence_id": "SPN-150",
+          "role": "support",
+          "reason": "old_text 和 new_text 均含 'our methond'，未修改",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-72",
+          "role": "support",
+          "reason": "上下文块中 'our methond' 未被替换",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "9a6848f3d091928e955867020008bf682621f26468d8b740b3322f718a774c6e": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "重复冒号‘：：’未被定位并删除"
+      ],
+      "missing_evidence_reason": "所有证据均未在old_text中出现‘可推导期望下界：：’或含双冒号的原始字符串，也未显示该字符串被显式删除或修正；rewrite操作仅调整连接词（如‘从而确认’→‘因此，’）和删减‘即 E₂ ≪ E₁’，但未触及请求所指的具体重复标点目标",
+      "explanation": "证据中无一处old_text包含请求指出的‘可推导期望下界：：’原文，也无任何new_text显示该双冒号被删除或修正，无法证明重复标点已被处理。",
+      "citations": [
+        {
+          "evidence_id": "SPN-134",
+          "role": "support",
+          "reason": "old_text为‘从而确认可将MRLB作为……期望下界’，不含‘：：’",
+          "covered_points": [
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "SPN-133",
+          "role": "support",
+          "reason": "old_text删去‘，即E₂≪E₁’，与‘：：’无关",
+          "covered_points": [
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-65",
+          "role": "support",
+          "reason": "old_text含单句号和单冒号，无‘：：’重复标点",
+          "covered_points": [
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "e0f014b3d51b657dce37723878866b379521a682487891c6f093a68d4e3c7de0": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "删除MRLB推导段落中重复冒号"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-73和BLK-20均显示在MRLB推导段落中，old_text含重复冒号‘：：’，new_text已删去一个冒号变为单冒号，精准满足删除多余标点的请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-73",
+          "role": "support",
+          "reason": "旧文本含‘可推导期望下界：：’，新文本改为‘可推导期望下界：’，删除一个冒号",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-20",
+          "role": "support",
+          "reason": "块级证据复现相同删除操作，确认修改发生在MRLB推导段落且仅删冗余冒号",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "bf86dacd14de98c5f9b9a19a3ab80d3a5b34119da5f4ce6225d07673803a1168": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "在Introduction首段目标句中新增文献引用[4]",
+        "修复引用编号从[3]到[5]的跳变"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3共同证明目标句已明确插入[4]，位置精准位于Introduction首段，且成功填补[3]与[5]之间的引用断层。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "目标句中新增[4]，位置与操作完全匹配",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "上下文显示[3]后接[4]再接[5]，验证编号断层已修复",
+          "covered_points": [
+            "reason",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6cec0603e467a0f3f0570262da10d0caf2f6c1a6fd5050763105dc228ebd4469": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "在Introduction首段目标句末添加[4]引用",
+        "填补[3]→[5]跳号断层"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示目标句在Introduction首段末尾新增[4]，使引用序列变为[3]→[4]→[5]，完全满足补充引用并修复跳号的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "目标句后直接插入[4]，位置精准、操作明确",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "上下文完整展示[3]→[4]→[5]连续引用序列",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b10c6ecc7029aa3d65232fcef00d86132c1d297fa3d1fcc0e4dd5189851d55ec": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_points": [
+        "location"
+      ],
+      "unsatisfied_points": [
+        "target",
+        "action"
+      ],
+      "missing_evidence_reason": "证据 BLK-8 显示 Introduction 第二段末尾未发生任何修改（edit_type=match，old_text 与 new_text 完全相同），且文本中未出现字符 'z'，无法证明该误输字符已被删除；请求要求的删除操作未被证据证实。",
+      "explanation": "证据显示目标位置未发生任何修改，且原文中无字符'z'，无法证明误输字符已被删除。",
+      "citations": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "定位准确但内容未变，未体现删除操作",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f3bcf7a36a366910d0eba81c1b0346f81ef34982bc6f298af0e8c9825062d8be": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除操作未发生"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同（edit_type=match，changed=false），未体现任何删除动作；请求明确要求删除指定英文模板段落，但证据中该段落仍完整保留在 Introduction 末尾。",
+      "explanation": "证据显示 Introduction 末尾的指定英文模板段落未被删除，old_text 与 new_text 完全一致。",
+      "citations": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "old_text 和 new_text 均包含完整模板句，未删除",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "同 SPN-46，结构块级证据确认该段落原样保留",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "004ce16a327d9a82586982dc08e26946fd26ed29d1b4f7c1de9f7ee43a494f14": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除占位词‘待定’",
+        "修改为正式标题"
+      ],
+      "missing_evidence_reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，占位词‘（待定）’仍存在，且无新增正式标题内容",
+      "explanation": "证据显示标题未被修改，‘（待定）’仍保留，未实现删除占位词和替换为正式标题的要求",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "reason": "old_text 与 new_text 均为‘研究问题与总体框架（待定）’，未删除占位词，也未重写为正式标题",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "03899847f46b8d2881c168adc46856521805af42512ca577a50e0a37718ba51e": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "重写为流程说明",
+        "提升可复现性",
+        "位于2.1.1节‘完美校准实验’段落"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12等显示段落被整体重写，新增‘设计如下’‘首先…然后…从中抽取…进行…’等显式流程连接词及输入变量、数据来源、操作细节，实质性满足‘更可复现的流程说明’要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "段落整体重写为‘设计如下’引导的结构化流程，明确步骤、变量和数据源",
+          "covered_points": [
+            "重写为流程说明",
+            "提升可复现性"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "首句由‘我们设计了’改为‘设计如下’，确立流程说明起始范式",
+          "covered_points": [
+            "重写为流程说明"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "补充‘从S₁中’‘施肥组合和规模’‘进行重复相同的校准流程’等可复现细节",
+          "covered_points": [
+            "提升可复现性"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "将‘两种误差’改为‘两次校准的误差’，强化流程时序性",
+          "covered_points": [
+            "重写为流程说明"
+          ]
+        },
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "误差定义句微调，用‘了两次校准的’凸显动作过程与阶段",
+          "covered_points": [
+            "重写为流程说明"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "60e142d6dc3362cf4272ef2174d78dcc4519f3d170e6ec7c6c14135c21d4a2f3": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "初始配置 g 在 2.1.1 节被明确定义为 𝑔∈{1,…,𝐺}",
+        "通过 rewrite 将 '对每组配置校准' 改为 '对每组配置𝑔校准'，使 g 作为语法宾语显式可指代"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据显示在请求位置 2.1.1 节中，g 被明确定义为初始校准配置且 ∈{1,…,𝐺}，并通过对宾语补全（'对每组配置𝑔校准'）实现语法层面的明确化。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "新增 '初始校准配置𝑔∈{1,…,𝐺}' 并改写为 '对每组配置𝑔校准'",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "span 级 rewrite：从 '对每组配置校准' → '对每组配置𝑔校准'，显化 g 的宾语角色",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "46a008e70dc0ff64739564002a62a9ebb29a029ed70bd92defcc6b31d2cf6a0b": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "θ₁被明确标注为'校准参数θ₁'并补充输入变量解释",
+        "θ₂在相同段落中被统一表述为'参数θ₂'且与θ₁构成平行校准语境",
+        "全部修改均发生在2.1.1节“完美校准实验”段落内"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12、SPN-53、SPN-55共同在请求位置将θ₁显式冠以'校准参数'，θ₂通过上下文并列结构和术语统一实现同等明确化，满足'明确校准参数θ₁/θ₂'的实质要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "块级重写，在2.1.1节首次引入θ₁时添加'校准参数'定语并解释其输入变量",
+          "covered_points": [
+            "θ₁明确化",
+            "位置准确"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "片段级重写，将θ₁首次出现处直接改为'校准参数θ₁'并嵌入功能说明",
+          "covered_points": [
+            "θ₁明确化",
+            "动作精准"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "片段级重写，θ₂与θ₁共现于同一校准流程，术语统一为'参数θ₂'并共享'产量函数'功能描述",
+          "covered_points": [
+            "θ₂明确化",
+            "上下文并列校准"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "91273cbc82da6c0c522a289ddd80ca4f9786b1f781c76af0d54a4153dfb13ba3": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "S₁在2.1.1节被明确定义为模拟数据集并补充输入变量含义",
+        "S₂在同段被明确定义为模拟数据集且阐明其源自S₁"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和SPN-55分别在2.1.1节对S₁、S₂执行重写，新增‘模拟数据集S₁’‘模拟数据集S₂’全称及生成逻辑，实质性满足‘明确模拟数据集S₁/S₂’请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "明确定义S₁为模拟数据集并说明x为施肥、气象等输入变量",
+          "covered_points": [
+            "S₁明确"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "明确定义S₂为模拟数据集且指出其从S₁中抽取生成",
+          "covered_points": [
+            "S₂明确"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "整段重写整合S₁/S₂定义，确保上下文完整与术语一致性",
+          "covered_points": [
+            "整体明确"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "866e4343b927f7515800fdb83418fb809ca9a99bf7c17ceb884b4d266b892baf": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "伪观测数据来源在2.1.1节被明确为S₁",
+        "来源生成方式（仿真获得）和具体构成（施肥组合和规模）均被写出"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-12与SPN-55均在2.1.1节rewrite原文，new_text中两次明确‘从S₁中抽取’并说明S₁由仿真获得，完整满足‘明确伪观测数据来源’要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "新文本明确伪观测数据‘从S₁中抽取’，并指出S₁是仿真获得的模拟数据集",
+          "covered_points": [
+            "来源"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "span级改写更早、更紧凑地写出‘从S₁中抽取’，直接指明来源",
+          "covered_points": [
+            "来源"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "e27128eb6d17c7ce1a3611cceba059a3c5edf25116448fdcee244b44e2eef33f": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "输入变量x的含义在2.1.1节段落中被明确解释为包括施肥、气象等"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和BLK-12均显示在2.1.1节段落中，new_text新增‘其中x为输入变量（包括施肥、气象等）’，直接明确输入变量x的具体含义，满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增句明确定义x为输入变量并列举其具体含义",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "块级重写包含完全相同的输入变量含义定义",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "4651ea0e37a50ae064456521520cd903fa322dbbae18ef9efb039f389c9e26e0": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "2.1.1节‘完美校准实验’段落被整体重写",
+        "流程步骤更结构化、可复现（如明确输入变量x、分步指令、术语统一）",
+        "配套误差定义段同步优化以支撑完整流程说明"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12等显示原段落已被重写为结构清晰、步骤明确、输入定义完备的流程说明，完全满足‘更可复现的流程说明’要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "整段重写为‘设计如下’引导的结构化流程，明确定义输入变量x及各步骤操作",
+          "covered_points": [
+            "target",
+            "location",
+            "action",
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "首句改为主动式流程指令‘设计如下：首先…’，增强可复现性",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "细化‘重复校准’步骤，补充‘参数𝜃₂与产量函数’等关键要素",
+          "covered_points": [
+            "target",
+            "location",
+            "action",
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "误差定义段同步重写为‘定义了两次校准的误差’，强化流程完整性",
+          "covered_points": [
+            "target",
+            "location",
+            "action",
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "误差定义处微调措辞与标点，提升流程表述一致性",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b7103d2067bec88029b740c8bcc716283ab5e438eafecde90f4f503493dcb4f4": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "初始配置 g 在 2.1.1 节被明确提及并用于动词短语 '对每组配置𝑔校准'，实现语法与语义上的显式化"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "new_text 将原句中模糊的'对每组配置校准'改为'对每组配置𝑔校准'，使符号 g 在动作中显式出现，实质性满足'明确初始配置 g'要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "将'对每组配置校准'重写为'对每组配置𝑔校准'，g 在动词短语中显式出现",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "块级改写保留并强化'对每组配置𝑔校准'，位置精准匹配 2.1.1 节",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "731526110b5a5445d2de79d10609fa2c9f54aad25692b0c9bf0514698b891b52": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "θ₁被明确称为'校准参数θ₁'",
+        "θ₂通过产量函数公式及上下文校准流程被明确其校准参数身份"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12和SPN-53将θ₁首次明确标注为'校准参数θ₁'，SPN-55将θ₂与明确产量函数绑定并置于相同校准流程中，共同实现在指定位置对θ₁/θ₂的实质性明确。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "将θ₁首次改写为'校准参数θ₁'并置于2.1.1节开头",
+          "covered_points": [
+            "θ₁明确"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "在θ₁首次出现处将其重写为'校准参数θ₁'，强化语义定义",
+          "covered_points": [
+            "θ₁明确"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "将θ₂与产量函数公式绑定，并置于重复校准流程中，明确其校准参数角色",
+          "covered_points": [
+            "θ₂明确"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "3e0ea67b178e77355e1a8ce4e6f282f09a383c51299fb0a9e572e93d4d060b69": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "S₁在2.1.1节被明确定义为仿真获得的模拟数据集",
+        "S₂在同节被明确定义为从S₁中抽取生成的模拟数据集",
+        "S₁/S₂成对、结构性地被明确，满足'明确模拟数据集 S₁/S₂'整体请求"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和SPN-55分别重写S₁、S₂生成过程，显式冠以“模拟数据集”并阐明来源；BLK-12整合二者为连贯实验设计，位置、动作、目标完全匹配。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "重写S₁生成过程，显式定义为‘仿真获得模拟数据集𝑆₁’",
+          "covered_points": [
+            "S₁明确"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "重写S₂生成过程，补全主语‘从𝑆₁中抽取’并明示‘模拟数据集𝑆₂’",
+          "covered_points": [
+            "S₂明确"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "块级改写将S₁/S₂定义整合为统一实验流程，强化系统性明确",
+          "covered_points": [
+            "S₁/S₂成对明确"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f2b6f3c29fab68d16a56d99b965ff1a124f14217a2f0a87e6b1003426bd8f461": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "伪观测数据来源在2.1.1节被明确为S₁"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12和SPN-55共同显示，原文中模糊的“从中抽取”已被重写为“从S₁中抽取”，明确指定了伪观测数据来源于模拟数据集S₁，且位置、目标、动作均严格匹配请求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "将‘从中抽取’改为‘从S₁中抽取’，明确伪观测数据来源",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "细粒度改写定义句，显式引入S₁作为数据源",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "558038f43a09e03d8cfa90085f4bca65aabbacd573af1d4409451a480f52dfbf": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "输入变量x的含义被明确定义为施肥、气象等"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和BLK-12均在2.1.1节‘完美校准实验’段落中新增‘其中x为输入变量（包括施肥、气象等）’，直接明确输入变量x的具体含义。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增‘x为输入变量（包括施肥、气象等）’明确定义含义",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "块级改写复现相同定义，确认位置与内容双重合规",
+          "covered_points": [
+            "location",
+            "target",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "88c983d4f1498bfa6e97b0ed37d38dac65bee803c2072b3dcb204b00ce6573bd": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "重复的'理论上'已被删除",
+        "改写后表述更自然且符合学术规范",
+        "修改位置精准位于2.1.1节零误差检验段落"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-68显示原句中重复的'理论上'已被删除，改写为'由于校准数据与模型自洽，理论上校准模型应能完全复现自身'，消除了语病并提升了学术表达自然性。",
+      "citations": [
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "reason": "将重复'理论上'改为'由于...理论上...'，消除冗余，提升学术自然性",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-16",
+          "role": "support",
+          "reason": "确认改写发生在2.1.1节零误差检验段落原位，上下文完整保留",
+          "covered_points": [
+            "location",
+            "target"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "bc0ef19a24282ef105e0d0c7d1a3fc55874873379a59bda0978705b24522d89f": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "两个2.2.1标题被合并",
+        "保留唯一小节标题为'2.2.1 偏差分析'"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "SEC-9将原‘2.2.1偏差刻画’重命名为‘2.2.1 偏差分析’，SEC-8删除另一‘2.2.1 偏差对象与统计显著性的统一定义’，二者共同完成‘两个2.2.1标题合并为一个清晰小节’的要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "将‘2.2.1偏差刻画’重命名为‘2.2.1 偏差分析’",
+          "covered_points": [
+            "rewrite",
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除另一‘2.2.1 偏差对象与统计显著性的统一定义’",
+          "covered_points": [
+            "delete",
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f0ddea92fcf37cb6f15cfb6959e7e045b5b0cf006d36edc2eb1ac1c5ea681405": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "两重叠内容被删除原小节标题",
+        "合并为统一新小节'2.2.1 偏差分析'",
+        "原'偏差刻画'内容重写并纳入新小节"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据显示原‘偏差对象与统计显著性的统一定义’小节被删除，原‘偏差刻画’小节被重命名并重写为‘2.2.1 偏差分析’，且其内容已整合进新小节，完全满足合并要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "原小节‘2.2.1 偏差对象与统计显著性的统一定义’被删除",
+          "covered_points": [
+            "target",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "小节标题由‘2.2.1偏差刻画’更名为‘2.2.1 偏差分析’",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-24",
+          "role": "support",
+          "reason": "原‘偏差刻画’正文内容被重写并归属至新小节‘2.2.1 偏差分析’",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SPN-77",
+          "role": "support",
+          "reason": "原‘偏差刻画’首段内容在新小节中完成术语与逻辑统一",
+          "covered_points": [
+            "target",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "02dafb58b28f85f8b1e052d9afec4dca793a462f3b882342fc5bf3ebe4b77690": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误未被修正"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 和 new_text 完全一致，'our methond' 在修改前后均未变为 'our method'，无任何 rewrite 操作发生",
+      "explanation": "证据显示修改前后均为 'our methond'，未出现 'our method'，拼写错误未被修正。",
+      "citations": [
+        {
+          "evidence_id": "SPN-150",
+          "role": "support",
+          "reason": "old_text 与 new_text 均含 'our methond'，未发生替换",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-72",
+          "role": "support",
+          "reason": "全文块中 'our methond' 在修改前后完全保留",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "065e619eb98ad653fa6f671d3071814aa927d80d1a52083d72a083546368ee8b": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "在‘研究问题与总体框架’段落内压缩了重复性流程说明"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9证据显示该段落中冗余的三步流程描述被整体删除，SPN-55和SPN-53进一步佐证局部流程语句被精简，共同证明重复性流程说明已被实质性压缩。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除整段冗余流程逻辑链（仿真→去偏→迁移）及后续展开说明",
+          "covered_points": [
+            "location",
+            "action",
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "删减‘相同施肥组合规模’等冗余限定语，实现流程描述局部压缩",
+          "covered_points": [
+            "location",
+            "action",
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "将冗长实验描述句式压缩为紧凑结构，并合并变量定义",
+          "covered_points": [
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "4cadb8b151c337c1ee7acc6ef27aa0cb750c9b9222d78e45d7e8f40fd125c31e": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "删除操作已执行",
+        "位于指定段落",
+        "被删内容确为过长的技术路线复述"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "SPN-48和BLK-9共同证明在‘研究问题与总体框架’段落中，一段含三阶段逻辑、共5句的冗余技术路线复述已被完整删除，符合请求要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "reason": "删除了5句技术路线复述原文，位于目标段落内",
+          "covered_points": [
+            "action",
+            "location",
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "新文本仅保留框架描述与参考指引，印证冗余复述被整体移除",
+          "covered_points": [
+            "action",
+            "location",
+            "target",
+            "aspect"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "655576d011829c4bdfbbfdfe65665e6a5f8d766357cd305229c35a92eac47cd8": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "总体框架说明保留",
+        "后续章节指引保留",
+        "非框架细节被删除"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-9显示在指定段落中，已删除详细逻辑链和量化方法等冗余内容，仅保留框架性描述及‘Detailed information refers to Sections 2.1-2.3’的章节指引，完全满足‘只保留总体框架说明和后续章节指引’的要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除了‘仿真内部评估→模拟数据去偏→现实域知识迁移’等细节，仅留框架描述和章节指引",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "3aaf2f425bf7eda01ed3a8f0ac270741dafa83973b4259f6b9e8edc3f1cb41a2": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用[4]"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示，引言部分原句‘获取高质量的田间观测数据通常成本高昂且周期漫长’已明确添加文献引用[4]，直接满足补充引用以支撑关键事实的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "引言中目标句末新增引用[4]",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "整段引言上下文确认目标句位置及仅在此处新增[4]",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "61a71ae7d55ee2de64c5d5a2739b63b7fef1b4be09c60a98754fd16e83f578e2": {
+      "verdict": "not_complied",
+      "confidence": 0.75,
+      "satisfied_points": [
+        "识别出模板化英文内容"
+      ],
+      "unsatisfied_points": [
+        "未删除或替换该英文内容",
+        "new_text 中仍保留 'Detailed information refers to Sections 2.1-2.3.'"
+      ],
+      "missing_evidence_reason": "证据显示 old_text 和 new_text 均包含同一句无关模板英文，且 revision_delta 的 removed_text_preview 为空、added_text_preview 为空，实际未删未改；rewrite 操作未实现主题相关替换",
+      "explanation": "new_text 仍完整保留原模板英文句，未删除也未替换为农业产量预测相关内容，请求未被满足。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text 仍含 'Detailed information refers to Sections 2.1-2.3.'，未删除或重写为农业相关内容",
+          "covered_points": [
+            "action",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "3ede420c9942eac324cbb688cb464eed598e31412413bcd611b9dd9a27d8db4d": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "压缩重复的技术路线复述",
+        "保留必要的框架说明",
+        "保留章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9 显示原文中冗余的技术路线段落被完整删除，仅保留框架主干和‘Sections 2.1–2.3’章节指引，完全满足压缩冗长性、去重、保必要框架与指引的要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除整段‘仿真内部评估→模拟数据去偏→现实域知识迁移’逻辑复述，仅留框架主干和章节指引",
+          "covered_points": [
+            "压缩重复的技术路线复述",
+            "保留必要的框架说明",
+            "保留章节指引"
+          ]
+        },
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "reason": "提供压缩前冗长原文，证实原‘总体框架说明’存在重复技术路线复述",
+          "covered_points": [
+            "总体框架说明过于冗长"
+          ]
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "reason": "确认改写后仍保留‘Detailed information refers to Sections 2.1-2.3.’这一章节指引",
+          "covered_points": [
+            "只保留必要的章节指引"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "1b5e442354631bc095ffa1f21769544158f83e78e88df29155ce21621c313c57": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "关键变量x的定义已补充",
+        "关键变量ε₁、ε₂、y₀的定义已明确并保留",
+        "所有定义均位于‘完美校准实验描述’节内"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和BLK-12在指定位置新增x的明确定义（‘x为输入变量（包括施肥、气象等）’），SPN-57和BLK-13强化ε₁、ε₂、y₀的定义表述，共同完整满足‘补充关键变量的定义’请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增x为输入变量（包括施肥、气象等）的明确定义",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "块级重写完整包含x的定义，确认结构性补充",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "将‘两种误差’改写为‘两次校准的误差’并保留全部变量定义",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "块级呈现相同误差定义增强内容，验证系统性定义补充",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "8ec33a12ecab8d798e72d43d3f511cc9bcb0bf418918f05f41a75684e83a50b6": {
+      "verdict": "complied",
+      "confidence": 0.945,
+      "satisfied_points": [
+        "在完美校准实验描述中补充了数据集S₁的定义，包括其命名、生成方式、输入变量构成及用途"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和BLK-12共同证明：在‘完美校准实验描述’位置，通过rewrite新增x的输入变量定义并明确S₁为‘模拟数据集’，完整构建了数据集的命名、生成机制、内容构成与用途，实质满足‘补充数据集的定义’请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增‘x为输入变量（包括施肥、气象等）’，明确定义数据集S₁的输入构成",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "将S₁明确称为‘模拟数据集’，并结构化描述其生成路径、内容基础与用途角色",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f3459f8fbf8912d576c9768d261d62302f49d6ab4e6ae896a41aa4916ed134f2": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "伪观测数据的定义已在完美校准实验描述中补充"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-57和BLK-13均显示在‘完美校准实验描述’位置，通过rewrite和split操作新增了‘伪观测数据’用于计算ε₂的明确语境，实质补充了其功能定义。",
+      "citations": [
+        {
+          "evidence_id": "SPN-57",
+          "role": "support",
+          "reason": "在完美校准实验描述中将‘两种误差’改为‘两次校准的误差’，并保留且强化‘伪观测数据用于计算ε₂’的定义性表述",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "块级编辑在同一位置复现并结构化呈现相同定义句，确认伪观测数据在ε₂计算中的角色被明确赋予定义地位",
+          "covered_points": [
+            "target",
+            "aspect",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "d3f267537d169baa04720bb8e3d51001501deac05f5ebb68a3632acf2796fad1": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "部分方法说明被改写",
+        "重复表达被消除",
+        "表述更自然学术化"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "多处证据显示‘方法说明部分’中存在重复表达（如‘为评估...优越性’‘能够识别到’）并被成功改写为更凝练、规范的学术表述（如‘为验证...可行性与有效性’‘基于...分析’），实质满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "‘为评估...优越性’改写为‘为验证...可行性与有效性’，消除重复动词与模糊术语",
+          "covered_points": [
+            "rewrite",
+            "remove_redundancy",
+            "academic_style"
+          ]
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "同段block级完整改写，强化指标整合与句式规范化",
+          "covered_points": [
+            "rewrite",
+            "location_context"
+          ]
+        },
+        {
+          "evidence_id": "SPN-81",
+          "role": "support",
+          "reason": "‘对于...能够识别到’改写为‘基于...分析’，消除冗余动词短语",
+          "covered_points": [
+            "rewrite",
+            "remove_redundancy"
+          ]
+        },
+        {
+          "evidence_id": "BLK-25",
+          "role": "support",
+          "reason": "对应block级改写，确认‘纠偏两步方法’升格为‘两段式纠偏方法’，术语标准化",
+          "covered_points": [
+            "rewrite",
+            "academic_style"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "8512bc4ee5996400b59c3ff1a8240372ef7cba7c5a829938ec5d89584140049c": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "未补充目标句的文献引用",
+        "引用编号跳跃问题未解决"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全未变，目标句仍无引用，且引用序列仍为[1]→[3]→[5]，无任何新增引用标记",
+      "explanation": "证据显示目标句在修改前后均无文献引用，且引用编号仍从[3]直接跳到[5]，请求未被满足。",
+      "citations": [
+        {
+          "evidence_id": "BLK-16",
+          "role": "support",
+          "reason": "Introduction首段起始结构锚点，但未含目标句或引用修改",
+          "covered_points": [
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "reason": "含现存引用[1]，但目标句未新增引用，编号跳跃未修复",
+          "covered_points": [
+            "location",
+            "aspect"
+          ]
+        },
+        {
+          "evidence_id": "BLK-18",
+          "role": "support",
+          "reason": "Introduction首段后半结构锚点，未见引用补充或文本变更",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "635f4b385e09c8f6350e78d73c5b868b925260bd2cce9e4dbf4f47fbf9bdcb20": {
+      "verdict": "not_complied",
+      "confidence": 0.3,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "target",
+        "operation"
+      ],
+      "missing_evidence_reason": "证据 BLK-69 显示 old_text 与 new_text 完全相同（'drawn in Section 6.'），未体现任何删除动作，也未出现字符 'z'，无法证明误输字符 z 已被删除",
+      "explanation": "证据显示 Introduction 第二段末尾文本未发生任何变化，且无 'z' 字符存在，不能证明请求的删除操作已执行。",
+      "citations": [
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "reason": "old_text 与 new_text 均为 'drawn in Section 6.'，无 'z' 且无删除痕迹",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "4c29456b00b0c5d39dde29d2aa69ac8db343e7af27c1d35108e257f40e580521": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除操作未发生"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同（revision_delta.changed = false），无任何删除痕迹，无法证明请求的删除动作已执行",
+      "explanation": "所有证据的 revision_delta 均显示 old_text 与 new_text 未变化，未发生删除操作。",
+      "citations": [
+        {
+          "evidence_id": "BLK-66",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全相同，未删除",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-67",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全相同，未删除",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-68",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全相同，未删除",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全相同，未删除",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "049e310d3cad958848a36f293d28372e52a0c3fb461a0f9a5478267bf0409546": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除占位词“待定”",
+        "修改为正式标题"
+      ],
+      "missing_evidence_reason": "证据SEC-3显示old_text与new_text完全相同，仍含‘（待定）’，未发生任何删除或重写操作，无法证明请求已被满足。",
+      "explanation": "证据显示标题仍为‘研究问题与总体框架（待定）’，未删除‘待定’，也未改为正式标题。",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "reason": "标题原文未变，仍含‘（待定）’占位词",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "36b140719c07866d07c51389948989b6c022c03f05c78170577bf71cd3e8e5ef": {
+      "verdict": "partially_complied",
+      "confidence": 0.87,
+      "satisfied_points": [
+        "初始配置 g",
+        "模拟数据集 S₁/S₂",
+        "伪观测数据来源"
+      ],
+      "unsatisfied_points": [
+        "校准参数 θ₁/θ₂",
+        "输入变量含义"
+      ],
+      "missing_evidence_reason": "证据中未出现 θ₁/θ₂ 的明确定义或说明，也未解释任何输入变量（如 g、S₁、S₂ 等）的数学/语义含义",
+      "explanation": "证据新增并重写了流程说明，覆盖了初始配置、S₁/S₂构造和伪观测来源，但未明确校准参数θ₁/θ₂及各输入变量的具体含义。",
+      "citations": [
+        {
+          "evidence_id": "SPN-122",
+          "role": "support",
+          "reason": "新增‘按年份分组形成初始校准配’，对应初始配置g和S₁/S₂",
+          "covered_points": [
+            "初始配置 g",
+            "模拟数据集 S₁/S₂"
+          ]
+        },
+        {
+          "evidence_id": "BLK-83",
+          "role": "support",
+          "reason": "重写为‘完美校准实验设计如下’，确立可复现流程主干",
+          "covered_points": [
+            "初始配置 g",
+            "模拟数据集 S₁/S₂"
+          ]
+        },
+        {
+          "evidence_id": "BLK-93",
+          "role": "support",
+          "reason": "引入‘确定性采样’明确伪观测数据来源",
+          "covered_points": [
+            "伪观测数据来源"
+          ]
+        },
+        {
+          "evidence_id": "SPN-141",
+          "role": "support",
+          "reason": "补全‘在相同校准条件下’这一可复现性前提",
+          "covered_points": [
+            "伪观测数据来源"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6c2f731cdb40db24904b696926da09cc8f8e9051f18e4fd2dcb8c4bca52d946f": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "删除重复冒号"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-174和BLK-121均显示在MRLB推导段落中，'可推导期望下界：：'被明确修正为'可推导期望下界：'，即删除了一个多余冒号，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-174",
+          "role": "support",
+          "reason": "old_text含'：：'，new_text变为'：'，删除一个冒号",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-121",
+          "role": "support",
+          "reason": "块级视图确认相同位置与相同删除操作",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "1c232d8622fd63536d0d101f4a80e6565c15452ff24a2f4ca92b4577c6bc10b8": {
+      "verdict": "complied",
+      "confidence": 0.975,
+      "satisfied_points": [
+        "删除重复的'理论上'，重写为更自然的学术表述"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "两处证据均显示原句中重复的'理论上'已被删除，并重写为'理论上校准模型应能完全复现自身'，语义准确、表达自然，且位于2.1.1节零误差检验段落。",
+      "citations": [
+        {
+          "evidence_id": "SPN-158",
+          "role": "support",
+          "reason": "将'自洽，理论上应完全复现自身'改为'理论上校准模型应能完全复现自身'，消除重复",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-106",
+          "role": "support",
+          "reason": "块级改写同句，保留上下文并修正'理论上'重复问题",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "d12d80c54c5b53f9b58072c09f5d2a9b05c777a25279ef2da4b768ff96efa796": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "删除一个2.2.1标题",
+        "将另一个2.2.1标题重命名为'2.2.1 偏差分析'",
+        "在2.2节内完成合并"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "SEC-8 删除了重复的'2.2.1 偏差对象与统计显著性的统一定义'，SEC-9 将另一'2.2.1 偏差刻画'重命名为'2.2.1 偏差分析'，二者共同实现标题合并与统一。",
+      "citations": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "将'2.2.1 偏差刻画'重命名为'2.2.1 偏差分析'",
+          "covered_points": [
+            "rewrite"
+          ]
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除重复的'2.2.1 偏差对象与统计显著性的统一定义'",
+          "covered_points": [
+            "delete"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "2124c6ec974903c5fd9bb773444ea7bf973956aab1dfc7a0184eeb343bb2ae9b": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误未修正"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同，'our methond' 未被改为 'our method'，无任何 rewrite 修改发生",
+      "explanation": "证据 SPN-354 和 BLK-273 均显示 old_text 与 new_text 未变化，'our methond' 仍存在，未执行请求要求的拼写修正。",
+      "citations": [
+        {
+          "evidence_id": "SPN-354",
+          "role": "support",
+          "reason": "'our methond' 在 5.5 节中未修改，old_text 与 new_text 完全一致",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-273",
+          "role": "support",
+          "reason": "块级内容中 'our methond' 保持原样，无 rewrite 操作痕迹",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "fbe8543bd03f2ffc7a5025f145b4a7562b2955e1ab9890667cd3e92b18f9bfa8": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "删除过长的技术路线复述",
+        "保留总体框架说明",
+        "保留后续章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-72直接删除了冗余技术路线复述（‘仿真内部评估→模拟数据去偏→现实域知识迁移’），BLK-71和BLK-70共同证实该段落仍完整保留总体框架说明及上下文指引。",
+      "citations": [
+        {
+          "evidence_id": "BLK-72",
+          "role": "support",
+          "reason": "删除冗余技术路线复述短语",
+          "covered_points": [
+            "delete"
+          ]
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "保留总体框架说明（偏差分析、纠正、迁移、预测流程）",
+          "covered_points": [
+            "retain_framework"
+          ]
+        },
+        {
+          "evidence_id": "BLK-70",
+          "role": "support",
+          "reason": "保留段落起始语境，支撑章节指引连贯性",
+          "covered_points": [
+            "retain_guidance_context"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b735aa38005c4108fb44656645596cd85515f18b34c10417e8aa4d79b494ec55": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-34和BLK-20均显示在引言部分原句‘田间观测数据通常成本高昂且周期漫长’后新增了文献引用[4]，实质性满足‘补充引用’以支撑该关键事实的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-34",
+          "role": "support",
+          "reason": "在引言中‘田间观测数据通常成本高昂且周期漫长’后插入[4]",
+          "covered_points": [
+            "location",
+            "target",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-20",
+          "role": "support",
+          "reason": "同位置同内容改写，确认添加[4]操作真实发生",
+          "covered_points": [
+            "location",
+            "target",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "fbde927e26f563b5b36029b2ae4cd74ecd1c5310c2692561514040e1a8714a68": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "压缩重复的技术路线复述",
+        "只保留必要的框架说明和章节指引"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全未变（edit_type=match, changed=false），未体现任何压缩、删减或重写操作，无法证明冗长性已改善",
+      "explanation": "证据显示‘总体框架说明’段落未作任何修改，仍保留完整技术路线复述，未实现压缩冗余内容的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-107",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全相同，未压缩重复技术路线",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "块级内容未变更，仍含‘偏差分析→纠正→迁移→预测’完整流程复述",
+          "covered_points": [
+            "target"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "4bd774ef9f42cbd470c70a60e9e1f4cb46f5f37ec10fdacae17594b5255cb031": {
+      "verdict": "not_complied",
+      "confidence": 0.75,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "关键变量、数据集、伪观测数据的定义"
+      ],
+      "missing_evidence_reason": "证据仅新增‘完美校准实验设计如下：...’这一泛化开头，未明确定义关键变量、数据集或伪观测数据的具体含义、组成或生成方式",
+      "explanation": "new_text仅以‘设计如下’引出流程性描述，未给出关键变量、数据集和伪观测数据各自的明确定义",
+      "citations": [
+        {
+          "evidence_id": "SPN-122",
+          "role": "support",
+          "reason": "仅新增实验设计开头句，未定义关键变量、数据集或伪观测数据",
+          "covered_points": [
+            "target",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-83",
+          "role": "support",
+          "reason": "重写后仍止步于流程描述，缺乏三类要素的明确定义",
+          "covered_points": [
+            "target",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f6f797fff305343fd9bda9498ebd5be2eff2327c3a4ab0534a73d1bbe2b18b13": {
+      "verdict": "complied",
+      "confidence": 0.92,
+      "satisfied_points": [
+        "方法说明中重复表达被识别并改写",
+        "多处改写均提升学术自然度"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "四条证据均显示对方法说明类文本执行了rewrite操作，且改写后语句更简洁、主谓完整、逻辑直述，实质性满足‘消除重复表达、改写为更自然的学术表述’要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-36",
+          "role": "support",
+          "reason": "‘样本条件下’补全为‘在小样本条件下’，消除缺主语和状语不完整问题",
+          "covered_points": [
+            "方法说明改写"
+          ]
+        },
+        {
+          "evidence_id": "BLK-21",
+          "role": "support",
+          "reason": "与SPN-36同源，确认Introduction中方法背景陈述被精炼改写",
+          "covered_points": [
+            "方法说明改写"
+          ]
+        },
+        {
+          "evidence_id": "BLK-231",
+          "role": "support",
+          "reason": "删去冗余因果句‘由于篇幅限制’，改为紧凑学术表达‘如表3所示’",
+          "covered_points": [
+            "重复表达消除"
+          ]
+        },
+        {
+          "evidence_id": "BLK-267",
+          "role": "support",
+          "reason": "整合割裂句式，将‘方法进行对比（见表5）。评价指标：采用…’合并为连贯学术句",
+          "covered_points": [
+            "方法说明自然化"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "487b470219160eb8474fc80c8a5565db755a546bad394440dea24317ff177867": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "目标句未添加引用",
+        "引用编号断续问题未修复"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全未变，且三块内容中均不包含请求的目标句“获取高质量的田间观测数据通常成本高昂且周期漫长”，也无任何新增引用；无法证明该论断已被补充文献引用。",
+      "explanation": "证据中未出现目标句，且 old_text 与 new_text 均无变化，未见任何新增引用，无法证明已按请求补充文献引用。",
+      "citations": [
+        {
+          "evidence_id": "BLK-16",
+          "role": "support",
+          "reason": "位于Introduction首段起始位置，但未含目标句及引用",
+          "covered_points": [
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-17",
+          "role": "support",
+          "reason": "含[1]引用但未覆盖目标句，且未体现[3]→[5]跳号修复",
+          "covered_points": [
+            "location",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-18",
+          "role": "support",
+          "reason": "延续首段论述但无目标句和引用修改痕迹",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "9814f566cf5e6d33ccb615061bc983b4cf8b60a3101dfafea0c078893f58940c": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除操作未发生"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同（changed=false, old_equals_new=true），无任何删除痕迹；请求明确要求删除，但证据仅证明该模板段落仍完整保留在 Introduction 末尾。",
+      "explanation": "所有证据的 revision_delta 均为 unchanged，证明请求删除的英文模板段落未被移除。",
+      "citations": [
+        {
+          "evidence_id": "BLK-66",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全一致，未删除 'energy performance certificate for buildings' 相关内容",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-67",
+          "role": "support",
+          "reason": "old_text 与 new_text 相同，'Energy modeling / optimization problem' 模板句仍存在",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-68",
+          "role": "support",
+          "reason": "含 'Section 4' 的模板预告句未被删改",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "reason": "收尾句 'drawn in Section 6.' 仍原样保留",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "32de60d2604ad968068dd12d9df75aaacf307835324a55e11f659869b84d460b": {
+      "verdict": "not_complied",
+      "confidence": 0.2,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除占位词‘待定’",
+        "修改为正式标题"
+      ],
+      "missing_evidence_reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，占位词‘待定’仍存在，且无新标题内容",
+      "explanation": "证据显示标题未作任何修改，‘（待定）’仍保留在新文本中，未删除也未替换为正式标题。",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "contradict",
+          "reason": "old_text 与 new_text 完全一致，未删除‘待定’，也未重写标题",
+          "covered_points": [
+            "delete",
+            "rewrite"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "28b9fabad2626b3e72a31e83246347b70f5774d5a10a8516437af97e4e898d2d": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "重写为可复现流程说明",
+        "明确初始配置g",
+        "明确校准参数θ₁/θ₂作用域",
+        "明确模拟数据集S₁/S₂",
+        "明确伪观测数据来源",
+        "明确输入变量含义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据组共同构成对‘完美校准实验’段落的实质性重写，新增流程导引句、分组逻辑、确定性采样机制及参数作用域约束，完整覆盖请求所列6项可复现性要素。",
+      "citations": [
+        {
+          "evidence_id": "SPN-122",
+          "role": "support",
+          "reason": "新增流程起始句‘完美校准实验设计如下’并列举分组与初始配置",
+          "covered_points": [
+            "重写为可复现流程说明",
+            "明确初始配置g",
+            "明确模拟数据集S₁/S₂"
+          ]
+        },
+        {
+          "evidence_id": "BLK-83",
+          "role": "support",
+          "reason": "完整呈现重写后流程文本，强化初始配置与S₁/S₂可追溯性",
+          "covered_points": [
+            "重写为可复现流程说明",
+            "明确初始配置g",
+            "明确模拟数据集S₁/S₂"
+          ]
+        },
+        {
+          "evidence_id": "BLK-93",
+          "role": "support",
+          "reason": "将‘观测噪声’改写为‘由确定性采样获得，不含观测噪声’，明确定义伪观测来源与输入变量含义",
+          "covered_points": [
+            "伪观测数据来源",
+            "输入变量含义"
+          ]
+        },
+        {
+          "evidence_id": "SPN-141",
+          "role": "support",
+          "reason": "新增‘在相同校准条件下’短语，界定θ₁/θ₂的作用场景",
+          "covered_points": [
+            "校准参数θ₁/θ₂作用域"
+          ]
+        },
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "reason": "重复强调‘确定性采样’，冗余强化伪观测数据来源的确定性",
+          "covered_points": [
+            "伪观测数据来源"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6aef97d41fedfa0b6bb821a0df03f2022b14533eb9602f0ed4007c5663d06fe7": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "删除重复冒号"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-174和BLK-121均显示在MRLB推导段落中，'可推导期望下界：：'已明确修改为'可推导期望下界：'，冗余冒号被删除，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-174",
+          "role": "support",
+          "reason": "old_text含'：：'，new_text变为单个'：'，删除一个冒号",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-121",
+          "role": "support",
+          "reason": "块级视图复现相同删除操作，强化位置与操作准确性",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "a423f902adfd82bd2a42f34db3a192b1e88518e771f856a685177638301f066f": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "重复的'理论上'已被删除",
+        "改写后表述更自然、符合学术规范",
+        "修改位置精准位于2.1.1节零误差检验段落",
+        "执行了rewrite操作"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-158和BLK-106均显示原句'自洽，理论上应完全复现自身'被重写为'理论上校准模型应能完全复现自身'，消除了'理论上'重复，且语言更自然、学术性更强。",
+      "citations": [
+        {
+          "evidence_id": "SPN-158",
+          "role": "support",
+          "reason": "span级重写：'自洽，理论上应完全复现自身' → '理论上校准模型应能完全复现自身'，消除重复并提升学术性",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-106",
+          "role": "support",
+          "reason": "block级重写，上下文完整保留，确认同一位置完成去重与学术化改写",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "fa1c86cda9b4f4b148b88c5b6ce1ed0f8eda65c35ad74d85145acacfb5929068": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "两个2.2.1标题之一被删除",
+        "另一2.2.1标题重命名为'2.2.1 偏差分析'",
+        "2.2节标题同步升维为'偏差分析与门控纠偏'以统合内容"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SEC-8显示原‘2.2.1 偏差对象与统计显著性的统一定义’被完整删除，SEC-9显示‘2.2.1 偏差刻画’已重命名为‘2.2.1 偏差分析’，且SEC-7证实2.2节标题同步更新为‘偏差分析与门控纠偏’，三者共同构成对重复标题与内容重叠的实质性合并整改。",
+      "citations": [
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除原2.2.1小节‘偏差对象与统计显著性的统一定义’",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "将‘2.2.1 偏差刻画’重命名为‘2.2.1 偏差分析’",
+          "covered_points": [
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SEC-7",
+          "role": "support",
+          "reason": "2.2节标题整体更新为‘偏差分析与门控纠偏’",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "ea61af3459389557978760baa64cd3b9fd367001c62803ac2d057b3c308e1dc5": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误 'our methond' 未被修改为 'our method'"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 和 new_text 完全一致，edit_type=match 且 revision_delta.changed=false，未发生 rewrite 操作",
+      "explanation": "证据 SPN-354 和 BLK-273 均显示 'our methond' 在新旧文本中完全未变，未执行请求要求的拼写修正。",
+      "citations": [
+        {
+          "evidence_id": "SPN-354",
+          "role": "support",
+          "reason": "'our methond' 在新旧文本中完全相同，未修改",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-273",
+          "role": "support",
+          "reason": "块级内容未变，'our methond' 仍存在且未更正",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b9ee73a3f5415603766a421541119642f3e5be09012083ff8a1f5d4150267296": {
+      "verdict": "partially_complied",
+      "confidence": 0.85,
+      "satisfied_points": [
+        "删除一处过长技术路线复述（'仿真内部评估→模拟数据去偏→现实域知识迁移'）"
+      ],
+      "unsatisfied_points": [
+        "未压缩'包含偏差分析、纠正、迁移、预测的完整流程'等冗余流程说明；未体现'只保留总体框架说明和后续章节指引'的新增内容"
+      ],
+      "missing_evidence_reason": null,
+      "explanation": "仅删除一处技术路线复述，但段落中仍存在其他冗余流程描述（如'完整流程'句），且未见新增总体框架概括或章节指引内容。",
+      "citations": [
+        {
+          "evidence_id": "BLK-72",
+          "role": "support",
+          "reason": "删除'仿真内部评估→模拟数据去偏→现实域知识迁移'逻辑链",
+          "covered_points": [
+            "delete"
+          ]
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "'包含偏差分析、纠正、迁移、预测的完整流程'仍原样保留",
+          "covered_points": [
+            "redundant_process_remaining"
+          ]
+        },
+        {
+          "evidence_id": "BLK-70",
+          "role": "support",
+          "reason": "'机理驱'起始句未修改，冗余流程框架未被压缩",
+          "covered_points": [
+            "redundant_framework_unchanged"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b1456c6d8d22bf247a5a6d698026a3468c8b7d2cb4ad3c9feb1fabb52aa1154c": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-34和BLK-20均显示在引言部分原句‘田间观测数据通常成本高昂且周期漫长’后新增了文献引用[4]，直接满足‘补充引用’以支撑该关键事实的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-34",
+          "role": "support",
+          "reason": "在‘田间观测数据通常成本高昂且周期漫长’后新增[4]",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        },
+        {
+          "evidence_id": "BLK-20",
+          "role": "support",
+          "reason": "block级改写确认同一位置新增[4]，上下文完整",
+          "covered_points": [
+            "target",
+            "location",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f187c9d407d2789cc063be4305f0410661aef1d20ff7de9e83896f3a72126d2f": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "模板化英文内容未被删除或替换"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全一致（revision_delta.changed = false），无任何删除或重写操作痕迹，无法证明请求已执行",
+      "explanation": "所有证据中 old_text 与 new_text 完全相同，未发生删除或替换，请求未被满足。",
+      "citations": [
+        {
+          "evidence_id": "SPN-1",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全一致，未删除或替换",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-1",
+          "role": "support",
+          "reason": "block级内容未改动，模板化表述依然存在",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SPN-20",
+          "role": "support",
+          "reason": "未完成句及术语堆砌仍保留，无修改",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-13",
+          "role": "support",
+          "reason": "block级上下文完整保留，模板化特征未消除",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SPN-8",
+          "role": "support",
+          "reason": "孤立模板结语句未被删改",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-5",
+          "role": "support",
+          "reason": "截断式套话内容原样保留",
+          "covered_points": [
+            "target"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "37c357e0c35b94bf3332f7ce24944a88f45b19c3471f1dd761fd6ebf86237c06": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "压缩重复的技术路线复述",
+        "只保留必要的框架说明和章节指引"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全未变（edit_type=match, changed=false），无任何删减、重写或精简操作痕迹，无法证明冗长性问题已被处理",
+      "explanation": "证据显示原文未作任何修改，仍保留完整技术路线复述，未实现压缩冗余内容的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-107",
+          "role": "support",
+          "reason": "old_text与new_text完全相同，未压缩重复技术路线",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "edit_type为match，无删减或重写，冗长性未改善",
+          "covered_points": [
+            "target"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "bf87b83149b7fe43f5731e83c3b748087e0ffca9ffd7d07cd52ebd269d1e9583": {
+      "verdict": "partially_complied",
+      "confidence": 0.85,
+      "satisfied_points": [
+        "启动了完美校准实验的结构化描述"
+      ],
+      "unsatisfied_points": [
+        "未明确定义关键变量、数据集、伪观测数据三者中的任一定义"
+      ],
+      "missing_evidence_reason": "证据仅新增‘设计如下’引导句并重写开头，但new_text中未出现任何术语的明确定义（如全称、构成、数学形式或语义解释），无法证明‘补充定义’这一核心要求已满足",
+      "explanation": "证据仅引入实验设计流程，未对关键变量、数据集或伪观测数据给出任何明确定义，不满足请求中‘补充定义’的核心要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-122",
+          "role": "support",
+          "reason": "新增‘完美校准实验设计如下：...’起始句，启动描述但未含定义",
+          "covered_points": [
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "BLK-83",
+          "role": "support",
+          "reason": "将原句重写为‘设计如下’，提升表述清晰性但仍未提供三类定义",
+          "covered_points": [
+            "target",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "1e1aa66cfa7fd201c4033479a29fc6a4a549dffb3cfe41b4a34cadefd37568f5": {
+      "verdict": "complied",
+      "confidence": 0.93,
+      "satisfied_points": [
+        "部分方法说明的重复表达被识别并改写",
+        "改写后表述更自然、符合学术规范"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "四条证据均显示对‘部分方法说明’中存在重复表达的句子进行了实质性重写，显著提升学术自然性，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-36",
+          "role": "support",
+          "reason": "引言中‘样本条件下’改为‘在小样本条件下’，消除冗余、增强学术自然性",
+          "covered_points": [
+            "部分方法说明",
+            "改写为更自然的学术表述"
+          ]
+        },
+        {
+          "evidence_id": "BLK-21",
+          "role": "support",
+          "reason": "同SPN-36的块级视图，确认方法说明段落重写发生且有效",
+          "covered_points": [
+            "部分方法说明",
+            "改写为更自然的学术表述"
+          ]
+        },
+        {
+          "evidence_id": "BLK-231",
+          "role": "support",
+          "reason": "合并割裂句式，消除‘由于篇幅限制’冗余，提升连贯性与学术性",
+          "covered_points": [
+            "重复表达",
+            "改写为更自然的学术表述"
+          ]
+        },
+        {
+          "evidence_id": "BLK-267",
+          "role": "support",
+          "reason": "整合分句为单句，使方法对比描述更符合中文科技论文表达习惯",
+          "covered_points": [
+            "部分方法说明",
+            "改写为更自然的学术表述"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "949356f4a318ef799640071cf5aef30c0169d6dc0c8f8ed83a9a16116f9f78ee": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "在Introduction首段目标句末添加[4]引用",
+        "填补[3]到[5]之间的编号断层"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示目标句末明确新增[4]，位于Introduction首段，成功补充引用并消除[3]→[5]的跳号问题。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "目标句后插入[4]，位置精准、操作明确",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "上下文块级视图确认同一位置新增[4]",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "04dc3507fc7d419c7dfa0c8d799e76a846626ee46b24b0ab281027cbda8d913e": {
+      "verdict": "not_complied",
+      "confidence": 0.34,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "误输入字符 z 是否存在并被删除"
+      ],
+      "missing_evidence_reason": "证据 BLK-8 显示 Introduction 第二段末尾内容未变（edit_type=match，old_equals_new=true），但未提供该位置是否存在字符 'z' 的信息，也无任何删除操作痕迹；请求要求删除特定字符，而证据既未证实 'z' 存在，也未显示其被移除，无法证明请求满足。",
+      "explanation": "证据仅确认位置匹配且文本未变，但未显示‘z’是否存在或已被删除，无法证明删除操作完成。",
+      "citations": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "位置匹配但内容未变，未体现字符 z 的存在或删除",
+          "covered_points": [
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "20393fcfa023954606edc3e08604457bceb57c8923afa7b21b0f87d6c7e22799": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除操作未发生"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同（edit_type=match，changed=false），目标段落仍完整保留在 Introduction 末尾，无任何删除或改写痕迹。",
+      "explanation": "证据显示请求删除的英文模板段落仍在 Introduction 末尾原样存在，未发生任何删除操作。",
+      "citations": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "old_text 与 new_text 完全一致，目标段落未被删除",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "span 级文本完全匹配且未变更，证实删除操作未执行",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": [
+        "仅定位到待删内容不等于已删除；compliance 要求实质修改完成"
+      ]
+    },
+    "c78d76b1aea3fc56d1383859bd1362b03dc26c5504728b7cd6e9e1d3c34a3118": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除占位词‘待定’",
+        "修改为正式标题"
+      ],
+      "missing_evidence_reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，占位词‘（待定）’仍存在，且无新增正式标题内容",
+      "explanation": "证据显示标题未作任何修改，‘（待定）’仍保留在新文本中，未删除也未替换为正式标题。",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "contradict",
+          "reason": "old_text 与 new_text 均为‘2. 研究问题与总体框架（待定）’，未删除‘待定’且未改写",
+          "covered_points": [
+            "delete",
+            "rewrite"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f025456f76983c5545ad9a0ec0f265364561d9c5b1d563a69b445f5a0dff5f9f": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "初始配置g",
+        "校准参数θ₁/θ₂",
+        "模拟数据集S₁/S₂",
+        "伪观测数据来源",
+        "输入变量含义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-12和SPN-53明确新增并定义了g、θ₁/θ₂、S₁/S₂、伪观测数据来源（从S₁抽取）及输入变量含义（施肥、气象等），完整满足重写为可复现流程说明的要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "新增‘其中□为输入变量（包括施肥、气象等）’，明确定义输入变量含义，并完整呈现g、θ₁、S₁、伪观测来源、θ₂、S₂",
+          "covered_points": [
+            "初始配置g",
+            "校准参数θ₁/θ₂",
+            "模拟数据集S₁/S₂",
+            "伪观测数据来源",
+            "输入变量含义"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "起始句重写为‘完美校准实验设计如下’，同步补全θ₁和输入变量定义，强化流程性与要素完整性",
+          "covered_points": [
+            "校准参数θ₁/θ₂",
+            "输入变量含义"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "bb61463f6ea46fa683d9090869b5e32a2039458b427293faf2f08f95ddd4c848": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_points": [
+        "删除重复冒号"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据 SPN-76 和 BLK-25 均显示在 MRLB 推导段落中，原错误字符串“可推导期望下界：：”被明确修改为“可推导期望下界：”，冗余冒号已被删除，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-76",
+          "role": "support",
+          "reason": "old_text 含‘可推导期望下界：：’，new_text 改为‘可推导期望下界：’，删除一个冒号",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-25",
+          "role": "support",
+          "reason": "同 SPN-76，block 粒度确认同一位置完成重复冒号删除",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "04c2d4613d47a4873bd1587edbd2d54814dd8e8bfd9bf34b34a76c302f926578": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_points": [
+        "删除‘理论上’重复",
+        "改写为更自然的学术表述"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-68和BLK-18均显示原句中重复的‘理论上，因’被删去，改写为‘由于校准数据与模型自洽，理论上校准模型应能完全复现自身’，消除了重复且符合学术表达规范。",
+      "citations": [
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "reason": "span级精确rewrite：删除重复‘理论上，因’，新增‘由于...校准模型应能’",
+          "covered_points": [
+            "删除‘理论上’重复",
+            "改写为更自然的学术表述"
+          ]
+        },
+        {
+          "evidence_id": "BLK-18",
+          "role": "support",
+          "reason": "块级上下文验证改写句位于2.1.1节零误差检验段落中",
+          "covered_points": [
+            "位置准确"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "66c840a5e431d4142c9571aefcf517f2a3698089ad5c0ea16a184cbd69798da5": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "删除重复的2.2.1标题",
+        "将剩余2.2.1标题重命名为'偏差分析'"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SEC-8删除了冗余的'2.2.1 偏差对象与统计显著性的统一定义'，SEC-9将另一处'2.2.1 偏差刻画'重命名为'2.2.1 偏差分析'，共同完成合并为单一清晰小节的要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "将'2.2.1 偏差刻画'重命名为'2.2.1 偏差分析'",
+          "covered_points": [
+            "rewrite"
+          ]
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除冗余的'2.2.1 偏差对象与统计显著性的统一定义'",
+          "covered_points": [
+            "delete"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "144c17ead4954854ee635aa05b5f0f585d131429b29ec1c8f7ba4391b1d5775c": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误未被修正"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 和 new_text 中仍为 'our methond'，无任何 rewrite 修改痕迹，无法证明已更正为 'our method'",
+      "explanation": "证据 SPN-152 和 BLK-68 均显示 old_text 与 new_text 完全相同，仍为 'our methond'，未执行请求要求的拼写修正。",
+      "citations": [
+        {
+          "evidence_id": "SPN-152",
+          "role": "support",
+          "reason": "old_text 和 new_text 均为 'our methond）> S1-F > ...'，未修改",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-68",
+          "role": "support",
+          "reason": "上下文段落中 'our methond' 在 old_text 和 new_text 中均未变更",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "1143ab7dc26c5294392cc32119548bc26601498d47a2477afccb722e0f6aab95": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "删除过长的技术路线复述",
+        "压缩重复性流程说明",
+        "保留总体框架说明和后续章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9证据显示已删除冗长技术路线描述，仅保留框架概述与章节指引；SPN-79进一步压缩子节内重复流程说明，共同满足RU全部要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除‘仿真内部评估→模拟数据去偏→现实域知识迁移’全流程复述，仅留框架概述和Sections 2.1–2.3指引",
+          "covered_points": [
+            "delete",
+            "retain overall framework",
+            "subsequent chapter guidance"
+          ]
+        },
+        {
+          "evidence_id": "SPN-79",
+          "role": "support",
+          "reason": "压缩偏差分析子节中冗余因果链，简化为规律刻画与干预目的导向表述",
+          "covered_points": [
+            "compress repetitive process description"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "fe95c05a46956752be0116471fc0bec980201ce7443013b4734b9c5af08231f2": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用",
+        "避免关键事实缺少来源支撑"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示在引言部分原句‘获取高质量的田间观测数据通常成本高昂且周期漫长’后明确添加了文献引用[4]，直接满足补充来源支撑的关键要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "在目标句末尾新增[4]，精准实现引用补充",
+          "covered_points": [
+            "action",
+            "target",
+            "location",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "整段上下文确认该引用添加位于引言，且服务于支撑关键事实",
+          "covered_points": [
+            "location",
+            "target",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "0f64e885b1ada7f5fc3f2c60de6efb916a44526138bd08086b7b7d873a75b754": {
+      "verdict": "not_complied",
+      "confidence": 0.71,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除或替换所有无关模板化英文内容"
+      ],
+      "missing_evidence_reason": "仅BLK-9显示删除一处模板句'Detailed information refers to Sections 2.1-2.3.'，但RU要求处理的是复数形式的'文中仍有……内容'（隐含多处），且证据未证明其他同类内容已被清除；new_text中该句仍完整保留，实际未被删除",
+      "explanation": "证据BLK-9的new_text仍包含原模板句，未实现删除，且RU指向多处无关内容，单点操作无法证明整体满足。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text中仍保留'Detailed information refers to Sections 2.1-2.3.'，未删除",
+          "covered_points": [
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "2963391b0c348d4c8b6d1baacf0ec4b33db35facc3e16c40b6bacb9feccd111c": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "压缩重复技术路线复述",
+        "保留必要框架说明",
+        "保留章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9显示old_text中冗余技术路线被大幅删减，new_text仅保留框架主干和明确章节指引，完全满足请求要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "rewrite操作删除大段技术路线复述，仅留框架主干与'Sections 2.1-2.3'指引",
+          "covered_points": [
+            "压缩重复技术路线复述",
+            "保留必要框架说明",
+            "保留章节指引"
+          ]
+        },
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "reason": "保留的框架主干句体现必要框架说明",
+          "covered_points": [
+            "保留必要框架说明"
+          ]
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "reason": "'Detailed information refers to Sections 2.1-2.3.'即所要求的章节指引",
+          "covered_points": [
+            "保留章节指引"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "5f63b1e4b5b56a62a1c958785a9a512d304115f178b688e4ea91978d816f0761": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "关键变量定义",
+        "数据集定义",
+        "伪观测数据定义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12和SPN-53在完美校准实验描述中新增了输入变量（施肥、气象等）的明确定义，并保留且澄清了数据集（□₁, □₂）和伪观测数据的生成逻辑，完整满足请求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "新增‘其中□为输入变量（包括施肥、气象等）’并明确□₁、□₂及伪观测数据生成过程",
+          "covered_points": [
+            "关键变量定义",
+            "数据集定义",
+            "伪观测数据定义"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "精准插入输入变量定义短语，与BLK-12协同覆盖全部三项定义要求",
+          "covered_points": [
+            "关键变量定义"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "c2fb398c7ce3b75a12e6529b9101478b7d6e78a00c9b71ed07daad30ebb4f7fd": {
+      "verdict": "complied",
+      "confidence": 0.93,
+      "satisfied_points": [
+        "部分方法说明被改写",
+        "重复表达被消除",
+        "学术表述更自然"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "SPN-135和BLK-61在3.3节将冗余句式‘由于篇幅限制，表3给出了主要结果’精炼为‘主要结果如表3所示’；SPN-147和BLK-66在5.5节将碎片化的方法描述整合为连贯学术句式，实质性满足‘改写为更自然的学术表述’要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-135",
+          "role": "support",
+          "reason": "删去冗余短语‘由于篇幅限制’，合并为自然学术表达‘主要结果如表3所示’",
+          "covered_points": [
+            "部分方法说明被改写",
+            "重复表达被消除",
+            "学术表述更自然"
+          ]
+        },
+        {
+          "evidence_id": "BLK-61",
+          "role": "support",
+          "reason": "块级确认同一处方法说明的冗余删除与句式整合",
+          "covered_points": [
+            "部分方法说明被改写",
+            "重复表达被消除"
+          ]
+        },
+        {
+          "evidence_id": "SPN-147",
+          "role": "support",
+          "reason": "将评估目的、指标、结果引用三部分整合为单句，消除‘评估...优越性’‘评价指标：采用...’等重复结构",
+          "covered_points": [
+            "部分方法说明被改写",
+            "重复表达被消除",
+            "学术表述更自然"
+          ]
+        },
+        {
+          "evidence_id": "BLK-66",
+          "role": "support",
+          "reason": "块级验证5.5节方法描述的整体性重写与学术化提升",
+          "covered_points": [
+            "部分方法说明被改写",
+            "学术表述更自然"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "92d0e6f6e4b316c6f4be576234ead3a31fd004850e8a0348f48bff102ace9bc7": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "在Introduction首段目标句末添加[4]引用",
+        "修复引用编号从[3]到[5]的跳号问题"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3共同证明目标句已在Introduction首段末尾新增[4]，使引用序列变为[3]→[4]→[5]，完全满足补充引用并避免跳号的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "目标句末尾插入[4]，完成文献引用补充",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "上下文显示引用编号由[3]→[5]变为[3]→[4]→[5]",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "69ab566d863bdd37af64b99c92a721afee59cfb39b7f27204dc8efa88f5d8ec3": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除操作未发生"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同，未发生删除；请求明确要求删除指定英文模板段落，但修改增量为零，无法证明该操作已执行。",
+      "explanation": "证据显示 old_text 和 new_text 完全一致，目标模板内容仍完整保留，删除操作未发生。",
+      "citations": [
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "old_text 与 new_text 相同，未删除模板段落",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "block 级别未发生任何修改，模板内容仍在",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "e3ebfbb7b23f35f63b87fe1c1999a8dc86259d33135122707496e42f303828d4": {
+      "verdict": "not_complied",
+      "confidence": 0.2,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除占位词‘待定’",
+        "修改为正式标题"
+      ],
+      "missing_evidence_reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，无法证明占位词已被删除或标题已重写为正式形式",
+      "explanation": "证据显示标题未改动，仍含‘（待定）’，未满足删除占位词及改为正式标题的要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "contradict",
+          "reason": "标题原文未变，仍保留‘（待定）’",
+          "covered_points": [
+            "删除占位词‘待定’",
+            "修改为正式标题"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "00e821497523284fcbc896a33f368f696e26de27164b7dabe495c12b654b353c": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "初始配置 g",
+        "校准参数 θ₁/θ₂",
+        "模拟数据集 S₁/S₂",
+        "伪观测数据来源",
+        "输入变量含义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-12 和 SPN-53 明确在 2.1.1 节重写段落，新增并明确定义了 g、θ₁/θ₂、S₁/S₂、伪观测数据来源及输入变量（施肥、气象等）含义，全部五项要求均被实质满足。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "完整重写段落，明确列出初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义",
+          "covered_points": [
+            "初始配置 g",
+            "校准参数 θ₁/θ₂",
+            "模拟数据集 S₁/S₂",
+            "伪观测数据来源",
+            "输入变量含义"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "补充说明‘□为输入变量（包括施肥、气象等）’，强化输入变量语义和 g、θ₁ 表述",
+          "covered_points": [
+            "输入变量含义",
+            "初始配置 g",
+            "校准参数 θ₁/θ₂"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "ea17812711fdbe2351b2dee6a9b9f6c05831190e6df01af61b1dfb20c77ce52d": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_points": [
+        "删除MRLB推导段落中重复冒号"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-76和BLK-25均显示在MRLB推导段落中，old_text含双冒号“：：”，new_text已精准删除一个冒号变为单冒号“：”，完全满足删除多余标点的请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-76",
+          "role": "support",
+          "reason": "old_text含‘可推导期望下界：：’，new_text改为‘可推导期望下界：’，删除一个冒号",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-25",
+          "role": "support",
+          "reason": "同位置块级证据，old_text与new_text一致修正双冒号为单冒号",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "dbf8729ed4a99ae09786ede51c931595d4ae5751694daa9c5963da240f62de9d": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_points": [
+        "重复的'理论上'被删除",
+        "改写为更自然的学术表达"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-68和BLK-18均显示原句中重复的'理论上'已被删除，并重写为'由于校准数据与模型自洽，理论上校准模型应能完全复现自身'，消除了语病且符合学术表达规范。",
+      "citations": [
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "reason": "原句'理论上，因...理论上应...'改为'由于...理论上校准模型应能...'，消除重复并提升学术性",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-18",
+          "role": "support",
+          "reason": "上下文段落中同一句子被同步重写，确认修改发生在2.1.1节零误差检验段落内",
+          "covered_points": [
+            "location",
+            "target",
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "6d55732e364faeaf54e3a145a7d3dc16adbab19e39bffbf04a85c46f9bbebe3f": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "两个2.2.1标题已合并",
+        "新小节标题为'2.2.1 偏差分析'",
+        "删除冗余标题'2.2.1 偏差对象与统计显著性的统一定义'"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SEC-8显示原‘2.2.1 偏差对象与统计显著性的统一定义’被删除，SEC-9显示原‘2.2.1 偏差刻画’重命名为‘2.2.1 偏差分析’，二者共同完成合并为唯一小节的要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "将‘2.2.1 偏差刻画’重命名为‘2.2.1 偏差分析’",
+          "covered_points": [
+            "action",
+            "location",
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除冗余标题‘2.2.1 偏差对象与统计显著性的统一定义’",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "41422411438a4eaf65417ce84988f8416a5c89e1b3839a369152e8cdddb7caa8": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误 'our methond' 未被修正为 'our method'"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全一致，'our methond' 未被改写，且 revision_delta 明确标注 changed=false、old_equals_new=true",
+      "explanation": "证据 SPN-152 和 BLK-68 均显示 'our methond' 在 5.5 节中未被修改，仍保留拼写错误。",
+      "citations": [
+        {
+          "evidence_id": "SPN-152",
+          "role": "support",
+          "reason": "'our methond' 未改动，revision_delta.changed=false",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-68",
+          "role": "support",
+          "reason": "整段含 'our methond' 的文本完全未变",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "0b1e8d28c75ad3c16cb762aa3bb8f4e23985eb9f43c68a1f608ba3421925f87d": {
+      "verdict": "complied",
+      "confidence": 0.94,
+      "satisfied_points": [
+        "删除过长的技术路线复述",
+        "压缩重复性流程说明",
+        "只保留总体框架说明和后续章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9 明确显示在目标段落中删除了冗长技术流程复述，仅保留框架图引用与章节指引；SPN-79 进一步佐证该段内对冗余技术推演的压缩改写。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除完整技术流程推进描述，仅保留框架图引用和‘Detailed information refers to Sections 2.1-2.3’",
+          "covered_points": [
+            "delete",
+            "rewrite",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SPN-79",
+          "role": "support",
+          "reason": "删减未决表述与冗长因果链，浓缩为偏差规律刻画与门控纠偏的简洁陈述",
+          "covered_points": [
+            "rewrite",
+            "compress"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "025b357c645fc9ffe31b26bbbb8c1a5f2b217e9dfacc568e461bee5dac11f92a": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示在引言部分原句‘获取高质量的田间观测数据通常成本高昂且周期漫长’末尾新增了引用标记[4]，实质性满足补充文献支撑的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "在目标句末添加[4]，完成引言中关键事实的引用补充",
+          "covered_points": [
+            "引言部分",
+            "田间观测数据获取困难的论述",
+            "补充引用"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "同一引言节块级上下文中，相同目标句后明确添加[4]，强化引用补充的可靠性",
+          "covered_points": [
+            "引言部分",
+            "田间观测数据获取困难的论述",
+            "补充引用"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "079f1b0b776624a28ed914c7fb4b15f6e02ccec86b61563e8ae5c2e5430cde22": {
+      "verdict": "not_complied",
+      "confidence": 0.72,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除或替换所有无关模板化英文内容"
+      ],
+      "missing_evidence_reason": "证据仅显示删除了'Detailed information refers to Sections 2.1-2.3.'一句，但RU要求处理的是复数形式的'模板化英文内容'（隐含不止一处），且未证明其余无关英文内容已被清除或重写；new_text中该句仍完整保留，实际未被删除",
+      "explanation": "证据显示old_text含无关英文句，但new_text中该句依然存在，未被删除或替换，请求未满足。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "contradict",
+          "reason": "new_text仍保留'Detailed information refers to Sections 2.1-2.3.'，未删除或替换",
+          "covered_points": [
+            "action"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "77599f721fad971123452845023ab786f59c4b9bd52dd68bc99775bddc037245": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "压缩重复的技术路线复述",
+        "保留必要的框架说明",
+        "保留章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9 的 rewrite 明确删除了冗长的技术路线复述，保留了框架主干和 'Detailed information refers to Sections 2.1-2.3.' 这一章节指引，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "old_text 包含完整技术路线复述，new_text 删除该部分仅留框架主干+章节指引",
+          "covered_points": [
+            "压缩重复的技术路线复述",
+            "保留必要的框架说明",
+            "保留章节指引"
+          ]
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "reason": "被保留的 'Detailed information refers to Sections 2.1-2.3.' 直接体现章节指引的保留",
+          "covered_points": [
+            "保留章节指引"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "0d50fd42196d8082972db3ce591165764db6ff47dbae256e78d2a4c2de0bf4f3": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "关键变量定义已补充（输入变量含施肥、气象等）",
+        "伪观测数据定义已补充（从□₁中抽取同施肥组合和规模的子集）"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-53和BLK-12均在‘完美校准实验’描述中新增了关键变量和伪观测数据的明确定义，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "新增‘□为输入变量（包括施肥、气象等）’定义关键变量",
+          "covered_points": [
+            "关键变量定义"
+          ]
+        },
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "明确定义伪观测数据为‘从□₁中抽取同施肥组合和规模的子集’",
+          "covered_points": [
+            "伪观测数据定义"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b40b1f631b02a1ae6b336ec65d24ea04b28f311ef0c2892b03babf44e25821de": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "方法说明被改写",
+        "重复表达被消除",
+        "学术自然度提升"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-147和BLK-66均显示‘方法说明’段落被系统性重写，消除了‘评估优越性’等重复表述，整合为更连贯、严谨、自然的学术句式。",
+      "citations": [
+        {
+          "evidence_id": "SPN-147",
+          "role": "support",
+          "reason": "将‘评估优越性’改为‘验证可行性和有效性’，整合指标与对比描述，消除分句重复",
+          "covered_points": [
+            "方法说明被改写",
+            "重复表达被消除"
+          ]
+        },
+        {
+          "evidence_id": "BLK-66",
+          "role": "support",
+          "reason": "整段方法说明重构，统一逻辑主干，删除冗余标点与断句，增强学术连贯性",
+          "covered_points": [
+            "方法说明被改写",
+            "学术自然度提升"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "516813b7682bfc35e7b08a205b028ae5c3d7436dc3a0e5ead034aee5a5f2168a": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_points": [
+        "在Introduction首段目标句末添加文献引用[4]",
+        "填补[3]到[5]之间的编号断层"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3共同证明已在目标句末准确添加[4]，既满足补充引用要求，又修复了[3]→[5]的编号跳跃。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "在目标句末新增[4]，直接补充文献引用",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "上下文显示[4]插入后引用序列为[3],[4],[5]，消除断层",
+          "covered_points": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "55b9e4ac451bb82a2ad16580010381e588f569e31e92769cf2fc76b5f319460b": {
+      "verdict": "complied",
+      "confidence": 0.92,
+      "satisfied_points": [
+        "删除 Introduction 第二段末尾的字符 z"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据 SPN-31 明确显示在 Introduction 第二段末尾（blk_3）删除了字符 'z'，完全满足删除误输字符的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-31",
+          "role": "support",
+          "reason": "在 Introduction 第二段末尾精准删除字符 'z'",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b1ab965aea726f66c37af23629e4be852db6abafd1dccdfcf6858b3d8ff8aeb6": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除操作未发生"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同，未发生删除；请求明确要求删除该模板段落，但证据中无任何编辑增量证明其已被移除",
+      "explanation": "证据显示 Introduction 末尾该英文模板段落未被删除，old_text 与 new_text 完全一致，删除操作未执行。",
+      "citations": [
+        {
+          "evidence_id": "BLK-8",
+          "role": "support",
+          "reason": "old_text 与 new_text 相同，未删除目标段落",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "SPN-46",
+          "role": "support",
+          "reason": "span 级内容完全匹配且未改动，证实删除未发生",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "f947169f3bb4e78bcf886c0e6ce96cc6b6455fd4d9ce9b9cf38dd8b235cc07d8": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "删除占位词‘待定’",
+        "修改为正式标题"
+      ],
+      "missing_evidence_reason": "证据 SEC-3 显示 old_text 与 new_text 完全相同，未发生任何修改，占位词‘（待定）’仍存在，未被删除，也未重写为正式标题",
+      "explanation": "证据显示标题未作任何修改，‘（待定）’仍保留在新文本中，请求的核心操作未被执行。",
+      "citations": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "reason": "old_text 与 new_text 均为‘2. 研究问题与总体框架（待定）’，无删除或重写痕迹",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "8a951e3d8fc65bcdf442a139e565a015d34778a1d1948ef64afa149e9ed64b71": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_points": [
+        "初始配置 g",
+        "校准参数 θ₁/θ₂",
+        "模拟数据集 S₁/S₂",
+        "伪观测数据来源",
+        "输入变量含义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据BLK-12完整重写了2.1.1节段落，明确给出g∈{1,…,G}、θ₁/θ₂的校准角色、S₁/S₂生成路径、伪观测“从S₁中抽取”、x为施肥/气象等输入变量，全部满足请求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "完整重写段落，明确定义g、θ₁/θ₂、S₁/S₂、伪观测来源及x的含义",
+          "covered_points": [
+            "初始配置 g",
+            "校准参数 θ₁/θ₂",
+            "模拟数据集 S₁/S₂",
+            "伪观测数据来源",
+            "输入变量含义"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "显式定义g∈{1,…,G}并说明x为施肥、气象等输入变量",
+          "covered_points": [
+            "初始配置 g",
+            "输入变量含义"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "明确伪观测“从S₁中抽取”并补全“模拟数据集S₂”",
+          "covered_points": [
+            "伪观测数据来源",
+            "模拟数据集 S₁/S₂"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "777f75aa7346c8cb309f7eaf6f8591b8b6af6800789426b69577fecc2861d1a0": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "删除重复冒号",
+        "位置在MRLB推导段落",
+        "目标文本‘可推导期望下界：：’被精确修正"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-76和BLK-25均显示原句‘可推导期望下界：：’中一个多余冒号被删除，变为‘可推导期望下界：’，精准满足删除重复标点的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-76",
+          "role": "support",
+          "reason": "old_text含‘：：’，new_text变为单个‘：’，明确删除一个冒号",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-25",
+          "role": "support",
+          "reason": "块级证据复现相同修改，确认MRLB推导段落内标点已修正",
+          "covered_points": [
+            "location",
+            "operation",
+            "target"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "2f8be8dd2be4f68f149ba83668f8ac4036785a46324304ee54024f3ce8190569": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "重复的'理论上'已被删除",
+        "改写后表述更自然、符合学术规范"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-68显示原句中重复的'理论上'已被删去，改写为'由于校准数据与模型自洽，理论上校准模型应能完全复现自身'，消除了语病且提升了学术表达自然度。",
+      "citations": [
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "reason": "将重复'理论上'删除并重写为更自然的学术句式",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "8ebe7595d80d0a5fdb7bbfb8e90be495f050acfd4f86eeb3c3a497bbc53a4274": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "两个2.2.1小节标题被合并",
+        "新小节标题统一为'2.2.1 偏差分析'",
+        "操作覆盖2.2节内结构"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "SEC-9将原'2.2.1 偏差刻画'重命名为'2.2.1 偏差分析'，SEC-8删除另一处'2.2.1 偏差对象与统计显著性的统一定义'，二者共同完成合并为单一清晰小节的要求。",
+      "citations": [
+        {
+          "evidence_id": "SEC-9",
+          "role": "support",
+          "reason": "小节标题由'偏差刻画'重命名为'偏差分析'，位置精准匹配2.2.1",
+          "covered_points": [
+            "action",
+            "location",
+            "target"
+          ]
+        },
+        {
+          "evidence_id": "SEC-8",
+          "role": "support",
+          "reason": "删除冗余的'偏差对象与统计显著性的统一定义'小节标题",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "e22ef34e877c1699db648b5a0beb57be4ff4afb85a8a093ab30bb683d202f888": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_points": [],
+      "unsatisfied_points": [
+        "拼写错误未修正"
+      ],
+      "missing_evidence_reason": "所有证据均显示 old_text 与 new_text 完全相同，'our methond' 未被改为 'our method'，无任何 rewrite 操作发生",
+      "explanation": "证据 SPN-151 和 BLK-71 均显示 old_text 与 new_text 完全一致，'our methond' 未被修改为 'our method'，请求未被满足。",
+      "citations": [
+        {
+          "evidence_id": "SPN-151",
+          "role": "support",
+          "reason": "'our methond' 在 5.5 节未改动，edit_type=match，revision_delta.changed=false",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-71",
+          "role": "support",
+          "reason": "同一语义块中 'our methond' 完全保留，未出现 'our method' 替换",
+          "covered_points": [
+            "target",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "a3ba2fb47743cb9af77222e9b9dbc9dce5960c71b065e58dea5cef9a212506fe": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_points": [
+        "删除过长的技术路线复述",
+        "压缩重复性流程说明",
+        "只保留总体框架说明和后续章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-9证据显示在指定段落中已删除冗长技术路线复述，仅保留框架概述与章节指引；其余证据共同支持对重复性流程的压缩改写，全部子要求均被实质满足。",
+      "citations": [
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "删除完整技术路线流程描述，仅保留框架概述和'Detailed information refers to Sections 2.1-2.3'章节指引",
+          "covered_points": [
+            "删除过长的技术路线复述",
+            "只保留总体框架说明和后续章节指引"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "将'重复相同校准流程'精简为'进行重复相同的校准流程'，实现重复性流程说明压缩",
+          "covered_points": [
+            "压缩重复性流程说明"
+          ]
+        },
+        {
+          "evidence_id": "SPN-80",
+          "role": "support",
+          "reason": "拆分冗长技术句，删减'仍待研究'等弱化表述，强化偏差规律刻画，压缩冗余解释",
+          "covered_points": [
+            "压缩重复性流程说明"
+          ]
+        },
+        {
+          "evidence_id": "BLK-29",
+          "role": "support",
+          "reason": "同SPN-80，以块级改写确认对冗余技术表述的系统性压缩与逻辑重组",
+          "covered_points": [
+            "压缩重复性流程说明"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "71836147ffe918154426c68a91c9417840bbfcdb4ccc6ff91e3777bed01935b1": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "引言部分",
+        "田间观测数据获取困难的论述",
+        "补充引用",
+        "避免关键事实缺少来源支撑"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-18和BLK-3均显示在引言部分‘田间观测数据获取困难’句末明确添加了文献引用[4]，直接满足补充来源支撑的关键要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-18",
+          "role": "support",
+          "reason": "在‘田间观测数据获取困难’句末添加[4]，实现精准位置引用补充",
+          "covered_points": [
+            "location",
+            "target",
+            "action",
+            "reason"
+          ]
+        },
+        {
+          "evidence_id": "BLK-3",
+          "role": "support",
+          "reason": "块级上下文确认[4]完整嵌入原句且未脱离语境，强化引用有效性",
+          "covered_points": [
+            "location",
+            "target",
+            "action",
+            "reason"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "3e8c2a822102f90720ff94c68a5833e4a07b857bbdcebea542d20ba3b88f327a": {
+      "verdict": "complied",
+      "confidence": 0.92,
+      "satisfied_points": [
+        "删除模板化英文内容",
+        "位置在全文范围内",
+        "动作符合'删除或替换'要求"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-48和BLK-9共同证明原文中‘Detailed information refers to Sections 2.1-2.3.’这一与农业产量预测无关的模板化英文内容已被删除，满足RU对删除或替换的要求。",
+      "citations": [
+        {
+          "evidence_id": "SPN-48",
+          "role": "support",
+          "reason": "明确执行delete操作，移除孤立模板化英文短语",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        },
+        {
+          "evidence_id": "BLK-9",
+          "role": "support",
+          "reason": "block级视图证实该英文为嵌入中文段落的无关模板句并被整体移除",
+          "covered_points": [
+            "target",
+            "action",
+            "location"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "1c880f6e6aeb17dbab1e861c58e5dea685f9813c3a2dd5409f49f07b77e2ee46": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_points": [
+        "压缩重复的技术路线复述",
+        "保留必要的框架说明和章节指引"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据显示在‘总体框架说明’节内，对技术路线复述段落进行了整体重写，删减冗余引导语、合并重复流程、精炼表述，同时保留了必要解释性内容，实质满足压缩冗余并保留必要的要求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "整体重写技术路线复述段落，删减‘为在小样本下分析系统偏差，我们设计了’等冗余引导语",
+          "covered_points": [
+            "压缩重复的技术路线复述"
+          ]
+        },
+        {
+          "evidence_id": "SPN-53",
+          "role": "support",
+          "reason": "删减冗余引导语，精炼为主动式技术陈述",
+          "covered_points": [
+            "压缩重复的技术路线复述"
+          ]
+        },
+        {
+          "evidence_id": "SPN-55",
+          "role": "support",
+          "reason": "细化术语并补充必要衔接逻辑，体现精细化压缩",
+          "covered_points": [
+            "压缩重复的技术路线复述"
+          ]
+        },
+        {
+          "evidence_id": "SPN-56",
+          "role": "support",
+          "reason": "保留‘因伪观测数据由模型自身生成…’等必要解释性句子，印证‘只保留必要’",
+          "covered_points": [
+            "保留必要的框架说明和章节指引"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "b7d6c25ab14c21a87dc7234fbbe92ce1e57a2c44071855bc9f491ce02153e9ca": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_points": [
+        "关键变量定义",
+        "数据集定义",
+        "伪观测数据定义"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "BLK-12在指定位置系统性新增了关键变量（x、θ₁等）、数据集（S₁、S₂等）和伪观测数据（明确定义其构造方式）的显式定义，完全满足请求。",
+      "citations": [
+        {
+          "evidence_id": "BLK-12",
+          "role": "support",
+          "reason": "明确定义关键变量x、θ₁、θ₂等，数据集S₁、S₂、真实田间数据，及伪观测数据为S₁中抽取的同施肥组合子集",
+          "covered_points": [
+            "关键变量定义",
+            "数据集定义",
+            "伪观测数据定义"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "3eb7808a1ff8120ca705ddd9927af3bbf5005049baa60b13a2a9764c919d7e3b": {
+      "verdict": "complied",
+      "confidence": 0.91,
+      "satisfied_points": [
+        "部分方法说明被改写",
+        "重复表达被消除",
+        "表述更自然学术化"
+      ],
+      "unsatisfied_points": [],
+      "missing_evidence_reason": null,
+      "explanation": "证据SPN-146和BLK-69均显示在'方法说明部分'对冗余句式（如'为评估...优越性'→'为为验证...可行性与有效性'）执行rewrite，整合分散指标描述，形成更紧凑自然的学术表达。",
+      "citations": [
+        {
+          "evidence_id": "SPN-146",
+          "role": "support",
+          "reason": "将'评估优越性'和'评价指标：采用...'合并为'在四类指标上进行对比'，消除重复",
+          "covered_points": [
+            "部分方法说明被改写",
+            "重复表达被消除",
+            "表述更自然学术化"
+          ]
+        },
+        {
+          "evidence_id": "BLK-69",
+          "role": "support",
+          "reason": "完整段落级rewrite，统一句式结构，删除冗余动词和分句，提升学术表达连贯性",
+          "covered_points": [
+            "部分方法说明被改写",
+            "重复表达被消除",
+            "表述更自然学术化"
+          ]
+        }
+      ],
+      "notes": []
     }
   }
 }

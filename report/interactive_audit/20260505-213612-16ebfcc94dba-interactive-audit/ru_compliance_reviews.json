@@ -1,49 +1,47 @@
 {
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\revised.docx",
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115530-1dce2ee5\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115530-1dce2ee5\\revised.docx",
     "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213612-16ebfcc94dba-interactive-audit\\request_units.json",
     "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213612-16ebfcc94dba-interactive-audit\\retrieved_evidence_units.json"
   },
   "note": "Compact human-review report over compliance-gate decisions.",
   "summary": {
-    "total_requests": 2,
+    "total_requests": 1,
     "complied": 1,
     "partially_complied": 0,
-    "not_complied": 1
+    "not_complied": 0
   },
   "reviews": [
     {
       "request_id": "C01-RU01",
-      "request_text": "总体框架说明过于冗长，应压缩重复的技术路线复述",
+      "request_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引",
       "verdict": "complied",
-      "confidence": 0.65,
-      "evidence": [
-        {
-          "evidence_id": "BLK-12",
-          "role": "support",
-          "reason": "删除冗余引导句，精炼技术路线描述，revision_delta显示净文本减少",
-          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
-          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。"
-        }
-      ],
-      "reason": "证据BLK-12位于‘总体框架说明’，old_text中含冗余引导句‘为在小样本下分析系统偏差，我们设计了’，new_text将其压缩为‘设计如下’并删减冗余表述，实质性压缩了重复技术路线复述。"
-    },
-    {
-      "request_id": "C01-RU02",
-      "request_text": "只保留必要的框架说明和章节指引",
-      "verdict": "not_complied",
       "confidence": 0.95,
       "evidence": [
         {
           "evidence_id": "BLK-9",
-          "role": "contradict",
-          "reason": "声称删除的内容仍在修订文本中：Detailed information refers to Sections",
+          "role": "support",
+          "reason": "删除整段‘仿真内部评估→模拟数据去偏→现实域知识迁移’逻辑复述，仅留框架主干和章节指引",
           "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
           "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3."
+        },
+        {
+          "evidence_id": "SPN-47",
+          "role": "support",
+          "reason": "提供压缩前冗长原文，证实原‘总体框架说明’存在重复技术路线复述",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。"
+        },
+        {
+          "evidence_id": "SPN-49",
+          "role": "support",
+          "reason": "确认改写后仍保留‘Detailed information refers to Sections 2.1-2.3.’这一章节指引",
+          "old_text": "Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "Detailed information refers to Sections 2.1-2.3."
         }
       ],
-      "reason": "证据声称删除的内容仍出现在 new_text 中：Detailed information refers to Sections 2.1-2.3，无法证明请求已满足。"
+      "reason": "BLK-9 显示原文中冗余的技术路线段落被完整删除，仅保留框架主干和‘Sections 2.1–2.3’章节指引，完全满足压缩冗长性、去重、保必要框架与指引的要求。"
     }
   ]
 }

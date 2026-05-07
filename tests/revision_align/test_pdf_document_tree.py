@@ -21,9 +21,6 @@ fitz = pytest.importorskip("fitz")
 def pdf_tmp_dir():
     base = Path(__file__).resolve().parent / ".tmp_pdf_document_tree"
     base.mkdir(parents=True, exist_ok=True)
-    for child in base.iterdir():
-        if child.is_dir():
-            _rmtree_retry(child)
     run_dir = base / uuid.uuid4().hex
     run_dir.mkdir(parents=True, exist_ok=True)
     try:
@@ -33,7 +30,7 @@ def pdf_tmp_dir():
 
 
 def _rmtree_retry(path: Path) -> None:
-    for attempt in range(10):
+    for attempt in range(2):
         try:
             gc.collect()
             shutil.rmtree(path)
@@ -41,9 +38,9 @@ def _rmtree_retry(path: Path) -> None:
         except FileNotFoundError:
             return
         except (OSError, PermissionError):
-            if attempt == 9:
+            if attempt == 1:
                 return
-            time.sleep(0.25)
+            time.sleep(0.05)
 
 
 def _write_sample_pdf(path, body_sentence: str) -> None:

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "request_comment": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+      "target": {
+        "text_source": "“研究问题与总体框架（待定）”",
+        "target_explicit": "研究问题与总体框架（待定）",
+        "target_resolved": null,
+        "aspect_text": "正式标题"
+      },
+      "action": {
+        "text_source": "修改为正式标题，删除占位词“待定”",
+        "suggestion_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "章节标题",
+        "location_explicit": null,
+        "location_resolved": [
+          "章节标题"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

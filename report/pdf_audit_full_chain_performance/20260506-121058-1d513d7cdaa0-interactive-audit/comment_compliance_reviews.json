@@ -1,0 +1,45 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\original.pdf",
+    "revised_docx": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\revised.pdf",
+    "request_units_file": "D:\\pycharmProjects\\report\\pdf_audit_full_chain_performance\\20260506-121058-1d513d7cdaa0-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\pdf_audit_full_chain_performance\\20260506-121058-1d513d7cdaa0-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。\n\n\n删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。\n\n\n删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。\n\n\n将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。\n\n\n2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。\n\n\nMRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。\n\n2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。\n\n\n2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。\n\n\n5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method\n\n\n“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。\n\n\n\n引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。\n\n文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。\n\n总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。\n\n完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。\n\n部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "satisfied": [
+          "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。",
+          "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+          "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。",
+          "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
+          "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+          "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+          "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
+          "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
+          "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+          "部分方法说明存在重复表达，应改写为更自然的学术表述。"
+        ],
+        "not_complied": [
+          "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。",
+          "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+          "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+          "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+          "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。"
+        ]
+      },
+      "reason": "多个关键请求（如删除误输字符z、删除无关英文模板、修改占位标题、修正拼写错误、清理模板化内容）均未落实，存在多个不可忽略的未满足项。"
+    }
+  ]
+}

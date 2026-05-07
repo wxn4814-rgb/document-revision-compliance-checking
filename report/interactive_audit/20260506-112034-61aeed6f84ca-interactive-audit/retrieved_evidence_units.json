@@ -1,0 +1,65 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260506-112034-61aeed6f84ca-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+      "relevant_evidence_count": 1,
+      "support_evidence_ids": [
+        "SEC-3"
+      ],
+      "contradict_evidence_ids": [],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Exact match of the requested section title '研究问题与总体框架（待定）' at structural section level; confirms presence and location of the target string to be rewritten.",
+          "selection_reason": "SEC-3 is the only candidate with structural_location alignment (section-level) matching the RU's explicit location '章节标题' and contains the exact target text '研究问题与总体框架（待定）'. It directly grounds both target and location — required hard filters. All other candidates are block/span-level and lack structural_location flag, so they fail location filter despite textual relevance.",
+          "sufficiency": "partial",
+          "confidence": 0.78
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "role": "support",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.781055,
+          "covered_slots": [
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "old_id": "sec_body_2",
+          "new_id": "sec_body_2",
+          "old_text": "研究问题与总体框架（待定）",
+          "new_text": "研究问题与总体框架（待定）",
+          "old_path": [
+            "研究问题与总体框架（待定）"
+          ],
+          "new_path": [
+            "研究问题与总体框架（待定）"
+          ]
+        }
+      ]
+    }
+  ]
+}

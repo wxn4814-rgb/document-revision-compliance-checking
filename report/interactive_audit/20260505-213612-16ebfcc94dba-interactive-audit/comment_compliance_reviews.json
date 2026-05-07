@@ -1,32 +1,29 @@
 {
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\revised.docx",
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115530-1dce2ee5\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115530-1dce2ee5\\revised.docx",
     "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213612-16ebfcc94dba-interactive-audit\\request_units.json",
     "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213612-16ebfcc94dba-interactive-audit\\retrieved_evidence_units.json"
   },
   "note": "Compact human-review report over comment-level compliance decisions.",
   "summary": {
     "total_comments": 1,
-    "complied": 0,
+    "complied": 1,
     "partially_complied": 0,
-    "not_complied": 1
+    "not_complied": 0
   },
   "reviews": [
     {
       "comment_id": "C01",
       "comment_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
-      "verdict": "not_complied",
-      "confidence": 0.8,
+      "verdict": "complied",
+      "confidence": 0.95,
       "ru_status": {
         "satisfied": [
-          "总体框架说明过于冗长，应压缩重复的技术路线复述"
-        ],
-        "not_complied": [
-          "只保留必要的框架说明和章节指引"
+          "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引"
         ]
       },
-      "reason": "C01-RU02明确要求只保留必要的框架说明和章节指引，但证据BLK-9显示冗余的章节指引仍保留在新文本中，未被删除。"
+      "reason": "唯一RU请求点已全部满足，冗余技术路线被删除，仅保留必要框架和章节指引。"
     }
   ]
 }

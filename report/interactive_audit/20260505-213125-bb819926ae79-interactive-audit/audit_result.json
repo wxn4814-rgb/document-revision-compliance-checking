@@ -3,9 +3,9 @@
   "input_hash": "bb819926ae793f2a6575a29aaaadc603dda3d7a90f1fff1c9d8fd558c3c4596c",
   "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-213125-bb819926ae79-interactive-audit",
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-211755-8966cd16\\revised.docx",
-    "request_comment": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。\n"
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115209-2ed13498\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115209-2ed13498\\revised.docx",
+    "request_comment": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。"
   },
   "summary": {
     "request_units": 1,
@@ -24,12 +24,12 @@
       "not_complied": 0
     },
     "timings": {
-      "alignment_and_eu_generation_seconds": 9.345196,
-      "request_unit_extraction_seconds": 6.383239,
-      "evidence_retrieval_seconds": 26.809488,
-      "ru_compliance_seconds": 6.805466,
-      "comment_compliance_seconds": 3.960235,
-      "total_seconds": 53.370571
+      "alignment_and_eu_generation_seconds": 8.282203,
+      "request_unit_extraction_seconds": 6.202092,
+      "evidence_retrieval_seconds": 24.978226,
+      "ru_compliance_seconds": 6.439762,
+      "comment_compliance_seconds": 4.273645,
+      "total_seconds": 50.217777
     }
   },
   "reports": {
@@ -44,24 +44,24 @@
       "request_id": "C01-RU01",
       "request_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑",
       "verdict": "complied",
-      "confidence": 0.98,
+      "confidence": 0.97,
       "evidence": [
         {
           "evidence_id": "SPN-18",
           "role": "support",
-          "reason": "在‘田间观测数据获取困难’句末新增[4]，完成引用补充",
+          "reason": "引言中目标句末新增引用[4]",
           "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
           "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。"
         },
         {
           "evidence_id": "BLK-3",
           "role": "support",
-          "reason": "块级上下文确认同一位置新增[4]，强化引言部分引用补充的可靠性",
+          "reason": "整段引言上下文确认目标句位置及仅在此处新增[4]",
           "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
           "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。"
         }
       ],
-      "reason": "证据SPN-18和BLK-3均显示在引言部分‘田间观测数据获取困难’句末新增引用标记[4]，直接满足补充引用以支撑关键事实的要求。"
+      "reason": "证据SPN-18和BLK-3均显示，引言部分原句‘获取高质量的田间观测数据通常成本高昂且周期漫长’已明确添加文献引用[4]，直接满足补充引用以支撑关键事实的要求。"
     }
   ],
   "comment_reviews": [
@@ -69,13 +69,13 @@
       "comment_id": "C01",
       "comment_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
       "verdict": "complied",
-      "confidence": 0.98,
+      "confidence": 0.97,
       "ru_status": {
         "satisfied": [
           "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑"
         ]
       },
-      "reason": "唯一RU请求点已全部满足，引言中‘田间观测数据获取困难’句末已添加引用标记[4]，关键事实获得来源支撑。"
+      "reason": "唯一RU（C01-RU01）已完全满足，引言中关于田间观测数据获取困难的论述已补充引用[4]。"
     }
   ]
 }

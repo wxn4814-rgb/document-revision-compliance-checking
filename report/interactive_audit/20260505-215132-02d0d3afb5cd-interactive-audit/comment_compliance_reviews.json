@@ -1,7 +1,7 @@
 {
   "source": {
-    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-215132-2e129f3f\\origin.docx",
-    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260505-215132-2e129f3f\\revised.docx",
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115812-97c9584b\\origin.docx",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260506-115812-97c9584b\\revised.docx",
     "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215132-02d0d3afb5cd-interactive-audit\\request_units.json",
     "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260505-215132-02d0d3afb5cd-interactive-audit\\retrieved_evidence_units.json"
   },
@@ -17,7 +17,7 @@
       "comment_id": "C01",
       "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
       "verdict": "complied",
-      "confidence": 0.95,
+      "confidence": 0.945,
       "ru_status": {
         "satisfied": [
           "完美校准实验描述还不够清楚，应补充关键变量的定义",
@@ -25,7 +25,7 @@
           "完美校准实验描述还不够清楚，应补充伪观测数据的定义"
         ]
       },
-      "reason": "三个RU（关键变量、数据集、伪观测数据）均被明确满足，无任何未满足请求点。"
+      "reason": "三个RU（关键变量、数据集、伪观测数据的定义）均被明确满足，无任何未满足请求点。"
     }
   ]
 }
