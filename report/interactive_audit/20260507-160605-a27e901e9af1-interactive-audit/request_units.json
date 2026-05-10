@@ -1,0 +1,70 @@
+{
+  "source": {
+    "request_comment": "门控纠偏实验需要更严谨的消融和安慰剂对照说明"
+  },
+  "counts": {
+    "request_units": 2
+  },
+  "request_units": [
+    {
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "target": {
+        "text_source": "门控纠偏实验",
+        "target_explicit": "门控纠偏实验",
+        "target_resolved": null,
+        "aspect_text": "消融说明"
+      },
+      "action": {
+        "text_source": "需要更严谨的",
+        "suggestion_text": "门控纠偏实验需要更严谨的消融说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "门控纠偏实验"
+        ]
+      },
+      "reasons": [
+        "当前消融说明不够严谨"
+      ],
+      "comment_id": "C01",
+      "comment_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "target": {
+        "text_source": "门控纠偏实验",
+        "target_explicit": "门控纠偏实验",
+        "target_resolved": null,
+        "aspect_text": "安慰剂对照说明"
+      },
+      "action": {
+        "text_source": "需要更严谨的",
+        "suggestion_text": "门控纠偏实验需要更严谨的安慰剂对照说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "门控纠偏实验"
+        ]
+      },
+      "reasons": [
+        "当前安慰剂对照说明不够严谨"
+      ],
+      "comment_id": "C01",
+      "comment_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "request_id": "C01-RU02"
+    }
+  ]
+}

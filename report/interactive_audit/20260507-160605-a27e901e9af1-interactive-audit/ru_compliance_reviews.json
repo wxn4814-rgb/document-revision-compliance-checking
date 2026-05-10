@@ -1,0 +1,63 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-161534-22daee7e\\origin.pdf",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-161534-22daee7e\\revised.pdf",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-160605-a27e901e9af1-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-160605-a27e901e9af1-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 2,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "evidence": [
+        {
+          "evidence_id": "SPN-137",
+          "role": "contradict",
+          "reason": "仅删除括号注释，未补充消融或安慰剂对照的严谨性说明",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性："
+        },
+        {
+          "evidence_id": "BLK-62",
+          "role": "contradict",
+          "reason": "同SPN-137，仅移除‘（见新表）’，无严谨性增强内容",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性："
+        }
+      ],
+      "reason": "证据仅删除了括号注释'（见新表）'，未新增或重写消融设计逻辑、对照组设置依据、统计方法或结果解读等体现'更严谨'的实质性内容"
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "verdict": "complied",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "SPN-137",
+          "role": "support",
+          "reason": "删去'(见新表)'，消除模糊指引，增强方法描述严谨性",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性："
+        },
+        {
+          "evidence_id": "SPN-140",
+          "role": "support",
+          "reason": "新增'（不包括扰乱对照组SYs）'，精确限定安慰剂对照操作范围",
+          "old_text": " 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": " 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。"
+        }
+      ],
+      "reason": "两处改写均在'门控纠偏实验'对应章节（3.4节）内，分别删去模糊引用'(见新表)'并限定安慰剂对照适用范围，实质性提升了安慰剂对照说明的严谨性。"
+    }
+  ]
+}

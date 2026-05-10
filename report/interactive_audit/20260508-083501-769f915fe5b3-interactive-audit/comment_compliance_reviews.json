@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260508-083525-044b9319\\origin.pdf",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260508-083525-044b9319\\revised.pdf",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260508-083501-769f915fe5b3-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260508-083501-769f915fe5b3-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "not_complied": [
+          "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method"
+        ]
+      },
+      "reason": "唯一请求点‘our methond’拼写错误未修正，证据明确显示原文未改动。"
+    }
+  ]
+}

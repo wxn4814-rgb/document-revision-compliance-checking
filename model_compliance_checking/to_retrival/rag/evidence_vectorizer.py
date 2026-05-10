@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from ..schemas import EvidenceUnit
 from ..text import normalize_text, unique_keep_order
+from .evidence_propositionizer import evidence_propositions
 
 
 @dataclass(frozen=True)
@@ -20,7 +21,7 @@ class VectorizedEvidenceUnit:
 
 
 class EvidenceUnitVectorizer:
-    def vectorize(self, evidence_unit: EvidenceUnit) -> VectorizedEvidenceUnit:
+    def vectorize(self, evidence_unit: EvidenceUnit, *, include_proposition_views: bool = True) -> VectorizedEvidenceUnit:
         content_text = normalize_text(" ".join([evidence_unit.new_text, evidence_unit.old_text]))
         path_text = normalize_text(" ".join(unique_keep_order([*evidence_unit.old_path, *evidence_unit.new_path])))
         operation_text = normalize_text(
@@ -59,6 +60,30 @@ class EvidenceUnitVectorizer:
                 )
             )
         )
+        proposition_text = ""
+        state_text = ""
+        signal_text = ""
+        if include_proposition_views:
+            propositions = evidence_propositions(evidence_unit)
+            proposition_text = normalize_text(" ".join(item.text for item in propositions))
+            state_text = normalize_text(
+                " ".join(
+                    item.text
+                    for item in propositions
+                    if item.kind
+                    in {
+                        "old_to_new_change",
+                        "unchanged_state",
+                        "addition_state",
+                        "deletion_state",
+                        "post_revision_state",
+                        "pre_revision_only_state",
+                    }
+                )
+            )
+            signal_text = normalize_text(
+                " ".join(item.text for item in propositions if item.kind == "text_signal_profile")
+            )
         joint_text = normalize_text(
             " ".join(
                 unique_keep_order(
@@ -68,6 +93,8 @@ class EvidenceUnitVectorizer:
                         operation_text,
                         content_text,
                         diff_text,
+                        proposition_text,
+                        signal_text,
                     ]
                 )
             )
@@ -78,6 +105,9 @@ class EvidenceUnitVectorizer:
             ("path", path_text),
             ("operation", operation_text),
             ("diff", diff_text),
+            ("evidence_state", state_text),
+            ("evidence_signal", signal_text),
+            ("proposition", proposition_text),
             ("anchor", anchor_text),
             ("joint", joint_text),
         ]

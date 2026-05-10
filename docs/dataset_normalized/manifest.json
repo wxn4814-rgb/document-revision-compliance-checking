@@ -1,0 +1,99 @@
+{
+  "dataset_id": "engineering_document_compliance_dataset_normalized",
+  "version": "2026-05-10",
+  "source_root": "docs/dataset",
+  "normalized_root": "docs/dataset_normalized",
+  "principles": [
+    "Keep raw files unchanged.",
+    "Expose each case with stable names: original, revised, and optional request_source.",
+    "Separate document comparison inputs from request/comment sources.",
+    "Record PDF comment/response sources explicitly because they should not be treated as ordinary body text."
+  ],
+  "cases": [
+    {
+      "case_id": "demp2530_pdf_original_to_revised",
+      "case_dir": "docs/dataset_normalized/cases/demp2530_pdf_original_to_revised",
+      "input_format": "pdf",
+      "domain": "sewage_treatment_engineering_report",
+      "original": "original.pdf",
+      "revised": "revised.pdf",
+      "request_sources": [
+        {
+          "type": "embedded_response_table",
+          "path": "original.pdf",
+          "notes": "Comment/response pages appear near the end of the original PDF."
+        }
+      ],
+      "recommended_usage": "pdf_body_diff_and_response_table_extraction"
+    },
+    {
+      "case_id": "demp2530_docx_v1r0_to_v1r1",
+      "case_dir": "docs/dataset_normalized/cases/demp2530_docx_v1r0_to_v1r1",
+      "input_format": "docx",
+      "domain": "system_design_report",
+      "original": "original.docx",
+      "revised": "revised.docx",
+      "request_sources": [
+        {
+          "type": "reply_docx",
+          "path": "request_source.docx",
+          "notes": "Reply/comment document associated with the v1r0 review round."
+        }
+      ],
+      "recommended_usage": "primary_gold_case_for_docx_ru_eu_compliance"
+    },
+    {
+      "case_id": "demp2530_docx_v1r1_to_v1r2",
+      "case_dir": "docs/dataset_normalized/cases/demp2530_docx_v1r1_to_v1r2",
+      "input_format": "docx",
+      "domain": "system_design_report",
+      "original": "original.docx",
+      "revised": "revised.docx",
+      "request_sources": [
+        {
+          "type": "reply_docx",
+          "path": "request_source.docx",
+          "notes": "Reply/comment document associated with the v1r1 review round."
+        }
+      ],
+      "recommended_usage": "primary_gold_case_for_docx_ru_eu_compliance"
+    },
+    {
+      "case_id": "ce78_pdf_revc_to_revd",
+      "case_dir": "docs/dataset_normalized/cases/ce78_pdf_revc_to_revd",
+      "input_format": "pdf",
+      "domain": "geotechnical_design_memorandum",
+      "original": "original.pdf",
+      "revised": "revised.pdf",
+      "request_sources": [
+        {
+          "type": "embedded_response_table",
+          "path": "revised.pdf",
+          "notes": "The revised PDF includes response-to-comments pages."
+        }
+      ],
+      "recommended_usage": "pdf_body_diff_and_response_table_extraction"
+    },
+    {
+      "case_id": "pumpcontrol_pdf_commented_to_accepted",
+      "case_dir": "docs/dataset_normalized/cases/pumpcontrol_pdf_commented_to_accepted",
+      "input_format": "pdf",
+      "domain": "pump_control_design_report",
+      "original": "original_commented.pdf",
+      "revised": "revised_accepted.pdf",
+      "request_sources": [
+        {
+          "type": "pdf_annotation",
+          "path": "original_commented.pdf",
+          "notes": "The original PDF contains reviewer highlight annotations."
+        },
+        {
+          "type": "embedded_comment_summary",
+          "path": "original_commented.pdf",
+          "notes": "The first pages contain comment/reply summary tables."
+        }
+      ],
+      "recommended_usage": "pdf_annotation_ru_extraction_and_revision_compliance"
+    }
+  ]
+}

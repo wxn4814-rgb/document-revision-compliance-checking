@@ -146,15 +146,17 @@ class EvidenceBinding:
     confidence: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "evidence_id": self.evidence_id,
-            "role": self.role,
             "covered_ru_fields": list(self.covered_ru_fields),
             "relation_to_ru": self.relation_to_ru,
             "selection_reason": self.selection_reason,
             "sufficiency": self.sufficiency,
             "confidence": self.confidence,
         }
+        if self.role:
+            payload["role"] = self.role
+        return payload
 
 
 @dataclass

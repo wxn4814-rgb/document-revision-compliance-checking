@@ -1,0 +1,18 @@
+{
+  "case_id": "demp2530_docx_v1r0_to_v1r1",
+  "input_format": "docx",
+  "original": "original.docx",
+  "revised": "revised.docx",
+  "request_sources": [
+    {
+      "type": "reply_docx",
+      "path": "request_source.docx"
+    }
+  ],
+  "source_files": {
+    "original": "docs/dataset/DocComparisonDumyDoc(1)/DEMP2530_Design Report v1r0.docx",
+    "revised": "docs/dataset/DocComparisonDumyDoc(1)/DEMP2530_Design Report v1r1.docx",
+    "request_source": "docs/dataset/DocComparisonDumyDoc(1)/Reply to Comment on Design Report v1r0.docx"
+  },
+  "recommended_usage": "primary_gold_case_for_docx_ru_eu_compliance"
+}

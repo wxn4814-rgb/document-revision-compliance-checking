@@ -128,6 +128,11 @@ class HybridEvidenceRagRetriever:
                 f"internal_eu_candidates={len(candidate_result.internal_hits)}",
                 f"precision_input_eu_candidates={len(precision_input_hits)}",
                 f"query_views={len(candidate_result.query.views)}",
+                f"retrieval_mode={candidate_result.query.anchor_profile.retrieval_mode}",
+                f"target_anchor_strength={candidate_result.query.anchor_profile.target_strength}",
+                f"location_anchor_strength={candidate_result.query.anchor_profile.location_strength}",
+                f"target_anchor_score={candidate_result.query.anchor_profile.target_score}",
+                f"location_anchor_score={candidate_result.query.anchor_profile.location_score}",
             ]
         )
         return HybridEvidenceRetrievalTrace(

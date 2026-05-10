@@ -1,0 +1,21 @@
+{
+  "case_id": "pumpcontrol_pdf_commented_to_accepted",
+  "input_format": "pdf",
+  "original": "original_commented.pdf",
+  "revised": "revised_accepted.pdf",
+  "request_sources": [
+    {
+      "type": "pdf_annotation",
+      "path": "original_commented.pdf"
+    },
+    {
+      "type": "embedded_comment_summary",
+      "path": "original_commented.pdf"
+    }
+  ],
+  "source_files": {
+    "original": "docs/dataset/new2sets9Jan2026/PumpControl_Original_Commented_R0b_20250517.pdf.pdf",
+    "revised": "docs/dataset/new2sets9Jan2026/PumpControl_Revised_Accepted_R0b_20250528.pdf.pdf"
+  },
+  "recommended_usage": "pdf_annotation_ru_extraction_and_revision_compliance"
+}

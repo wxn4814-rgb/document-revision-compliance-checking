@@ -1,0 +1,29 @@
+{
+  "relation": "match",
+  "old_id": "img_1",
+  "new_id": "img_2",
+  "caption": null,
+  "image_name": "/word/media/image3.png",
+  "heading_path": [
+    "Results & Discussion",
+    "3.3 偏差模式"
+  ],
+  "label": "/word/media/image3.png",
+  "old_label": "/word/media/image2.png",
+  "new_label": "/word/media/image3.png",
+  "score": 1.0,
+  "details": {
+    "breakdown": {
+      "visual": 1.0,
+      "dhash": 1.0,
+      "hist": 1.0,
+      "exact": 1.0,
+      "name": 0.9545454545454546,
+      "caption": 1.0,
+      "path": 1.0,
+      "size": 1.0,
+      "order": 0.55
+    },
+    "reason": "exact_signature"
+  }
+}

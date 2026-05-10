@@ -1,0 +1,17 @@
+{
+  "case_id": "ce78_pdf_revc_to_revd",
+  "input_format": "pdf",
+  "original": "original.pdf",
+  "revised": "revised.pdf",
+  "request_sources": [
+    {
+      "type": "embedded_response_table",
+      "path": "revised.pdf"
+    }
+  ],
+  "source_files": {
+    "original": "docs/dataset/new2sets9Jan2026/CE78_Original_DesignMemorandum_RevC.pdf",
+    "revised": "docs/dataset/new2sets9Jan2026/CE78_Revised_DesignMemorandum_RevD_WithResponseToComments.pdf"
+  },
+  "recommended_usage": "pdf_body_diff_and_response_table_extraction"
+}

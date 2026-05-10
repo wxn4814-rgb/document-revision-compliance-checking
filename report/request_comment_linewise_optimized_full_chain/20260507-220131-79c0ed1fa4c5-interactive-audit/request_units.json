@@ -1,0 +1,925 @@
+{
+  "source": {
+    "request_comment": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。\n\n\n删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。\n\n\n删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。\n\n\n将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。\n\n\n2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。\n\n\nMRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。\n\n2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。\n\n\n2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。\n\n\n5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method\n\n\n“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。\n\n\n\n引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。\n\n文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。\n\n总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。\n\n完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。\n\n部分方法说明存在重复表达，应改写为更自然的学术表述。\n\n论文仍存在明显草稿痕迹\n\n完美校准协议需要更可复现\n\n实验协议和数据划分说明不足\n\n门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+    "request_comment_line_mode": true,
+    "request_comment_items": [
+      "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。",
+      "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。",
+      "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+      "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+      "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。",
+      "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
+      "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
+      "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。",
+      "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
+      "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "论文仍存在明显草稿痕迹",
+      "完美校准协议需要更可复现",
+      "实验协议和数据划分说明不足",
+      "门控纠偏实验需要更严谨的消融和安慰剂对照说明"
+    ]
+  },
+  "counts": {
+    "request_units": 30
+  },
+  "request_units": [
+    {
+      "request_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]",
+      "target": {
+        "text_source": "“获取高质量的田间观测数据通常成本高昂且周期漫长”",
+        "target_explicit": "获取高质量的田间观测数据通常成本高昂且周期漫长",
+        "target_resolved": null,
+        "aspect_text": "文献引用"
+      },
+      "action": {
+        "text_source": "应补充文献引用",
+        "suggestion_text": "“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用",
+        "operations": [
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "Introduction 首段",
+        "location_explicit": [
+          "Introduction"
+        ],
+        "location_resolved": [
+          "Introduction首段"
+        ]
+      },
+      "reasons": [
+        "避免引用编号从 [3] 直接跳到 [5]"
+      ],
+      "comment_id": "C01",
+      "comment_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。",
+      "request_id": "C01-RU01"
+    },
+    {
+      "request_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净",
+      "target": {
+        "text_source": "误输入字符 z",
+        "target_explicit": "z",
+        "target_resolved": null,
+        "aspect_text": "误输入字符"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "删除 Introduction 第二段末尾误输入字符 z",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "Introduction 第二段末尾",
+        "location_explicit": [
+          "Introduction"
+        ],
+        "location_resolved": [
+          "Introduction第二段末尾"
+        ]
+      },
+      "reasons": [
+        "保持正文表述正式、干净"
+      ],
+      "comment_id": "C02",
+      "comment_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。",
+      "request_id": "C02-RU01"
+    },
+    {
+      "request_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容",
+      "target": {
+        "text_source": "“energy performance certificate for buildings / Energy modeling / Section 4 optimization problem”",
+        "target_explicit": "energy performance certificate for buildings / Energy modeling / Section 4 optimization problem",
+        "target_resolved": null,
+        "aspect_text": "无关英文模板段落"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "删除 Introduction 末尾与本文主题无关的英文模板段落",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "Introduction 末尾",
+        "location_explicit": [
+          "Introduction"
+        ],
+        "location_resolved": [
+          "Introduction末尾"
+        ]
+      },
+      "reasons": [
+        "与本文主题无关"
+      ],
+      "comment_id": "C03",
+      "comment_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+      "request_id": "C03-RU01"
+    },
+    {
+      "request_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+      "target": {
+        "text_source": "“研究问题与总体框架（待定）”",
+        "target_explicit": "研究问题与总体框架（待定）",
+        "target_resolved": null,
+        "aspect_text": "正式标题"
+      },
+      "action": {
+        "text_source": "修改为正式标题，删除占位词“待定”",
+        "suggestion_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "章节标题",
+        "location_explicit": null,
+        "location_resolved": [
+          "章节标题"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C04",
+      "comment_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+      "request_id": "C04-RU01"
+    },
+    {
+      "request_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+      "target": {
+        "text_source": "“完美校准实验”段落",
+        "target_explicit": "完美校准实验",
+        "target_resolved": null,
+        "aspect_text": "流程说明"
+      },
+      "action": {
+        "text_source": "应重写为更可复现的",
+        "suggestion_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C05-RU01"
+    },
+    {
+      "request_text": "明确初始配置 g",
+      "target": {
+        "text_source": "初始配置 g",
+        "target_explicit": "g",
+        "target_resolved": null,
+        "aspect_text": "初始配置"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确初始配置 g",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C05-RU02"
+    },
+    {
+      "request_text": "明确校准参数 θ₁/θ₂",
+      "target": {
+        "text_source": "校准参数 θ₁/θ₂",
+        "target_explicit": "θ₁/θ₂",
+        "target_resolved": null,
+        "aspect_text": "校准参数"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确校准参数 θ₁/θ₂",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C05-RU03"
+    },
+    {
+      "request_text": "明确模拟数据集 S₁/S₂",
+      "target": {
+        "text_source": "模拟数据集 S₁/S₂",
+        "target_explicit": "S₁/S₂",
+        "target_resolved": null,
+        "aspect_text": "模拟数据集"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确模拟数据集 S₁/S₂",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C05-RU04"
+    },
+    {
+      "request_text": "明确伪观测数据来源",
+      "target": {
+        "text_source": "伪观测数据来源",
+        "target_explicit": "伪观测数据",
+        "target_resolved": null,
+        "aspect_text": "来源"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确伪观测数据来源",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C05-RU05"
+    },
+    {
+      "request_text": "明确输入变量含义",
+      "target": {
+        "text_source": "输入变量含义",
+        "target_explicit": "输入变量",
+        "target_resolved": null,
+        "aspect_text": "含义"
+      },
+      "action": {
+        "text_source": "明确",
+        "suggestion_text": "明确输入变量含义",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节“完美校准实验”段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节完美校准实验段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "request_id": "C05-RU06"
+    },
+    {
+      "request_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点",
+      "target": {
+        "text_source": "“可推导期望下界：：”",
+        "target_explicit": "可推导期望下界：：",
+        "target_resolved": null,
+        "aspect_text": "标点符号"
+      },
+      "action": {
+        "text_source": "应删除多余标点",
+        "suggestion_text": "应删除多余标点",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "MRLB 推导段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "MRLB推导段落"
+        ]
+      },
+      "reasons": [
+        "存在重复冒号"
+      ],
+      "comment_id": "C06",
+      "comment_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。",
+      "request_id": "C06-RU01"
+    },
+    {
+      "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
+      "target": {
+        "text_source": "“理论上，因校准数据与模型自洽，理论上应完全复现自身”",
+        "target_explicit": "理论上，因校准数据与模型自洽，理论上应完全复现自身",
+        "target_resolved": null,
+        "aspect_text": "表述自然性"
+      },
+      "action": {
+        "text_source": "应改为更自然的学术表述",
+        "suggestion_text": "应改为更自然的学术表述",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "2.1.1 节零误差检验段落",
+        "location_explicit": [
+          "2.1.1节"
+        ],
+        "location_resolved": [
+          "2.1.1节零误差检验段落"
+        ]
+      },
+      "reasons": [
+        "存在“理论上”重复"
+      ],
+      "comment_id": "C07",
+      "comment_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
+      "request_id": "C07-RU01"
+    },
+    {
+      "request_text": "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "target": {
+        "text_source": "两个 2.2.1 小节标题",
+        "target_explicit": null,
+        "target_resolved": "标题重复",
+        "aspect_text": "标题重复"
+      },
+      "action": {
+        "text_source": "应合并",
+        "suggestion_text": "应合并为一个清晰的小节“2.2.1 偏差分析”",
+        "operations": [
+          "delete",
+          "rewrite",
+          "move"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节"
+        ]
+      },
+      "reasons": [
+        "2.2 节中存在两个 2.2.1 小节标题"
+      ],
+      "comment_id": "C08",
+      "comment_text": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "request_id": "C08-RU01"
+    },
+    {
+      "request_text": "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "target": {
+        "text_source": "“偏差对象与统计显著性的统一定义”与“偏差刻画”",
+        "target_explicit": "“偏差对象与统计显著性的统一定义”、\"偏差刻画\"",
+        "target_resolved": null,
+        "aspect_text": "内容重叠"
+      },
+      "action": {
+        "text_source": "应合并",
+        "suggestion_text": "应合并为一个清晰的小节“2.2.1 偏差分析”",
+        "operations": [
+          "rewrite",
+          "move",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "2.2 节",
+        "location_explicit": [
+          "2.2节"
+        ],
+        "location_resolved": [
+          "2.2节"
+        ]
+      },
+      "reasons": [
+        "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠"
+      ],
+      "comment_id": "C08",
+      "comment_text": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "request_id": "C08-RU02"
+    },
+    {
+      "request_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "target": {
+        "text_source": "our methond",
+        "target_explicit": "our methond",
+        "target_resolved": null,
+        "aspect_text": "拼写错误"
+      },
+      "action": {
+        "text_source": "修改为 our method",
+        "suggestion_text": "应将英文拼写错误 our methond 修改为 our method",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "5.5 节迁移性能对比中",
+        "location_explicit": [
+          "5.5节"
+        ],
+        "location_resolved": [
+          "5.5节迁移性能对比"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C09",
+      "comment_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "request_id": "C09-RU01"
+    },
+    {
+      "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
+      "target": {
+        "text_source": "重复性流程说明",
+        "target_explicit": "重复性流程说明",
+        "target_resolved": null,
+        "aspect_text": "长度/冗余度"
+      },
+      "action": {
+        "text_source": "压缩",
+        "suggestion_text": "应压缩重复性流程说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“研究问题与总体框架”段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "“研究问题与总体框架”段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C10",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "request_id": "C10-RU01"
+    },
+    {
+      "request_text": "删除过长的技术路线复述",
+      "target": {
+        "text_source": "过长的技术路线复述",
+        "target_explicit": "技术路线复述",
+        "target_resolved": null,
+        "aspect_text": "长度/冗余度"
+      },
+      "action": {
+        "text_source": "删除",
+        "suggestion_text": "删除过长的技术路线复述",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“研究问题与总体框架”段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "“研究问题与总体框架”段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C10",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "request_id": "C10-RU02"
+    },
+    {
+      "request_text": "只保留总体框架说明和后续章节指引",
+      "target": {
+        "text_source": "总体框架说明和后续章节指引",
+        "target_explicit": null,
+        "target_resolved": "总体框架说明、后续章节指引",
+        "aspect_text": "内容完整性"
+      },
+      "action": {
+        "text_source": "只保留",
+        "suggestion_text": "只保留总体框架说明和后续章节指引",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "“研究问题与总体框架”段落",
+        "location_explicit": null,
+        "location_resolved": [
+          "“研究问题与总体框架”段落"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C10",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "request_id": "C10-RU03"
+    },
+    {
+      "request_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑",
+      "target": {
+        "text_source": "田间观测数据获取困难的论述",
+        "target_explicit": "田间观测数据获取困难",
+        "target_resolved": null,
+        "aspect_text": "引用支撑"
+      },
+      "action": {
+        "text_source": "需要补充引用",
+        "suggestion_text": "引言部分关于田间观测数据获取困难的论述需要补充引用",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "引言部分",
+        "location_explicit": null,
+        "location_resolved": [
+          "引言部分"
+        ]
+      },
+      "reasons": [
+        "避免关键事实缺少来源支撑"
+      ],
+      "comment_id": "C11",
+      "comment_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
+      "request_id": "C11-RU01"
+    },
+    {
+      "request_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容",
+      "target": {
+        "text_source": "与农业产量预测主题无关的模板化英文内容",
+        "target_explicit": "模板化英文内容",
+        "target_resolved": null,
+        "aspect_text": "主题相关性"
+      },
+      "action": {
+        "text_source": "应删除或替换",
+        "suggestion_text": "应删除或替换为本文相关内容",
+        "operations": [
+          "delete",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "文中",
+        "location_explicit": null,
+        "location_resolved": [
+          "全文"
+        ]
+      },
+      "reasons": [
+        "与农业产量预测主题无关"
+      ],
+      "comment_id": "C12",
+      "comment_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。",
+      "request_id": "C12-RU01"
+    },
+    {
+      "request_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引",
+      "target": {
+        "text_source": "总体框架说明",
+        "target_explicit": "总体框架说明",
+        "target_resolved": null,
+        "aspect_text": "冗长性"
+      },
+      "action": {
+        "text_source": "应压缩重复的技术路线复述",
+        "suggestion_text": "应压缩重复的技术路线复述；只保留必要的框架说明和章节指引",
+        "operations": [
+          "rewrite",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": "总体框架说明",
+        "location_explicit": null,
+        "location_resolved": [
+          "总体框架说明"
+        ]
+      },
+      "reasons": [
+        "总体框架说明过于冗长"
+      ],
+      "comment_id": "C13",
+      "comment_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
+      "request_id": "C13-RU01"
+    },
+    {
+      "request_text": "完美校准实验描述还不够清楚，应补充关键变量的定义",
+      "target": {
+        "text_source": "关键变量",
+        "target_explicit": "关键变量",
+        "target_resolved": null,
+        "aspect_text": "定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "应补充关键变量的定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "完美校准实验描述",
+        "location_explicit": null,
+        "location_resolved": [
+          "完美校准实验描述"
+        ]
+      },
+      "reasons": [
+        "完美校准实验描述还不够清楚"
+      ],
+      "comment_id": "C14",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "request_id": "C14-RU01"
+    },
+    {
+      "request_text": "完美校准实验描述还不够清楚，应补充数据集的定义",
+      "target": {
+        "text_source": "数据集",
+        "target_explicit": "数据集",
+        "target_resolved": null,
+        "aspect_text": "定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "应补充数据集的定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "完美校准实验描述",
+        "location_explicit": null,
+        "location_resolved": [
+          "完美校准实验描述"
+        ]
+      },
+      "reasons": [
+        "完美校准实验描述还不够清楚"
+      ],
+      "comment_id": "C14",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "request_id": "C14-RU02"
+    },
+    {
+      "request_text": "完美校准实验描述还不够清楚，应补充伪观测数据的定义",
+      "target": {
+        "text_source": "伪观测数据",
+        "target_explicit": "伪观测数据",
+        "target_resolved": null,
+        "aspect_text": "定义"
+      },
+      "action": {
+        "text_source": "补充",
+        "suggestion_text": "应补充伪观测数据的定义",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "完美校准实验描述",
+        "location_explicit": null,
+        "location_resolved": [
+          "完美校准实验描述"
+        ]
+      },
+      "reasons": [
+        "完美校准实验描述还不够清楚"
+      ],
+      "comment_id": "C14",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "request_id": "C14-RU03"
+    },
+    {
+      "request_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "target": {
+        "text_source": "部分方法说明",
+        "target_explicit": "方法说明",
+        "target_resolved": null,
+        "aspect_text": "重复表达"
+      },
+      "action": {
+        "text_source": "应改写",
+        "suggestion_text": "应改写为更自然的学术表述",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "部分方法说明",
+        "location_explicit": null,
+        "location_resolved": [
+          "方法说明部分"
+        ]
+      },
+      "reasons": [
+        "存在重复表达"
+      ],
+      "comment_id": "C15",
+      "comment_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "request_id": "C15-RU01"
+    },
+    {
+      "request_text": "论文仍存在明显草稿痕迹",
+      "target": {
+        "text_source": "论文",
+        "target_explicit": "论文",
+        "target_resolved": null,
+        "aspect_text": "草稿痕迹"
+      },
+      "action": {
+        "text_source": "存在",
+        "suggestion_text": null,
+        "operations": [
+          "rewrite",
+          "delete"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "论文仍存在明显草稿痕迹"
+      ],
+      "comment_id": "C16",
+      "comment_text": "论文仍存在明显草稿痕迹",
+      "request_id": "C16-RU01"
+    },
+    {
+      "request_text": "完美校准协议需要更可复现",
+      "target": {
+        "text_source": "完美校准协议",
+        "target_explicit": "完美校准协议",
+        "target_resolved": null,
+        "aspect_text": "可复现性"
+      },
+      "action": {
+        "text_source": "需要更可复现",
+        "suggestion_text": "完美校准协议需要更可复现",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "当前描述不足以支持他人独立复现实验或分析流程"
+      ],
+      "comment_id": "C17",
+      "comment_text": "完美校准协议需要更可复现",
+      "request_id": "C17-RU01"
+    },
+    {
+      "request_text": "实验协议和数据划分说明不足",
+      "target": {
+        "text_source": "实验协议和数据划分说明",
+        "target_explicit": "实验协议和数据划分说明",
+        "target_resolved": null,
+        "aspect_text": "充分性"
+      },
+      "action": {
+        "text_source": "不足",
+        "suggestion_text": null,
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "实验部分"
+        ]
+      },
+      "reasons": [
+        "说明不足，影响可复现性与方法可信度"
+      ],
+      "comment_id": "C18",
+      "comment_text": "实验协议和数据划分说明不足",
+      "request_id": "C18-RU01"
+    },
+    {
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "target": {
+        "text_source": "门控纠偏实验",
+        "target_explicit": "门控纠偏实验",
+        "target_resolved": null,
+        "aspect_text": "消融说明"
+      },
+      "action": {
+        "text_source": "需要更严谨的",
+        "suggestion_text": "门控纠偏实验需要更严谨的消融...说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "门控纠偏实验"
+        ]
+      },
+      "reasons": [
+        "当前消融说明不够严谨"
+      ],
+      "comment_id": "C19",
+      "comment_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "request_id": "C19-RU01"
+    },
+    {
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "target": {
+        "text_source": "门控纠偏实验",
+        "target_explicit": "门控纠偏实验",
+        "target_resolved": null,
+        "aspect_text": "安慰剂对照说明"
+      },
+      "action": {
+        "text_source": "需要更严谨的",
+        "suggestion_text": "门控纠偏实验需要更严谨的...安慰剂对照说明",
+        "operations": [
+          "add",
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": [
+          "门控纠偏实验"
+        ]
+      },
+      "reasons": [
+        "当前安慰剂对照说明不够严谨"
+      ],
+      "comment_id": "C19",
+      "comment_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "request_id": "C19-RU02"
+    }
+  ]
+}

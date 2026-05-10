@@ -12,7 +12,8 @@ from .evidence_candidate_retriever import (
     EvidenceCandidateRetrieverConfig,
     EvidenceCandidateRetrievalResult,
 )
-from .multi_view_query import MultiViewQuery, QueryView, build_multi_view_query
+from .evidence_propositionizer import EvidenceProposition, evidence_propositions
+from .multi_view_query import AnchorProfile, MultiViewQuery, QueryView, build_multi_view_query
 from .rag_retriever import (
     HybridEvidenceRagRetriever,
     HybridEvidenceRagRetrieverConfig,
@@ -31,6 +32,7 @@ __all__ = [
     "EvidenceCandidateRetriever",
     "EvidenceCandidateRetrieverConfig",
     "EvidenceCandidateRetrievalResult",
+    "EvidenceProposition",
     "EvidenceSetOptimizer",
     "EvidenceSetOptimizerConfig",
     "EvidenceUnitTextView",
@@ -42,6 +44,7 @@ __all__ = [
     "HybridEvidenceRagRetrieverConfig",
     "HybridEvidenceRetrievalTrace",
     "JsonEmbeddingCache",
+    "AnchorProfile",
     "MultiViewQuery",
     "QwenEmbeddingModel",
     "QueryView",
@@ -50,4 +53,5 @@ __all__ = [
     "build_embedding_model",
     "build_multi_view_query",
     "evidence_family_key",
+    "evidence_propositions",
 ]

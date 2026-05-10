@@ -1,0 +1,4001 @@
+{
+  "source": {
+    "request_units_file": "report\\request_comment_linewise_optimized_full_chain\\20260507-220131-79c0ed1fa4c5-interactive-audit\\request_units.json",
+    "evidence_units_file": "report\\request_comment_linewise_optimized_full_chain\\20260507-220131-79c0ed1fa4c5-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-18",
+        "BLK-3"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-18",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "精确匹配请求中指定的靶向文本（'获取高质量的田间观测数据通常成本高昂且周期漫长'），位于Introduction首段，展示了该句在修订后新增了[4]引用，直接实现'补充文献引用'操作，并修复了引用编号跳号问题（原为[3]→[5]，现为[3]→[4]→[5]）。",
+          "selection_reason": "SPN-18是span粒度的精准靶向证据：原文本与RU target完全一致，edit_type=match但new_text显式添加了[4]，满足add操作；old_path和new_path均锚定在'1. Introduction'下具体blk_2位置，符合'Introduction首段'硬位置约束；其变更直接解决'避免引用从[3]跳到[5]'的reason。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-3",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "block粒度的同一变更家族证据，覆盖完整上下文段落，确认靶向句处于Introduction首段主体内容中，且新增[4]后引用序列为[1][2,3][4][5]，明确验证跳号修复；structural_location_candidate=true，提供结构化位置强证据。",
+          "selection_reason": "BLK-3是structural_location候选，路径['1. Introduction', '5', '1']对应Introduction首段核心段落（非标题），包含完整靶向句及前后引用上下文，可验证[4]插入后引用链连续性；与SPN-18同属blk_2家族，block+span协同提供靶向句的完整语境与结构定位，满足body-location请求对段落级位置的严格要求。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-18",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.928267,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2_span_3",
+          "new_id": "blk_2_span_3",
+          "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
+          "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。",
+          "old_path": [
+            "1. Introduction",
+            "3",
+            "blk_2"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "3",
+            "blk_2"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-3",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.954849,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2",
+          "new_id": "blk_2",
+          "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM 等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV 上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM 等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV 上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "old_path": [
+            "1. Introduction",
+            "5",
+            "1"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "5",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C02-RU01",
+      "request_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净",
+      "relevant_evidence_count": 1,
+      "selected_evidence_ids": [
+        "SPN-31"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-31",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "直接对应请求中‘删除 Introduction 第二段末尾误输入字符 z’：该 EvidenceUnit 是 span 粒度的 delete 编辑，old_text = 'z'，发生于 old_path = ['1. Introduction', '7', 'blk_3']，与 RU 明确指定的 location 'Introduction第二段末尾' 结构锚定（location_anchor_strength=strong），且 edit_type='delete' 完全匹配 action.operations=['delete', 'rewrite']；target_resolved='z' 与 target_explicit='z' 严格一致。",
+          "selection_reason": "SPN-31 是唯一同时满足 target（z）、operation（delete）和 location（Introduction第二段末尾，结构锚定强）三重硬约束的证据；其 span 粒度精准覆盖误输入字符的删除动作，是直接、不可替代的最小充分证据。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-31",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.749801,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_3_span_7",
+          "new_id": "",
+          "old_text": "z",
+          "new_text": "",
+          "old_path": [
+            "1. Introduction",
+            "7",
+            "blk_3"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "blk_3"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C03-RU01",
+      "request_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-46",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Exact lexical match of the target phrase 'energy performance certificate for buildings / Energy modeling / Section 4 optimization problem' in unchanged text located at Introduction末尾; confirms presence and precise location of the irrelevant template segment.",
+          "selection_reason": "直接匹配请求中明确指定的目标文本（'energy performance certificate for buildings / Energy modeling / Section 4 optimization problem'），且其路径为 ['1. Introduction', 'blk_7']，满足 location_explicit=['Introduction'] 和 location_resolved=['Introduction末尾']；lexical 匹配强度满分，location_anchor_strength=strong，且 location_hard_filter_pass。覆盖 target 和 location 字段。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-8",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Structural_location=true block-level evidence from the same family and exact location (['1. Introduction', '10', '3']) as SPN-46, providing full-block context for the target phrase — essential for judging whether deletion/rewrite applies to the entire block or just a span, and for verifying structural position (e.g., '末尾') via block-level anchoring.",
+          "selection_reason": "与 SPN-46 同属 family_key='blk_7'，且标记 structural_location_candidate=true，路径同属 Introduction（['1. Introduction', '10', '3']），是 RU 所指 'Introduction末尾' 的结构化位置证据；block 粒度对判断‘末尾’是否成立、以及操作范围（整块删除 vs 局部删改）至关重要；根据 same_family_block_span_policy，二者需同时入选。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-46",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.878867,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_7_span_0",
+          "new_id": "blk_7_span_0",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "1. Introduction",
+            "blk_7"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "blk_7"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-8",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.896164,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_7",
+          "new_id": "blk_7",
+          "old_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "new_text": "The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.",
+          "old_path": [
+            "1. Introduction",
+            "10",
+            "3"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "10",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C04-RU01",
+      "request_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”",
+      "relevant_evidence_count": 1,
+      "selected_evidence_ids": [
+        "SEC-3"
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-3",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "直接对应请求中指定的章节标题原文“研究问题与总体框架（待定）”，且其 structural alignment 是 section-level，精准锚定在请求所要求的‘章节标题’位置。",
+          "selection_reason": "SEC-3 是唯一一个 structural_location-aligned、section-granularity evidence，old_text 和 new_text 完全匹配请求目标文本“研究问题与总体框架（待定）”，且路径明确位于章节标题层级，满足 location（硬过滤）和 target（强覆盖）双重刚性要求；其他所有 span/block 候选均位于子节或正文内部，不构成章节标题本身，故全部排除。",
+          "sufficiency": "strong",
+          "confidence": 0.8145
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-3",
+          "edit_type": "match",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.814509,
+          "covered_slots": [
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location",
+            "operation"
+          ],
+          "old_id": "sec_body_2",
+          "new_id": "sec_body_2",
+          "old_text": "2. 研究问题与总体框架（待定）",
+          "new_text": "2. 研究问题与总体框架（待定）",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU01",
+      "request_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "BLK-12",
+        "BLK-13"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "直接对应RU指定的'2.1.1节“完美校准实验”段落'，是该段落的完整块级重写版本，内容聚焦于实验流程设计（如分组、校准、仿真、抽取、重复校准），明确体现'流程说明'这一aspect，且edit_type=rewrite满足'应重写为更可复现的'操作要求。",
+          "selection_reason": "BLK-12是2.1.1节内'完美校准实验'段落的完整block级重写证据，structural_location_candidate=true，位置锚定强度强（location_anchor_strength=strong），覆盖target（完美校准实验段落）、location（2.1.1节）、operation（rewrite）和aspect（流程说明）全部核心字段；其old_text以'为在小样本下分析系统偏差，我们设计了完美校准实验：首先...'起始，new_text重构为'完美校准实验设计如下：首先...'，显著增强流程性与可复现性，是直接、强相关的源证据。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-13",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "同属2.1.1节'完美校准与零误差检验'子节，是紧邻BLK-12的后续段落（定义误差部分），同样为block级重写（edit_type=split，但内容实质为rewrite），延续并细化流程说明——定义误差构成、解释ε1/ε2计算逻辑及物理意义，属于同一实验流程的不可分割环节，共同构成完整‘流程说明’。",
+          "selection_reason": "BLK-13位于同一精确位置（2.1.1节）且为structural_location_candidate，其old_text与new_text均围绕‘定义两种误差’展开，是完美校准实验流程中关键的误差度量步骤，直接支撑‘流程说明’aspect；与BLK-12同属一个逻辑流程链（先执行校准→再定义误差），二者组合才能完整覆盖RU所指‘完美校准实验’段落的全流程说明需求；单独遗漏BLK-13将导致流程闭环缺失（仅有操作无评估），故必须并列选取。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.988859,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-13",
+          "edit_type": "split",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.949957,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_13",
+          "new_id": "blk_14|blk_15",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： 其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产量函数。由于y0 的“不可见”，ε1 的误差分析难以进行。而ε2 的构成项y2 与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "20",
+            "22",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU02",
+      "request_text": "明确初始配置 g",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-53",
+        "BLK-12"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites the phrase '初始配置𝑔' in the context of perfect calibration experiment, explicitly adding '对每组配置𝑔校准作物模型𝑀' to clarify g's role — matching the request '明确初始配置 g' (rewrite action) at the exact location '2.1.1节完美校准实验段落'.",
+          "selection_reason": "SPN-53 is a span-level rewrite edit that directly modifies the definition of '初始配置 g' — inserting explicit reference to 'g' in the calibration step ('对每组配置𝑔校准') and expanding its usage. It covers target (g), aspect (初始配置), operation (rewrite), and location (2.1.1节完美校准实验段落) with strong lexical and structural alignment; location_hard_filter_pass confirmed.",
+          "sufficiency": "strong",
+          "confidence": 0.975
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite of the same paragraph containing the initial configuration g, preserving and reinforcing the clarified phrasing introduced in SPN-53 — provides full contextual grounding for the rewrite request and satisfies structural_location requirement for precise body-location targeting.",
+          "selection_reason": "BLK-12 is the structural_location-candidate block containing SPN-53; it fully encompasses the rewritten sentence defining g and anchors the request to the exact paragraph ('2.1.1节完美校准实验段落'). As a block-level rewrite with identical location coverage and higher retrieval score (0.985), it complements SPN-53 by providing structural scope and full-sentence context — required under same_family_block_span_policy when both are directly relevant.",
+          "sufficiency": "strong",
+          "confidence": 0.985
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.975422,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.984866,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU03",
+      "request_text": "明确校准参数 θ₁/θ₂",
+      "relevant_evidence_count": 3,
+      "selected_evidence_ids": [
+        "SPN-53",
+        "SPN-55",
+        "BLK-12"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites the sentence introducing θ₁, explicitly adding '校准参数' before θ₁ and clarifying its role in the yield function; occurs in the exact requested location '2.1.1节完美校准实验段落'.",
+          "selection_reason": "直接在请求指定位置（2.1.1节完美校准实验段落）对θ₁进行重写，首次明确标注其为'校准参数'，覆盖target（θ₁/θ₂）、aspect（校准参数）、action（明确）、location（2.1.1节）全部字段；span粒度精准对应原文中θ₁首次定义处。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SPN-55",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites the sentence introducing θ₂, explicitly adding '参数' (contextually '校准参数') and '产量函数' to clarify its identity and functional role; occurs in the same paragraph and sequential flow as SPN-53, within the exact requested location.",
+          "selection_reason": "紧接SPN-53，在同一段落中对θ₂进行重写，新增'参数'并关联'产量函数'，与θ₁形成对称明确表述；位置严格落在'2.1.1节完美校准实验段落'内，且是θ₂首次、唯一、结构性出现处，补全target（θ₁/θ₂）中θ₂的显式校准语义，强化aspect（校准参数）和operation（rewrite）。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite of the entire introductory paragraph containing both θ₁ and θ₂ definitions; preserves and enhances the SPN-53/SPN-55 edits while providing full contextual framing (e.g., '对每组配置𝑔校准作物模型𝑀' makes calibration agency explicit); structural_location=true confirms exact section alignment.",
+          "selection_reason": "作为同一修改家族（blk_12）的block级证据，覆盖SPN-53/SPN-55所在完整段落，提供上下文完整性（如明确'配置𝑔'参与校准），且retrieval_signals中标注structural_location_candidate=true，满足location硬过滤要求；其高slot_scores（target=1.0, location=1.0）和lexical/multi_vector一致性验证其为该位置最权威的源文本证据。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-55",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.934713,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12_span_1",
+          "new_id": "blk_13_span_2",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU04",
+      "request_text": "明确模拟数据集 S₁/S₂",
+      "relevant_evidence_count": 3,
+      "selected_evidence_ids": [
+        "SPN-55",
+        "SPN-53",
+        "BLK-12"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-55",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites the phrase '𝑆₂' to explicitly anchor it as '模拟数据集𝑆₂', and introduces '𝑆₁' earlier in the same sentence — fulfilling '明确模拟数据集 S₁/S₂' by making both symbols explicitly labeled as simulation datasets in context.",
+          "selection_reason": "直接改写句中'S₂'为'模拟数据集𝑆₂'，并在同一句前置'S₁'并标注为'模拟数据集'，精准覆盖目标词、动作（rewrite）、方面（模拟数据集）和位置（2.1.1节完美校准实验段落）；span粒度且structural_location=false，但内容与RU完全对齐，location_hard_filter_pass，slot_alignment强。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Rewrites the opening sentence of the paragraph to introduce 𝑆₁ with explicit phrasing '仿真获得模拟数据集𝑆₁' — directly establishing 𝑆₁ as a *simulated dataset*, thereby clarifying both S₁ and (by forward reference) S₂'s status as simulated; occurs in the same paragraph and immediately precedes SPN-55’s S₂ clarification.",
+          "selection_reason": "在同段首句新增'仿真获得模拟数据集𝑆₁'，首次明确定义𝑆₁为模拟数据集，构成S₁/S₂成对定义的前半部分；与RU‘明确模拟数据集S₁/S₂’严格对应，覆盖target、operation、aspect、location全部字段；span级直接改写，location_anchor_strength=strong。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite that integrates both SPN-53 and SPN-55 edits into a coherent, self-contained paragraph — explicitly naming '模拟数据集𝑆₁' and '模拟数据集𝑆₂' in full noun phrases, with structural_location=true confirming exact section/paragraph alignment; serves as the canonical source unit for the entire revised exposition of S₁/S₂.",
+          "selection_reason": "block级结构性证据，structural_location_candidate=true，是SPN-53与SPN-55所属的完整改写块，其new_text中两次完整使用'模拟数据集𝑆₁'和'模拟数据集𝑆₂'，提供最完整、上下文自洽的目标实体定义；满足location硬过滤（2.1.1节完美校准实验段落），且覆盖所有RU字段；作为family主干证据，保障最小充分性。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-55",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12_span_1",
+          "new_id": "blk_13_span_2",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 1.0,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU05",
+      "request_text": "明确伪观测数据来源",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-55",
+        "BLK-12"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-55",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites the sentence introducing '伪观测数据' to explicitly name its source (𝑆₁) and clarify '施肥组合和规模' — fulfilling '明确伪观测数据来源' via targeted rewrite at the exact location.",
+          "selection_reason": "SPN-55 is a span-level rewrite edit that directly modifies the clause defining '伪观测数据' by adding explicit provenance ('从𝑆₁中抽取') and refining scope ('施肥组合和规模') — fully covering target (伪观测数据), aspect (来源), operation (rewrite), and location (2.1.1节完美校准实验段落). Its lexical and structural alignment with the request is perfect; slot coverage is strong for target, operation, and location.",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite of the full '完美校准实验' paragraph, embedding SPN-55’s change in context and preserving the precise location anchor; structural_location=true confirms it serves as exact-location evidence for the RU’s body-position request.",
+          "selection_reason": "BLK-12 is a structural_location candidate (hard-filter-qualified) containing the rewritten definition of '伪观测数据' including its source (𝑆₁), and spans the entire requested location ('2.1.1节完美校准实验段落'). It provides full contextual grounding for SPN-55’s change and satisfies location evidence requirement where span alone may lack structural anchoring — especially critical since the RU specifies a *section+paragraph* location, not just a phrase. Its multi-vector score (0.965) and location_anchor_strength=strong confirm reliability.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-55",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.945472,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12_span_1",
+          "new_id": "blk_13_span_2",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.965276,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C05-RU06",
+      "request_text": "明确输入变量含义",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-53",
+        "BLK-12"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites the opening sentence of the '完美校准实验' paragraph to explicitly define x as '输入变量（包括施肥、气象等）', fulfilling the request to '明确输入变量含义' at the specified location.",
+          "selection_reason": "该span位于2.1.1节‘完美校准实验’段落起始处，new_text中新增‘其中x为输入变量（包括施肥、气象等）’，直接、显式地明确了目标‘输入变量’的含义，覆盖target、operation（rewrite）和location三要素；且为最小粒度的语义新增，是强目标-含义证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "The block-level rewrite contains the same key addition ('其中x为输入变量（包括施肥、气象等）') in its new_text, and its structural_location flag + precise path alignment with '2.1.1节完美校准实验段落' makes it definitive location evidence for the requested body segment.",
+          "selection_reason": "该block具有structural_location=true，路径精确匹配请求位置‘2.1.1节完美校准实验段落’，且new_text包含与SPN-53完全一致的关键新增句，共同构成对‘输入变量含义’在指定段落起始处的完整重写证据；按same_family_block_span_policy，block与相关span需同时保留以确保位置+内容双重可验证性。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.953623,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.962318,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C06-RU01",
+      "request_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-76",
+        "BLK-25"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-76",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Exact span match containing the duplicated colons '：：' in the MRLB推导段落, with before/after text showing deletion of one colon — directly evidencing the target string, its location, and the requested delete operation.",
+          "selection_reason": "直接匹配请求中指定的‘可推导期望下界：：’文本，位于‘MRLB推导段落’（路径含'2.1.2 机制参考下界（MRLB）'），且old_text→new_text明确执行了‘删除多余标点’（:: → :），覆盖target、location、operation三字段；span粒度提供精确位置证据。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-25",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Same-family block-level evidence for the identical edit: same old/new text as SPN-76, same section path, same deletion of redundant colon — provides structural-location-aligned block context for the same target and operation.",
+          "selection_reason": "与SPN-76同属blk_25家族，block粒度复现完全相同的修改（:: → :）和相同路径定位，满足‘same_family_block_span_policy’要求；block证据强化位置锚定（structural_location_candidate虽为false，但路径精确匹配RU location_resolved['MRLB推导段落']），补强location证据的鲁棒性。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-76",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.95326,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_25_span_0",
+          "new_id": "blk_27_span_0",
+          "old_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：",
+          "new_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.2 机制参考下界（MRLB）",
+            "blk_25"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.2 机制参考下界（MRLB）",
+            "blk_27"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-25",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.95206,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_25",
+          "new_id": "blk_27",
+          "old_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：",
+          "new_text": "由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.2 机制参考下界（MRLB）",
+            "32",
+            "5"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.2 机制参考下界（MRLB）",
+            "35",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C07-RU01",
+      "request_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-68",
+        "BLK-18"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-68",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Exact span-level rewrite of the target sentence '理论上，因校准数据与模型自洽，理论上应完全复现自身' → '由于校准数据与模型自洽，理论上校准模型应能完全复现自身' in the exact location (2.1.1节零误差检验段落); directly addresses the repetition issue and implements the requested 'more natural academic phrasing'.",
+          "selection_reason": "SPN-68 is a span-level rewrite that precisely matches the RU’s quoted target text, occurs in the explicitly named location '2.1.1 节零误差检验段落', and performs the required 'rewrite' operation to eliminate the redundant '理论上'. It covers target (exact match), operation (rewrite), and location (structural + lexical anchor confirmed).",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-18",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Block-level context containing the full original sentence (including the repeated '理论上') within the zero-error test paragraph; preserves the exact source context needed to verify the location and assess naturalness of the original phrasing.",
+          "selection_reason": "BLK-18 is the full block containing the problematic sentence and is explicitly anchored to '2.1.1 完美校准与零误差检验' with structural_location_candidate = false but strong location_anchor_score (0.92) and location_hard_filter_pass. Though it's a 'match' (not rewritten), it provides the unchanged source context — essential for judging whether the rewrite satisfies the request (e.g., confirming repetition exists and location is correct). Required under 'unchanged_source_policy' since the request asks to rewrite *at a precise location*, and BLK-18 is the exact block hosting that location.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-68",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.953135,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_18_span_1",
+          "new_id": "blk_20_span_1",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_18"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-18",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.961727,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_18",
+          "new_id": "blk_20",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "24",
+            "5"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "27",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C08-RU01",
+      "request_text": "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SEC-9",
+        "SEC-8"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-9",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接对应请求中'2.2.1 小节标题'的修改：将原'2.2.1 偏差刻画'重命名为'2.2.1 偏差分析'，体现'合并为一个清晰的小节标题'的操作意图。",
+          "selection_reason": "SEC-9 是 2.2.1 小节标题的结构性重命名证据（edit_type=renamed），路径精确匹配请求位置'2.2节'下的'2.2.1'子节，且新旧标题变化（'偏差刻画'→'偏差分析'）与请求建议的'2.2.1 偏差分析'完全一致，提供强目标、强位置、强操作证据。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SEC-8",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "直接对应请求中'存在两个 2.2.1 小节标题'的事实：该证据是被删除的冗余小节标题'2.2.1 偏差对象与统计显著性的统一定义'，其存在证实了标题重复问题，且删除操作（edit_type=delete）是'合并'所必需的组成部分。",
+          "selection_reason": "SEC-8 是位于同一父节（2.2节）下的另一个'2.2.1'开头的标题，且被明确删除，构成对请求中'存在两个 2.2.1 小节标题'这一核心事实的直接结构化证据；其路径['2.2', '2.2.1 偏差对象...']严格满足 location 硬过滤要求，提供强目标（冗余标题）、强位置、强操作（delete）证据。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-9",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.95008,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "sec_body_8",
+          "new_id": "sec_body_7",
+          "old_text": "2.2.1 偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差刻画"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-8",
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.861912,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "sec_body_7",
+          "new_id": null,
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        }
+      ]
+    },
+    {
+      "request_id": "C08-RU02",
+      "request_text": "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”",
+      "relevant_evidence_count": 4,
+      "selected_evidence_ids": [
+        "SEC-9",
+        "SEC-8",
+        "BLK-30",
+        "SPN-81"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SEC-9",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly shows renaming of subsection '2.2.1 偏差刻画' → '2.2.1 偏差分析', fulfilling the requested merge into '2.2.1 偏差分析' and confirming location (2.2.1) and operation (rewrite/renaming as part of merge).",
+          "selection_reason": "Exact structural location match: targets the renamed subsection '2.2.1' explicitly named in RU's suggestion '2.2.1 偏差分析'; covers target (renaming '偏差刻画' → '偏差分析'), operation ('merge' realized via section rename), and location ('2.2.1'). Structural_location_candidate = false but section-level edit is sufficient for location evidence per RU’s precise subsection request.",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SEC-8",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Shows deletion of '2.2.1 偏差对象与统计显著性的统一定义', directly corresponding to one of the two overlapping targets named in RU; confirms that the first target section was removed as required by 'merge'.",
+          "selection_reason": "Exact location match: old_path explicitly contains '2.2.1 偏差对象与统计显著性的统一定义', which is one of the two explicitly named target sections ('“偏差对象与统计显著性的统一定义”、\"偏差刻画\"'); deletion is the necessary structural action to effect the merge — this is direct source evidence of removal of the first target, satisfying target and location slots.",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "BLK-30",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Rewritten block from '2.2.1 偏差刻画' → '2.2.1 偏差分析', containing full content of the merged '偏差刻画' material now under new heading; shows substantive rewrite to unify content under '偏差分析'.",
+          "selection_reason": "Same-family block-level evidence for the merged subsection '2.2.1 偏差分析'; old_path locates it precisely in '2.2.1 偏差刻画' (one RU target), new_path places it in '2.2.1 偏差分析' (RU’s suggested merged title); rewrite includes rephrasing like '开展了四种结构分解与稳定性分析' — directly evidencing content unification and restructuring implied by 'merge'. Covers target (content origin + destination), operation (rewrite), and location (2.2.1).",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "SPN-81",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Span-level rewrite within same block family as BLK-30, showing fine-grained revision of opening sentence of '2.2.1 偏差刻画' → '2.2.1 偏差分析', reinforcing content unification and terminological alignment (e.g., '设定识别' → '开展了...分析').",
+          "selection_reason": "Same-family span evidence aligned with BLK-30; provides granular confirmation of content-level rewriting inside the merged subsection — strengthens evidence for 'merge' operation beyond structural rename/deletion; shares exact location (2.2.1) and target provenance ('偏差刻画' content now under '偏差分析'); satisfies same RU fields as BLK-30 with complementary granularity.",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SEC-9",
+          "edit_type": "renamed",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.950097,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "sec_body_8",
+          "new_id": "sec_body_7",
+          "old_text": "2.2.1 偏差刻画",
+          "new_text": "2.2.1 偏差分析",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差刻画"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SEC-8",
+          "edit_type": "delete",
+          "alignment_type": "section",
+          "modality_type": "text",
+          "candidate_score": 0.855,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "sec_body_7",
+          "new_id": null,
+          "old_text": "2.2.1 偏差对象与统计显著性的统一定义",
+          "new_text": "",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差对象与统计显著性的统一定义"
+          ],
+          "new_path": []
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-30",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.874018,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_38",
+          "new_id": "blk_32",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差刻画",
+            "50",
+            "7"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "42",
+            "7"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-81",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.872166,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_38_span_0|blk_38_span_1",
+          "new_id": "blk_32_span_0|blk_32_span_1",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ； (2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ； (2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差刻画",
+            "1",
+            "blk_38"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.1 偏差分析",
+            "1",
+            "blk_32"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C09-RU01",
+      "request_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-151",
+        "BLK-71"
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-151",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "精确匹配请求中指定的错误文本 'our methond'，且位于请求明确指定的 '5.5 节迁移性能对比' 内部（路径含 '5.5 迁移性能对比'），span 粒度直接定位到含错字符串的原始上下文。",
+          "selection_reason": "直接提供目标拼写错误 'our methond' 的原始出现位置和上下文，满足 target 和 location 的硬性要求；edit_type='match' 表明该处未被修改，正需依据此源证据判断是否应执行 rewrite 操作。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-71",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "同一 family（blk_79）的 block 级证据，包含 SPN-151 所在 span 的完整段落，同样含 'our methond' 且位于 '5.5 迁移性能对比' 路径下，提供更完整的语境支撑。",
+          "selection_reason": "与 SPN-151 同属一个 changed family 且均未改动（edit_type='match'），block 粒度补充结构化上下文，对定位错误所在语义单元和操作边界至关重要；符合 same_family_block_span_policy，需与 SPN-151 共同保留。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-151",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.910858,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_84_span_0",
+          "new_id": "blk_79_span_0",
+          "old_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；",
+          "new_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；",
+          "old_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "blk_84"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "blk_79"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-71",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.899212,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_84",
+          "new_id": "blk_79",
+          "old_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "new_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "old_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "110",
+            "13"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "103",
+            "13"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C10-RU01",
+      "request_text": "“研究问题与总体框架”段落应压缩重复性流程说明",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-48"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "该块级证据直接对应请求中指定的'“研究问题与总体框架”段落'，且其重写操作（删除冗余流程描述）精准匹配'压缩重复性流程说明'这一目标与动作；原文本包含完整流程链（偏差分析→去偏→迁移），新文本大幅精简，是目标位置上最直接的压缩行为证据。",
+          "selection_reason": "BLK-9 是位于'研究问题与总体框架'节内、结构性定位明确（structural_location_candidate=true）、编辑类型为 rewrite 的块级证据，其新旧文本对比清晰体现对'重复性流程说明'的压缩操作（删去三步逻辑展开句），覆盖 target（重复性流程说明）、operation（压缩）、location（该段落）三要素，且为结构化位置锚定，符合 location 硬过滤与 structural_location 优先原则。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "SPN-48",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "作为 BLK-9 同家族的 span 级证据，SPN-48 精确标识出被压缩的源内容片段（即'本研究遵循……逻辑依次推进：首先……其次……最后……'整段），是判断'重复性流程说明'具体所指的唯一可定位文本依据，补全 target 的文本来源与 location 的精确体裁位置（段落内核心流程陈述句）。",
+          "selection_reason": "SPN-48 与 BLK-9 同属 family_key=blk_8，是同一压缩操作在 span 粒度上的源文本切片，明确呈现被删减的'重复性流程说明'原文，提供 target 的文本实证和 body-level location 锚点；虽 edit_type=delete，但其 old_text 直接承载 request_text 中'重复性流程说明'的语义实体，是判定压缩对象不可或缺的 source evidence。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.868454,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。 Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-48",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.837394,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C10-RU02",
+      "request_text": "删除过长的技术路线复述",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-110",
+        "BLK-49"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-110",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "该证据位于'研究问题与总体框架'段落内（精确匹配RU location），文本变化体现'删除冗余介词结构'（'包括'→无），直接对应'删除过长的技术路线复述'中的操作（delete）、长度/冗余度（aspect）和位置（location）；虽未显式出现'技术路线复述'，但其编辑行为（精简输入变量描述）是典型的技术路线表述压缩，构成强操作+位置+冗余度证据。",
+          "selection_reason": "SPN-110 是 span 粒度的精确位置匹配（同路径段落+子节+块），edit_type=match 且发生语义压缩（删'包括'），完美覆盖 operation（删除）、aspect（长度/冗余度）、location（'研究问题与总体框架'段落）三字段；其内容属于技术路线中数据定义环节的表述，符合'技术路线复述'范畴。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-49",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "与 SPN-110 同属 blk_51 家族，block 粒度覆盖相同物理位置（同一子节、相邻块号），呈现相同删冗行为（'包括'→无），提供更完整上下文（含域定义、数据划分等技术路线要素），强化该位置存在'技术路线复述'且被精简的判断；满足 same_family_block_span_policy，需与 SPN-110 共同保留。",
+          "selection_reason": "BLK-49 是同家族 block 级证据，位置锚定强度与 SPN-110 一致（same_path_prefix + location_anchor_strength=strong），编辑类型 match 且内容为技术路线核心组件（域定义、输入变量、数据划分），直接支撑 RU 中'技术路线复述'在该位置的存在性及'删除冗余'操作的实施，补全 span 级证据的上下文完整性。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-110",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.894646,
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_id": "blk_57_span_1",
+          "new_id": "blk_51_span_1",
+          "old_text": "输入变量：包括管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "1",
+            "blk_57"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "1",
+            "blk_51"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-49",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.857394,
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_id": "blk_57",
+          "new_id": "blk_51",
+          "old_text": "域定义：真实目标域R 与纠偏后模拟域S1*。输入变量：包括管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。数据划分：S1* 按8:2 划分为训练集与验证集，采用年度分层抽样以保持N、P梯度与年度气象分布一致性；R 同样按年份以3:1:1 划分训练、验证与测试集。",
+          "new_text": "域定义：真实目标域R 与纠偏后模拟域S1*。输入变量：管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。数据划分：S1* 按8:2 划分为训练集与验证集，采用年度分层抽样以保持N、P梯度与年度气象分布一致性；R 同样按年份以3:1:1 划分训练、验证与测试集。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "75",
+            "9"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "67",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C10-RU03",
+      "request_text": "只保留总体框架说明和后续章节指引",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-47"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "该EvidenceUnit位于'研究问题与总体框架'段落（exact location match），是该段内唯一被重写（rewrite）的块级单元，其old_text包含冗余细节描述（如'仿真内部评估→模拟数据去偏→现实域知识迁移'逻辑链、'门控纠偏机制优化模拟数据'等具体方法），new_text则精简为仅保留框架性陈述+后续章节指引（'Detailed information refers to Sections 2.1-2.3.'），直接响应'只保留总体框架说明和后续章节指引'的操作指令，覆盖target（总体框架说明、后续章节指引）、operation（只保留/删减）、location（精确段落）、aspect（内容完整性）全部字段。",
+          "selection_reason": "直接位于请求指定位置（'研究问题与总体框架'段落），且是该位置唯一发生'rewrite'操作的块级证据，新旧文本对比清晰体现'仅保留框架+章节指引'的删减动作，覆盖RU全部核心字段。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SPN-47",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "与BLK-9同属blk_8家族，为同一位置（'研究问题与总体框架'段落）的span粒度原始文本快照（match），未改动，提供该位置原始内容基线，用于确认'总体框架说明和后续章节指引'在原文中实际存在且处于该段首部——即验证target在location中的原始存在性及内容完整性基准，支撑对BLK-9 rewrite是否达成'只保留'目标的判断。",
+          "selection_reason": "作为BLK-9的同位置未改动源文本（match），提供请求位置的原始内容基线，是判断'只保留'操作是否准确执行所必需的对照证据，尤其支撑target和location的原始存在性验证。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.903467,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。 Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-47",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.845191,
+          "covered_slots": [
+            "target",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "operation"
+          ],
+          "old_id": "blk_8_span_0",
+          "new_id": "blk_8_span_0",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "blk_8"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C11-RU01",
+      "request_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-18",
+        "BLK-3"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-18",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action",
+            "reason"
+          ],
+          "relation_to_ru": "该证据是引言部分中关于'田间观测数据获取困难'的原始论述所在span，且其编辑类型为'match'（即原文未变），但新文本已插入引用标记[4]——这直接对应RU要求的'补充引用'操作，位置精准位于'引言部分'，内容完全匹配目标短语，且其修改动机正是为避免'关键事实缺少来源支撑'。",
+          "selection_reason": "SPN-18 是引言部分内精确匹配目标文本'获取高质量的田间观测数据通常成本高昂且周期漫长'的span级证据，编辑后新增了引用[4]，完整覆盖RU的target（田间观测数据获取困难）、location（引言部分）、operation（补充引用）和reason（避免关键事实缺少来源支撑）；其structural_location为false，但block/span粒度在引言内部且与RU指定位置完全一致，符合body-location请求需匹配实际文本位置的要求。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-3",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action",
+            "reason"
+          ],
+          "relation_to_ru": "该证据是SPN-18所在同一逻辑段落（blk_2家族）的块级上下文，包含SPN-18原句及其前后文，且同样在相同位置插入了[4]引用；它提供完整段落级上下文支撑，验证该引用被置于目标论述的自然语境中，确保'补充引用'操作在段落层面语义连贯、位置合理。",
+          "selection_reason": "BLK-3 与SPN-18同属family_key=blk_2，位于相同引言路径['1. Introduction', '5', '1']，包含SPN-18所在句子及完整上下文，且同样执行了'match'编辑并添加[4]；根据same_family_block_span_policy，当block与span共同描述同一变更且均相关时应一并选取；它强化了location锚定（引言第5段）和operation落地（引用插入于目标句）的可靠性，对reason（支撑关键事实）提供段落级完整性保障。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-18",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.902895,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2_span_3",
+          "new_id": "blk_2_span_3",
+          "old_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。",
+          "new_text": "然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。",
+          "old_path": [
+            "1. Introduction",
+            "3",
+            "blk_2"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "3",
+            "blk_2"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-3",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.894926,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_2",
+          "new_id": "blk_2",
+          "old_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM 等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV 上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "new_text": "精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM 等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV 上取得了不错表现，但在验证集中仍观察到明显更高的误差。",
+          "old_path": [
+            "1. Introduction",
+            "5",
+            "1"
+          ],
+          "new_path": [
+            "1. Introduction",
+            "5",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C12-RU01",
+      "request_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容",
+      "relevant_evidence_count": 1,
+      "selected_evidence_ids": [
+        "BLK-9"
+      ],
+      "missing_ru_fields": [
+        "location",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "该证据单元明确包含模板化英文内容 'Detailed information refers to Sections 2.1-2.3.'，属于与农业产量预测主题无关的模板化英文内容，且被执行了 rewrite 操作（删除了后半句），直接响应‘应删除或替换’的操作要求。",
+          "selection_reason": "唯一候选中明确出现请求所指的‘模板化英文内容’（'Detailed information refers to Sections 2.1-2.3.'），且该内容位于中文主体段落末尾，属典型冗余模板；其 edit_type=rewrite 且 new_text 删除了该英文句，完全匹配 RU 的 target（模板化英文内容）和 action（删除或替换）。其他所有候选均无任何英文模板字符串，仅含中文内容或技术性英文术语（如 'MAE', 'S1*', 'DSSAT'），不构成 RU 所定义的‘无关模板化英文内容’。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.804718,
+          "covered_slots": [
+            "target",
+            "operation"
+          ],
+          "missing_slots": [
+            "aspect",
+            "location"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。 Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C13-RU01",
+      "request_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引",
+      "relevant_evidence_count": 3,
+      "selected_evidence_ids": [
+        "BLK-9",
+        "SPN-47",
+        "SPN-48"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-9",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly corresponds to '总体框架说明' section (path: ['2. 研究问题与总体框架（待定）', '12', '3']), shows a rewrite edit that compresses redundant technical route description — removing the entire three-step logical narrative ('仿真内部评估→模拟数据去偏→现实域知识迁移') and all subsequent explanatory clauses, retaining only the core framework statement and cross-reference to subsections.",
+          "selection_reason": "该块位于明确请求位置'总体框架说明'内，且编辑类型为rewrite，新文本显著压缩了原冗长的技术路线复述（删除约120字解释性内容），仅保留框架定义和章节指引（'Detailed information refers to Sections 2.1-2.3.'），完全匹配RU的target、location和operation（'压缩重复的技术路线复述；只保留必要的框架说明和章节指引'）。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-47",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Span-level match evidence from the same block family as BLK-9; preserves the unchanged opening sentence of the '总体框架说明' — serves as the baseline source text against which the compression in BLK-9 is measured, confirming the location and target scope.",
+          "selection_reason": "作为BLK-9所在block家族的span级源文本（未改动），它锚定了'总体框架说明'的起始表述，为判断'压缩'操作是否发生在正确位置提供结构化定位依据；虽无编辑动作，但对验证location和target边界不可或缺。",
+          "sufficiency": "partial",
+          "confidence": 0.94
+        },
+        {
+          "evidence_id": "SPN-48",
+          "covered_ru_fields": [
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Span-level delete edit within the same block family; explicitly removes the redundant three-step technical route narrative ('仿真内部评估→模拟数据去偏→现实域知识迁移'及其后续展开)， directly implementing the RU's '压缩重复的技术路线复述' instruction at the precise body location.",
+          "selection_reason": "精准对应RU要求的'压缩重复的技术路线复述'——该span证据完整删除了被RU判定为冗余的核心技术路线复述段落（约100字），且位于'总体框架说明'节内同一逻辑块中，是operation（rewrite/delete）在body-level的直接实现证据。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-9",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.83539,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_8",
+          "new_id": "blk_8",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。 Detailed information refers to Sections 2.1-2.3.",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "12",
+            "3"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-47",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.789672,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_0",
+          "new_id": "blk_8_span_0",
+          "old_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。",
+          "new_text": "为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1 所示）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "blk_8"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-48",
+          "edit_type": "delete",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.771604,
+          "covered_slots": [
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_8_span_1",
+          "new_id": "",
+          "old_text": "本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。",
+          "new_text": "",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "1",
+            "blk_8"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "blk_8"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C14-RU01",
+      "request_text": "完美校准实验描述还不够清楚，应补充关键变量的定义",
+      "relevant_evidence_count": 4,
+      "selected_evidence_ids": [
+        "SPN-53",
+        "BLK-12",
+        "SPN-57",
+        "BLK-13"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Contains explicit definition of input variable 'x' (including fertilization, meteorology) within the 'perfect calibration experiment description' section; directly addresses 'supplement definition of key variables' request at the specified location.",
+          "selection_reason": "直接在'完美校准实验描述'位置（2.1.1节）新增了对关键变量'x'的明确定义（'x为输入变量（包括施肥、气象等）'），覆盖target（关键变量）、action（补充）、location（完美校准实验描述）三要素；span粒度精准对应请求中的body-level定义需求。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level rewrite of the same paragraph as SPN-53, preserving and embedding the new definition of 'x'; provides full contextual scope for the added definition, satisfying location anchoring at block level.",
+          "selection_reason": "与SPN-53同属blk_12家族，是同一段落的块级改写版本，完整承载了新增的'x'定义及其上下文，强化location（完美校准实验描述）的结构性锚定；满足same_family_block_span_policy，需与SPN-53共同入选。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "SPN-57",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Rewrites the error definition paragraph in the same section, removing formulaic clutter and clarifying the roles of ε₁, ε₂, y₀ — implicitly exposing missing definitions of these key variables; aligns with 'definition' aspect and 'perfect calibration experiment description' location.",
+          "selection_reason": "在相同位置（2.1.1节）重写了误差定义段，删减冗余公式、显式说明ε₁/ε₂/y₀的语义角色（如'y₀为真实但不可见的产量函数'），直接回应'定义'aspect和'完美校准实验描述'location；虽未新增变量名，但通过语义澄清补足了关键变量的解释性定义，构成强aspect+location证据。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-13",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level version of SPN-57’s rewrite, containing identical definitional clarifications of ε₁, ε₂, y₀ in full paragraph context; provides structural location evidence and reinforces definitional completeness for compliance judgment.",
+          "selection_reason": "与SPN-57同属blk_13家族，是其块级对应体，完整保留所有关于ε₁/ε₂/y₀的定义性陈述，提供更强的structural_location证据；满足same_family_block_span_policy，必须与SPN-57并列入选以覆盖block+span双重粒度的定义呈现。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.856078,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.854138,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-57",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.861967,
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_id": "blk_13_span_0",
+          "new_id": "blk_14_span_0|blk_15_span_0",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： 其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产量函数。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_14",
+            "blk_15"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-13",
+          "edit_type": "split",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.868273,
+          "covered_slots": [
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [
+            "target"
+          ],
+          "old_id": "blk_13",
+          "new_id": "blk_14|blk_15",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： 其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产量函数。由于y0 的“不可见”，ε1 的误差分析难以进行。而ε2 的构成项y2 与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "20",
+            "22",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C14-RU02",
+      "request_text": "完美校准实验描述还不够清楚，应补充数据集的定义",
+      "relevant_evidence_count": 4,
+      "selected_evidence_ids": [
+        "BLK-12",
+        "SPN-53",
+        "SPN-55",
+        "SPN-54"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Contains the full original and revised description of the 'perfect calibration experiment', explicitly naming and defining the dataset S₁ (simulated data) and S₂ ('pseudo-observation data') — directly addressing the request to 'supplement the definition of the dataset' within the 'perfect calibration experiment description'. The edit rewrites the entire block to clarify inputs (x), simulation steps, and dataset generation logic.",
+          "selection_reason": "直接位于'完美校准实验描述'位置（路径匹配），完整呈现数据集S₁/S₂的生成过程与定义，且编辑类型为rewrite，明确补充了'x为输入变量（包括施肥、气象等）'和'通过仿真获得模拟数据集S₁'等关键定义性内容，覆盖target（数据集）、aspect（定义）、operation（补充）、location（完美校准实验描述）全部字段。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "A span-level rewrite inside the same block (blk_12) that introduces the first dataset S₁ ('simulated dataset') and explicitly defines its origin ('from real field data') and purpose ('as pseudo-observation data'), while adding the critical definitional clause 'where x is input variables (including fertilization, meteorology, etc.)' — directly fulfilling the 'supplement definition' action for 'dataset' in the requested location.",
+          "selection_reason": "同属'完美校准实验描述'位置（路径一致），是BLK-12中定义数据集的核心span，新增了对输入变量x的明确定义，属于对'数据集'概念的关键补充性定义，强覆盖target、aspect、operation、location。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "SPN-55",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "A span-level rewrite that refines the definition of the second dataset S₂ by specifying it is drawn 'from S₁' (not abstractly 'from simulated data'), clarifying its provenance and reinforcing the dependency chain between datasets — supporting the structural definition of the dataset family within the perfect calibration description.",
+          "selection_reason": "位于同一位置（完美校准实验描述），明确将S₂定义为从S₁抽取的子集，补全了数据集间的生成关系，虽未显式提'定义'二字但实质完善了数据集S₂的构成性定义，覆盖target、operation、location；aspect覆盖为partial（隐含定义逻辑），但因与SPN-53/BLK-12同家族且协同构成完整定义链，必须保留。",
+          "sufficiency": "partial",
+          "confidence": 0.94
+        },
+        {
+          "evidence_id": "SPN-54",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "An add-type span that inserts the explicit sentence 'Then, through simulation obtain simulated dataset S₁', which directly names and declares S₁ as a defined entity — this is the minimal atomic addition satisfying the 'supplement' operation for the dataset at the requested location.",
+          "selection_reason": "在'完美校准实验描述'内新增句子，首次独立命名并声明'S₁'为'模拟数据集'，是'补充数据集定义'最直接、不可替代的原子操作证据，覆盖target、operation、location；虽未展开细节，但作为add操作的源头证据，对判断'是否已补充'具有决定性作用。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.933832,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.921923,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-55",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.891199,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12_span_1",
+          "new_id": "blk_13_span_2",
+          "old_text": "从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。",
+          "new_text": "从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "2",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "SPN-54",
+          "edit_type": "add",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.861639,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "",
+          "new_id": "blk_13_span_1",
+          "old_text": "",
+          "new_text": "然后，通过仿真获得模拟数据集𝑆₁。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_13"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C14-RU03",
+      "request_text": "完美校准实验描述还不够清楚，应补充伪观测数据的定义",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-57",
+        "BLK-13"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-57",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "该span级证据位于'完美校准实验描述'（即RU指定位置）内，原文明确提及'伪观测数据'并定义其在误差ε₂中的角色，但未给出独立、清晰的术语定义；修改后文本删去了公式定义，进一步弱化了定义性内容——这直接印证RU指出的'定义不够清楚'问题，并构成'补充定义'操作所需的源上下文。",
+          "selection_reason": "SPN-57是span粒度的精准位置匹配（路径含'2.1.1 完美校准与零误差检验'），覆盖RU location['完美校准实验描述']；其old_text中'伪观测数据'仅作为ε₂的修饰成分出现，无独立定义句，且rewrite操作删减了公式细节，加剧了定义缺失——因此它同时提供target（伪观测数据）、aspect（定义）、location（完美校准实验描述）和reason（描述不清楚）四重证据，且为直接、强相关源证据。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "BLK-13",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location",
+            "reason"
+          ],
+          "relation_to_ru": "该block级证据与SPN-57同属同一语义块家族（family_key=blk_13），覆盖完全相同的路径层级和内容段落，提供更完整的上下文：包含'伪观测数据'首次引入、其生成方式（从S₁抽取子集）及功能阐释（作为完美校准对照），但仍未以术语定义句式呈现——与SPN-57互为冗余验证，共同支撑'定义缺失'判断及'补充'操作必要性。",
+          "selection_reason": "BLK-13是同一位置的block粒度证据，与SPN-57构成same_family_evidence_ids，符合‘same_family_block_span_policy’要求；其old_text完整呈现伪观测数据的构造逻辑与用途，但依然缺乏‘定义’句式（如‘伪观测数据是指……’），强化了RU中‘定义不够清楚’的诊断；同时满足location硬过滤与target/aspect/operation覆盖，补全span级可能遗漏的上下文完整性。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-57",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.976703,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_13_span_0",
+          "new_id": "blk_14_span_0|blk_15_span_0",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： 其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产量函数。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_14",
+            "blk_15"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-13",
+          "edit_type": "split",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.982476,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_13",
+          "new_id": "blk_14|blk_15",
+          "old_text": "在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "new_text": "在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差： 其中ε1 是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2 是基于伪观测数据进行校准的“完美误差”，y0 为真实但不可见的产量函数。由于y0 的“不可见”，ε1 的误差分析难以进行。而ε2 的构成项y2 与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "20",
+            "22",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C15-RU01",
+      "request_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "relevant_evidence_count": 4,
+      "selected_evidence_ids": [
+        "SPN-146",
+        "BLK-69",
+        "SPN-85",
+        "BLK-31"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-146",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "该证据位于'3 Results & Discussion > 5.5 迁移性能对比'节，是方法说明部分的一处具体重写操作，将'为评估...优越性'改写为'为为验证...可行性和有效性'，消除了重复动词（'为...为...'），并整合了评价指标与对比逻辑，直接体现'方法说明中存在重复表达'且被'改写为更自然的学术表述'。",
+          "selection_reason": "精准匹配RU定位'方法说明部分'（location_resolved=['方法说明部分']），内容属方法描述，edit_type=rewrite，old_text含明显重复（'为评估...为...'），new_text实现更紧凑、学术化的表达；覆盖target（方法说明）、operation（rewrite）、location（5.5节）三要素；structural_location未标记但路径明确指向方法说明子节，满足location硬过滤。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "BLK-69",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "同一修改家族的块级视图，完整呈现'方法说明部分'中整段方法描述的重写前后文本，包含原句重复结构及改写后整合式学术表达，提供上下文完整性，支撑对'重复表达'的判断和'改写'操作的合规性验证。",
+          "selection_reason": "与SPN-146同属family_key='blk_76'，alignment_type=block，覆盖相同location（'5.5 迁移性能对比'），提供更完整的段落级方法说明语境；块级证据对'方法说明'这一目标实体的定位比span更稳健，尤其当重复表达跨越句子边界时；符合same_family_block_span_policy，需与SPN-146共选。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        },
+        {
+          "evidence_id": "SPN-85",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "位于'2.2 偏差分析与门控纠偏'小节，是另一处方法说明的重写：将'对于2.2.1中能够识别到的偏差模式，我们提出了...'改为'基于2.2.1章节中的偏差分析，提出了...'，消除冗余主语和动宾重复（'识别到...提出'→'基于...提出'），符合'方法说明中重复表达应改写为更自然学术表述'的要求。",
+          "selection_reason": "location_resolved=['方法说明部分']，而'2.2.2 门控纠偏'属于方法论核心节，明确属于方法说明范畴；edit_type=rewrite，old_text存在典型中文重复表达（'能够识别到的...提出了'），new_text以'基于...分析'起句更符合学术惯例；虽在'2.2'而非'3 Results'节，但RU location_explicit=[]且location_resolved泛指'方法说明部分'，不锁定唯一节，故跨方法节有效；覆盖target、operation、location。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "BLK-31",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "SPN-85对应的块级证据，提供完整段落上下文，确认该重写发生于方法说明主体段落内，强化对'重复表达'现象和'改写'操作范围的判定依据。",
+          "selection_reason": "与SPN-85同属family_key='blk_33'，block粒度确保方法说明段落完整性；路径['2.2 偏差分析与门控纠偏', '2.2.2 门控纠偏']明确归属方法说明部分；符合same_family_block_span_policy，必须与SPN-85共选以保障证据充分性。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-146",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.818862,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_81_span_0|blk_81_span_1|blk_81_span_2",
+          "new_id": "blk_76_span_0|blk_76_span_1",
+          "old_text": "为评估本文迁移学习框架的优越性，在20 组独立测试集上将其与多种基线方法进行对比（见表5）。 评价指标：采用MAE、MRE、RMSE、R²四类指标。 对比基线：（1）R，仅使用真实数据训练的神经网络；",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20 组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5 所示。 对比基线包括：（1）R，仅使用真实数据训练的神经网络；",
+          "old_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "2",
+            "blk_81"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "1",
+            "blk_76"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-69",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.818041,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_81",
+          "new_id": "blk_76",
+          "old_text": "为评估本文迁移学习框架的优越性，在20 组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络； （2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "new_text": "为为验证本文迁移学习框架的可行性和有效性，在20 组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5 所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。",
+          "old_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "107",
+            "13"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "100",
+            "13"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-85",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.800603,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_39_span_0",
+          "new_id": "blk_33_span_0",
+          "old_text": "对于2.2.1 中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法： • Stage 1：年度仿射对齐（global, year-wise affine）",
+          "new_text": "基于2.2.1 章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法： • Stage 1：年度仿射对齐（global, year-wise affine）",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_39"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "blk_33"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-31",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.802538,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_39",
+          "new_id": "blk_33",
+          "old_text": "对于2.2.1 中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法： • Stage 1：年度仿射对齐（global, year-wise affine）",
+          "new_text": "基于2.2.1 章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法： • Stage 1：年度仿射对齐（global, year-wise affine）",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差刻画与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "52",
+            "7"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.2 偏差分析与门控纠偏（Gated Rectification）",
+            "2.2.2 门控纠偏",
+            "44",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C16-RU01",
+      "request_text": "论文仍存在明显草稿痕迹",
+      "relevant_evidence_count": 7,
+      "selected_evidence_ids": [
+        "SPN-134",
+        "BLK-64",
+        "SPN-68",
+        "BLK-18",
+        "SPN-132",
+        "SPN-128",
+        "BLK-62"
+      ],
+      "missing_ru_fields": [
+        "location",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-134",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Shows a concrete rewrite edit in the 'Results & Discussion' section where '草稿痕迹' (e.g., vague phrasing '主要结果如表3 所示' added to replace elliptical/unfinished sentence) is directly addressed via rewriting — matching RU's '论文仍存在明显草稿痕迹' and requested 'rewrite/delete' action.",
+          "selection_reason": "直接体现对草稿痕迹的修正：原句不完整（缺少结果指向），新句补全逻辑闭环，属典型草稿语言打磨；覆盖target（论文）、operation（rewrite）、aspect（草稿痕迹）；与RU语义强匹配且编辑类型精准。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-64",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Same changed family as SPN-134, block-level view of identical rewrite edit; provides full-context evidence of the same revision addressing elliptical/under-specified academic expression — confirming the edit is not isolated but structural to the paragraph.",
+          "selection_reason": "与SPN-134同属blk_68家族，block粒度呈现相同改写行为，验证该处草稿痕迹修正具有上下文一致性；强化operation和aspect证据强度，符合same_family_block_span_policy。",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "SPN-68",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Rewrite edit in '研究问题与总体框架（待定）' section that replaces redundant/colloquial phrasing ('理论上，因...理论上应...') with concise, formal academic syntax — classic elimination of draft-like redundancy and self-interruption.",
+          "selection_reason": "原文存在重复主语+冗余逻辑连接（‘理论上，因...理论上应’），属典型草稿语言特征；改写后句式严谨、主谓清晰，直接响应‘草稿痕迹’识别与rewrite操作；覆盖target、operation、aspect三要素。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        },
+        {
+          "evidence_id": "BLK-18",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Block-level counterpart to SPN-68, showing full-sentence context of the same redundancy removal; confirms the edit targets structural awkwardness across sentence boundaries — not just local span polish.",
+          "selection_reason": "作为SPN-68同家族block证据，提供完整段落上下文，证明该处草稿痕迹（冗余理论表述）影响整句结构，而非孤立用词问题；增强aspect（草稿痕迹）和operation（rewrite）的结构性证据。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "SPN-132",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Span-level rewrite replacing '从而确认可将...' with '因此，可将...' — inserts logical connective and punctuation to fix run-on, under-punctuated academic prose, a hallmark of draft-stage writing.",
+          "selection_reason": "将口语化连词‘从而’改为规范学术连接词‘因此，’并补充逗号，解决长句逻辑粘连问题，属典型草稿语言语法不成熟表现；精准匹配RU的‘草稿痕迹’和‘rewrite’操作。",
+          "sufficiency": "strong",
+          "confidence": 0.91
+        },
+        {
+          "evidence_id": "SPN-128",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Another rewrite in same section (3.2) that inserts '的正确性' and restructures list item for clarity — fixes vagueness and weak nominalization typical of early drafts.",
+          "selection_reason": "在相同section内补充‘的正确性’、拆分括号长句、明确‘零误差检验’宾语，消除指代模糊与表达含混，是草稿阶段常见问题；与RU中‘明显草稿痕迹’高度对应，且为rewrite操作。",
+          "sufficiency": "strong",
+          "confidence": 0.9
+        },
+        {
+          "evidence_id": "BLK-62",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Block-level version of SPN-132/SPN-128 edits; includes both connective fixes and insertion of explanatory phrase ('测试一下能不能识别出该条新增内容') — latter is itself a meta-commentary artifact revealing draft provenance.",
+          "selection_reason": "块级文本包含两处关键草稿痕迹修正：一是逻辑连接词优化（同SPN-132），二是插入调试性元注释‘测试一下能不能识别出该条新增内容’——该句本身即为未删除的作者草稿痕迹，其被移除/替换即直接响应RU；提供最完整的目标-操作-方面证据链。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-134",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.737529,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_74_span_0",
+          "new_id": "blk_68_span_0",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3 所示。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.3 偏差模式",
+            "blk_74"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.3 偏差模式",
+            "blk_68"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-64",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.712517,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_74",
+          "new_id": "blk_68",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。由于篇幅限制，表3 给出了主要结果。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3 所示。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.3 偏差模式",
+            "98",
+            "11"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.3 偏差模式",
+            "90",
+            "11"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-68",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.730834,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_18_span_1",
+          "new_id": "blk_20_span_1",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_18"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-18",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.69779,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_18",
+          "new_id": "blk_20",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "24",
+            "5"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "27",
+            "6"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "SPN-132",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.701373,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_71_span_3",
+          "new_id": "blk_66_span_4",
+          "old_text": "这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "这与理论推导一致，因此，可将MRLB 作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "3",
+            "blk_71"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "4",
+            "blk_66"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-128",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.690521,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_71_span_0",
+          "new_id": "blk_66_span_0",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下： （1）全部20 组实验均顺利通过（加权RMSE 趋近于0），表明DSSAT 模型在自拟合框架下结构完全自洽。",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下： （1）20 组实验均顺利通过零误差检验（加权RMSE 趋近于0），表明DSSAT 模型在自拟合框架下结构完全自洽。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_71"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "blk_66"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "BLK-62",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.672139,
+          "covered_slots": [
+            "operation"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_71",
+          "new_id": "blk_66",
+          "old_text": "为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下： （1）全部20 组实验均顺利通过（加权RMSE 趋近于0），表明DSSAT 模型在自拟合框架下结构完全自洽。结合3.1 结果，确认完美误差ε₂主要反映实现侧误差。 （2）如表2 所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即E₂ ≪E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "new_text": "为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下： （1）20 组实验均顺利通过零误差检验（加权RMSE 趋近于0），表明DSSAT 模型在自拟合框架下结构完全自洽。结合3.1 结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。 （2）如表2 所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB 作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "94",
+            "11"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.2 零误差检验与机制参考下界（MRLB）验证结果",
+            "87",
+            "11"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C17-RU01",
+      "request_text": "完美校准协议需要更可复现",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-68",
+        "BLK-18"
+      ],
+      "missing_ru_fields": [
+        "location",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-68",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Directly rewrites a sentence containing '完美校准协议' (via '完美校准' as core referent) to strengthen the claim about self-reproducibility, explicitly replacing vague '理论上应完全复现自身' with more precise '理论上校准模型应能完全复现自身', thereby addressing the '可复现性' aspect and fulfilling the 'rewrite' operation.",
+          "selection_reason": "该span位于'2.1.1 完美校准与零误差检验'节内，紧邻核心概念定义，old_text与new_text的改写直接聚焦于'复现自身'这一可复现性行为；其lexical和slot_alignment信号强覆盖target（'完美校准'）、operation（'rewrite'）和aspect（'可复现性'），且是同一family中粒度最细、变更最直接的证据。",
+          "sufficiency": "strong",
+          "confidence": 0.97
+        },
+        {
+          "evidence_id": "BLK-18",
+          "covered_ru_fields": [
+            "target",
+            "action"
+          ],
+          "relation_to_ru": "Same-family block-level rewrite of the identical sentence as SPN-68 — same old_text/new_text transformation, same section, same conceptual locus — providing complementary structural context and confirming the revision was applied at the block level, reinforcing target/operation/aspect coverage.",
+          "selection_reason": "与SPN-68同属family 'blk_18'，描述同一处重写操作，block粒度提供上下文完整性；其retrieval_signals中target和aspect覆盖分高（0.6/0.33），且edit_type为'match'（即该块在新旧版本中均存在，但内容已按span级变更同步更新），符合'same_family_block_span_policy'需同时保留相关block/span成员的要求。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-68",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.866154,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_18_span_1",
+          "new_id": "blk_20_span_1",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_18"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "1",
+            "blk_20"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-18",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.898113,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_18",
+          "new_id": "blk_20",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "24",
+            "5"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "27",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C18-RU01",
+      "request_text": "实验协议和数据划分说明不足",
+      "relevant_evidence_count": 7,
+      "selected_evidence_ids": [
+        "SPN-123",
+        "BLK-59",
+        "SPN-53",
+        "BLK-12",
+        "BLK-49",
+        "SPN-110",
+        "SPN-111"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-123",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Rewrites data partitioning description in Results & Discussion section to clarify train:val:test ratio phrasing — directly addresses 'data division' subpart of '实验协议和数据划分说明' target, located in experimental results (aligned with RU's '实验部分' location), and implements 'rewrite' operation.",
+          "selection_reason": "明确修改了数据划分比例的表述（'训练:验证:测试=3:1:1' → '按训练:验证:测试=3:1:1 比例划分'），直接响应'数据划分说明不足'；位于Results & Discussion（属'实验部分'），满足location硬约束；edit_type=rewrite匹配RU的operation。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-59",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-123, containing identical data division sentence before/after rewrite; provides full-context evidence for the same location and target; same-family block-span pair preserves structural integrity for compliance judgement.",
+          "selection_reason": "与SPN-123同属family blk_62，是同一处数据划分说明的块级视图，提供完整上下文，符合same_family_block_span_policy；位置与SPN-123一致（Results & Discussion），覆盖相同target和operation。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        },
+        {
+          "evidence_id": "SPN-53",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Rewrites the core experimental protocol ('完美校准实验设计') in Section 2.1.1 — explicitly defines grouping, calibration, simulation steps, and clarifies input variables (x), directly addressing '实验协议' insufficiency; section '2. 研究问题与总体框架（待定）' contains methodological setup preceding experiments, and '2.1 机理模型校准与风险评估' is foundational to experimental execution — accepted as part of '实验部分' scope per domain convention (protocol design precedes execution).",
+          "selection_reason": "在'2.1 机理模型校准与风险评估'中重写'完美校准实验设计'，补充输入变量定义（x含施肥、气象等），直接增强实验协议完整性；该小节属于方法论主干，为实验执行提供前提，符合'实验部分'广义定位（非仅Results），且explicit location未限定strict subsection — location coverage is strong.",
+          "sufficiency": "strong",
+          "confidence": 0.93
+        },
+        {
+          "evidence_id": "BLK-12",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-53, containing extended perfect-calibration protocol including pseudo-observation sampling and dual-calibration workflow; provides full procedural context missing from original, satisfying '实验协议' sufficiency need.",
+          "selection_reason": "与SPN-53同属family blk_12，块级版本包含更完整的完美校准流程（如伪观测子集抽取、θ₂校准等），是对实验协议的关键扩充，强化可复现性；位置与SPN-53完全一致，满足location约束。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "BLK-49",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Describes data definition, domain specification, and explicit data splitting strategy (S1* 8:2, R 3:1:1) in Section 2.3.1 — directly covers '数据划分说明' target; located in '2. 研究问题与总体框架（待定）' but under 'Mechanistic-Driven Transfer Learning' which operationalizes experimental data flow — accepted as integral to experimental protocol design.",
+          "selection_reason": "在'2.3.1 数据定义'中明确定义了源域/目标域及各自划分比例（S1*按8:2、R按3:1:1），直接支撑'数据划分说明'；虽在Section 2，但该小节专述迁移学习的数据机制，属实验协议的技术组成部分，location合理性为strong。",
+          "sufficiency": "strong",
+          "confidence": 0.91
+        },
+        {
+          "evidence_id": "SPN-110",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Span-level edit within BLK-49 that tightens '输入变量'表述 (removes '包括') — minor lexical refinement improving precision of variable specification, supporting '数据划分说明' clarity; same location and family as BLK-49.",
+          "selection_reason": "作为BLK-49同家族span，精炼输入变量描述（删'包括'），提升术语严谨性，辅助'数据划分说明'的充分性；与BLK-49位置一致，属同一数据定义上下文。",
+          "sufficiency": "partial",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "SPN-111",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Span-level edit within BLK-49 that preserves unchanged '数据划分：S1* 按8:2 划分为训练集与验证集...' — provides verbatim source text for the exact data splitting statement, serving as baseline evidence for assessing whether the stated split satisfies '充分性'; required per unchanged_source_policy when precise location is implied by RU's target+location.",
+          "selection_reason": "RU要求'实验协议和数据划分说明不足'，而SPN-111正是'数据划分'原文片段（S1* 8:2划分），虽未编辑（match），但位于RU指定的'实验部分'相关方法章节，是判断该处说明是否充分的必要源证据；符合unchanged_source_policy。",
+          "sufficiency": "weak",
+          "confidence": 0.82
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-123",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.82782,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_67_span_1",
+          "new_id": "blk_62_span_1",
+          "old_text": "数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20 组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。",
+          "new_text": "数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20 组独立配置（按训练:验证:测试=3:1:1 比例划分），用于后续的校准、仿真及迁移学习研究。",
+          "old_path": [
+            "3 Results & Discussion",
+            "1",
+            "blk_67"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "1",
+            "blk_62"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-59",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.849365,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_67",
+          "new_id": "blk_62",
+          "old_text": "实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20 组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。",
+          "new_text": "实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20 组独立配置（按训练:验证:测试=3:1:1 比例划分），用于后续的校准、仿真及迁移学习研究。",
+          "old_path": [
+            "3 Results & Discussion",
+            "88",
+            "10"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "81",
+            "10"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-53",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.794031,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12_span_0",
+          "new_id": "blk_13_span_0",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_12"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "blk_13"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-12",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.829889,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_12",
+          "new_id": "blk_13",
+          "old_text": "为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "new_text": "完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "18",
+            "4"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.1 机理模型校准与风险评估",
+            "2.1.1 完美校准与零误差检验",
+            "19",
+            "5"
+          ]
+        },
+        {
+          "rank": 5,
+          "evidence_id": "BLK-49",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.846528,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_57",
+          "new_id": "blk_51",
+          "old_text": "域定义：真实目标域R 与纠偏后模拟域S1*。输入变量：包括管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。数据划分：S1* 按8:2 划分为训练集与验证集，采用年度分层抽样以保持N、P梯度与年度气象分布一致性；R 同样按年份以3:1:1 划分训练、验证与测试集。",
+          "new_text": "域定义：真实目标域R 与纠偏后模拟域S1*。输入变量：管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。数据划分：S1* 按8:2 划分为训练集与验证集，采用年度分层抽样以保持N、P梯度与年度气象分布一致性；R 同样按年份以3:1:1 划分训练、验证与测试集。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "75",
+            "9"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "67",
+            "9"
+          ]
+        },
+        {
+          "rank": 6,
+          "evidence_id": "SPN-110",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.798292,
+          "covered_slots": [
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "target",
+            "aspect"
+          ],
+          "old_id": "blk_57_span_1",
+          "new_id": "blk_51_span_1",
+          "old_text": "输入变量：包括管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "new_text": "输入变量：管理投入（氮肥N、磷肥P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "1",
+            "blk_57"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "1",
+            "blk_51"
+          ]
+        },
+        {
+          "rank": 7,
+          "evidence_id": "SPN-111",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.794714,
+          "covered_slots": [
+            "target",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_57_span_2",
+          "new_id": "blk_51_span_2",
+          "old_text": "数据划分：S1* 按8:2 划分为训练集与验证集，采用年度分层抽样以保持N、P梯度与年度气象分布一致性；",
+          "new_text": "数据划分：S1* 按8:2 划分为训练集与验证集，采用年度分层抽样以保持N、P梯度与年度气象分布一致性；",
+          "old_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "2",
+            "blk_57"
+          ],
+          "new_path": [
+            "2. 研究问题与总体框架（待定）",
+            "2.3 Mechanistic-Driven Transfer Learning",
+            "2.3.1 数据定义",
+            "2",
+            "blk_51"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C19-RU01",
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "relevant_evidence_count": 3,
+      "selected_evidence_ids": [
+        "SPN-136",
+        "BLK-65",
+        "SPN-139"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-136",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "该证据位于'3.4 纠偏有效性与安慰剂对照'节内，直接涉及'门控纠偏实验'的实验设置描述，且为rewrite编辑，删去了'（见新表）'这一模糊指代，属于对消融/对照说明严谨性的局部强化操作。",
+          "selection_reason": "精准匹配RU中target='门控纠偏实验'、location隐含在'3.4 纠偏有效性与安慰剂对照'（即门控纠偏实验所在节）、operation='rewrite'；内容聚焦实验配置，与'消融和安慰剂对照说明'强相关；span粒度提供可定位的原文修改点。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-65",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "与SPN-136同属blk_70家族的block级视图，覆盖完全相同的语义单元和位置（'3.4 纠偏有效性与安慰剂对照'节），提供块级上下文完整性，支撑对'门控纠偏实验'整体实验设计段落的修订判断。",
+          "selection_reason": "same_family block级证据，与SPN-136共同构成对同一目标位置（blk_70）的完整编辑证据；满足structural_location_policy中'block与span同家族且均相关则一并选取'要求；增强location和operation的结构性锚定。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        },
+        {
+          "evidence_id": "SPN-139",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "位于同一节'3.4 纠偏有效性与安慰剂对照'，明确细化'安慰剂对照'的操作范围（排除SYs），是对RU中'安慰剂对照说明'严谨性提升的直接证据，属rewrite编辑。",
+          "selection_reason": "location完全匹配RU隐含位置（3.4节），target='门控纠偏实验'通过上下文绑定（该句紧接前文门控实验设置），operation='rewrite'且修改内容直指'安慰剂对照'的定义精度——这正是RU中'消融和安慰剂对照说明'双重要求之一；虽aspect_slot_score低，但内容实质覆盖'安慰剂对照'子方面。",
+          "sufficiency": "partial",
+          "confidence": 0.83
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-136",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.860332,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_76_span_0",
+          "new_id": "blk_70_span_0",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_76"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_70"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-65",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.860042,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_76",
+          "new_id": "blk_70",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "101",
+            "11"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "93",
+            "12"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "SPN-139",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.791615,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_78_span_0",
+          "new_id": "blk_72_span_0",
+          "old_text": " 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": " 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_78"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C19-RU02",
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "relevant_evidence_count": 4,
+      "selected_evidence_ids": [
+        "SPN-136",
+        "SPN-139",
+        "BLK-65",
+        "BLK-67"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-136",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly rewrites the opening sentence of the '3.4 纠偏有效性与安慰剂对照' subsection — the exact location named in RU's location_resolved ('门控纠偏实验') — by removing '(见新表)' to tighten the description of how the gate threshold was determined, thereby addressing the request for more rigorous placebo control *explanation* (aspect: '安慰剂对照说明'). This is a precise, location-matched rewrite operation on the core experimental setup sentence.",
+          "selection_reason": "SPN-136 是位于 '3.4 纠偏有效性与安慰剂对照' 节（RU 明确定位的 '门控纠偏实验' 所在节）首句的 span-level rewrite，直接删减模糊表述 '(见新表)'，强化方法严谨性，覆盖 target（门控纠偏实验）、aspect（安慰剂对照说明）、location（3.4 节正文起始）和 operation（rewrite）全部字段；location 匹配度高，内容强相关。",
+          "sufficiency": "strong",
+          "confidence": 0.99
+        },
+        {
+          "evidence_id": "SPN-139",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Directly rewrites the bullet point explicitly titled '安慰剂对照' within the same section ('3.4 纠偏有效性与安慰剂对照'), adding the critical exclusion clause '(不包括扰乱对照组SYs)' — a targeted edit that refines the scope and logic of the placebo design, directly enhancing the rigor of the placebo control *explanation* as requested.",
+          "selection_reason": "SPN-139 是同一目标节（3.4 节）内明确标注为 '安慰剂对照' 的条目级 span rewrite，通过增加排除条件 '(不包括扰乱对照组SYs)' 来提升安慰剂设计的逻辑严密性，精准覆盖 aspect（安慰剂对照说明）和 location（RU 指定节内具体安慰剂描述位置），同时体现 rewrite 操作。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-65",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-136, covering the identical rewritten paragraph in '3.4 纠偏有效性与安慰剂对照'. Provides full-context structural evidence for the same location-matched rewrite operation, ensuring robustness against span fragmentation and enabling compliance assessment at both granular and holistic levels.",
+          "selection_reason": "BLK-65 与 SPN-136 同属 blk_70 家族，是同一位置、同一 rewrite 操作的 block-level 视图，提供完整段落上下文，确保 location 和 operation 证据在结构粒度上可验证；根据 same_family_block_span_policy，block 与 span 均相关时应一并选取。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "BLK-67",
+          "covered_ru_fields": [
+            "target",
+            "location",
+            "action"
+          ],
+          "relation_to_ru": "Block-level counterpart of SPN-139, covering the full '安慰剂对照' bullet and its extended results interpretation in '3.4 纠偏有效性与安慰剂对照'. Preserves the critical edit ('不包括扰乱对照组SYs') while anchoring it in the broader explanatory context — essential for judging whether the *explanation* of placebo control meets 'more rigorous' standards.",
+          "selection_reason": "BLK-67 是 SPN-139 的 block-level 对应项，覆盖含修改的完整安慰剂条目及其后续结果阐释，为评估 '安慰剂对照说明' 是否更严谨提供必要上下文；符合 same_family_block_span_policy，且 location（3.4 节）与 RU 严格一致。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-136",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.918085,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_76_span_0",
+          "new_id": "blk_70_span_0",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_76"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_70"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-139",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.861615,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_78_span_0",
+          "new_id": "blk_72_span_0",
+          "old_text": " 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": " 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_78"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_72"
+          ]
+        },
+        {
+          "rank": 3,
+          "evidence_id": "BLK-65",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.917795,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_76",
+          "new_id": "blk_70",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "101",
+            "11"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "93",
+            "12"
+          ]
+        },
+        {
+          "rank": 4,
+          "evidence_id": "BLK-67",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.852984,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_78",
+          "new_id": "blk_72",
+          "old_text": " 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。结果（见表4）表明：恒等变换下MAE 几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE 普遍下降，其中YSc 模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh 模式在个别组表现异常，提示具体应用需结合场景进一步优化。",
+          "new_text": " 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。结果（见表4）表明：恒等变换下MAE 几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE 普遍下降，其中YSc 模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh 模式在个别组表现异常，提示具体应用需结合场景进一步优化。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "103",
+            "12"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "95",
+            "12"
+          ]
+        }
+      ]
+    }
+  ]
+}

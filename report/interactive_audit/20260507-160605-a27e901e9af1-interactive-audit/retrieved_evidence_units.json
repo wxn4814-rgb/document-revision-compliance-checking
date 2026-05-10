@@ -1,0 +1,207 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-160605-a27e901e9af1-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-160605-a27e901e9af1-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-137",
+        "BLK-62"
+      ],
+      "missing_ru_fields": [
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-137",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Directly rewrites a sentence in the '3.4 纠偏有效性与安慰剂对照' section — the only section explicitly named in the RU's location_resolved (['门控纠偏实验']) and containing both '门控纠偏' and '安慰剂对照', matching the request’s focus on rigorous ablation and placebo control for the gated rectification experiment.",
+          "selection_reason": "SPN-137 是位于 '3.4 纠偏有效性与安慰剂对照' 的 span-level rewrite，该节标题与 RU 中 location_resolved ['门控纠偏实验'] 高度对应；其 old_text 明确提及 '四种纠偏模式及安慰剂对照'，直接覆盖请求所指的 '消融和安慰剂对照' 内容；edit_type=rewrite 且 operation 匹配 RU 的 'add/rewrite'；location 精确匹配（硬过滤通过）。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        },
+        {
+          "evidence_id": "BLK-62",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Same changed family as SPN-137 (blk_67), block-granularity version of the identical rewrite in the same section ('3.4 纠偏有效性与安慰剂对照') — preserves full structural context of the revised paragraph where ablation/controls are described.",
+          "selection_reason": "BLK-62 与 SPN-137 同属 blk_67 家族，位于完全相同的路径（'3 Results & Discussion' → '3.4 纠偏有效性与安慰剂对照'），是同一处 rewrite 的 block 级证据；根据 same_family_block_span_policy，当 block 和 span 均直接相关且同位置时应同时保留；提供段落级上下文，支撑对 '消融说明严谨性' 的合规判断。",
+          "sufficiency": "strong",
+          "confidence": 0.92
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-137",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.755096,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_73_span_0",
+          "new_id": "blk_67_span_0",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_73"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_67"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-62",
+          "edit_type": "rewrite",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.754806,
+          "covered_slots": [
+            "target",
+            "operation",
+            "location"
+          ],
+          "missing_slots": [
+            "aspect"
+          ],
+          "old_id": "blk_73",
+          "new_id": "blk_67",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "101",
+            "11"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "93",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "C01-RU02",
+      "request_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-137",
+        "SPN-140"
+      ],
+      "missing_ru_fields": [],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-137",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Direct rewrite edit in the '门控纠偏实验' section (3.4 纠偏有效性与安慰剂对照) that removes '(见新表)' — a change affecting how the experimental setup (including placebo control) is introduced; explicitly references both '门控纠偏' and '安慰剂对照', matching target and aspect precisely at the requested location.",
+          "selection_reason": "该证据位于明确请求位置'门控纠偏实验'所对应的章节（3.4节），内容直接涉及'安慰剂对照'，且编辑类型为rewrite，操作精准对应'需要更严谨的说明'——删去模糊引用'(见新表)'，提升方法描述严谨性；覆盖target、aspect、location、operation全部RU字段。",
+          "sufficiency": "strong",
+          "confidence": 0.96
+        },
+        {
+          "evidence_id": "SPN-140",
+          "covered_ru_fields": [
+            "target",
+            "action",
+            "location"
+          ],
+          "relation_to_ru": "Direct rewrite of the placebo control bullet point within the same section (3.4), tightening scope by excluding 'SYs' from placebo application — a concrete step toward 'more rigorous placebo control explanation'; retains '安慰剂对照' verbatim and modifies its operational definition.",
+          "selection_reason": "同属3.4节（即'门控纠偏实验'核心论述位置），是对'安慰剂对照'定义的精细化改写（限定适用范围），直接响应'更严谨的安慰剂对照说明'这一诉求；编辑动作为rewrite，语义与lexical均强匹配aspect和operation，location完全一致。",
+          "sufficiency": "strong",
+          "confidence": 0.94
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-137",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.844241,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_73_span_0",
+          "new_id": "blk_67_span_0",
+          "old_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "new_text": "为降低模拟数据误差，基于3.3 节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_73"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_67"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "SPN-140",
+          "edit_type": "rewrite",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.791276,
+          "covered_slots": [
+            "target",
+            "operation",
+            "aspect",
+            "location"
+          ],
+          "missing_slots": [],
+          "old_id": "blk_75_span_0",
+          "new_id": "blk_69_span_0",
+          "old_text": " 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "new_text": " 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。",
+          "old_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_75"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "3.4 纠偏有效性与安慰剂对照",
+            "blk_69"
+          ]
+        }
+      ]
+    }
+  ]
+}

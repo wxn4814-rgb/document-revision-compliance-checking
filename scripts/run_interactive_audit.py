@@ -24,6 +24,11 @@ def main() -> None:
     parser.add_argument("--revised-docx", required=True, help="Path to the revised .docx or .pdf file.")
     parser.add_argument("--request-comment", help="Raw request/comment text.")
     parser.add_argument("--request-comment-file", help="UTF-8 text file containing the request/comment.")
+    parser.add_argument(
+        "--request-comment-lines",
+        action="store_true",
+        help="Treat each non-empty line in request/comment text as an independent first-class comment.",
+    )
     parser.add_argument("--output-root", default=None, help="Root directory for audit reports.")
     parser.add_argument("--force", action="store_true", help="Ignore existing cached run artifacts.")
     args = parser.parse_args()
@@ -37,6 +42,7 @@ def main() -> None:
     config = InteractiveAuditConfig(
         output_root=Path(args.output_root) if args.output_root else InteractiveAuditConfig.output_root,
         force=bool(args.force),
+        request_comment_line_mode=bool(args.request_comment_lines),
     )
     try:
         result = run_document_compliance_audit(

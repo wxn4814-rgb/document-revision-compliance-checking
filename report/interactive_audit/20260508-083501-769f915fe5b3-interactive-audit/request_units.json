@@ -1,0 +1,43 @@
+{
+  "source": {
+    "request_comment": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+    "request_comment_line_mode": true,
+    "request_comment_items": [
+      "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method"
+    ]
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "target": {
+        "text_source": "our methond",
+        "target_explicit": "our methond",
+        "target_resolved": null,
+        "aspect_text": "拼写错误"
+      },
+      "action": {
+        "text_source": "修改为 our method",
+        "suggestion_text": "应将英文拼写错误 our methond 修改为 our method",
+        "operations": [
+          "rewrite"
+        ]
+      },
+      "location": {
+        "text_source": "5.5 节迁移性能对比中",
+        "location_explicit": [
+          "5.5节"
+        ],
+        "location_resolved": [
+          "5.5节迁移性能对比"
+        ]
+      },
+      "reasons": null,
+      "comment_id": "C01",
+      "comment_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "request_id": "C01-RU01"
+    }
+  ]
+}

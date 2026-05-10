@@ -1,0 +1,33 @@
+{
+  "relation": "modified",
+  "old_id": "img_3",
+  "new_id": "img_4",
+  "score": 0.7114224043389774,
+  "old_caption": null,
+  "new_caption": null,
+  "old_name": "/word/media/image4.png",
+  "new_name": "/word/media/image5.png",
+  "old_heading_path": [
+    "Results & Discussion",
+    "5.5 迁移性能对比"
+  ],
+  "new_heading_path": [
+    "Results & Discussion",
+    "5.5 迁移性能对比"
+  ],
+  "old_label": "/word/media/image4.png",
+  "new_label": "/word/media/image5.png",
+  "details": {
+    "breakdown": {
+      "visual": 0.6578459248961432,
+      "dhash": 0.51171875,
+      "hist": 0.9988093329871441,
+      "exact": 0.0,
+      "name": 0.9545454545454546,
+      "caption": 1.0,
+      "path": 1.0,
+      "size": 0.20831096418110062,
+      "order": 0.55
+    }
+  }
+}

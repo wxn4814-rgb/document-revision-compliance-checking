@@ -1,0 +1,110 @@
+{
+  "source": {
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260508-083501-769f915fe5b3-interactive-audit\\request_units.json",
+    "evidence_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260508-083501-769f915fe5b3-interactive-audit\\evidence_units.json"
+  },
+  "note": "Selected EvidenceUnits for each RequestUnit. Compliance judgement is not performed here.",
+  "request_unit_evidence_units": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "relevant_evidence_count": 2,
+      "selected_evidence_ids": [
+        "SPN-152",
+        "BLK-68"
+      ],
+      "missing_ru_fields": [
+        "action",
+        "reason"
+      ],
+      "evidence_bindings": [
+        {
+          "evidence_id": "SPN-152",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Exact lexical match of 'our methond' in the precise location '5.5 迁移性能对比' (blk_81 → blk_76), with identical old/new text — provides direct source evidence for the misspelled target at the requested section and exact span position.",
+          "selection_reason": "直接包含请求中明确指出的错误拼写 'our methond'，且位于请求指定的精确位置 '5.5 节迁移性能对比中'（路径匹配到 '5.5 迁移性能对比' 下的 blk_81/blk_76），是目标文本和位置的最强源证据；span 粒度满足 body-level 定位要求。",
+          "sufficiency": "strong",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "BLK-68",
+          "covered_ru_fields": [
+            "target",
+            "location"
+          ],
+          "relation_to_ru": "Contains the same 'our methond' substring within a larger block in the same section ('5.5 迁移性能对比'), preserving full context; block-level evidence complements SPN-152 by confirming the target appears in its natural paragraph context at the correct location.",
+          "selection_reason": "与 SPN-152 同属 family_key=blk_76，位于相同节（5.5 迁移性能对比）和相同逻辑块（blk_81→blk_76），包含完整上下文句子，验证 'our methond' 出现在该节真实段落中；按 same_family_block_span_policy，block 与 span 均相关时应同时保留。",
+          "sufficiency": "strong",
+          "confidence": 0.95
+        }
+      ],
+      "evidence_units": [
+        {
+          "rank": 1,
+          "evidence_id": "SPN-152",
+          "edit_type": "match",
+          "alignment_type": "span",
+          "modality_type": "text",
+          "candidate_score": 0.910861,
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_81_span_0",
+          "new_id": "blk_76_span_0",
+          "old_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；",
+          "new_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；",
+          "old_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "blk_81"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "blk_76"
+          ]
+        },
+        {
+          "rank": 2,
+          "evidence_id": "BLK-68",
+          "edit_type": "match",
+          "alignment_type": "block",
+          "modality_type": "text",
+          "candidate_score": 0.899181,
+          "covered_slots": [
+            "location",
+            "target"
+          ],
+          "missing_slots": [
+            "aspect",
+            "operation"
+          ],
+          "old_id": "blk_81",
+          "new_id": "blk_76",
+          "old_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "new_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "old_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "110",
+            "13"
+          ],
+          "new_path": [
+            "3 Results & Discussion",
+            "5.5 迁移性能对比",
+            "103",
+            "13"
+          ]
+        }
+      ]
+    }
+  ]
+}

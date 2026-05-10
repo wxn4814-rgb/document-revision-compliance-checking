@@ -1,0 +1,64 @@
+{
+  "output_root": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601",
+  "cases": {
+    "docx_compare": {
+      "old": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\original.docx",
+      "new": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\revised.docx",
+      "output_dir": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\docx_compare",
+      "outputs": {
+        "full_output": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\docx_compare\\full_compare_output.txt",
+        "text_report": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\docx_compare\\text_change_report.txt",
+        "multimodal_report": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\docx_compare\\multimodal_report.txt",
+        "image_run_dir": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\docx_compare\\diff_images\\run_20260508_004609",
+        "image_export_error": ""
+      },
+      "file_stats": {
+        "full_output": {
+          "bytes": 112121,
+          "lines": 833
+        },
+        "text_report": {
+          "bytes": 29759,
+          "lines": 235
+        },
+        "multimodal_report": {
+          "bytes": 3485,
+          "lines": 50
+        },
+        "image_run_dir": {
+          "files": 13
+        }
+      }
+    },
+    "pdf_compare": {
+      "old": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\original.pdf",
+      "new": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\revised.pdf",
+      "output_dir": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\pdf_compare",
+      "outputs": {
+        "full_output": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\pdf_compare\\full_compare_output.txt",
+        "text_report": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\pdf_compare\\text_change_report.txt",
+        "multimodal_report": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\pdf_compare\\multimodal_report.txt",
+        "image_run_dir": "",
+        "image_export_error": "D:\\pycharmProjects\\report\\docx_pdf_compare_output_immultimodal\\20260508-004601\\pdf_compare\\image_export_error.txt"
+      },
+      "file_stats": {
+        "full_output": {
+          "bytes": 112808,
+          "lines": 827
+        },
+        "text_report": {
+          "bytes": 29931,
+          "lines": 221
+        },
+        "multimodal_report": {
+          "bytes": 5681,
+          "lines": 79
+        },
+        "image_export_error": {
+          "bytes": 1589,
+          "lines": 22
+        }
+      }
+    }
+  }
+}

@@ -8,11 +8,14 @@ from .embedding import EmbeddingModel, cosine_similarity
 from .evidence_vectorizer import EvidenceUnitVectorizer, VectorizedEvidenceUnit
 from .multi_view_query import QueryView
 
+_SPARSE_ONLY_VIEW_NAMES = {"evidence_state", "evidence_signal"}
+
 
 @dataclass
 class EvidenceUnitVectorIndexConfig:
     hybrid_dense_weight: float = 0.70
     hybrid_sparse_weight: float = 0.30
+    enable_proposition_views: bool = True
 
 
 @dataclass(frozen=True)
@@ -37,7 +40,13 @@ class EvidenceUnitVectorIndex:
     _dense_vectors: dict[tuple[str, str], list[float]] = field(init=False, default_factory=dict)
 
     def __post_init__(self) -> None:
-        self._vectorized_units = [self.vectorizer.vectorize(unit) for unit in self.evidence_units]
+        self._vectorized_units = [
+            self.vectorizer.vectorize(
+                unit,
+                include_proposition_views=self.config.enable_proposition_views,
+            )
+            for unit in self.evidence_units
+        ]
         view_names = sorted({view.name for item in self._vectorized_units for view in item.views})
         for view_name in view_names:
             docs: list[str] = []
@@ -63,7 +72,12 @@ class EvidenceUnitVectorIndex:
             best: EvidenceUnitViewScore | None = None
             for view in item.views:
                 sparse = self._view_bm25[view.name].normalized_score(query_view.text, index)
-                dense = self._cosine(query_vector, self._unit_vector(item.evidence_unit.evidence_id, view.name, embedding_model))
+                dense = 0.0
+                if view.name not in _SPARSE_ONLY_VIEW_NAMES:
+                    dense = self._cosine(
+                        query_vector,
+                        self._unit_vector(item.evidence_unit.evidence_id, view.name, embedding_model),
+                    )
                 if dense <= 0.0:
                     blended = sparse
                 elif sparse <= 0.0:

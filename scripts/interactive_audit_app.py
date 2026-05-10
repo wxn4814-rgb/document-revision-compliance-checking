@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import importlib
 from pathlib import Path
 from typing import Any
 
@@ -12,12 +13,39 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from model_compliance_checking.interactive_audit import (
-    InteractiveAuditError,
-    InteractiveAuditConfig,
-    new_upload_session_dir,
-    run_document_compliance_audit,
-)
+import model_compliance_checking.interactive_audit as interactive_audit_module
+
+interactive_audit_module = importlib.reload(interactive_audit_module)
+InteractiveAuditError = interactive_audit_module.InteractiveAuditError
+InteractiveAuditConfig = interactive_audit_module.InteractiveAuditConfig
+new_upload_session_dir = interactive_audit_module.new_upload_session_dir
+run_document_compliance_audit = interactive_audit_module.run_document_compliance_audit
+
+LOCAL_QWEN_KEYS_FILE = ROOT / "config" / "local_qwen_keys.json"
+RAG_API_KEY_ENV = "RAG_DASHSCOPE_API_KEY"
+REQUEST_EXTRACT_API_KEY_ENV = "DASHSCOPE_API_KEY"
+
+
+def _load_local_qwen_api_key() -> str:
+    if not LOCAL_QWEN_KEYS_FILE.exists():
+        return ""
+    try:
+        payload = json.loads(LOCAL_QWEN_KEYS_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    for key_name in ["rag_api_key", "dashscope_api_key", "api_key"]:
+        value = str(payload.get(key_name) or "").strip()
+        if value:
+            return value
+    return ""
+
+
+def _inject_qwen_api_key(api_key: str) -> None:
+    clean = api_key.strip()
+    if not clean:
+        return
+    os.environ[RAG_API_KEY_ENV] = clean
+    os.environ[REQUEST_EXTRACT_API_KEY_ENV] = clean
 
 
 def _save_uploads(origin_file, revised_file) -> tuple[Path, Path]:
@@ -121,18 +149,28 @@ def main() -> None:
     st.title("Document Compliance Audit")
     st.caption("Upload origin/revised documents in DOCX or PDF format and one RequestComment. The pipeline reuses cached artifacts for the same inputs.")
 
+    local_api_key = _load_local_qwen_api_key()
     with st.sidebar:
         st.subheader("Runtime")
-        api_key = st.text_input(
-            "Qwen API Key",
-            type="password",
-            help="Only used for the current run. It is injected into process env and is not written to report files.",
-        )
+        if local_api_key:
+            st.success("Qwen API Key loaded from local config.")
+            api_key = local_api_key
+        else:
+            st.warning("No local Qwen API Key found. Enter one for this session.")
+            api_key = st.text_input(
+                "Qwen API Key",
+                type="password",
+                help="Only used for the current run. It is injected into process env and is not written to report files.",
+            )
         force = st.checkbox("Force rerun", value=False)
         timeout_seconds = st.number_input("Qwen timeout seconds", min_value=15, max_value=300, value=90, step=15)
         retry_attempts = st.number_input("Qwen business retries", min_value=1, max_value=6, value=3, step=1)
         sdk_retries = st.number_input("Qwen SDK retries", min_value=0, max_value=3, value=1, step=1)
         final_evidence_limit = st.number_input("Final evidence limit", min_value=3, max_value=20, value=12, step=1)
+        request_comment_line_mode = st.checkbox(
+            "Each non-empty line is an independent request",
+            value=True,
+        )
 
     origin_file = st.file_uploader("origin document", type=["docx", "pdf"])
     revised_file = st.file_uploader("revised document", type=["docx", "pdf"])
@@ -148,15 +186,14 @@ def main() -> None:
         return
 
     origin_path, revised_path = _save_uploads(origin_file, revised_file)
-    if api_key.strip():
-        os.environ["RAG_DASHSCOPE_API_KEY"] = api_key.strip()
-        os.environ["DASHSCOPE_API_KEY"] = api_key.strip()
+    _inject_qwen_api_key(api_key)
     config = InteractiveAuditConfig(
         force=force,
         qwen_timeout_seconds=float(timeout_seconds),
         qwen_retry_attempts=int(retry_attempts),
         qwen_max_retries=int(sdk_retries),
         final_evidence_limit=int(final_evidence_limit),
+        request_comment_line_mode=bool(request_comment_line_mode),
     )
     try:
         with st.spinner("Running audit..."):

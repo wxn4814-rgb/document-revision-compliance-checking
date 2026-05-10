@@ -1,0 +1,79 @@
+多模态对比报告
+========================================================================================
+
+[一、表格对比结果]
+- MATCH | table_2 | score=1.000
+  位置: 3 Results & Discussion > 3.4 纠偏有效性与安慰剂对照
+- MODIFIED | 表1 两次校准在20 组校准集上的总体表现情况 | 中度修改 | 数值修改 | score=0.960
+  位置: 3 Results & Discussion > 3.1 完美校准收敛情况
+  变更单元格数: 2 | 变更比例: 0.100
+  - cell(r=1, c=1): '766.3467' -> '766.3'
+  - cell(r=3, c=2): '65.50%' -> '65.50'
+- REMOVED | 表2 二次校准与初次校准的误差期望值及改善情况（横着放）
+  位置: 3 Results & Discussion > 3.2 零误差检验与机制参考下界（MRLB）验证结果
+
+[二、图片对比结果]
+统计：added=4, removed=4, modified=0, moved=0, match=1
+- MATCH | pdf_page_4_image_0.jpeg | score=1.000
+  位置: 2. 研究问题与总体框架（待定）
+- REMOVED | pdf_page_11_image_15.jpeg
+  位置: 3 Results & Discussion > 3.3 偏差模式
+- REMOVED | pdf_page_12_image_9.jpeg
+  位置: 3 Results & Discussion > 3.4 纠偏有效性与安慰剂对照
+- REMOVED | pdf_page_13_image_7.jpeg
+  位置: 3 Results & Discussion > 5.5 迁移性能对比
+- REMOVED | pdf_page_14_image_0.jpeg
+  位置: 3 Results & Discussion > 5.6 产量预测案例化展示
+- ADDED | pdf_page_5_image_1.jpeg
+  位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.1 完美校准与零误差检验
+- ADDED | pdf_page_11_image_17.jpeg
+  位置: 3 Results & Discussion > 3.3 偏差模式
+- ADDED | pdf_page_12_image_12.jpeg
+  位置: 3 Results & Discussion > 3.4 纠偏有效性与安慰剂对照
+- ADDED | pdf_page_13_image_13.jpeg
+  位置: 3 Results & Discussion > 5.5 迁移性能对比
+
+[三、公式对比结果]
+- MOVED | score=1.000
+  OLD: □1(□) = □impl (□) + □struct (□) + □noise (□)
+  NEW: □1(□) = □impl (□) + □struct (□) + □noise (□)
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2 机制参考下界（MRLB）
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2 机制参考下界（MRLB）
+- MOVED | score=1.000
+  OLD: □2(□) = □impl (□)
+  NEW: □2(□) = □impl (□)
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2 机制参考下界（MRLB）
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2 机制参考下界（MRLB）
+- MOVED | score=1.000
+  OLD: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+  NEW: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2 机制参考下界（MRLB）
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.1 机理模型校准与风险评估 > 2.1.2 机制参考下界（MRLB）
+- MOVED | score=1.000
+  OLD: □1,aff(□, □, □) = □□+ □□⋅□1(□, □, □).
+  NEW: □1,aff(□, □, □) = □□+ □□⋅□1(□, □, □).
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.2 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.2 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+- MOVED | score=1.000
+  OLD: ∗(□, □, □) = □1,aff(□, □, □) 1 + □(□, □, □) ⋅□□(□, □, □) .
+  NEW: ∗(□, □, □) = □1,aff(□, □, □) 1 + □(□, □, □) ⋅□□(□, □, □) .
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.2 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.2 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+- MOVED | score=1.000
+  OLD: SC(□, □, □) = 1 □(sign ( ෍ □□(□, □, □)) = sign (□□(□, □, □))).
+  NEW: SC(□, □, □) = 1 □(sign ( ෍ □□(□, □, □)) = sign (□□(□, □, □))).
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.2 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.2 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+- MOVED | score=1.000
+  OLD: ST(□, □, □) = clip ( ∣□□(□, □, □)∣ , 0, 1).
+  NEW: ST(□, □, □) = clip ( ∣□□(□, □, □)∣ , 0, 1).
+  OLD位置: 2. 研究问题与总体框架（待定） > 2.2 偏差刻画与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+  NEW位置: 2. 研究问题与总体框架（待定） > 2.2 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+- REMOVED | □(□) = median □□□(□), IQR (□) = □0.75(□□(□)) −□0.25(□□(□)).
+  位置: 2. 研究问题与总体框架（待定） > 2.2 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1 偏差对象与统计显著性的统一定义
+- MODIFIED | score=0.908
+  OLD: □(N,P, □) = HT(□, □, □) ⋅clip ( SC −□ss , 0,1) ⋅ST(□, □, □).
+  NEW: □(N,P,t) = HT(□, □, □) ⋅clip ( SC −□ss , 0,1) ⋅ST(□, □, □).
+  位置: 2. 研究问题与总体框架（待定） > 2.2 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏
+- ADDED | 1 −□ss
+  位置: 2. 研究问题与总体框架（待定） > 2.2 偏差分析与门控纠偏（Gated Rectification） > 2.2.2 门控纠偏

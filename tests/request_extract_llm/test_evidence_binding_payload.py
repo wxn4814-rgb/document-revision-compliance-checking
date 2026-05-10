@@ -6,6 +6,7 @@ from model_compliance_checking.compliance_gate.request_unit_payload import (
     request_unit_compliance_system_prompt,
 )
 from model_compliance_checking.compliance_gate.request_unit_gate import relevant_evidence_set_from_payload
+from model_compliance_checking.compliance_gate.request_unit_gate import QwenComplianceGate
 from model_compliance_checking.compliance_gate.schemas import (
     CommentComplianceDecision,
     ComplianceCitation,
@@ -17,6 +18,7 @@ from model_compliance_checking.to_retrival.schemas import (
     RelevantEvidenceCandidate,
     RelevantEvidenceSet,
 )
+from model_request_extract_llm.request_unit.models import CoreRequestUnit, RequestAction, RequestLocation, RequestTarget
 
 
 def test_relevant_evidence_set_serializes_evidence_bindings() -> None:
@@ -89,6 +91,110 @@ def test_relevant_evidence_set_from_payload_preserves_bindings() -> None:
     assert evidence_set.evidence_bindings[0].sufficiency == "strong"
 
 
+def test_retrieval_binding_without_role_omits_role_from_payload() -> None:
+    binding = EvidenceBinding(
+        evidence_id="SPN-1",
+        role="",
+        covered_ru_fields=["target", "action"],
+        relation_to_ru="selected as relevant changed text",
+        selection_reason="covers target and action",
+        sufficiency="strong",
+        confidence=0.9,
+    )
+
+    payload = binding.to_dict()
+
+    assert "role" not in payload
+
+
+def test_compliance_payload_does_not_trust_retrieval_roles() -> None:
+    unit = EvidenceUnit(
+        evidence_id="SPN-1",
+        alignment_type="span",
+        modality_type="text",
+        edit_type="delete",
+        old_text="stale sentence",
+        new_text="",
+    )
+    evidence_set = RelevantEvidenceSet(
+        request_id="RU-1",
+        request_text="delete stale sentence",
+        relevant_evidence=[RelevantEvidenceCandidate(evidence_unit=unit, score=0.9)],
+        evidence_bindings=[
+            EvidenceBinding(
+                evidence_id="SPN-1",
+                role="contradict",
+                covered_ru_fields=["target", "action"],
+                relation_to_ru="retrieval-only relevance explanation",
+                selection_reason="selected by EU selector",
+                sufficiency="strong",
+                confidence=0.91,
+            )
+        ],
+        support_evidence_ids=["SPN-1"],
+        contradict_evidence_ids=["OTHER"],
+    )
+    request_unit = CoreRequestUnit(
+        request_text="delete stale sentence",
+        target=RequestTarget(target_explicit="stale sentence"),
+        action=RequestAction(operations=["delete"]),
+        location=RequestLocation(location_explicit=["paragraph 1"]),
+    )
+
+    payload = build_request_unit_compliance_payload(
+        "RU-1",
+        request_unit,
+        evidence_set,
+        candidate_text_chars=200,
+    )
+    relevant = payload["relevant_evidence_set"]
+
+    assert relevant["selected_evidence_ids"] == ["SPN-1"]
+    assert "support_evidence_ids" not in relevant
+    assert "contradict_evidence_ids" not in relevant
+    assert "role" not in relevant["evidence_bindings"][0]
+    assert payload["output_schema"]["citations"][0]["role"] == "support | contradict"
+
+
+def test_compliance_gate_normalizes_citation_role_against_verdict() -> None:
+    unit = EvidenceUnit(
+        evidence_id="EU-1",
+        alignment_type="span",
+        modality_type="text",
+        edit_type="match",
+        old_text="stale sentence",
+        new_text="stale sentence",
+    )
+    evidence_set = RelevantEvidenceSet(
+        request_id="RU-1",
+        request_text="delete stale sentence",
+        relevant_evidence=[RelevantEvidenceCandidate(evidence_unit=unit, score=0.9)],
+    )
+
+    decision = QwenComplianceGate()._decision_from_payload(
+        "RU-1",
+        "delete stale sentence",
+        evidence_set,
+        {
+            "verdict": "not_complied",
+            "confidence": 0.9,
+            "satisfied_points": [],
+            "unsatisfied_points": ["target remains"],
+            "explanation": "target remains",
+            "citations": [
+                {
+                    "evidence_id": "EU-1",
+                    "role": "support",
+                    "reason": "target remains unchanged",
+                    "covered_points": ["target"],
+                }
+            ],
+        },
+    )
+
+    assert decision.citations[0].role == "contradict"
+
+
 def test_request_unit_compliance_prompt_preserves_core_boundary() -> None:
     prompt = request_unit_compliance_system_prompt()
 
@@ -101,6 +207,7 @@ def test_request_unit_compliance_prompt_preserves_core_boundary() -> None:
     assert "不要只看结构化字段" in prompt
     assert "few-shot 示例" in prompt
     assert "verdict=partially_complied" in prompt
+    assert "Citation role is relative to RU satisfaction" in prompt
 
 
 def test_request_unit_compliance_payload_does_not_duplicate_prompt_policy() -> None:

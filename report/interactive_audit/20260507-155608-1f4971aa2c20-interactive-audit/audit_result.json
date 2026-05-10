@@ -1,0 +1,109 @@
+{
+  "run_id": "20260507-155608-1f4971aa2c20-interactive-audit",
+  "input_hash": "1f4971aa2c2087a55294287f7de0a899cc24b6775d7221f18b68892b8b361089",
+  "output_dir": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit",
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-215211-9f0d6064\\origin.pdf",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-215211-9f0d6064\\revised.pdf",
+    "request_comment": "论文仍存在明显草稿痕迹\n\n"
+  },
+  "summary": {
+    "request_units": 1,
+    "evidence_units": 282,
+    "retrieved_sets": 1,
+    "ru_compliance": {
+      "total_requests": 1,
+      "complied": 1,
+      "partially_complied": 0,
+      "not_complied": 0
+    },
+    "comment_compliance": {
+      "total_comments": 1,
+      "complied": 1,
+      "partially_complied": 0,
+      "not_complied": 0
+    },
+    "timings": {
+      "alignment_and_eu_generation_seconds": 8.162004,
+      "request_unit_extraction_seconds": 6.847842,
+      "evidence_retrieval_seconds": 271.410005,
+      "ru_compliance_seconds": 11.856981,
+      "comment_compliance_seconds": 4.466078,
+      "total_seconds": 302.780295
+    }
+  },
+  "reports": {
+    "request_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\request_units.json",
+    "evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\evidence_units.json",
+    "retrieved_evidence_units": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\retrieved_evidence_units.json",
+    "ru_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\ru_compliance_reviews.json",
+    "comment_compliance_reviews": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\comment_compliance_reviews.json"
+  },
+  "ru_reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "论文仍存在明显草稿痕迹",
+      "verdict": "complied",
+      "confidence": 0.93,
+      "evidence": [
+        {
+          "evidence_id": "SPN-135",
+          "role": "support",
+          "reason": "重写句末衔接，删除冗余说明，增强学术流畅性",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3 所示。"
+        },
+        {
+          "evidence_id": "BLK-61",
+          "role": "support",
+          "reason": "块级视图确认同一处草稿痕迹被整体润色重构",
+          "old_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。由于篇幅限制，表3 给出了主要结果。",
+          "new_text": "通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3 所示。"
+        },
+        {
+          "evidence_id": "SPN-68",
+          "role": "support",
+          "reason": "修正重复用词与逻辑主语混乱的经典草稿问题",
+          "old_text": "理论上，因校准数据与模型自洽，理论上应完全复现自身。",
+          "new_text": "由于校准数据与模型自洽，理论上校准模型应能完全复现自身。"
+        },
+        {
+          "evidence_id": "BLK-18",
+          "role": "support",
+          "reason": "在方法段落上下文中完整呈现该修正，排除孤立修改",
+          "old_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以θ1 热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中□₂ ≤□tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。",
+          "new_text": "为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以θ1 热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中□₂ ≤□tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。"
+        },
+        {
+          "evidence_id": "SPN-80",
+          "role": "support",
+          "reason": "新增编号结构化分析，替代原模糊/缺失表述",
+          "old_text": "",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析： (1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏→与乘性缩放规律□□ →；"
+        },
+        {
+          "evidence_id": "BLK-29",
+          "role": "support",
+          "reason": "块级视图证实新增内容已融入正文段落主体",
+          "old_text": "对于实现侧偏差，我们设定识别四类稳健偏差模式： (1) 线性偏差：全局加性偏移□□ →与乘性缩放□□ →； (2) 结构单调性：Spearman 系数□□, □□表征偏差沿□/□梯度的单调趋势； (3) 年度效应：年份□的中心偏差□□= median(□,□) □(□, □, □) ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响； (4) □× □耦合热点：格点中位偏差□□(□, □, □) = median □(□, □, □) ，四分位距IQR□表征局部不确定性。 （注：□ = □2 −□1 为每组实验前后两次校准的差值，□ = □/(□1 + □) 则为相对偏差，□= 10−6 为数值稳定项，Var 为样本方差操作）",
+          "new_text": "本文对实现侧偏差开展了四种结构分解与稳定性分析： (1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏→与乘性缩放规律□□ →；移□□ (2) 结构单调性：分析Spearman 系数□□, □□表征偏差沿氮肥、磷肥( □, □)方向的单调趋势； (3) 年度效应：年份□的中心偏差□□= median(□,□) □(□, □, □) ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响； (4) □× □耦合热点：定义中位偏差□□(□, □, □) = median □(□, □, □) ，以四分位距IQR□表征局部不确定性。 （注：□ = □2 −□1 为每组实验前后两次校准的差值，□ = □/(□1 + □) 则为相对偏差，□= 10−6 为数值稳定项，Var 为样本方差操作）"
+        }
+      ],
+      "reason": "证据SPN-135、BLK-61、SPN-68、BLK-18显示对冗余‘理论上’、生硬衔接、碎片化表述等草稿痕迹实施了精准rewrite；"
+    }
+  ],
+  "comment_reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "论文仍存在明显草稿痕迹",
+      "verdict": "complied",
+      "confidence": 0.93,
+      "ru_status": {
+        "satisfied": [
+          "论文仍存在明显草稿痕迹"
+        ]
+      },
+      "reason": "唯一RU请求点“论文仍存在明显草稿痕迹”已被证实通过rewrite和add操作系统性清除。"
+    }
+  ]
+}

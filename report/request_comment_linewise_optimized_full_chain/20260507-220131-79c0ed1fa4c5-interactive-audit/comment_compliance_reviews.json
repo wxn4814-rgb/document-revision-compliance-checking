@@ -1,0 +1,260 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\original.pdf",
+    "revised_docx": "D:\\pycharmProjects\\docs\\multimodal_testset_20groups\\group_01\\revised.pdf",
+    "request_units_file": "report\\request_comment_linewise_optimized_full_chain\\20260507-220131-79c0ed1fa4c5-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "report\\request_comment_linewise_optimized_full_chain\\20260507-220131-79c0ed1fa4c5-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 19,
+    "complied": 13,
+    "partially_complied": 2,
+    "not_complied": 4
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "satisfied": [
+          "Introduction 首段中，“获取高质量的田间观测数据通常成本高昂且周期漫长”这一论断应补充文献引用，避免引用编号从 [3] 直接跳到 [5]"
+        ]
+      },
+      "reason": "唯一RU（C01-RU01）已完全满足：靶向句末补充了[4]引用，且引用序列修复为[3]→[4]→[5]。"
+    },
+    {
+      "comment_id": "C02",
+      "comment_text": "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净。",
+      "verdict": "complied",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "删除 Introduction 第二段末尾误输入字符 z，保持正文表述正式、干净"
+        ]
+      },
+      "reason": "唯一RU请求删除Introduction第二段末尾的误输字符z，证据SPN-31证实该字符已被精准删除，完全满足要求。"
+    },
+    {
+      "comment_id": "C03",
+      "comment_text": "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容。",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "not_complied": [
+          "删除 Introduction 末尾与本文主题无关的英文模板段落，即关于 “energy performance certificate for buildings / Energy modeling / Section 4 optimization problem” 的内容"
+        ]
+      },
+      "reason": "请求删除的英文模板段落仍完整保留在Introduction末尾，未执行任何删除操作。"
+    },
+    {
+      "comment_id": "C04",
+      "comment_text": "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”。",
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "not_complied": [
+          "将章节标题“研究问题与总体框架（待定）”修改为正式标题，删除占位词“待定”"
+        ]
+      },
+      "reason": "RU01明确要求删除‘（待定）’并改为正式标题，但证据显示标题未作任何修改，两项要求均未满足。"
+    },
+    {
+      "comment_id": "C05",
+      "comment_text": "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明，明确初始配置 g、校准参数 θ₁/θ₂、模拟数据集 S₁/S₂、伪观测数据来源及输入变量含义。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "satisfied": [
+          "2.1.1 节“完美校准实验”段落应重写为更可复现的流程说明",
+          "明确初始配置 g",
+          "明确校准参数 θ₁/θ₂",
+          "明确模拟数据集 S₁/S₂",
+          "明确伪观测数据来源",
+          "明确输入变量含义"
+        ]
+      },
+      "reason": "所有6个RU请求点均被明确满足，包括流程重写、g/θ₁/θ₂/S₁/S₂定义、伪观测来源及输入变量含义。"
+    },
+    {
+      "comment_id": "C06",
+      "comment_text": "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点。",
+      "verdict": "complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "satisfied": [
+          "MRLB 推导段落中，“可推导期望下界：：”存在重复冒号，应删除多余标点"
+        ]
+      },
+      "reason": "唯一RU要求删除重复冒号，证据显示已精准修改为单个冒号，完全满足请求。"
+    },
+    {
+      "comment_id": "C07",
+      "comment_text": "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述。",
+      "verdict": "complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "satisfied": [
+          "2.1.1 节零误差检验段落中，“理论上，因校准数据与模型自洽，理论上应完全复现自身”存在“理论上”重复，应改为更自然的学术表述"
+        ]
+      },
+      "reason": "RU01中指出的重复‘理论上’已被删除，且改写后表述更自然、学术化，完全满足评论要求。"
+    },
+    {
+      "comment_id": "C08",
+      "comment_text": "2.2 节中存在两个 2.2.1 小节标题，且“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "satisfied": [
+          "2.2 节中存在两个 2.2.1 小节标题，应合并为一个清晰的小节“2.2.1 偏差分析”",
+          "“偏差对象与统计显著性的统一定义”与“偏差刻画”内容重叠，应合并为一个清晰的小节“2.2.1 偏差分析”"
+        ]
+      },
+      "reason": "两个RU均明确要求合并重复小节并统一命名为“2.2.1 偏差分析”，且证据显示已删除冗余标题、重命名剩余标题，并实质性整合内容。"
+    },
+    {
+      "comment_id": "C09",
+      "comment_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "ru_status": {
+        "not_complied": [
+          "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method"
+        ]
+      },
+      "reason": "唯一请求点 'our methond' 拼写错误未被修正，所有证据均显示原文未改动。"
+    },
+    {
+      "comment_id": "C10",
+      "comment_text": "“研究问题与总体框架”段落应压缩重复性流程说明，删除过长的技术路线复述，只保留总体框架说明和后续章节指引。",
+      "verdict": "complied",
+      "confidence": 0.96,
+      "ru_status": {
+        "satisfied": [
+          "“研究问题与总体框架”段落应压缩重复性流程说明",
+          "删除过长的技术路线复述",
+          "只保留总体框架说明和后续章节指引"
+        ]
+      },
+      "reason": "三个RU均被明确判定为complied，分别对应压缩重复流程、删除技术路线复述、仅保留框架与章节指引，全部要求均已满足。"
+    },
+    {
+      "comment_id": "C11",
+      "comment_text": "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑。",
+      "verdict": "complied",
+      "confidence": 0.98,
+      "ru_status": {
+        "satisfied": [
+          "引言部分关于田间观测数据获取困难的论述需要补充引用，避免关键事实缺少来源支撑"
+        ]
+      },
+      "reason": "引言中关于田间观测数据获取困难的论述已补充引用[4]，关键事实获得来源支撑。"
+    },
+    {
+      "comment_id": "C12",
+      "comment_text": "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容。",
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "ru_status": {
+        "not_complied": [
+          "文中仍有与农业产量预测主题无关的模板化英文内容，应删除或替换为本文相关内容"
+        ]
+      },
+      "reason": "RU01明确指出模板化英文内容未被删除或替换，而证据BLK-9显示该英文句仍完整保留，核心要求未满足。"
+    },
+    {
+      "comment_id": "C13",
+      "comment_text": "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引。",
+      "verdict": "complied",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "总体框架说明过于冗长，应压缩重复的技术路线复述，只保留必要的框架说明和章节指引"
+        ]
+      },
+      "reason": "唯一RU请求点已全部满足：冗长技术路线复述被删除，仅保留必要框架说明和章节指引。"
+    },
+    {
+      "comment_id": "C14",
+      "comment_text": "完美校准实验描述还不够清楚，应补充关键变量、数据集和伪观测数据的定义。",
+      "verdict": "partially_complied",
+      "confidence": 0.97,
+      "ru_status": {
+        "satisfied": [
+          "完美校准实验描述还不够清楚，应补充关键变量的定义",
+          "完美校准实验描述还不够清楚，应补充数据集的定义"
+        ],
+        "not_complied": [
+          "完美校准实验描述还不够清楚，应补充伪观测数据的定义"
+        ]
+      },
+      "reason": "前两个RU（关键变量和数据集）均已满足，但第三个RU（伪观测数据定义）未被补充，构成阻塞性未满足点。"
+    },
+    {
+      "comment_id": "C15",
+      "comment_text": "部分方法说明存在重复表达，应改写为更自然的学术表述。",
+      "verdict": "complied",
+      "confidence": 0.95,
+      "ru_status": {
+        "satisfied": [
+          "部分方法说明存在重复表达，应改写为更自然的学术表述。"
+        ]
+      },
+      "reason": "唯一RU请求点（重复表达的识别与学术化改写）已全部满足，且有明确证据支持。"
+    },
+    {
+      "comment_id": "C16",
+      "comment_text": "论文仍存在明显草稿痕迹",
+      "verdict": "complied",
+      "confidence": 0.96,
+      "ru_status": {
+        "satisfied": [
+          "论文仍存在明显草稿痕迹"
+        ]
+      },
+      "reason": "唯一RU明确指出的草稿痕迹已被全部重写修正，实质性消除了明显草稿痕迹。"
+    },
+    {
+      "comment_id": "C17",
+      "comment_text": "完美校准协议需要更可复现",
+      "verdict": "complied",
+      "confidence": 0.96,
+      "ru_status": {
+        "satisfied": [
+          "完美校准协议需要更可复现"
+        ]
+      },
+      "reason": "唯一RU（C17-RU01）明确满足，其关于‘完美校准协议可复现性’的要求已在修订中被精确、可操作地重写。"
+    },
+    {
+      "comment_id": "C18",
+      "comment_text": "实验协议和数据划分说明不足",
+      "verdict": "complied",
+      "confidence": 0.96,
+      "ru_status": {
+        "satisfied": [
+          "实验协议和数据划分说明不足"
+        ]
+      },
+      "reason": "唯一RU请求点已全部满足，实验协议和数据划分说明均得到充分补充。"
+    },
+    {
+      "comment_id": "C19",
+      "comment_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "verdict": "partially_complied",
+      "confidence": 0.92,
+      "ru_status": {
+        "satisfied": [
+          "门控纠偏实验需要更严谨的消融和安慰剂对照说明"
+        ],
+        "partial": [
+          "门控纠偏实验需要更严谨的消融和安慰剂对照说明"
+        ]
+      },
+      "reason": "安慰剂对照说明已提升严谨性，但消融实验的设计逻辑和变量控制等关键内容仍未补充，导致整体要求未完全满足。"
+    }
+  ]
+}

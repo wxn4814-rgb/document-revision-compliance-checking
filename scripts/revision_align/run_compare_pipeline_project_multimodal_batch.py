@@ -293,20 +293,29 @@ def run_single_case(file1: Path, file2: Path, case_report_dir: Path) -> Dict[str
     (case_report_dir / MULTIMODAL_REPORT_NAME).write_text(mm_text, encoding="utf-8")
 
     # 8) 图片差异目录（每组单独放在自己的 report 目录下）
-    image_summary = export_image_results(
-        mm_result,
-        old_doc,
-        new_doc,
-        old_docx_path=str(file1),
-        new_docx_path=str(file2),
-        output_root=str(case_report_dir / DIFF_IMAGES_DIRNAME),
-    )
+    image_error_path = None
+    try:
+        image_summary = export_image_results(
+            mm_result,
+            old_doc,
+            new_doc,
+            old_docx_path=str(file1),
+            new_docx_path=str(file2),
+            output_root=str(case_report_dir / DIFF_IMAGES_DIRNAME),
+        )
+        image_run_dir = str(image_summary["run_dir"] if isinstance(image_summary, dict) else image_summary.run_dir)
+    except Exception:
+        image_summary = None
+        image_run_dir = ""
+        image_error_path = case_report_dir / "image_export_error.txt"
+        image_error_path.write_text(traceback.format_exc(), encoding="utf-8")
 
     return {
         "full_output": str(case_report_dir / FULL_OUTPUT_NAME),
         "text_report": str(case_report_dir / TEXT_REPORT_NAME),
         "multimodal_report": str(case_report_dir / MULTIMODAL_REPORT_NAME),
-        "image_run_dir": str(image_summary["run_dir"] if isinstance(image_summary, dict) else image_summary.run_dir),
+        "image_run_dir": image_run_dir,
+        "image_export_error": str(image_error_path) if image_error_path else "",
     }
 
 

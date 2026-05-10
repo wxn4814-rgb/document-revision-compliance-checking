@@ -1,0 +1,40 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260508-083525-044b9319\\origin.pdf",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260508-083525-044b9319\\revised.pdf",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260508-083501-769f915fe5b3-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260508-083501-769f915fe5b3-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over compliance-gate decisions.",
+  "summary": {
+    "total_requests": 1,
+    "complied": 0,
+    "partially_complied": 0,
+    "not_complied": 1
+  },
+  "reviews": [
+    {
+      "request_id": "C01-RU01",
+      "request_text": "5.5 节迁移性能对比中，应将英文拼写错误 our methond 修改为 our method",
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "evidence_id": "SPN-152",
+          "role": "contradict",
+          "reason": "'our methond' 在 old_text 和 new_text 中完全一致，未修改",
+          "old_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；",
+          "new_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；"
+        },
+        {
+          "evidence_id": "BLK-68",
+          "role": "contradict",
+          "reason": "上下文段落中 'our methond' 未被替换，仍保持原错拼",
+          "old_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。",
+          "new_text": "our methond）> S1-F > S1*-P ≳S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994 年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。"
+        }
+      ],
+      "reason": "所有证据均显示 old_text 与 new_text 完全相同，'our methond' 未被修改为 'our method'，无任何 rewrite 操作发生"
+    }
+  ]
+}

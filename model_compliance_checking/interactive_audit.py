@@ -83,6 +83,7 @@ class InteractiveAuditConfig:
     qwen_retry_attempts: int = 2
     qwen_retry_sleep_seconds: float = 1.5
     force: bool = False
+    request_comment_line_mode: bool = False
 
 
 def run_document_compliance_audit(
@@ -99,7 +100,12 @@ def run_document_compliance_audit(
     _validate_inputs(origin_path, revised_path, request_comment)
     _configure_runtime(cfg)
 
-    input_hash = compute_input_hash(origin_path, revised_path, request_comment)
+    input_hash = compute_input_hash(
+        origin_path,
+        revised_path,
+        request_comment,
+        request_comment_line_mode=cfg.request_comment_line_mode,
+    )
     run_dir = Path(output_dir).resolve() if output_dir else _default_run_dir(cfg.output_root, input_hash)
     run_dir.mkdir(parents=True, exist_ok=True)
     final_result_path = run_dir / "audit_result.json"
@@ -192,9 +198,17 @@ def run_document_compliance_audit(
     return result
 
 
-def compute_input_hash(origin_docx: Path, revised_docx: Path, request_comment: str) -> str:
+def compute_input_hash(
+    origin_docx: Path,
+    revised_docx: Path,
+    request_comment: str,
+    *,
+    request_comment_line_mode: bool = False,
+) -> str:
     digest = hashlib.sha256()
     digest.update(INTERACTIVE_AUDIT_VERSION.encode("utf-8"))
+    if request_comment_line_mode:
+        digest.update(b"request_comment_line_mode=true")
     for path in [origin_docx, revised_docx]:
         digest.update(path.name.encode("utf-8", errors="ignore"))
         digest.update(path.read_bytes())
@@ -308,8 +322,26 @@ def _load_or_extract_request_units(
         llm_client=llm,
         config=RequestExtractLLMConfig(use_parser_fallback=False, fail_open=False),
     )
+    comment_items = _request_comment_items(request_comment, line_mode=cfg.request_comment_line_mode)
     try:
-        units = pipeline.run(request_comment)
+        request_units: list[tuple[str, CoreRequestUnit]] = []
+        export_records: list[_RequestUnitExportRecord] = []
+        for comment_index, comment_text in enumerate(comment_items, start=1):
+            comment_id = f"C{comment_index:02d}"
+            units = pipeline.run(comment_text)
+            if not units:
+                raise RuntimeError(f"RequestUnit extraction returned no units for {comment_id}.")
+            for unit_index, unit in enumerate(units, start=1):
+                request_id = f"{comment_id}-RU{unit_index:02d}"
+                request_units.append((request_id, unit))
+                export_records.append(
+                    _RequestUnitExportRecord(
+                        request_id=request_id,
+                        comment_id=comment_id,
+                        comment_text=comment_text,
+                        request_unit=unit,
+                    )
+                )
     except Exception as exc:
         raise _stage_error(
             "RU 抽取",
@@ -317,9 +349,8 @@ def _load_or_extract_request_units(
             cfg,
             "正在调用 Qwen 将 RequestComment 拆成 RequestUnit。",
         ) from exc
-    if not units:
+    if not request_units:
         raise RuntimeError("RequestUnit extraction returned no units; cannot continue compliance audit.")
-    request_units = [(f"C01-RU{index:02d}", unit) for index, unit in enumerate(units, start=1)]
     timings["request_unit_extraction_seconds"] = round(perf_counter() - start, 6)
 
     payload = request_units_to_payload(
@@ -333,17 +364,33 @@ def _load_or_extract_request_units(
             for request_id, unit in request_units
         ]
     )
+    payload = request_units_to_payload(export_records)
     for request_id, item in zip([item[0] for item in request_units], payload["request_units"]):
         item["request_id"] = request_id
     _write_json(
         request_units_file,
         {
-            "source": {"request_comment": request_comment},
+            "source": {
+                "request_comment": request_comment,
+                "request_comment_line_mode": cfg.request_comment_line_mode,
+                "request_comment_items": comment_items,
+            },
             "counts": {"request_units": len(request_units)},
             "request_units": payload["request_units"],
         },
     )
     return request_units
+
+
+def _request_comment_items(request_comment: str, *, line_mode: bool) -> list[str]:
+    if not line_mode:
+        text = (request_comment or "").strip()
+        return [text] if text else []
+    return [
+        line.strip()
+        for line in (request_comment or "").splitlines()
+        if line.strip()
+    ]
 
 
 def _load_or_retrieve_evidence(
@@ -503,8 +550,10 @@ def _relevant_set_report_item(request_id: str, request_text: str, relevant_set: 
         "request_id": request_id,
         "request_text": request_text,
         "relevant_evidence_count": len(relevant_set.relevant_evidence),
-        "support_evidence_ids": list(relevant_set.support_evidence_ids),
-        "contradict_evidence_ids": list(relevant_set.contradict_evidence_ids),
+        "selected_evidence_ids": [
+            candidate.evidence_unit.evidence_id
+            for candidate in relevant_set.relevant_evidence
+        ],
         "missing_ru_fields": list(relevant_set.missing_ru_fields),
         "evidence_bindings": [binding.to_dict() for binding in relevant_set.evidence_bindings],
         "evidence_units": [
@@ -520,7 +569,6 @@ def _candidate_report_item(candidate: Any, rank: int, binding_by_id: dict[str, d
     return {
         "rank": rank,
         "evidence_id": unit.evidence_id,
-        "role": binding.get("role", ""),
         "edit_type": unit.edit_type,
         "alignment_type": unit.alignment_type,
         "modality_type": unit.modality_type,

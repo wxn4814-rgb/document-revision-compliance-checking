@@ -1,0 +1,17 @@
+{
+  "case_id": "demp2530_pdf_original_to_revised",
+  "input_format": "pdf",
+  "original": "original.pdf",
+  "revised": "revised.pdf",
+  "request_sources": [
+    {
+      "type": "embedded_response_table",
+      "path": "original.pdf"
+    }
+  ],
+  "source_files": {
+    "original": "docs/dataset/demp2530documentcomparison_20251223(1)/original.pdf",
+    "revised": "docs/dataset/demp2530documentcomparison_20251223(1)/revised.pdf"
+  },
+  "recommended_usage": "pdf_body_diff_and_response_table_extraction"
+}

@@ -2946,6 +2946,648 @@
       "notes": [
         "存在三个阻塞性未满足RU，直接导致评论级判定为not_complied"
       ]
+    },
+    "a42dc55d3f682ae04e4fff8a50b7a67e6f4687328e5e434a52090b43d56d6c31": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C01-RU01",
+        "C01-RU02",
+        "C01-RU05",
+        "C01-RU06",
+        "C01-RU07",
+        "C01-RU08",
+        "C01-RU10",
+        "C01-RU11",
+        "C01-RU13",
+        "C01-RU14",
+        "C01-RU15"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU03",
+        "C01-RU04",
+        "C01-RU09",
+        "C01-RU12"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU03",
+        "C01-RU04",
+        "C01-RU09",
+        "C01-RU12"
+      ],
+      "key_evidence_ids": [
+        "BLK-8",
+        "SPN-46",
+        "SEC-3",
+        "SPN-151",
+        "BLK-71",
+        "BLK-9"
+      ],
+      "explanation": "REQ-03、REQ-04、REQ-09、REQ-12 四项关键要求均未执行，存在明确未删除模板内容、未修改标题占位符、未修正拼写错误等硬性遗漏。",
+      "notes": [
+        "RU-level decisions are authoritative; no re-judgement performed"
+      ]
+    },
+    "5f086b31dca17b6d7b8cba720919db96a01b1e41c5edab16bcbd039002397649": {
+      "verdict": "partially_complied",
+      "confidence": 0.76,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-68",
+        "BLK-18"
+      ],
+      "explanation": "RU01仅局部消除语言草稿痕迹，但‘（待定）’标题和未渲染符号□₂等结构性草稿特征仍存在，整体草稿痕迹未完全清除。",
+      "notes": []
+    },
+    "8876c0d33fa3de2c22de9a4d054750d7769917b261fd783e3fcc4b57b561b8b4": {
+      "verdict": "complied",
+      "confidence": 0.92,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-68",
+        "BLK-18"
+      ],
+      "explanation": "唯一RU明确指出的草稿痕迹（冗余‘理论上’）已被重写消除，请求点完全满足。",
+      "notes": []
+    },
+    "27e306478f79060a199b6fd869cca685eaeb04c3164f7759b99e2c4512fd7556": {
+      "verdict": "partially_complied",
+      "confidence": 0.91,
+      "satisfied_ru_ids": [
+        "C01-RU02"
+      ],
+      "partially_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-140",
+        "SPN-137",
+        "BLK-62"
+      ],
+      "explanation": "RU01中消融说明的严谨性未被满足，构成关键子要求缺失，虽RU02的安慰剂对照已达标，整体仍属部分满足。",
+      "notes": []
+    },
+    "2ebed2c6493e7906a027d874de9f39c8e44f4f1fea267f56c5117ddb57414399": {
+      "verdict": "partially_complied",
+      "confidence": 0.65,
+      "satisfied_ru_ids": [
+        "C01-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-137",
+        "BLK-62",
+        "SPN-140"
+      ],
+      "explanation": "RU01中消融说明的严谨性未提升，构成_blocking_ru_，而RU02的安慰剂对照说明已增强，故整体为部分满足。",
+      "notes": [
+        "RU-level verdicts are contradictory on same request text; aggregation follows blocking rule"
+      ]
+    },
+    "dc8faa334925b2b302545bf1556b24d04d11d6bcebebe5c171a484963c8c1918": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [
+        "C01-RU05",
+        "C01-RU07",
+        "C01-RU09",
+        "C01-RU14",
+        "C01-RU15",
+        "C01-RU17"
+      ],
+      "partially_complied_ru_ids": [
+        "C01-RU08",
+        "C01-RU11",
+        "C01-RU12"
+      ],
+      "not_complied_ru_ids": [
+        "C01-RU01",
+        "C01-RU02",
+        "C01-RU03",
+        "C01-RU04",
+        "C01-RU06",
+        "C01-RU10",
+        "C01-RU13",
+        "C01-RU16"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01",
+        "C01-RU02",
+        "C01-RU03",
+        "C01-RU04",
+        "C01-RU06",
+        "C01-RU10",
+        "C01-RU13",
+        "C01-RU16"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8",
+        "SEC-3",
+        "SPN-85",
+        "BLK-31",
+        "SPN-50",
+        "BLK-10",
+        "SPN-85",
+        "BLK-31",
+        "SPN-90",
+        "BLK-36",
+        "BLK-59",
+        "BLK-30",
+        "SPN-82",
+        "SPN-137",
+        "BLK-40",
+        "SPN-95",
+        "BLK-46",
+        "SPN-105"
+      ],
+      "explanation": "存在多个RU（如删除建筑能耗段落、移除占位符标题、澄清15记录与20配置矛盾等）完全未被满足，构成阻塞性不合规。",
+      "notes": []
+    },
+    "6141071d2c1b80966b52a8e841152464e6a4740b4925b818dc0190c651f05fec": {
+      "verdict": "not_complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C01-RU02",
+        "C01-RU03"
+      ],
+      "partially_complied_ru_ids": [
+        "C01-RU04"
+      ],
+      "not_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-62"
+      ],
+      "explanation": "因RU01‘论文仍存在明显草稿痕迹’未被满足（证据BLK-62保留调试语句），构成阻塞性问题，导致整条评论无法达标。",
+      "notes": [
+        "RU01为硬性质量门槛，其未满足直接否决整体合规性"
+      ]
+    },
+    "9d9a2bbef3a246b0daacc9765fcc77e2b8233b58ed52ff7a0fdd5c5ab7814dc2": {
+      "verdict": "not_complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [
+        "C01-RU01",
+        "C01-RU02",
+        "C01-RU05",
+        "C01-RU06",
+        "C01-RU07",
+        "C01-RU08",
+        "C01-RU09",
+        "C01-RU11",
+        "C01-RU12"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU03",
+        "C01-RU04",
+        "C01-RU10"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU03",
+        "C01-RU04",
+        "C01-RU10"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8",
+        "SEC-3",
+        "SPN-151",
+        "BLK-71"
+      ],
+      "explanation": "存在三个明确未满足的RU（模板段落未删、标题占位词未改、拼写错误未修正），构成阻断性缺陷，导致整体评论无法判定为complied或partially_complied。",
+      "notes": [
+        "RU03、RU04、RU10均为硬性修改要求，且证据确凿显示未执行，属不可忽略的阻断项。"
+      ]
+    },
+    "2ecac36c3712d4818da0c1487f121997e36514408e5775bed5f18ae8020bb59c": {
+      "verdict": "complied",
+      "confidence": 0.93,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-135",
+        "BLK-61",
+        "SPN-68",
+        "BLK-18",
+        "SPN-80",
+        "BLK-29"
+      ],
+      "explanation": "唯一RU请求点“论文仍存在明显草稿痕迹”已被证实通过rewrite和add操作系统性清除。",
+      "notes": []
+    },
+    "a0467d1bd3c7dd9f8ddb2cf103a25ee847d529d1823ae614cd2509155276946d": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "C01-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-18",
+        "BLK-3"
+      ],
+      "explanation": "唯一RU（C01-RU01）已完全满足：靶向句末补充了[4]引用，且引用序列修复为[3]→[4]→[5]。",
+      "notes": []
+    },
+    "2910ac678e116976250c94bf946c43f223265a21a0d80bead7a7a9f8a9e394e0": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C02-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-31"
+      ],
+      "explanation": "唯一RU请求删除Introduction第二段末尾的误输字符z，证据SPN-31证实该字符已被精准删除，完全满足要求。",
+      "notes": []
+    },
+    "86cc02080b2b480ffe44e17577264b44fa25b68204eafc7f40463448f9364ac7": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C03-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C03-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-46",
+        "BLK-8"
+      ],
+      "explanation": "请求删除的英文模板段落仍完整保留在Introduction末尾，未执行任何删除操作。",
+      "notes": []
+    },
+    "0186cb8217fd39230f731f2eb2760df5852cf80c9d702241fdeba3673bb1f2b4": {
+      "verdict": "not_complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C04-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C04-RU01"
+      ],
+      "key_evidence_ids": [
+        "SEC-3"
+      ],
+      "explanation": "RU01明确要求删除‘（待定）’并改为正式标题，但证据显示标题未作任何修改，两项要求均未满足。",
+      "notes": []
+    },
+    "0c189f1ecde4492da5d3194fef979937a855372ec7be8eadcab76a3bdbfd689a": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "C05-RU01",
+        "C05-RU02",
+        "C05-RU03",
+        "C05-RU04",
+        "C05-RU05",
+        "C05-RU06"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-12",
+        "BLK-13",
+        "SPN-53",
+        "SPN-55"
+      ],
+      "explanation": "所有6个RU请求点均被明确满足，包括流程重写、g/θ₁/θ₂/S₁/S₂定义、伪观测来源及输入变量含义。",
+      "notes": []
+    },
+    "accc9491745f4d167ef033e0d7445bdb7e24513099630f6db2d6701e8dbd9416": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [
+        "C06-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-76",
+        "BLK-25"
+      ],
+      "explanation": "唯一RU要求删除重复冒号，证据显示已精准修改为单个冒号，完全满足请求。",
+      "notes": []
+    },
+    "c3564baed6091fd8541d69c48ee66e5f1580d4c6266b2f2b250fb4c54786028d": {
+      "verdict": "complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [
+        "C07-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-68"
+      ],
+      "explanation": "RU01中指出的重复‘理论上’已被删除，且改写后表述更自然、学术化，完全满足评论要求。",
+      "notes": []
+    },
+    "2a020bae1afef61a714ed3e522a5dd7c72ec11b8965f8637697f2dea30b46c0a": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "C08-RU01",
+        "C08-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SEC-9",
+        "SEC-8",
+        "BLK-30",
+        "SPN-81"
+      ],
+      "explanation": "两个RU均明确要求合并重复小节并统一命名为“2.2.1 偏差分析”，且证据显示已删除冗余标题、重命名剩余标题，并实质性整合内容。",
+      "notes": []
+    },
+    "eebbbebf389c61abb357819522f30fde4807a63f15f1087f0ba84c708d2c00da": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C09-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C09-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-151",
+        "BLK-71"
+      ],
+      "explanation": "唯一请求点 'our methond' 拼写错误未被修正，所有证据均显示原文未改动。",
+      "notes": []
+    },
+    "40fff5801bc8160e33079f31c848bb55a2ae12797d898fd1f4cc31e203379976": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [
+        "C10-RU01",
+        "C10-RU02",
+        "C10-RU03"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-48",
+        "SPN-110",
+        "BLK-49",
+        "SPN-47"
+      ],
+      "explanation": "三个RU均被明确判定为complied，分别对应压缩重复流程、删除技术路线复述、仅保留框架与章节指引，全部要求均已满足。",
+      "notes": []
+    },
+    "a1a857ac6e251785c95bc1db58fad07f5409648b215d791c3d4dfa981e7bf6c5": {
+      "verdict": "complied",
+      "confidence": 0.98,
+      "satisfied_ru_ids": [
+        "C11-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-18",
+        "BLK-3"
+      ],
+      "explanation": "引言中关于田间观测数据获取困难的论述已补充引用[4]，关键事实获得来源支撑。",
+      "notes": []
+    },
+    "235bbdffe4f70c3bc591a82c6b5d787710b1b2e9918a4ccb4ea96e838657abe1": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C12-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C12-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-9"
+      ],
+      "explanation": "RU01明确指出模板化英文内容未被删除或替换，而证据BLK-9显示该英文句仍完整保留，核心要求未满足。",
+      "notes": []
+    },
+    "fed6b2ec20e2bd943f68fa7dfe10a8186c3f67a5bc8522f9cd3d9ff64ab01e50": {
+      "verdict": "complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C13-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "BLK-9",
+        "SPN-48"
+      ],
+      "explanation": "唯一RU请求点已全部满足：冗长技术路线复述被删除，仅保留必要框架说明和章节指引。",
+      "notes": []
+    },
+    "ffd5a277c7513c71752b8db7b4c9e294119b40950213d6ef86f2de552bd5e5f8": {
+      "verdict": "partially_complied",
+      "confidence": 0.97,
+      "satisfied_ru_ids": [
+        "C14-RU01",
+        "C14-RU02"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C14-RU03"
+      ],
+      "blocking_ru_ids": [
+        "C14-RU03"
+      ],
+      "key_evidence_ids": [
+        "SPN-53",
+        "SPN-57",
+        "BLK-12",
+        "SPN-54",
+        "SPN-55",
+        "BLK-13"
+      ],
+      "explanation": "前两个RU（关键变量和数据集）均已满足，但第三个RU（伪观测数据定义）未被补充，构成阻塞性未满足点。",
+      "notes": []
+    },
+    "994d58858648299246558419796dd84b35ee3a19349a8902f15d4c6a5c300646": {
+      "verdict": "complied",
+      "confidence": 0.95,
+      "satisfied_ru_ids": [
+        "C15-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-146",
+        "SPN-85"
+      ],
+      "explanation": "唯一RU请求点（重复表达的识别与学术化改写）已全部满足，且有明确证据支持。",
+      "notes": []
+    },
+    "2894694f8e16c920b4b41de71ef955a87664a48f0b574223b33a1aa15ed0f482": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [
+        "C16-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-134",
+        "SPN-68",
+        "SPN-132",
+        "SPN-128",
+        "BLK-62"
+      ],
+      "explanation": "唯一RU明确指出的草稿痕迹已被全部重写修正，实质性消除了明显草稿痕迹。",
+      "notes": []
+    },
+    "4064334dc684ba4e1ebc7e805639452d64aaf0267f8ed8f7b023e2bd0db2f589": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [
+        "C17-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-68",
+        "BLK-18"
+      ],
+      "explanation": "唯一RU（C17-RU01）明确满足，其关于‘完美校准协议可复现性’的要求已在修订中被精确、可操作地重写。",
+      "notes": []
+    },
+    "148ab9488e01273b57946a1e2b6c4dda858de9e1d7a2e3abccfb87a80a14112e": {
+      "verdict": "complied",
+      "confidence": 0.96,
+      "satisfied_ru_ids": [
+        "C18-RU01"
+      ],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [],
+      "key_evidence_ids": [
+        "SPN-53",
+        "BLK-12",
+        "SPN-123",
+        "BLK-59",
+        "BLK-49"
+      ],
+      "explanation": "唯一RU请求点已全部满足，实验协议和数据划分说明均得到充分补充。",
+      "notes": []
+    },
+    "042f06786792bf3ab12d8ac25395a08e061f484aad8497963d36cf31954690c0": {
+      "verdict": "partially_complied",
+      "confidence": 0.92,
+      "satisfied_ru_ids": [
+        "C19-RU02"
+      ],
+      "partially_complied_ru_ids": [
+        "C19-RU01"
+      ],
+      "not_complied_ru_ids": [],
+      "blocking_ru_ids": [
+        "C19-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-136",
+        "BLK-65",
+        "SPN-139",
+        "BLK-67"
+      ],
+      "explanation": "安慰剂对照说明已提升严谨性，但消融实验的设计逻辑和变量控制等关键内容仍未补充，导致整体要求未完全满足。",
+      "notes": [
+        "C19-RU01为阻塞性RU，其消融部分未满足直接导致无法判为complied"
+      ]
+    },
+    "700a5e1b5b8bc7e85b2d77296451399f927c91ee582b741776423147e4da108c": {
+      "verdict": "not_complied",
+      "confidence": 0.35,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "BLK-9"
+      ],
+      "explanation": "RU01明确要求全文删除或替换所有无关模板英文，但证据仅显示一处未处理，且主题无关性未验证，故整体未满足。",
+      "notes": []
+    },
+    "62c5e717cdf8a212c697cedae42215e6c775d8221c390cf21abd92c9a53a2294": {
+      "verdict": "not_complied",
+      "confidence": 0.99,
+      "satisfied_ru_ids": [],
+      "partially_complied_ru_ids": [],
+      "not_complied_ru_ids": [
+        "C01-RU01"
+      ],
+      "blocking_ru_ids": [
+        "C01-RU01"
+      ],
+      "key_evidence_ids": [
+        "SPN-152",
+        "BLK-68"
+      ],
+      "explanation": "唯一请求点‘our methond’拼写错误未修正，证据明确显示原文未改动。",
+      "notes": []
     }
   }
 }

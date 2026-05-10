@@ -1,0 +1,29 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-215211-9f0d6064\\origin.pdf",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-215211-9f0d6064\\revised.pdf",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-155608-1f4971aa2c20-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 1,
+    "partially_complied": 0,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "论文仍存在明显草稿痕迹",
+      "verdict": "complied",
+      "confidence": 0.93,
+      "ru_status": {
+        "satisfied": [
+          "论文仍存在明显草稿痕迹"
+        ]
+      },
+      "reason": "唯一RU请求点“论文仍存在明显草稿痕迹”已被证实通过rewrite和add操作系统性清除。"
+    }
+  ]
+}

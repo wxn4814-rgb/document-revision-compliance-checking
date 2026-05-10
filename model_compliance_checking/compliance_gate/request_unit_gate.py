@@ -106,7 +106,7 @@ def relevant_evidence_set_from_payload(payload: dict[str, Any]) -> RelevantEvide
 def _evidence_binding_from_payload(payload: dict[str, Any]) -> EvidenceBinding:
     return EvidenceBinding(
         evidence_id=normalize_text(payload.get("evidence_id")),
-        role=_normalize_binding_role(payload.get("role")),
+        role=normalize_text(payload.get("role")),
         covered_ru_fields=_normalize_string_list(payload.get("covered_ru_fields")),
         relation_to_ru=normalize_text(payload.get("relation_to_ru")),
         selection_reason=normalize_text(payload.get("selection_reason")),
@@ -215,6 +215,8 @@ class QwenComplianceGate:
         relevant_evidence_set: RelevantEvidenceSet,
         payload: dict[str, Any],
     ) -> ComplianceDecision:
+        verdict = self._normalize_verdict(payload.get("verdict"))
+        satisfied_points = self._normalize_string_list(payload.get("satisfied_points"))
         valid_ids = {candidate.evidence_unit.evidence_id for candidate in relevant_evidence_set.relevant_evidence}
         unit_by_id = {
             candidate.evidence_unit.evidence_id: candidate.evidence_unit
@@ -227,7 +229,11 @@ class QwenComplianceGate:
             evidence_id = normalize_text(item.get("evidence_id"))
             if not evidence_id or evidence_id not in valid_ids:
                 continue
-            role = self._normalize_citation_role(item.get("role"))
+            role = self._normalize_citation_role(
+                item.get("role"),
+                verdict=verdict,
+                has_satisfied_points=bool(satisfied_points),
+            )
             reason = normalize_text(item.get("reason"))
             covered_points = self._normalize_string_list(item.get("covered_points"))
             unit = unit_by_id.get(evidence_id)
@@ -245,9 +251,9 @@ class QwenComplianceGate:
         return ComplianceDecision(
             request_id=request_id,
             request_text=request_text,
-            verdict=self._normalize_verdict(payload.get("verdict")),
+            verdict=verdict,
             confidence=self._clamp(payload.get("confidence", 0.0)),
-            satisfied_points=self._normalize_string_list(payload.get("satisfied_points")),
+            satisfied_points=satisfied_points,
             unsatisfied_points=self._normalize_string_list(payload.get("unsatisfied_points")),
             missing_evidence_reason=normalize_text(payload.get("missing_evidence_reason")) or None,
             explanation=normalize_text(payload.get("explanation")),
@@ -385,8 +391,18 @@ class QwenComplianceGate:
         return "not_complied"
 
     @staticmethod
-    def _normalize_citation_role(value: object) -> str:
-        return _normalize_binding_role(value)
+    def _normalize_citation_role(
+        value: object,
+        *,
+        verdict: str = "",
+        has_satisfied_points: bool = False,
+    ) -> str:
+        role = _normalize_binding_role(value)
+        if verdict == "complied":
+            return "support"
+        if verdict == "not_complied" and not has_satisfied_points:
+            return "contradict"
+        return role
 
     @staticmethod
     def _normalize_string_list(value: object) -> list[str]:

@@ -11,7 +11,7 @@ from model_compliance_checking.to_retrival.text import normalize_text
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
 
-REQUEST_UNIT_COMPLIANCE_PROMPT_VERSION = "qwen_compliance_gate_v10_cn_compact_few_shot"
+REQUEST_UNIT_COMPLIANCE_PROMPT_VERSION = "qwen_compliance_gate_v12_cn_compact_few_shot_citation_role_boundary"
 
 
 def build_request_unit_compliance_payload(
@@ -30,9 +30,14 @@ def build_request_unit_compliance_payload(
             "coverage": dict(relevant_evidence_set.coverage),
             "missing_slots": list(relevant_evidence_set.missing_slots),
             "missing_ru_fields": list(relevant_evidence_set.missing_ru_fields),
-            "support_evidence_ids": list(relevant_evidence_set.support_evidence_ids),
-            "contradict_evidence_ids": list(relevant_evidence_set.contradict_evidence_ids),
-            "evidence_bindings": [binding.to_dict() for binding in relevant_evidence_set.evidence_bindings],
+            "selected_evidence_ids": [
+                candidate.evidence_unit.evidence_id
+                for candidate in relevant_evidence_set.relevant_evidence
+            ],
+            "evidence_bindings": [
+                _retrieval_binding_payload(binding)
+                for binding in relevant_evidence_set.evidence_bindings
+            ],
             "evidence_units": [
                 _candidate_payload(candidate, rank, candidate_text_chars=candidate_text_chars)
                 for rank, candidate in enumerate(relevant_evidence_set.relevant_evidence, start=1)
@@ -78,6 +83,8 @@ def request_unit_compliance_system_prompt() -> str:
             "如果请求包含多个子要求，逐项判断；全部满足为 complied，部分满足为 partially_complied，关键要求未满足为 not_complied。",
             "not_complied 不一定需要显式反证；只要现有证据无法证明请求已满足，或已观察范围足以显示未满足，就应判 not_complied。",
             "每条 citation 必须引用给定的 evidence_id，role 只能是 support 或 contradict。",
+            "Citation role is relative to RU satisfaction: support means the evidence proves the requested change is satisfied; contradict means the evidence proves the requested change is absent, wrong, unchanged, or insufficient.",
+            "Do not use support merely because an EvidenceUnit was selected by retrieval.",
             "以下是通用 few-shot 示例，只学习判定边界，不要套用具体词面：",
             "示例1：RU 要求在首次出现处解释术语 A；证据只把 A 放入指标列表或说明 A 的作用/用途，没有全称、公式、语义或含义解释；verdict=not_complied。",
             "示例2：RU 要求删除某个模板句或错误表述；证据显示 new_text 中该内容仍保留，或 old_text 与 new_text 基本相同；verdict=not_complied。",
@@ -113,9 +120,14 @@ def build_request_unit_compliance_cache_key(
             }
             for candidate in relevant_evidence_set.relevant_evidence
         ],
-        "evidence_bindings": [binding.to_dict() for binding in relevant_evidence_set.evidence_bindings],
-        "support_evidence_ids": list(relevant_evidence_set.support_evidence_ids),
-        "contradict_evidence_ids": list(relevant_evidence_set.contradict_evidence_ids),
+        "selected_evidence_ids": [
+            candidate.evidence_unit.evidence_id
+            for candidate in relevant_evidence_set.relevant_evidence
+        ],
+        "evidence_bindings": [
+            _retrieval_binding_payload(binding)
+            for binding in relevant_evidence_set.evidence_bindings
+        ],
         "missing_ru_fields": list(relevant_evidence_set.missing_ru_fields),
     }
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
@@ -166,6 +178,17 @@ def _candidate_payload(
         "relation": candidate.relation,
         "old_text": _truncate(unit.old_text, candidate_text_chars),
         "new_text": _truncate(unit.new_text, candidate_text_chars),
+    }
+
+
+def _retrieval_binding_payload(binding: Any) -> dict[str, Any]:
+    return {
+        "evidence_id": normalize_text(getattr(binding, "evidence_id", "")),
+        "covered_ru_fields": list(getattr(binding, "covered_ru_fields", []) or []),
+        "relation_to_ru": normalize_text(getattr(binding, "relation_to_ru", "")),
+        "selection_reason": normalize_text(getattr(binding, "selection_reason", "")),
+        "sufficiency": normalize_text(getattr(binding, "sufficiency", "")),
+        "confidence": getattr(binding, "confidence", 0.0),
     }
 
 

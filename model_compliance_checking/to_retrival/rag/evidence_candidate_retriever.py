@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from model_request_extract_llm.request_unit.models import CoreRequestUnit
 
@@ -18,6 +18,8 @@ _PROOF_SLOTS = {"target", "aspect", "location", "operation"}
 
 @dataclass
 class EvidenceCandidateRetrieverConfig:
+    enable_proposition_retrieval: bool = True
+    enable_anchor_adaptive_recall: bool = True
     top_k_per_query_view: int = 24
     lexical_top_k_per_slot: int = 32
     lexical_top_k_full_request: int = 32
@@ -37,6 +39,13 @@ class EvidenceCandidateRetrieverConfig:
     compression_protected_top_per_alignment: int = 2
     compression_protected_top_target_families: int = 8
     compression_family_companions_per_seed: int = 2
+    balanced_anchor_top_k_multiplier: float = 1.5
+    balanced_anchor_internal_multiplier: float = 1.5
+    balanced_anchor_compressed_multiplier: float = 1.5
+    weak_anchor_top_k_multiplier: float = 2.0
+    weak_anchor_internal_multiplier: float = 2.0
+    weak_anchor_compressed_multiplier: float = 2.0
+    weak_anchor_min_score_multiplier: float = 0.75
 
 
 @dataclass
@@ -63,6 +72,57 @@ class _LocationScope:
         return bool(self.allowed_ids)
 
 
+@dataclass(frozen=True)
+class _AdaptiveRecallBudget:
+    top_k_per_query_view: int
+    max_internal_hits: int
+    max_compressed_hits: int
+    min_query_view_score: float
+
+
+def _adaptive_recall_budget(
+    query: MultiViewQuery,
+    config: EvidenceCandidateRetrieverConfig,
+) -> _AdaptiveRecallBudget:
+    top_k = max(1, int(config.top_k_per_query_view))
+    internal = max(1, int(config.max_internal_hits))
+    compressed = max(1, int(config.max_compressed_hits))
+    min_score = float(config.min_query_view_score)
+    if not config.enable_anchor_adaptive_recall:
+        return _AdaptiveRecallBudget(
+            top_k_per_query_view=top_k,
+            max_internal_hits=internal,
+            max_compressed_hits=compressed,
+            min_query_view_score=min_score,
+        )
+
+    mode = query.anchor_profile.retrieval_mode
+    if mode == "broad_semantic":
+        return _AdaptiveRecallBudget(
+            top_k_per_query_view=_scaled_int(top_k, config.weak_anchor_top_k_multiplier),
+            max_internal_hits=_scaled_int(internal, config.weak_anchor_internal_multiplier),
+            max_compressed_hits=_scaled_int(compressed, config.weak_anchor_compressed_multiplier),
+            min_query_view_score=max(0.0, min_score * float(config.weak_anchor_min_score_multiplier)),
+        )
+    if mode == "balanced_semantic":
+        return _AdaptiveRecallBudget(
+            top_k_per_query_view=_scaled_int(top_k, config.balanced_anchor_top_k_multiplier),
+            max_internal_hits=_scaled_int(internal, config.balanced_anchor_internal_multiplier),
+            max_compressed_hits=_scaled_int(compressed, config.balanced_anchor_compressed_multiplier),
+            min_query_view_score=min_score,
+        )
+    return _AdaptiveRecallBudget(
+        top_k_per_query_view=top_k,
+        max_internal_hits=internal,
+        max_compressed_hits=compressed,
+        min_query_view_score=min_score,
+    )
+
+
+def _scaled_int(value: int, multiplier: float) -> int:
+    return max(1, int(round(float(value) * max(1.0, float(multiplier)))))
+
+
 class EvidenceCandidateRetriever:
     def __init__(
         self,
@@ -77,16 +137,32 @@ class EvidenceCandidateRetriever:
 
     def retrieve(self, request_unit: CoreRequestUnit, evidence_index: EvidenceIndex) -> EvidenceCandidateRetrievalResult:
         evidence_units = list(evidence_index.evidence_units)
-        query = build_multi_view_query(request_unit, evidence_units)
-        vector_index = EvidenceUnitVectorIndex(evidence_units, self.evidence_index_config)
+        query = build_multi_view_query(
+            request_unit,
+            evidence_units,
+            include_evidence_need_views=self.config.enable_proposition_retrieval,
+        )
+        budget = _adaptive_recall_budget(query, self.config)
+        vector_index_config = replace(
+            self.evidence_index_config,
+            enable_proposition_views=self.config.enable_proposition_retrieval,
+        )
+        vector_index = EvidenceUnitVectorIndex(evidence_units, vector_index_config)
         location_scope = self._resolve_location_scope(query, evidence_index)
+        if location_scope.active and query.anchor_profile.location_strength != "strong":
+            location_scope = _LocationScope(
+                frozenset(),
+                frozenset(),
+                tuple(location_scope.anchors),
+                "location_scope_disabled_by_non_strong_location_anchor",
+            )
         exact_target_ids: set[str] = set()
 
         by_evidence_id: dict[str, dict] = {}
         for query_view in query.views:
             scored = vector_index.score_query_view(query_view, embedding_model=self.embedding_model)
-            for view_match in scored[: max(1, self.config.top_k_per_query_view)]:
-                if view_match.score < self.config.min_query_view_score:
+            for view_match in scored[: max(1, budget.top_k_per_query_view)]:
+                if view_match.score < budget.min_query_view_score:
                     continue
                 state = self._state_for_unit(by_evidence_id, view_match.evidence_unit)
                 self._add_state_score(
@@ -109,7 +185,7 @@ class EvidenceCandidateRetriever:
                 if evidence_id in location_scope.allowed_ids or evidence_id in exact_target_ids
             }
 
-        internal_hits = [self._to_hit(query, state, evidence_index) for state in by_evidence_id.values()]
+        internal_hits = [self._to_hit(query, state, evidence_index, budget) for state in by_evidence_id.values()]
         internal_hits.sort(key=self._rank_key, reverse=True)
         internal_hits = self._expand_same_family(query, evidence_index, internal_hits)
         if location_scope.active:
@@ -120,8 +196,8 @@ class EvidenceCandidateRetriever:
                 or hit.evidence_unit.evidence_id in exact_target_ids
             ]
         internal_hits.sort(key=self._rank_key, reverse=True)
-        internal_hits = internal_hits[: max(1, self.config.max_internal_hits)]
-        compressed_hits = self._compress_hits(query, vector_index, internal_hits)
+        internal_hits = internal_hits[: max(1, budget.max_internal_hits)]
+        compressed_hits = self._compress_hits(query, vector_index, internal_hits, limit=budget.max_compressed_hits)
         return EvidenceCandidateRetrievalResult(
             query=query,
             evidence_index=vector_index,
@@ -524,10 +600,14 @@ class EvidenceCandidateRetriever:
         query: MultiViewQuery,
         evidence_index: EvidenceUnitVectorIndex,
         hits: list[EvidenceRetrievalHit],
+        *,
+        limit: int | None = None,
     ) -> list[EvidenceRetrievalHit]:
-        limit = max(1, self.config.max_compressed_hits)
+        limit = max(1, int(limit or self.config.max_compressed_hits))
         if len(hits) <= limit:
             return hits
+        if self.config.enable_anchor_adaptive_recall and query.anchor_profile.retrieval_mode != "anchored":
+            return hits[:limit]
 
         selected = self._compression_seed_hits(query, hits, limit)
         selected_ids = {hit.evidence_unit.evidence_id for hit in selected}
@@ -630,7 +710,11 @@ class EvidenceCandidateRetriever:
                 hit.channel_scores.get("lexical", 0.0),
             )
 
-        for hit in hits[: max(0, self.config.compression_protected_top_overall)]:
+        protected_top_overall = max(
+            max(0, self.config.compression_protected_top_overall),
+            min(limit, max(1, self.config.max_compressed_hits)),
+        )
+        for hit in hits[:protected_top_overall]:
             add(hit)
 
         structural_hits = [
@@ -696,6 +780,7 @@ class EvidenceCandidateRetriever:
         query: MultiViewQuery,
         state: dict,
         evidence_index: EvidenceIndex,
+        budget: _AdaptiveRecallBudget | None = None,
     ) -> EvidenceRetrievalHit:
         unit = state["evidence_unit"]
         query_view_scores = dict(state["query_view_scores"])
@@ -732,6 +817,14 @@ class EvidenceCandidateRetriever:
                     f"query_view_coverage={len(query_view_scores)}",
                     f"evidence_view_coverage={len(set(state['evidence_view_names']))}",
                     f"family_key={evidence_family_key(unit)}" if evidence_family_key(unit) else "",
+                    f"retrieval_mode={query.anchor_profile.retrieval_mode}",
+                    f"target_anchor_strength={query.anchor_profile.target_strength}",
+                    f"location_anchor_strength={query.anchor_profile.location_strength}",
+                    f"target_anchor_score={query.anchor_profile.target_score}",
+                    f"location_anchor_score={query.anchor_profile.location_score}",
+                    f"adaptive_top_k_per_query_view={budget.top_k_per_query_view}" if budget else "",
+                    f"adaptive_max_internal_hits={budget.max_internal_hits}" if budget else "",
+                    f"adaptive_max_compressed_hits={budget.max_compressed_hits}" if budget else "",
                 ]
             )
             - {""}

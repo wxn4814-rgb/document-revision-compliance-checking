@@ -1,0 +1,32 @@
+{
+  "source": {
+    "origin_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-161534-22daee7e\\origin.pdf",
+    "revised_docx": "D:\\pycharmProjects\\report\\interactive_audit_uploads\\20260507-161534-22daee7e\\revised.pdf",
+    "request_units_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-160605-a27e901e9af1-interactive-audit\\request_units.json",
+    "retrieved_evidence_file": "D:\\pycharmProjects\\report\\interactive_audit\\20260507-160605-a27e901e9af1-interactive-audit\\retrieved_evidence_units.json"
+  },
+  "note": "Compact human-review report over comment-level compliance decisions.",
+  "summary": {
+    "total_comments": 1,
+    "complied": 0,
+    "partially_complied": 1,
+    "not_complied": 0
+  },
+  "reviews": [
+    {
+      "comment_id": "C01",
+      "comment_text": "门控纠偏实验需要更严谨的消融和安慰剂对照说明",
+      "verdict": "partially_complied",
+      "confidence": 0.65,
+      "ru_status": {
+        "satisfied": [
+          "门控纠偏实验需要更严谨的消融和安慰剂对照说明"
+        ],
+        "not_complied": [
+          "门控纠偏实验需要更严谨的消融和安慰剂对照说明"
+        ]
+      },
+      "reason": "RU01中消融说明的严谨性未提升，构成_blocking_ru_，而RU02的安慰剂对照说明已增强，故整体为部分满足。"
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+Tree alignment: original  <->  revised
+====================================================================================================
+[Regions]
+- cover: matched
+- preface: matched
+- toc: matched
+- body: matched
+- appendix: matched
+- unresolved: matched
+
+[Sections]
+- MATCHED | Abstract  ->  Abstract | score=0.828 (title=1.000, num=0.500, path=0.700, order=1.000, subtree=1.000)
+- MATCHED | Introduction  ->  Introduction | score=0.828 (title=1.000, num=0.500, path=0.700, order=1.000, subtree=1.000)
+- MATCHED | 研究问题与总体框架（待定）  ->  研究问题与总体框架（待定） | score=0.805 (title=1.000, num=0.500, path=0.700, order=1.000, subtree=0.856)
+  - MATCHED | 2.1机理模型校准与风险评估  ->  2.1机理模型校准与风险评估 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=1.000)
+    - MATCHED | 2.1.1完美校准与零误差检验  ->  2.1.1完美校准与零误差检验 | score=0.988 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.426)
+    - MATCHED | 机制参考下界（MRLB）  ->  机制参考下界（MRLB） | score=0.837 (title=1.000, num=0.500, path=1.000, order=1.000, subtree=0.793)
+  - RENAMED | 偏差刻画与门控纠偏（Gated Rectification）  ->  偏差分析与门控纠偏（Gated Rectification） | score=0.695 (title=0.702, num=0.500, path=1.000, order=1.000, subtree=0.542)
+    - DELETE | 2.2.1 偏差对象与统计显著性的统一定义 | path=研究问题与总体框架（待定） > 偏差刻画与门控纠偏（Gated Rectification） > 2.2.1 偏差对象与统计显著性的统一定义
+    - RENAMED | 2.2.1偏差刻画  ->  2.2.1 偏差分析 | score=0.563 (title=0.345, num=1.000, path=0.500, order=0.500, subtree=0.288)
+    - MATCHED | 2.2.2 门控纠偏  ->  2.2.2 门控纠偏 | score=0.960 (title=1.000, num=1.000, path=0.500, order=1.000, subtree=0.690)
+  - MATCHED | Mechanistic-Driven Transfer Learning  ->  Mechanistic-Driven Transfer Learning | score=0.843 (title=1.000, num=0.500, path=1.000, order=1.000, subtree=0.830)
+    - MATCHED | 2.3.1数据定义  ->  2.3.1数据定义 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.920)
+    - MATCHED | 2.3.2迁移器结构  ->  2.3.2迁移器结构 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=1.000)
+    - MATCHED | 2.3.3概率化预测与置信区间  ->  2.3.3概率化预测与置信区间 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=1.000)
+- MATCHED | Results & Discussion  ->  Results & Discussion | score=0.816 (title=1.000, num=0.500, path=0.700, order=1.000, subtree=0.922)
+  - RENAMED | 3.1完美校准实验的校准收敛情况  ->  3.1完美校准收敛情况 | score=0.840 (title=0.642, num=1.000, path=1.000, order=1.000, subtree=0.779)
+  - MATCHED | 3.2 零误差检验与机制参考下界（MRLB）验证结果  ->  3.2 零误差检验与机制参考下界（MRLB）验证结果 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.780)
+  - MATCHED | 3.3 偏差模式  ->  3.3 偏差模式 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.761)
+  - MATCHED | 3.4 纠偏有效性与安慰剂对照  ->  3.4 纠偏有效性与安慰剂对照 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.868)
+  - MATCHED | 5.5 迁移性能对比  ->  5.5 迁移性能对比 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.676)
+  - MATCHED | 5.6 产量预测案例化展示  ->  5.6 产量预测案例化展示 | score=1.000 (title=1.000, num=1.000, path=1.000, order=1.000, subtree=0.893)
+- MATCHED | Conclusion  ->  Conclusion | score=0.828 (title=1.000, num=0.500, path=0.700, order=1.000, subtree=1.000)
+
+### Section: Abstract -> Abstract
+[Block Alignment]
+- MATCH | old=['blk_0'] -> new=['blk_0'] | score=0.964
+  OLD: 精准施肥是农业可持续发展的核心，高度依赖高精度的产量预测。基于作物模型的产量预测是实现从“仿真到真实”（sim-to-real）迁移的关键。但在数据稀缺条件下，其外推能力一般，风险难以量化，预测精度不高。因此，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在获取稳健可靠的产量预测。首先，使用真实数据校准作物模型，生成大量模拟数据作为理想的产量观测数据（伪观测数据），在受控条件下计算“完美误差”（Perfect Error, PE）。随后通过零误差检验（Zero-error Test）与统计分析将PE作为外推误差的机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。其次，提出PE的偏差分解模式，设计门控纠偏程序，获得低偏差数据集用以预训练神经网络，随后在少量真实数据上进行微调（fine-tuning），实现融合机理知识的迁移学习产量预测。实验结果表明，在极端数据稀缺情况下，该方法显著优于多种基线方法，且能够提供稳健的产量置信区间。该方法通过深度融合机理模型与机器学习，为极端数据稀缺下的农业产量不确定性分析与可信预测提供了新思路，并且可以推广到类似数据稀缺条件下的机理模型校准与评估。
+  NEW: 精准施肥是农业可持续发展的核心，高度依赖高精度的产量预测。基于作物模型的产量预测是实现从“仿真到真实”（sim-to-real）迁移的关键。但在数据稀缺条件下，其外推能力一般，风险难以量化，预测精度不高。因此，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在获取稳健可靠的产量预测。首先，使用真实数据校准作物模型，生成大量模拟数据作为理想的产量观测数据（伪观测数据），在受控条件下计算“完美误差”（Perfect Error, PE）。随后通过零误差检验（Zero-error Test）与统计分析将PE作为外推误差的机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。其次，提出PE的偏差分解模式，设计门控纠偏程序，获得低偏差数据集用以预训练神经网络，随后在少量真实数据上进行微调（fine-tuning），实现融合机理知识的迁移学习产量预测。实验结果表明，在极端数据稀缺情况下，该方法显著优于多种基线方法，且能够提供稳健的产量置信区间。该方法通过深度融合机理模型与机器学习，为极端数据稀缺下的农业产量不确定性分析与可信预测提供了新思路，并且可以推广到类似数据稀缺条件下的机理模型校准与评估。
+- MATCH | old=['blk_1'] -> new=['blk_1'] | score=0.964
+  OLD: 关键词：模型校准；自拟合误差；混合建模；迁移学习；区间预测；
+  NEW: 关键词：模型校准；自拟合误差；混合建模；迁移学习；区间预测；
+[Span Alignment]
+- MATCH | old=['blk_0_span_0'] -> new=['blk_0_span_0'] | score=1.000
+  OLD: 精准施肥是农业可持续发展的核心，高度依赖高精度的产量预测。
+  NEW: 精准施肥是农业可持续发展的核心，高度依赖高精度的产量预测。
+- MATCH | old=['blk_0_span_1'] -> new=['blk_0_span_1'] | score=1.000
+  OLD: 基于作物模型的产量预测是实现从“仿真到真实”（sim-to-real）迁移的关键。
+  NEW: 基于作物模型的产量预测是实现从“仿真到真实”（sim-to-real）迁移的关键。
+- MATCH | old=['blk_0_span_2'] -> new=['blk_0_span_2'] | score=1.000
+  OLD: 但在数据稀缺条件下，其外推能力一般，风险难以量化，预测精度不高。
+  NEW: 但在数据稀缺条件下，其外推能力一般，风险难以量化，预测精度不高。
+- MATCH | old=['blk_0_span_3'] -> new=['blk_0_span_3'] | score=1.000
+  OLD: 因此，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在获取稳健可靠的产量预测。
+  NEW: 因此，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在获取稳健可靠的产量预测。
+- MATCH | old=['blk_0_span_4'] -> new=['blk_0_span_4'] | score=1.000
+  OLD: 首先，使用真实数据校准作物模型，生成大量模拟数据作为理想的产量观测数据（伪观测数据），在受控条件下计算“完美误差”（Perfect Error, PE）。
+  NEW: 首先，使用真实数据校准作物模型，生成大量模拟数据作为理想的产量观测数据（伪观测数据），在受控条件下计算“完美误差”（Perfect Error, PE）。
+- MATCH | old=['blk_0_span_5'] -> new=['blk_0_span_5'] | score=1.000
+  OLD: 随后通过零误差检验（Zero-error Test）与统计分析将PE作为外推误差的机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。
+  NEW: 随后通过零误差检验（Zero-error Test）与统计分析将PE作为外推误差的机制参考下界（Mechanistic Reference Lower Bound, MRLB），用于预测风险评估。
+- MATCH | old=['blk_0_span_6'] -> new=['blk_0_span_6'] | score=1.000
+  OLD: 其次，提出PE的偏差分解模式，设计门控纠偏程序，获得低偏差数据集用以预训练神经网络，随后在少量真实数据上进行微调（fine-tuning），实现融合机理知识的迁移学习产量预测。
+  NEW: 其次，提出PE的偏差分解模式，设计门控纠偏程序，获得低偏差数据集用以预训练神经网络，随后在少量真实数据上进行微调（fine-tuning），实现融合机理知识的迁移学习产量预测。
+- MATCH | old=['blk_0_span_7'] -> new=['blk_0_span_7'] | score=1.000
+  OLD: 实验结果表明，在极端数据稀缺情况下，该方法显著优于多种基线方法，且能够提供稳健的产量置信区间。
+  NEW: 实验结果表明，在极端数据稀缺情况下，该方法显著优于多种基线方法，且能够提供稳健的产量置信区间。
+- MATCH | old=['blk_0_span_8'] -> new=['blk_0_span_8'] | score=1.000
+  OLD: 该方法通过深度融合机理模型与机器学习，为极端数据稀缺下的农业产量不确定性分析与可信预测提供了新思路，并且可以推广到类似数据稀缺条件下的机理模型校准与评估。
+  NEW: 该方法通过深度融合机理模型与机器学习，为极端数据稀缺下的农业产量不确定性分析与可信预测提供了新思路，并且可以推广到类似数据稀缺条件下的机理模型校准与评估。
+- MATCH | old=['blk_1_span_0'] -> new=['blk_1_span_0'] | score=1.000
+  OLD: 关键词：模型校准；
+  NEW: 关键词：模型校准；
+- MATCH | old=['blk_1_span_1'] -> new=['blk_1_span_1'] | score=1.000
+  OLD: 自拟合误差；
+  NEW: 自拟合误差；
+- MATCH | old=['blk_1_span_2'] -> new=['blk_1_span_2'] | score=1.000
+  OLD: 混合建模；
+  NEW: 混合建模；
+- MATCH | old=['blk_1_span_3'] -> new=['blk_1_span_3'] | score=1.000
+  OLD: 迁移学习；
+  NEW: 迁移学习；
+- MATCH | old=['blk_1_span_4'] -> new=['blk_1_span_4'] | score=1.000
+  OLD: 区间预测；
+  NEW: 区间预测；
+
+### Section: Introduction -> Introduction
+[Block Alignment]
+- MATCH | old=['blk_2'] -> new=['blk_2'] | score=0.960
+  OLD: 精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。
+  NEW: 精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。然而，精准施肥决策高度依赖于高精度的产量预测。作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。
+- MATCH | old=['blk_3'] -> new=['blk_3'] | score=0.961
+  OLD: 而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。z
+  NEW: 而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。
+- MATCH | old=['blk_4'] -> new=['blk_4'] | score=0.964
+  OLD: 此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。
+  NEW: 此外，数据驱动建模也是当前常用的预测方法之一。然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。近年来，混合建模范式已在农业应用中展现出显著潜力。例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；[15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。[16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。
+- MATCH | old=['blk_5'] -> new=['blk_5'] | score=0.964
+  OLD: 针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。主要贡献如下：
+  NEW: 针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。主要贡献如下：
+- MATCH | old=['blk_6'] -> new=['blk_6'] | score=0.964
+  OLD: （1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。
+  NEW: （1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。（2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。（3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。
+- MATCH | old=['blk_7'] -> new=['blk_7'] | score=0.964
+  OLD: The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.
+  NEW: The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.
+[Span Alignment]
+- MATCH | old=['blk_2_span_0'] -> new=['blk_2_span_0'] | score=1.000
+  OLD: 精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。
+  NEW: 精准施肥是提高作物产量与资源利用效率的关键举措，对保障粮食安全和农业可持续发展具有重要意义[1]。
+- MATCH | old=['blk_2_span_1'] -> new=['blk_2_span_1'] | score=1.000
+  OLD: 然而，精准施肥决策高度依赖于高精度的产量预测。
+  NEW: 然而，精准施肥决策高度依赖于高精度的产量预测。
+- MATCH | old=['blk_2_span_2'] -> new=['blk_2_span_2'] | score=1.000
+  OLD: 作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。
+  NEW: 作物机理模型（如DSSAT、APSIM等）因其可解释、可组合等特性，被广泛用于产量预测与施肥决策支持[2,3]。
+- MATCH | old=['blk_2_span_3'] -> new=['blk_2_span_3'] | score=0.955
+  OLD: 然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长，这导致了观测数据的极度稀缺。
+  NEW: 然而，在实际农业生产中，获取高质量的田间观测数据通常成本高昂且周期漫长[4]，这导致了观测数据的极度稀缺。
+- MATCH | old=['blk_2_span_4'] -> new=['blk_2_span_4'] | score=1.000
+  OLD: 在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。
+  NEW: 在小样本条件下，常规校准方法容易对已知情景过拟合，从而高估其外推（extrapolation）性能[5]。
+- MATCH | old=['blk_2_span_5'] -> new=['blk_2_span_5'] | score=1.000
+  OLD: 针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。
+  NEW: 针对这种情况，研究者常采用交叉验证等统计手段近似评估模型外推性能。
+- MATCH | old=['blk_2_span_6'] -> new=['blk_2_span_6'] | score=1.000
+  OLD: 然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。
+  NEW: 然而这些方法往往难以刻画外推过程中的不确定性，导致预测结果缺乏可靠的风险评估依据。
+- MATCH | old=['blk_2_span_7'] -> new=['blk_2_span_7'] | score=1.000
+  OLD: 例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。
+  NEW: 例如[6]，Yang et al.（2024）在作物物候模拟中应用了留一法交叉验证（LOOCV），通过不断变换训练/测试组合来评估不同模型结构和参数的不确定性。
+- MATCH | old=['blk_2_span_8'] -> new=['blk_2_span_8'] | score=1.000
+  OLD: 研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。
+  NEW: 研究结果表明，尽管校准模型在LOOCV上取得了不错表现，但在验证集中仍观察到明显更高的误差。
+- MATCH | old=['blk_3_span_0'] -> new=['blk_3_span_0'] | score=1.000
+  OLD: 而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。
+  NEW: 而且，作物机理模型由于对复杂生物过程的简化与假设，不可避免地存在系统性误差[7]。
+- MATCH | old=['blk_3_span_1'] -> new=['blk_3_span_1'] | score=1.000
+  OLD: 该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。
+  NEW: 该偏差反映了机理模型和真实系统之间的差异（sim-to-real gap）。
+- MATCH | old=['blk_3_span_2'] -> new=['blk_3_span_2'] | score=1.000
+  OLD: 已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。
+  NEW: 已有研究表明，系统性误差是导致产量预测不确定性的重要因素之一，若忽略该差异，将造成校准模型“虚假信心”并影响外推准确性[8,9]。
+- MATCH | old=['blk_3_span_3'] -> new=['blk_3_span_3'] | score=1.000
+  OLD: 针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。
+  NEW: 针对上述系统误差，在模型校正过程中的处理方式主要可分为两类：一种是通过隐式手段缓解系统误差。
+- MATCH | old=['blk_3_span_4'] -> new=['blk_3_span_4'] | score=1.000
+  OLD: 例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。
+  NEW: 例如通过多模型集成与贝叶斯模型平均来整合不同模型的优势，以提升区域尺度产量预测的稳健性[10]。
+- MATCH | old=['blk_3_span_5'] -> new=['blk_3_span_5'] | score=1.000
+  OLD: 另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。
+  NEW: 另一种是采用显式数据驱动的差异（discrepancy）建模，在贝叶斯标定中并行估计参数与系统误差[11]。
+- MATCH | old=['blk_3_span_6'] -> new=['blk_3_span_6'] | score=1.000
+  OLD: 但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。
+  NEW: 但在数据极度匮乏的情况下，模型系统性误差往往难以清晰分离并避免其带来的风险，致使校正过程不易“对症下药”，从而限制了纠偏措施的有效性与针对性。
+- DELETE | old=['blk_3_span_7'] -> new=[] | score=0.000
+  OLD: z
+- MATCH | old=['blk_4_span_0'] -> new=['blk_4_span_0'] | score=1.000
+  OLD: 此外，数据驱动建模也是当前常用的预测方法之一。
+  NEW: 此外，数据驱动建模也是当前常用的预测方法之一。
+- MATCH | old=['blk_4_span_1'] -> new=['blk_4_span_1'] | score=1.000
+  OLD: 然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。
+  NEW: 然而，在数据稀缺情况下，纯数据驱动模型同样也会加剧学习模型过拟合风险，降低泛化能力[12]。
+- MATCH | old=['blk_4_span_2'] -> new=['blk_4_span_2'] | score=1.000
+  OLD: 相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。
+  NEW: 相比之下，将机理模型和数据驱动模型相结合的混合建模策略，能够同时利用先验知识和统计规律，被认为是提升预测精度的有效路径[13]。
+- MATCH | old=['blk_4_span_3'] -> new=['blk_4_span_3'] | score=1.000
+  OLD: 近年来，混合建模范式已在农业应用中展现出显著潜力。
+  NEW: 近年来，混合建模范式已在农业应用中展现出显著潜力。
+- MATCH | old=['blk_4_span_4'] -> new=['blk_4_span_4'] | score=1.000
+  OLD: 例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；
+  NEW: 例如，[14]Saravi et al. (2020)利用 DSSAT 生成多灌溉情景数据训练深度网络预测产量，实现了对玉米产量的高精度预测；
+- MATCH | old=['blk_4_span_5'] -> new=['blk_4_span_5'] | score=1.000
+  OLD: [15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。
+  NEW: [15] Tao (2022) 将 DSSAT 作为交互环境，使用 DQN 与模仿学习联合优化氮肥与灌溉策略提供了高效且环境友好的管理策略。
+- MATCH | old=['blk_4_span_6'] -> new=['blk_4_span_6'] | score=1.000
+  OLD: [16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。
+  NEW: [16] Li et al. (2020) 将作物模型APSIM与机器学习算法结合构建了APSIM-ML混合模型，并与多个机器学习模型以及APSIM进行了综合比较，结果显示APSIM-ML在小麦产量预测上表现最佳。
+- MATCH | old=['blk_4_span_7'] -> new=['blk_4_span_7'] | score=1.000
+  OLD: 但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。
+  NEW: 但上述多数工作直接忽视或默认仿真无偏，对系统偏差与不确定性的处理不足。
+- MATCH | old=['blk_5_span_0'] -> new=['blk_5_span_0'] | score=1.000
+  OLD: 针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。
+  NEW: 针对上述问题，本文提出一种基于“完美校准”的偏差分析方法，实现sim-to-real迁移学习，旨在通过“约束风险”和“降低偏差”获取稳健可靠的产量预测。
+- MATCH | old=['blk_5_span_1'] -> new=['blk_5_span_1'] | score=1.000
+  OLD: 具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。
+  NEW: 具体技术路径为：校准—偏差分析—门控纠偏—迁移学习—不确定性量化。
+- MATCH | old=['blk_5_span_2'] -> new=['blk_5_span_2'] | score=1.000
+  OLD: 主要贡献如下：
+  NEW: 主要贡献如下：
+- MATCH | old=['blk_6_span_0'] -> new=['blk_6_span_0'] | score=1.000
+  OLD: （1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。
+  NEW: （1）引入“完美校准”与零误差检验以分析系统性偏差及其构成，提出将完美误差（PE）作为外推误差的机制参考下界MRLB，在数据稀缺条件下量化模型校准不确定性，为决策者提供一把直观的“风险评估标尺”。
+- MATCH | old=['blk_6_span_1'] -> new=['blk_6_span_1'] | score=1.000
+  OLD: （2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。
+  NEW: （2）提出PE的偏差分解模式并设计门控纠偏程序，实现对系统性偏差的有效划分和降低，为后续sim-to-real的迁移学习提供优质源域数据。
+- MATCH | old=['blk_6_span_2'] -> new=['blk_6_span_2'] | score=1.000
+  OLD: （3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。
+  NEW: （3）提出了集成机理先验与数据驱动模式的sim-to-real迁移学习方法，用（2）中高质量数据训练神经网络，采用少量真实数据微调，并将新提出的 MRLB 与已有的 MC dropout 等不确定性评估工具相互配合，为sim-to-real 的整个流程提供了连续的、不间断的不确定性评估，弥补了此前方法在迁移前阶段缺乏明确风险下限的“空白”，从而使全流程决策始终有风险量化支撑，最终实现了数据极度稀缺条件下稳健可靠的产量预测。
+- MATCH | old=['blk_7_span_0'] -> new=['blk_7_span_0'] | score=1.000
+  OLD: The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.
+  NEW: The reminder of this paper includes five parts. The standard of energy performance certificate for buildings is in- troduced in Section 2. Energy modeling of the building is presented in Section 3. The formulation of the optimization problem is shown in Section 4, followed by a case study pro- vided in Section 5. Conclusion is drawn in Section 6.
+
+### Section: 研究问题与总体框架（待定） -> 研究问题与总体框架（待定）
+[Block Alignment]
+- REWRITE | old=['blk_8'] -> new=['blk_8'] | score=0.589
+  OLD: 为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。Detailed information refers to Sections 2.1-2.3.
+  NEW: 为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。Detailed information refers to Sections 2.1-2.3.
+- MATCH | old=['blk_10'] -> new=['blk_10'] | score=0.964
+  OLD: Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework
+  NEW: Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework
+[Span Alignment]
+- MATCH | old=['blk_8_span_0'] -> new=['blk_8_span_0'] | score=1.000
+  OLD: 为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。
+  NEW: 为获取稳健的产量预测，支持农业精准施肥决策，本章节系统构建了机理驱动的迁移学习框架，包含偏差分析、纠正、迁移、预测的完整流程（如图1所示）。
+- DELETE | old=['blk_8_span_1'] -> new=[] | score=0.000
+  OLD: 本研究遵循“仿真内部评估→模拟数据去偏→现实域知识迁移”逻辑依次推进：首先，通过“完美校准“分析偏差并量化外推风险下界；其次，基于识别的偏差规律设计门控纠偏机制优化模拟数据；最后，利用获取的高质量源域数据，结合小样本真实数据开展迁移学习并量化不确定性，从而为精准农业决策提供高可信度的支撑。
+- MATCH | old=['blk_8_span_1'] -> new=['blk_8_span_1'] | score=0.995
+  OLD: Detailed information refers to Sections 2.1-2.3.
+  NEW: Detailed information refers to Sections 2.1-2.3.
+- MATCH | old=['blk_10_span_0'] -> new=['blk_10_span_0'] | score=1.000
+  OLD: Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework
+  NEW: Figure 1：We present the integrated crop model and transfer learning framework for yield prediction, which consists of four parts: Ⅰ. Data Pre-processing, Ⅱ. Crop Model Calibration and Data Generation, Ⅲ. Bias Processing, and Ⅳ. Transfer Learning Prediction. framework
+
+### Section: 2.1机理模型校准与风险评估 -> 2.1机理模型校准与风险评估
+[Block Alignment]
+- MATCH | old=['blk_11'] -> new=['blk_11'] | score=0.964
+  OLD: 数据稀缺条件下，模型校准外推风险难以量化。设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。
+  NEW: 数据稀缺条件下，模型校准外推风险难以量化。设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。
+[Span Alignment]
+- MATCH | old=['blk_11_span_0'] -> new=['blk_11_span_0'] | score=1.000
+  OLD: 数据稀缺条件下，模型校准外推风险难以量化。
+  NEW: 数据稀缺条件下，模型校准外推风险难以量化。
+- MATCH | old=['blk_11_span_1'] -> new=['blk_11_span_1'] | score=1.000
+  OLD: 设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。
+  NEW: 设计“完美校准”实验和零误差检验深度剖析校准过程中存在的系统性偏差及其构成，推导并确立校准过程的期望下界（MRLB），为决策者提供外推风险量化支持。
+
+### Section: 2.1.1完美校准与零误差检验 -> 2.1.1完美校准与零误差检验
+[Block Alignment]
+- REWRITE | old=['blk_12'] -> new=['blk_13'] | score=0.848
+  OLD: 为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。
+  NEW: 完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。然后，通过仿真获得模拟数据集𝑆₁。从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。
+- SPLIT | old=['blk_13'] -> new=['blk_14', 'blk_15', 'blk_16'] | score=0.861
+  OLD: 在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：
+  NEW: 在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差：
+[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]
+其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。由于y0的“不可见”，ε1的误差分析难以进行。而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。上述两种误差的可能构成包括：
+- MATCH | old=['blk_14'] -> new=['blk_17'] | score=0.964
+  OLD: (i) 结构侧误差：模型结构简化导致与校准数据的失配；(ii) 实现侧误差：模型校准算法未找到全局最优解，进而导致的模型局部失配；(iii) 两者共同作用。
+  NEW: (i) 结构侧误差：模型结构简化导致与校准数据的失配；(ii) 实现侧误差：模型校准算法未找到全局最优解，进而导致的模型局部失配；(iii) 两者共同作用。
+- MATCH | old=['blk_15'] -> new=['blk_18'] | score=0.964
+  OLD: 在完美校准中，模型结构与待校准数据结构天然匹配。这使得我们可以在无观测噪声与无结构侧误差干扰的前提下，单独刻画“实现侧误差”，从而分析误差规律和降低ε1大小。
+  NEW: 在完美校准中，模型结构与待校准数据结构天然匹配。这使得我们可以在无观测噪声与无结构侧误差干扰的前提下，单独刻画“实现侧误差”，从而分析误差规律和降低ε1大小。
+- MATCH | old=['blk_16'] -> new=['blk_19'] | score=0.948
+  OLD: 为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。理论上，因校准数据与模型自洽，理论上应完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。
+  NEW: 为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。由于校准数据与模型自洽，理论上校准模型应能完全复现自身。若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。
+[Span Alignment]
+- REWRITE | old=['blk_12_span_0'] -> new=['blk_13_span_0'] | score=0.750
+  OLD: 为在小样本下分析系统偏差，我们设计了完美校准实验：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置校准作物模型𝑀，得到参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，进而仿真获得模拟数据集𝑆₁。
+  NEW: 完美校准实验设计如下：首先将真实田间数据按年份分组，形成初始校准配置𝑔∈{1,…,𝐺}，对每组配置𝑔校准作物模型𝑀，得到校准参数𝜃₁及产量函数[FORMULA_1: y_1(x)=M(x;θ_1)] ，其中x为输入变量（包括施肥、气象等）。
+- ADD | old=[] -> new=['blk_13_span_1'] | score=0.000
+  NEW: 然后，通过仿真获得模拟数据集𝑆₁。
+- REWRITE | old=['blk_12_span_1'] -> new=['blk_13_span_2'] | score=0.788
+  OLD: 从中抽取与真实数据相同施肥组合规模的子集作为“伪观测数据”，重复相同校准流程，得到𝜃₂与[FORMULA_2: y_2(x)=M(x;θ_2)]及𝑆₂。
+  NEW: 从𝑆₁中抽取与真实数据相同施肥组合和规模的子集作为“伪观测数据”，进行重复相同的校准流程，得到参数𝜃₂与产量函数[FORMULA_2: y_2(x)=M(x;θ_2)]及模拟数据集𝑆₂。
+- MATCH | old=['blk_12_span_2'] -> new=['blk_13_span_3'] | score=0.957
+  OLD: 因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。
+  NEW: 因伪观测数据由模型自身生成，与模型结构完全匹配，此过程称为“完美校准”（即理论上可实现误差最小化），可作为真实校准的对照与误差分析工具。
+- REWRITE | old=['blk_13_span_0'] -> new=['blk_14_span_0', 'blk_15_span_0', 'blk_16_span_0'] | score=0.908
+  OLD: 在同规模/同流程/同目标的受控完美校准情境下，定义两种误差：[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣] 和 [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]，其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。
+  NEW: 在同规模/同流程/同目标的受控完美校准情境下，定义了两次校准的误差：
+[FORMULA_1: ε_1(x)=∣y_1(x)−y_0(x)∣], [FORMULA_2: ε_2(x)=∣y_2(x)−y_1(x)∣]
+其中ε1是基于真实数据进行校准的绝对误差（为区分下文，可称为“真实误差”），ε2是基于伪观测数据进行校准的“完美误差”，y0为真实但不可见的产量函数。
+- MATCH | old=['blk_13_span_1'] -> new=['blk_16_span_1'] | score=1.000
+  OLD: 由于y0的“不可见”，ε1的误差分析难以进行。
+  NEW: 由于y0的“不可见”，ε1的误差分析难以进行。
+- MATCH | old=['blk_13_span_2'] -> new=['blk_16_span_2'] | score=1.000
+  OLD: 而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。
+  NEW: 而ε2的构成项y2与y1均可知，且由确定性采样获得，不含观测噪声。
+- MATCH | old=['blk_13_span_3'] -> new=['blk_16_span_3'] | score=1.000
+  OLD: 它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。
+  NEW: 它度量了“在相同校准条件下，完美校准是否能完全复现自身生成的机制产量函数”，主要反映：在给定数据情景与资源约束下，参数校准算法-机理模型联合的极限拟合能力。
+- MATCH | old=['blk_13_span_4'] -> new=['blk_16_span_4'] | score=1.000
+  OLD: 上述两种误差的可能构成包括：
+  NEW: 上述两种误差的可能构成包括：
+- MATCH | old=['blk_14_span_0'] -> new=['blk_17_span_0'] | score=1.000
+  OLD: (i) 结构侧误差：模型结构简化导致与校准数据的失配；
+  NEW: (i) 结构侧误差：模型结构简化导致与校准数据的失配；
+- MATCH | old=['blk_14_span_1'] -> new=['blk_17_span_1'] | score=1.000
+  OLD: (ii) 实现侧误差：模型校准算法未找到全局最优解，进而导致的模型局部失配；
+  NEW: (ii) 实现侧误差：模型校准算法未找到全局最优解，进而导致的模型局部失配；
+- MATCH | old=['blk_14_span_2'] -> new=['blk_17_span_2'] | score=1.000
+  OLD: (iii) 两者共同作用。
+  NEW: (iii) 两者共同作用。
+- MATCH | old=['blk_15_span_0'] -> new=['blk_18_span_0'] | score=1.000
+  OLD: 在完美校准中，模型结构与待校准数据结构天然匹配。
+  NEW: 在完美校准中，模型结构与待校准数据结构天然匹配。
+- MATCH | old=['blk_15_span_1'] -> new=['blk_18_span_1'] | score=1.000
+  OLD: 这使得我们可以在无观测噪声与无结构侧误差干扰的前提下，单独刻画“实现侧误差”，从而分析误差规律和降低ε1大小。
+  NEW: 这使得我们可以在无观测噪声与无结构侧误差干扰的前提下，单独刻画“实现侧误差”，从而分析误差规律和降低ε1大小。
+- MATCH | old=['blk_16_span_0'] -> new=['blk_19_span_0'] | score=1.000
+  OLD: 为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。
+  NEW: 为验证上述误差分解的严谨性，并确保在校准中不受非系统性随机因素的干扰，我们引入零误差检验（Zero-error Test，ZET）：与完美校准的随机化校准参数不同，该检验直接以 θ1热启动作物模型的校准。
+- REWRITE | old=['blk_16_span_1'] -> new=['blk_19_span_1'] | score=0.831
+  OLD: 理论上，因校准数据与模型自洽，理论上应完全复现自身。
+  NEW: 由于校准数据与模型自洽，理论上校准模型应能完全复现自身。
+- MATCH | old=['blk_16_span_2'] -> new=['blk_19_span_2'] | score=1.000
+  OLD: 若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。
+  NEW: 若多次校准中𝜀₂ ≤ 𝛿tol（如10⁻⁶），则表明“完美误差”主要反映实现侧误差，即拟合能力上限，无显著随机干扰。
+
+### Section: 机制参考下界（MRLB） -> 机制参考下界（MRLB）
+[Block Alignment]
+- REWRITE | old=['blk_17'] -> new=['blk_20'] | score=0.837
+  OLD: 通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：
+  NEW: ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。因此其主要构成为：
+- MATCH | old=['blk_18'] -> new=['blk_21'] | score=0.964
+  OLD: [FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]
+  NEW: [FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]
+- MATCH | old=['blk_19'] -> new=['blk_22'] | score=0.964
+  OLD: 而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]
+  NEW: 而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]
+- MATCH | old=['blk_20'] -> new=['blk_23'] | score=0.957
+  OLD: 由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：
+  NEW: 由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：
+- MATCH | old=['blk_21'] -> new=['blk_24'] | score=0.964
+  OLD: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+  NEW: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+- MATCH | old=['blk_22'] -> new=['blk_25'] | score=0.964
+  OLD: 其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。
+  NEW: 其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。
+[Span Alignment]
+- REWRITE | old=['blk_17_span_0'] -> new=['blk_20_span_0', 'blk_20_span_1'] | score=0.787
+  OLD: 通过两次校准对比（及ZET 检验通过后），进一步分析，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差，因此其主要构成为：
+  NEW: ZET 检验通过后对两次校准进行对比发现，ε_1除了包含实现侧误差，结构侧误差外，还包括噪声侧误差。
+因此其主要构成为：
+- MATCH | old=['blk_18_span_0'] -> new=['blk_21_span_0'] | score=1.000
+  OLD: [FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]
+  NEW: [FORMULA_1: ε_1(x)=ε_impl (x)_实现侧误差 +ε_struct (x)_结构侧偏差 +ε_noise (x)_观测/标注噪声]
+- MATCH | old=['blk_19_span_0'] -> new=['blk_22_span_0'] | score=1.000
+  OLD: 而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]
+  NEW: 而完美校准误差ε_2(x)由于直接消除了观测噪声与排除了结构侧误差，因此主要包含实现侧误差：[FORMULA_1: ε_2(x)=ε_impl (x)_实现侧误差]
+- MATCH | old=['blk_20_span_0'] -> new=['blk_23_span_0'] | score=0.989
+  OLD: 由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：：
+  NEW: 由于真实产量结构与模型结构的失配程度高于完美校准情景，且𝜀₁还包含其他误差项，因此在相同输入分布𝑥∼𝑃𝑇下可推导期望下界：
+- MATCH | old=['blk_21_span_0'] -> new=['blk_24_span_0'] | score=1.000
+  OLD: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+  NEW: E[ε1(x)] ≥ E[ε2(x)] =: LB_mech^mean
+- MATCH | old=['blk_22_span_0'] -> new=['blk_25_span_0'] | score=1.000
+  OLD: 其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。
+  NEW: 其中LBmech 为机制参考下界（MRLB），它是统计意义上的期望下界，可将专家对模型校准精度和不确定性的经验直觉转化为可量化指标，从而在极少样本条件下，为机理模型提供传统方法（如交叉验证）无法给出的理论不确定性基线。
+
+### Section: 偏差刻画与门控纠偏（Gated Rectification） -> 偏差分析与门控纠偏（Gated Rectification）
+[Block Alignment]
+- REWRITE | old=['blk_23'] -> new=['blk_26'] | score=0.832
+  OLD: 在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。
+  NEW: 在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。结构侧误差无法单独隔离，因此不在本研究范围内。
+[Span Alignment]
+- REWRITE | old=['blk_23_span_0'] -> new=['blk_26_span_0', 'blk_26_span_1', 'blk_26_span_2'] | score=0.741
+  OLD: 在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配，该失配是否会导致特定偏差模式以及如何纠正仍待研究，所以我们采取多种分解手段，并进一步设计门控触发进行纠偏，而结构侧误差无法单独隔离，因此不在研究范围内。
+  NEW: 在3.1节中，我们分析出实现侧误差原因来源于有限样本与参数优化未达全局最优进而导致的模型局部失配。
+为了进一步研究该失配背后的偏差规律并实施有效干预，所以我们采取多种分解手段刻画偏差规律，并设计门控触发进行纠偏。
+结构侧误差无法单独隔离，因此不在本研究范围内。
+
+### Section: 2.2.1偏差刻画 -> 2.2.1 偏差分析
+[Block Alignment]
+- REWRITE | old=['blk_34'] -> new=['blk_27'] | score=0.845
+  OLD: 对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）
+  NEW: 本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；(3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；(4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。（注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）
+[Span Alignment]
+- REWRITE | old=['blk_34_span_0', 'blk_34_span_1'] -> new=['blk_27_span_0', 'blk_27_span_1'] | score=0.644
+  OLD: 对于实现侧偏差，我们设定识别四类稳健偏差模式：(1) 线性偏差：全局加性偏移 a_y^→ 与乘性缩放 b_y^→ ；
+(2) 结构单调性：Spearman系数 ρ_N,ρ_P 表征偏差沿 N/P 梯度的单调趋势；
+  NEW: 本文对实现侧偏差开展了四种结构分解与稳定性分析：(1) 线性偏差：对二次校准偏差进行线性分解，识别校准过程中存在的加性偏移 a_y^→ 与乘性缩放规律 b_y^→ ；
+(2) 结构单调性：分析Spearman系数 ρ_N,ρ_P 表征偏差沿氮肥、磷肥( N,P)方向的单调趋势；
+- MATCH | old=['blk_34_span_2'] -> new=['blk_27_span_2'] | score=1.000
+  OLD: (3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；
+  NEW: (3) 年度效应：年份 t 的中心偏差[FORMULA_1: μ_t=median_(N,P) r(N,P,t)] ，方差占比R2year= Var(μyear)/Var(Bias) 量化年际影响；
+- REWRITE | old=['blk_34_span_3'] -> new=['blk_27_span_3'] | score=0.952
+  OLD: (4) N×P 耦合热点：格点中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，四分位距 IQR_NP 表征局部不确定性。
+  NEW: (4) N×P 耦合热点：定义中位偏差 [FORMULA_2: δ_NP(N,P,t)=medianr(N,P,t)] ，以四分位距 IQR_NP 表征局部不确定性。
+- MATCH | old=['blk_34_span_4'] -> new=['blk_27_span_4'] | score=1.000
+  OLD: （注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）
+  NEW: （注： [FORMULA_3: b=y_2−y_1] 为每组实验前后两次校准的差值， [FORMULA_4: r=b/(y_1+ϵ)] 则为相对偏差， [FORMULA_5: ϵ=10^−6] 为数值稳定项， Var 为样本方差操作）
+
+### Section: 2.2.2 门控纠偏 -> 2.2.2 门控纠偏
+[Block Alignment]
+- REWRITE | old=['blk_35'] -> new=['blk_28'] | score=0.788
+  OLD: 对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：
+  NEW: 基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法：
+- MATCH | old=['blk_36'] -> new=['blk_29'] | score=0.964
+  OLD: Stage 1：年度仿射对齐（global, year-wise affine）
+  NEW: Stage 1：年度仿射对齐（global, year-wise affine）
+- MATCH | old=['blk_37'] -> new=['blk_30'] | score=0.964
+  OLD: 若年度效应R_t^2显著，则对年份 t 稳健地回归拟合:
+  NEW: 若年度效应R_t^2显著，则对年份 t 稳健地回归拟合:
+- MATCH | old=['blk_38'] -> new=['blk_31'] | score=0.964
+  OLD: [FORMULA_1: y_2≈a_t^→+b_t^→y_1,]
+  NEW: [FORMULA_1: y_2≈a_t^→+b_t^→y_1,]
+- MATCH | old=['blk_39'] -> new=['blk_32'] | score=0.964
+  OLD: 再将其转为用于“反向修正”模拟数据 S_1的逆变换系数：
+  NEW: 再将其转为用于“反向修正”模拟数据 S_1的逆变换系数：
+- REWRITE | old=['blk_40'] -> new=['blk_33'] | score=0.869
+  OLD: [FORMULA_1: b_t=(1)/(b_t^→),a_t=−(a_t^→)/(b_t^→).]
+  NEW: [FORMULA_1: b_t=(1)/(b_t^→), a_t=−(a_t^→)/(b_t^→).]
+- MATCH | old=['blk_41'] -> new=['blk_34'] | score=0.964
+  OLD: 据此对原模拟数据按年做仿射对齐：
+  NEW: 据此对原模拟数据按年做仿射对齐：
+- MATCH | old=['blk_42'] -> new=['blk_35'] | score=0.964
+  OLD: [FORMULA_1: S_1,aff(N,P,t)=a_t+b_t⋅S_1(N,P,t).]
+  NEW: [FORMULA_1: S_1,aff(N,P,t)=a_t+b_t⋅S_1(N,P,t).]
+- MATCH | old=['blk_43'] -> new=['blk_36'] | score=0.964
+  OLD: Stage 2：局部乘性修正（local, gated multiplicative）
+  NEW: Stage 2：局部乘性修正（local, gated multiplicative）
+- MATCH | old=['blk_44'] -> new=['blk_37'] | score=0.964
+  OLD: 在通过门控的格点上，使用稳健偏差场做局部修正：
+  NEW: 在通过门控的格点上，使用稳健偏差场做局部修正：
+- MATCH | old=['blk_45'] -> new=['blk_38'] | score=0.964
+  OLD: [FORMULA_1: S_1^∗(N,P,t)=(S_1,aff(N,P,t))/(1+λ(N,P,t)⋅δ_NP(N,P,t)).]
+  NEW: [FORMULA_1: S_1^∗(N,P,t)=(S_1,aff(N,P,t))/(1+λ(N,P,t)⋅δ_NP(N,P,t)).]
+- MATCH | old=['blk_46'] -> new=['blk_39'] | score=0.957
+  OLD: 其中 [FORMULA_1: λ(N,P,t)∈[0,1]]是 门控强度，由以下三个“决策逻辑指标”共同决定：
+  NEW: 其中 [FORMULA_1: λ(N,P,t)∈[0,1]]是门控强度，由以下三个“决策逻辑指标”共同决定：
+- REWRITE | old=['blk_47'] -> new=['blk_40', 'blk_41'] | score=0.912
+  OLD: Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:
+  NEW: Gate-A：符号一致性（Sign Consistency）
+定义格点符号一致比例SC为
+- MATCH | old=['blk_48'] -> new=['blk_42'] | score=0.964
+  OLD: [FORMULA_1: SC(N,P,t)=(1)/(G)∑_g=1^G1(sign⁡(r^(g)(N,P,t))=sign⁡(δ_NP(N,P,t))).]
+  NEW: [FORMULA_1: SC(N,P,t)=(1)/(G)∑_g=1^G1(sign⁡(r^(g)(N,P,t))=sign⁡(δ_NP(N,P,t))).]
+- MATCH | old=['blk_49'] -> new=['blk_43'] | score=0.964
+  OLD: 并用二项检验p_SC评估其偏离随机一致的显著性。直观上：若多组配置的偏差方向高度一致，才认为“有稳定结构”。
+  NEW: 并用二项检验p_SC评估其偏离随机一致的显著性。直观上：若多组配置的偏差方向高度一致，才认为“有稳定结构”。
+- MATCH | old=['blk_50'] -> new=['blk_44'] | score=0.964
+  OLD: Gate-B：结构稳定性（Structural Stability）用 IQR⁡_NP(N,P,y)衡量该格点偏差在重复配置中的离散程度；离散大意味着证据不稳定。我们将其转为稳定性权重ST（越稳定越接近 1）：
+  NEW: Gate-B：结构稳定性（Structural Stability）用 IQR⁡_NP(N,P,y)衡量该格点偏差在重复配置中的离散程度；离散大意味着证据不稳定。我们将其转为稳定性权重ST（越稳定越接近 1）：
+- MATCH | old=['blk_51'] -> new=['blk_45'] | score=0.964
+  OLD: [FORMULA_1: ST(N,P,t)=clip⁡((∣δ_NP(N,P,t)∣)/(IQR⁡_NP(N,P,t)+ϵ), 0, 1).]
+  NEW: [FORMULA_1: ST(N,P,t)=clip⁡((∣δ_NP(N,P,t)∣)/(IQR⁡_NP(N,P,t)+ϵ), 0, 1).]
+- MATCH | old=['blk_52'] -> new=['blk_46'] | score=0.964
+  OLD: 其中clip为截断操作。
+  NEW: 其中clip为截断操作。
+- MATCH | old=['blk_53'] -> new=['blk_47'] | score=0.964
+  OLD: Gate-C：热点触发（Hotspot Trigger）将满足“统计显著 + 实际显著”的格点集合定义为热点候选：
+  NEW: Gate-C：热点触发（Hotspot Trigger）将满足“统计显著 + 实际显著”的格点集合定义为热点候选：
+- REWRITE | old=['blk_54'] -> new=['blk_48'] | score=0.900
+  OLD: [FORMULA_1: ℋ={(N,P,ty): SC≥τ_ss, p_SC<α, ∣δ_NP∣≥τ_local},]
+  NEW: [FORMULA_1: ℋ={(N,P,t): SC≥τ_ss, p_SC<α, ∣δ_NP∣≥τ_local},]
+- MATCH | old=['blk_55'] -> new=['blk_49'] | score=0.945
+  OLD: 其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求其在 N×P邻域中形成连通块（避免孤立点触发）。是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。最终门控强度组合λ为：
+  NEW: 其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求候选集在 N×P邻域中形成连通块（避免孤立点触发）。是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。最终门控强度组合λ为：
+- REWRITE | old=['blk_56'] -> new=['blk_50'] | score=0.900
+  OLD: [FORMULA_1: λ(N,P,ty)=HT(N,P,ty)⋅clip⁡((SC−τ_ss)/(1−τ_ss),0,1)⋅ST(N,P,ty).]
+  NEW: [FORMULA_1: λ(N,P,t)=HT(N,P,t)⋅clip⁡((SC−τ_ss)/(1−τ_ss),0,1)⋅ST(N,P,t).]
+- DELETE | old=['blk_57'] -> new=[] | score=0.000
+  OLD: 这一定义体现了我们的原则：纠偏不是“越多越好”，而是“证据越强，纠得越多；证据不足，宁可不纠”。
+[Span Alignment]
+- REWRITE | old=['blk_35_span_0'] -> new=['blk_28_span_0'] | score=0.761
+  OLD: 对于2.2.1中能够识别到的偏差模式，我们提出了与任务无关、与模型形式无关的门控指标及纠偏两步方法：
+  NEW: 基于2.2.1章节中的偏差分析，提出了与任务无关、与模型形式无关的门控指标及两段式纠偏方法：
+- MATCH | old=['blk_36_span_0'] -> new=['blk_29_span_0'] | score=1.000
+  OLD: Stage 1：年度仿射对齐（global, year-wise affine）
+  NEW: Stage 1：年度仿射对齐（global, year-wise affine）
+- MATCH | old=['blk_37_span_0'] -> new=['blk_30_span_0'] | score=1.000
+  OLD: 若年度效应R_t^2显著，则对年份 t 稳健地回归拟合:
+  NEW: 若年度效应R_t^2显著，则对年份 t 稳健地回归拟合:
+- MATCH | old=['blk_38_span_0'] -> new=['blk_31_span_0'] | score=1.000
+  OLD: [FORMULA_1: y_2≈a_t^→+b_t^→y_1,]
+  NEW: [FORMULA_1: y_2≈a_t^→+b_t^→y_1,]
+- MATCH | old=['blk_39_span_0'] -> new=['blk_32_span_0'] | score=1.000
+  OLD: 再将其转为用于“反向修正”模拟数据 S_1的逆变换系数：
+  NEW: 再将其转为用于“反向修正”模拟数据 S_1的逆变换系数：
+- MATCH | old=['blk_40_span_0'] -> new=['blk_33_span_0'] | score=0.986
+  OLD: [FORMULA_1: b_t=(1)/(b_t^→),a_t=−(a_t^→)/(b_t^→).]
+  NEW: [FORMULA_1: b_t=(1)/(b_t^→), a_t=−(a_t^→)/(b_t^→).]
+- MATCH | old=['blk_41_span_0'] -> new=['blk_34_span_0'] | score=1.000
+  OLD: 据此对原模拟数据按年做仿射对齐：
+  NEW: 据此对原模拟数据按年做仿射对齐：
+- MATCH | old=['blk_42_span_0'] -> new=['blk_35_span_0'] | score=1.000
+  OLD: [FORMULA_1: S_1,aff(N,P,t)=a_t+b_t⋅S_1(N,P,t).]
+  NEW: [FORMULA_1: S_1,aff(N,P,t)=a_t+b_t⋅S_1(N,P,t).]
+- MATCH | old=['blk_43_span_0'] -> new=['blk_36_span_0'] | score=1.000
+  OLD: Stage 2：局部乘性修正（local, gated multiplicative）
+  NEW: Stage 2：局部乘性修正（local, gated multiplicative）
+- MATCH | old=['blk_44_span_0'] -> new=['blk_37_span_0'] | score=1.000
+  OLD: 在通过门控的格点上，使用稳健偏差场做局部修正：
+  NEW: 在通过门控的格点上，使用稳健偏差场做局部修正：
+- MATCH | old=['blk_45_span_0'] -> new=['blk_38_span_0'] | score=1.000
+  OLD: [FORMULA_1: S_1^∗(N,P,t)=(S_1,aff(N,P,t))/(1+λ(N,P,t)⋅δ_NP(N,P,t)).]
+  NEW: [FORMULA_1: S_1^∗(N,P,t)=(S_1,aff(N,P,t))/(1+λ(N,P,t)⋅δ_NP(N,P,t)).]
+- MATCH | old=['blk_46_span_0'] -> new=['blk_39_span_0'] | score=0.987
+  OLD: 其中 [FORMULA_1: λ(N,P,t)∈[0,1]]是 门控强度，由以下三个“决策逻辑指标”共同决定：
+  NEW: 其中 [FORMULA_1: λ(N,P,t)∈[0,1]]是门控强度，由以下三个“决策逻辑指标”共同决定：
+- REWRITE | old=['blk_47_span_0'] -> new=['blk_40_span_0', 'blk_41_span_0'] | score=0.970
+  OLD: Gate-A：符号一致性（Sign Consistency）定义格点符号一致比例SC:
+  NEW: Gate-A：符号一致性（Sign Consistency）
+定义格点符号一致比例SC为
+- MATCH | old=['blk_48_span_0'] -> new=['blk_42_span_0'] | score=1.000
+  OLD: [FORMULA_1: SC(N,P,t)=(1)/(G)∑_g=1^G1(sign⁡(r^(g)(N,P,t))=sign⁡(δ_NP(N,P,t))).]
+  NEW: [FORMULA_1: SC(N,P,t)=(1)/(G)∑_g=1^G1(sign⁡(r^(g)(N,P,t))=sign⁡(δ_NP(N,P,t))).]
+- MATCH | old=['blk_49_span_0'] -> new=['blk_43_span_0'] | score=1.000
+  OLD: 并用二项检验p_SC评估其偏离随机一致的显著性。
+  NEW: 并用二项检验p_SC评估其偏离随机一致的显著性。
+- MATCH | old=['blk_49_span_1'] -> new=['blk_43_span_1'] | score=1.000
+  OLD: 直观上：若多组配置的偏差方向高度一致，才认为“有稳定结构”。
+  NEW: 直观上：若多组配置的偏差方向高度一致，才认为“有稳定结构”。
+- MATCH | old=['blk_50_span_0'] -> new=['blk_44_span_0'] | score=1.000
+  OLD: Gate-B：结构稳定性（Structural Stability）用 IQR⁡_NP(N,P,y)衡量该格点偏差在重复配置中的离散程度；
+  NEW: Gate-B：结构稳定性（Structural Stability）用 IQR⁡_NP(N,P,y)衡量该格点偏差在重复配置中的离散程度；
+- MATCH | old=['blk_50_span_1'] -> new=['blk_44_span_1'] | score=1.000
+  OLD: 离散大意味着证据不稳定。
+  NEW: 离散大意味着证据不稳定。
+- MATCH | old=['blk_50_span_2'] -> new=['blk_44_span_2'] | score=1.000
+  OLD: 我们将其转为稳定性权重ST（越稳定越接近 1）：
+  NEW: 我们将其转为稳定性权重ST（越稳定越接近 1）：
+- MATCH | old=['blk_51_span_0'] -> new=['blk_45_span_0'] | score=1.000
+  OLD: [FORMULA_1: ST(N,P,t)=clip⁡((∣δ_NP(N,P,t)∣)/(IQR⁡_NP(N,P,t)+ϵ), 0, 1).]
+  NEW: [FORMULA_1: ST(N,P,t)=clip⁡((∣δ_NP(N,P,t)∣)/(IQR⁡_NP(N,P,t)+ϵ), 0, 1).]
+- MATCH | old=['blk_52_span_0'] -> new=['blk_46_span_0'] | score=1.000
+  OLD: 其中clip为截断操作。
+  NEW: 其中clip为截断操作。
+- MATCH | old=['blk_53_span_0'] -> new=['blk_47_span_0'] | score=1.000
+  OLD: Gate-C：热点触发（Hotspot Trigger）将满足“统计显著 + 实际显著”的格点集合定义为热点候选：
+  NEW: Gate-C：热点触发（Hotspot Trigger）将满足“统计显著 + 实际显著”的格点集合定义为热点候选：
+- REWRITE | old=['blk_54_span_0'] -> new=['blk_48_span_0'] | score=0.914
+  OLD: [FORMULA_1: ℋ={(N,P,ty): SC≥τ_ss, p_SC<α, ∣δ_NP∣≥τ_local},]
+  NEW: [FORMULA_1: ℋ={(N,P,t): SC≥τ_ss, p_SC<α, ∣δ_NP∣≥τ_local},]
+- REWRITE | old=['blk_55_span_0'] -> new=['blk_49_span_0'] | score=0.956
+  OLD: 其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求其在 N×P邻域中形成连通块（避免孤立点触发）。
+  NEW: 其中τ_ss为符号一致性阈值，α为显著性水平，τ_local为局部阈值，并要求候选集在 N×P邻域中形成连通块（避免孤立点触发）。
+- MATCH | old=['blk_55_span_1'] -> new=['blk_49_span_1'] | score=1.000
+  OLD: 是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。
+  NEW: 是否属于热点用指示函数 [FORMULA_1: HT(N,P,t)∈{0,1}]表示。
+- MATCH | old=['blk_55_span_2'] -> new=['blk_49_span_2'] | score=1.000
+  OLD: 最终门控强度组合λ为：
+  NEW: 最终门控强度组合λ为：
+- REWRITE | old=['blk_56_span_0'] -> new=['blk_50_span_0'] | score=0.911
+  OLD: [FORMULA_1: λ(N,P,ty)=HT(N,P,ty)⋅clip⁡((SC−τ_ss)/(1−τ_ss),0,1)⋅ST(N,P,ty).]
+  NEW: [FORMULA_1: λ(N,P,t)=HT(N,P,t)⋅clip⁡((SC−τ_ss)/(1−τ_ss),0,1)⋅ST(N,P,t).]
+
+### Section: Mechanistic-Driven Transfer Learning -> Mechanistic-Driven Transfer Learning
+[Block Alignment]
+- REWRITE | old=['blk_58'] -> new=['blk_51'] | score=0.892
+  OLD: 本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。
+  NEW: 本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。
+[Span Alignment]
+- REWRITE | old=['blk_58_span_0'] -> new=['blk_51_span_0'] | score=0.767
+  OLD: 本节利用纠偏后的模拟数据（S1*）来训练神经网络获取稳健的机理先验；
+  NEW: 本文采用迁移学习策略，利用纠偏后的模拟数据（S1*）训练神经网络获取稳健的机理先验；
+- MATCH | old=['blk_58_span_1'] -> new=['blk_51_span_1'] | score=1.000
+  OLD: 然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。
+  NEW: 然后在真实数据上采用小学习率进行端到端微调，并同时输出点预测与置信区间的量化结果。
+
+### Section: 2.3.1数据定义 -> 2.3.1数据定义
+[Block Alignment]
+- MATCH | old=['blk_59'] -> new=['blk_52'] | score=0.964
+  OLD: 域定义：真实目标域 R 与纠偏后模拟域 S1*。
+  NEW: 域定义：真实目标域 R 与纠偏后模拟域 S1*。
+- MATCH | old=['blk_60'] -> new=['blk_53'] | score=0.936
+  OLD: 输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。
+  NEW: 输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。
+- MATCH | old=['blk_61'] -> new=['blk_54'] | score=0.964
+  OLD: 数据划分：S1* 按 8:2 划分为训练集与验证集，采用年度分层抽样以保持 N、P 梯度与年度气象分布一致性；R同样按年份以3:1:1划分训练、验证与测试集。
+  NEW: 数据划分：S1* 按 8:2 划分为训练集与验证集，采用年度分层抽样以保持 N、P 梯度与年度气象分布一致性；R同样按年份以3:1:1划分训练、验证与测试集。
+[Span Alignment]
+- MATCH | old=['blk_59_span_0'] -> new=['blk_52_span_0'] | score=1.000
+  OLD: 域定义：真实目标域 R 与纠偏后模拟域 S1*。
+  NEW: 域定义：真实目标域 R 与纠偏后模拟域 S1*。
+- MATCH | old=['blk_60_span_0'] -> new=['blk_53_span_0'] | score=0.959
+  OLD: 输入变量：包括管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。
+  NEW: 输入变量：管理投入（氮肥 N、磷肥 P）与作物生长期内气象要素（总降雨量、总辐射、生长度日GDD）。
+- MATCH | old=['blk_61_span_0'] -> new=['blk_54_span_0'] | score=1.000
+  OLD: 数据划分：S1* 按 8:2 划分为训练集与验证集，采用年度分层抽样以保持 N、P 梯度与年度气象分布一致性；
+  NEW: 数据划分：S1* 按 8:2 划分为训练集与验证集，采用年度分层抽样以保持 N、P 梯度与年度气象分布一致性；
+- MATCH | old=['blk_61_span_1'] -> new=['blk_54_span_1'] | score=1.000
+  OLD: R同样按年份以3:1:1划分训练、验证与测试集。
+  NEW: R同样按年份以3:1:1划分训练、验证与测试集。
+
+### Section: 2.3.2迁移器结构 -> 2.3.2迁移器结构
+[Block Alignment]
+- MATCH | old=['blk_62'] -> new=['blk_55'] | score=0.964
+  OLD: 学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：
+  NEW: 学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：
+- MATCH | old=['blk_63'] -> new=['blk_56'] | score=0.964
+  OLD: 表示层：5→256→128的逐层映射，采用 ReLU 激活函数；
+  NEW: 表示层：5→256→128的逐层映射，采用 ReLU 激活函数；
+- MATCH | old=['blk_64'] -> new=['blk_57'] | score=0.964
+  OLD: 正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；
+  NEW: 正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；
+- MATCH | old=['blk_65'] -> new=['blk_58'] | score=0.964
+  OLD: 回归头：将 128 维潜在表示映射至产量标量；
+  NEW: 回归头：将 128 维潜在表示映射至产量标量；
+- MATCH | old=['blk_66'] -> new=['blk_59'] | score=0.964
+  OLD: 目标函数与优化：采用 Huber 损失提升对异常值的鲁棒性，使用 Adam 优化器配合学习率调度与早停策略，共同约束训练过程。
+  NEW: 目标函数与优化：采用 Huber 损失提升对异常值的鲁棒性，使用 Adam 优化器配合学习率调度与早停策略，共同约束训练过程。
+- MATCH | old=['blk_67'] -> new=['blk_60'] | score=0.964
+  OLD: 该中等复杂度结构在 S1* 提供的高覆盖模拟场景中具备充分拟合能力，同时在目标域R的微调中通过多重正则化保持稳定，避免因模型复杂度过高而导致泛化性能下降。
+  NEW: 该中等复杂度结构在 S1* 提供的高覆盖模拟场景中具备充分拟合能力，同时在目标域R的微调中通过多重正则化保持稳定，避免因模型复杂度过高而导致泛化性能下降。
+[Span Alignment]
+- MATCH | old=['blk_62_span_0'] -> new=['blk_55_span_0'] | score=1.000
+  OLD: 学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：
+  NEW: 学习器为前馈回归模型fθ: ℝ⁵ → ℝ，以两层表征学习环境—作物的非线性响应：
+- MATCH | old=['blk_63_span_0'] -> new=['blk_56_span_0'] | score=1.000
+  OLD: 表示层：5→256→128的逐层映射，采用 ReLU 激活函数；
+  NEW: 表示层：5→256→128的逐层映射，采用 ReLU 激活函数；
+- MATCH | old=['blk_64_span_0'] -> new=['blk_57_span_0'] | score=1.000
+  OLD: 正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；
+  NEW: 正则化：在表示层引入 Dropout与 Layer Normalization，以增强小样本下的训练稳定性；
+- MATCH | old=['blk_65_span_0'] -> new=['blk_58_span_0'] | score=1.000
+  OLD: 回归头：将 128 维潜在表示映射至产量标量；
+  NEW: 回归头：将 128 维潜在表示映射至产量标量；
+- MATCH | old=['blk_66_span_0'] -> new=['blk_59_span_0'] | score=1.000
+  OLD: 目标函数与优化：采用 Huber 损失提升对异常值的鲁棒性，使用 Adam 优化器配合学习率调度与早停策略，共同约束训练过程。
+  NEW: 目标函数与优化：采用 Huber 损失提升对异常值的鲁棒性，使用 Adam 优化器配合学习率调度与早停策略，共同约束训练过程。
+- MATCH | old=['blk_67_span_0'] -> new=['blk_60_span_0'] | score=1.000
+  OLD: 该中等复杂度结构在 S1* 提供的高覆盖模拟场景中具备充分拟合能力，同时在目标域R的微调中通过多重正则化保持稳定，避免因模型复杂度过高而导致泛化性能下降。
+  NEW: 该中等复杂度结构在 S1* 提供的高覆盖模拟场景中具备充分拟合能力，同时在目标域R的微调中通过多重正则化保持稳定，避免因模型复杂度过高而导致泛化性能下降。
+
+### Section: 2.3.3概率化预测与置信区间 -> 2.3.3概率化预测与置信区间
+[Block Alignment]
+- MATCH | old=['blk_68'] -> new=['blk_61'] | score=0.964
+  OLD: 为量化预测不确定性，采用蒙特卡洛 Dropout 进行分布估计，并结合 Bootstrap 重采样以构建更保守可靠的置信区间：
+  NEW: 为量化预测不确定性，采用蒙特卡洛 Dropout 进行分布估计，并结合 Bootstrap 重采样以构建更保守可靠的置信区间：
+- MATCH | old=['blk_69'] -> new=['blk_62'] | score=0.964
+  OLD: （1）MC Dropout： 在推断阶段保持 Dropout 激活，对每一样本进行 M ≈ 500 次随机前向传播，得到样本集合 {ŷ(m)}，以样本均值 μ(x) 作为点估计，样本标准差 σ(x) 度量认知不确定性，并构建名义95%区间 [μ ± 1.96σ]。
+  NEW: （1）MC Dropout： 在推断阶段保持 Dropout 激活，对每一样本进行 M ≈ 500 次随机前向传播，得到样本集合 {ŷ(m)}，以样本均值 μ(x) 作为点估计，样本标准差 σ(x) 度量认知不确定性，并构建名义95%区间 [μ ± 1.96σ]。
+- MATCH | old=['blk_70'] -> new=['blk_63'] | score=0.964
+  OLD: （2）Bootstrap 校准：在验证集上评估预测区间覆盖概率（PICP）与平均区间宽度（MPIW），通过搜索最小膨胀因子 k，使校准区间 [μ ± kσ] 达到目标覆盖水平，并将该因子应用于测试集，形成保守可解释的区间输出。
+  NEW: （2）Bootstrap 校准：在验证集上评估预测区间覆盖概率（PICP）与平均区间宽度（MPIW），通过搜索最小膨胀因子 k，使校准区间 [μ ± kσ] 达到目标覆盖水平，并将该因子应用于测试集，形成保守可解释的区间输出。
+[Span Alignment]
+- MATCH | old=['blk_68_span_0'] -> new=['blk_61_span_0'] | score=1.000
+  OLD: 为量化预测不确定性，采用蒙特卡洛 Dropout 进行分布估计，并结合 Bootstrap 重采样以构建更保守可靠的置信区间：
+  NEW: 为量化预测不确定性，采用蒙特卡洛 Dropout 进行分布估计，并结合 Bootstrap 重采样以构建更保守可靠的置信区间：
+- MATCH | old=['blk_69_span_0'] -> new=['blk_62_span_0'] | score=1.000
+  OLD: （1）MC Dropout： 在推断阶段保持 Dropout 激活，对每一样本进行 M ≈ 500 次随机前向传播，得到样本集合 {ŷ(m)}，以样本均值 μ(x) 作为点估计，样本标准差 σ(x) 度量认知不确定性，并构建名义95%区间 [μ ± 1.96σ]。
+  NEW: （1）MC Dropout： 在推断阶段保持 Dropout 激活，对每一样本进行 M ≈ 500 次随机前向传播，得到样本集合 {ŷ(m)}，以样本均值 μ(x) 作为点估计，样本标准差 σ(x) 度量认知不确定性，并构建名义95%区间 [μ ± 1.96σ]。
+- MATCH | old=['blk_70_span_0'] -> new=['blk_63_span_0'] | score=1.000
+  OLD: （2）Bootstrap 校准：在验证集上评估预测区间覆盖概率（PICP）与平均区间宽度（MPIW），通过搜索最小膨胀因子 k，使校准区间 [μ ± kσ] 达到目标覆盖水平，并将该因子应用于测试集，形成保守可解释的区间输出。
+  NEW: （2）Bootstrap 校准：在验证集上评估预测区间覆盖概率（PICP）与平均区间宽度（MPIW），通过搜索最小膨胀因子 k，使校准区间 [μ ± kσ] 达到目标覆盖水平，并将该因子应用于测试集，形成保守可解释的区间输出。
+
+### Section: Results & Discussion -> Results & Discussion
+[Block Alignment]
+- MATCH | old=['blk_71'] -> new=['blk_64'] | score=0.944
+  OLD: 实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。
+  NEW: 实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（按训练:验证:测试=3:1:1比例划分），用于后续的校准、仿真及迁移学习研究。
+[Span Alignment]
+- MATCH | old=['blk_71_span_0'] -> new=['blk_64_span_0'] | score=1.000
+  OLD: 实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。
+  NEW: 实验数据来源于中国土壤肥力与肥料效益长期监测网络，包含五年共计15组玉米产量记录及配套的气象与施肥数据。
+- REWRITE | old=['blk_71_span_1'] -> new=['blk_64_span_1'] | score=0.947
+  OLD: 数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（训练:验证:测试=3:1:1），用于后续的校准、仿真及迁移学习研究。
+  NEW: 数据按DSSAT（v4.8.5）规范整理，并以“年”为单位划分为20组独立配置（按训练:验证:测试=3:1:1比例划分），用于后续的校准、仿真及迁移学习研究。
+
+### Section: 3.1完美校准实验的校准收敛情况 -> 3.1完美校准收敛情况
+[Block Alignment]
+- REWRITE | old=['blk_72'] -> new=['blk_65'] | score=0.926
+  OLD: 在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。
+  NEW: 在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。
+[Span Alignment]
+- MATCH | old=['blk_72_span_0'] -> new=['blk_65_span_0'] | score=1.000
+  OLD: 在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。
+  NEW: 在20组独立配置上分别进行完美校准实验，每次实验的两轮校准均稳定收敛，总体表现如表1所示。
+- REWRITE | old=['blk_72_span_1'] -> new=['blk_65_span_1'] | score=0.851
+  OLD: 结果显示，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²则显著提升。
+  NEW: 从表1可以看出，基于伪观测数据的“完美校准”各项误差指标均显著低于基于真实数据的“首次校准”，而R²显著提升。
+- MATCH | old=['blk_72_span_2'] -> new=['blk_65_span_2'] | score=1.000
+  OLD: 这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。
+  NEW: 这表明完美校准的难度远低于真实校准，且证实了实现侧误差的客观存在，为后续误差分解与下界推导奠定了统计基础。
+
+### Section: 3.2 零误差检验与机制参考下界（MRLB）验证结果 -> 3.2 零误差检验与机制参考下界（MRLB）验证结果
+[Block Alignment]
+- REWRITE | old=['blk_74'] -> new=['blk_67'] | score=0.921
+  OLD: 为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：
+  NEW: 为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：
+- REWRITE | old=['blk_75'] -> new=['blk_68'] | score=0.805
+  OLD: （1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，确认完美误差ε₂主要反映实现侧误差。
+  NEW: （1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。测试一下能不能识别出该条新增内容。
+- REWRITE | old=['blk_76'] -> new=['blk_69'] | score=0.898
+  OLD: （2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。
+  NEW: （2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。
+[Span Alignment]
+- REWRITE | old=['blk_74_span_0'] -> new=['blk_67_span_0'] | score=0.932
+  OLD: 为验证误差分解的合理性及机制参考下界（MRLB），进行了零误差检验并统计了误差期望，结果如下：
+  NEW: 为验证误差分解的合理性及机制参考下界（MRLB）的正确性，进行了零误差检验并统计了误差期望，结果如下：
+- REWRITE | old=['blk_75_span_0'] -> new=['blk_68_span_0'] | score=0.911
+  OLD: （1）全部20组实验均顺利通过（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。
+  NEW: （1）20组实验均顺利通过零误差检验（加权RMSE趋近于0），表明DSSAT模型在自拟合框架下结构完全自洽。
+- REWRITE | old=['blk_75_span_1'] -> new=['blk_68_span_1'] | score=0.926
+  OLD: 结合3.1结果，确认完美误差ε₂主要反映实现侧误差。
+  NEW: 结合3.1结果，可以确认完美误差ε₂主要反映实现侧误差。
+- ADD | old=[] -> new=['blk_68_span_2'] | score=0.000
+  NEW: 测试一下能不能识别出该条新增内容。
+- REWRITE | old=['blk_76_span_0'] -> new=['blk_69_span_0'] | score=0.870
+  OLD: （2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁），即 E₂ ≪ E₁。
+  NEW: （2）如表2所示，完美校准的误差期望（E₂）在绝大多数配置中均远小于首次校准的误差期望（E₁）。
+- REWRITE | old=['blk_76_span_1'] -> new=['blk_69_span_1'] | score=0.939
+  OLD: 这与理论推导一致，从而确认可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。
+  NEW: 这与理论推导一致，因此，可将MRLB作为首次校准误差的统计期望下界，实现了仅利用模型自身机制来量化校准不确定性的目标。
+
+### Section: 3.3 偏差模式 -> 3.3 偏差模式
+[Block Alignment]
+- REWRITE | old=['blk_78'] -> new=['blk_70'] | score=0.841
+  OLD: 通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。由于篇幅限制，表 3 给出了主要结果。
+  NEW: 通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3所示。
+[Span Alignment]
+- REWRITE | old=['blk_78_span_0'] -> new=['blk_70_span_0'] | score=0.840
+  OLD: 通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式。
+  NEW: 通过对完美校准实验过程中生成的模拟数据进行偏差规律分析，我们发现了实现侧偏差中存在的可重复的偏差模式，主要结果如表3所示。
+- DELETE | old=['blk_78_span_1'] -> new=[] | score=0.000
+  OLD: 由于篇幅限制，表 3 给出了主要结果。
+
+### Section: 3.4 纠偏有效性与安慰剂对照 -> 3.4 纠偏有效性与安慰剂对照
+[Block Alignment]
+- REWRITE | old=['blk_80'] -> new=['blk_72'] | score=0.924
+  OLD: 为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：
+  NEW: 为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：
+- MATCH | old=['blk_81'] -> new=['blk_73'] | score=0.964
+  OLD: 四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。
+  NEW: 四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。采用留一法（LOSO）验证其可迁移性。
+- REWRITE | old=['blk_82'] -> new=['blk_74'] | score=0.863
+  OLD: 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。
+  NEW: 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。
+- MATCH | old=['blk_83'] -> new=['blk_75'] | score=0.964
+  OLD: 结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。
+  NEW: 结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；参数打乱后误差显著增大，证实错误参数会导致性能退化；正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。这验证了纠偏机制的有效性。Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。
+[Span Alignment]
+- REWRITE | old=['blk_80_span_0'] -> new=['blk_72_span_0'] | score=0.937
+  OLD: 为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合（见新表），并设置四种纠偏模式及安慰剂对照以验证有效性：
+  NEW: 为降低模拟数据误差，基于3.3节发现的偏差规律，通过测试确定了有效的纠偏门控阈值组合，并设置四种纠偏模式及安慰剂对照以验证有效性：
+- MATCH | old=['blk_81_span_0'] -> new=['blk_73_span_0'] | score=1.000
+  OLD: 四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。
+  NEW: 四种纠偏模式：仅年度对齐（Yc）、仅结构纠偏（Sc）、先年度对齐再结构纠偏（YSc，本文方法）、先结构纠偏再年度对齐（SYc）。
+- MATCH | old=['blk_81_span_1'] -> new=['blk_73_span_1'] | score=1.000
+  OLD: 采用留一法（LOSO）验证其可迁移性。
+  NEW: 采用留一法（LOSO）验证其可迁移性。
+- REWRITE | old=['blk_82_span_0'] -> new=['blk_74_span_0'] | score=0.838
+  OLD: 安慰剂对照：对前三种模式分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。
+  NEW: 安慰剂对照：对前三种模式（不包括扰乱对照组SYs）分别应用恒等变换（-id）和参数打乱（-sh），以检验收益是否源于有效纠偏而非随机因素。
+- MATCH | old=['blk_83_span_0'] -> new=['blk_75_span_0'] | score=1.000
+  OLD: 结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；
+  NEW: 结果（见表4）表明：恒等变换下MAE几无变化，排除偶然改善；
+- MATCH | old=['blk_83_span_1'] -> new=['blk_75_span_1'] | score=1.000
+  OLD: 参数打乱后误差显著增大，证实错误参数会导致性能退化；
+  NEW: 参数打乱后误差显著增大，证实错误参数会导致性能退化；
+- MATCH | old=['blk_83_span_2'] -> new=['blk_75_span_2'] | score=1.000
+  OLD: 正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。
+  NEW: 正常纠偏模式下MAE普遍下降，其中YSc模式改善最显著且最稳定。
+- MATCH | old=['blk_83_span_3'] -> new=['blk_75_span_3'] | score=1.000
+  OLD: 这验证了纠偏机制的有效性。
+  NEW: 这验证了纠偏机制的有效性。
+- MATCH | old=['blk_83_span_4'] -> new=['blk_75_span_4'] | score=1.000
+  OLD: Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。
+  NEW: Sc-sh模式在个别组表现异常，提示具体应用需结合场景进一步优化。
+
+### Section: 5.5 迁移性能对比 -> 5.5 迁移性能对比
+[Block Alignment]
+- REWRITE | old=['blk_86'] -> new=['blk_78'] | score=0.882
+  OLD: 为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。评价指标：采用MAE、MRE、RMSE、R²四类指标。对比基线：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。
+  NEW: 为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。对比基线包括：（1）R，仅使用真实数据训练的神经网络；（2）CM，作物模型（DSSAT）初次校准后的产量预测；（3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。（4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。
+- MATCH | old=['blk_88'] -> new=['blk_80'] | score=0.964
+  OLD: 【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。
+  NEW: 【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。。
+[Span Alignment]
+- REWRITE | old=['blk_86_span_0', 'blk_86_span_1', 'blk_86_span_2'] -> new=['blk_78_span_0', 'blk_78_span_1'] | score=0.767
+  OLD: 为评估本文迁移学习框架的优越性，在20组独立测试集上将其与多种基线方法进行对比（见表5）。
+评价指标：采用MAE、MRE、RMSE、R²四类指标。
+对比基线：（1）R，仅使用真实数据训练的神经网络；
+  NEW: 为验证本文迁移学习框架的可行性和有效性，在20组独立测试集上将其与多种基线方法在MAE、MRE、RMSE、R²四类指标上进行对比，结果如表5所示。
+对比基线包括：（1）R，仅使用真实数据训练的神经网络；
+- MATCH | old=['blk_86_span_3'] -> new=['blk_78_span_2'] | score=0.957
+  OLD: （2）CM，作物模型（DSSAT）初次校准后的产量预测；
+  NEW: （2）CM，作物模型（DSSAT）初次校准后的产量预测；
+- MATCH | old=['blk_86_span_4'] -> new=['blk_78_span_3'] | score=0.957
+  OLD: （3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。
+  NEW: （3）S1-P / S1-F：基于未纠偏模拟数据（S1）的预训练模型及其微调版本。
+- MATCH | old=['blk_86_span_5'] -> new=['blk_78_span_4'] | score=0.957
+  OLD: （4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。
+  NEW: （4）S1*-P / S1*-F（本文方法）：基于纠偏后模拟数据（S1*）的预训练模型及其微调版本。
+- MATCH | old=['blk_88_span_0'] -> new=['blk_80_span_0'] | score=1.000
+  OLD: 【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；
+  NEW: 【Table5】中显示了各类基线的详细表现情况，总体性能排序为：S1*-F（最优，our methond） > S1-F > S1*-P ≳ S1-P > DSSAT > R-only；
+- MATCH | old=['blk_88_span_1'] -> new=['blk_80_span_1'] | score=1.000
+  OLD: 可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；
+  NEW: 可以得出以下结论：微调（F）普遍优于仅预训练（P），说明目标域样本能有效提升迁移性能；
+- MATCH | old=['blk_88_span_2'] -> new=['blk_80_span_2'] | score=1.000
+  OLD: 使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；
+  NEW: 使用纠偏后源域（S1*）的模型整体优于未纠偏（S1），证实“先纠偏、后迁移”策略的有效性；
+- MATCH | old=['blk_88_span_3'] -> new=['blk_80_span_3'] | score=1.000
+  OLD: 在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。
+  NEW: 在部分测试年（如1994年）出现负迁移，推测因该年气象条件超出训练分布，导致基础模型性能下降，进而限制了迁移效果。
+
+### Section: 5.6 产量预测案例化展示 -> 5.6 产量预测案例化展示
+[Block Alignment]
+- MATCH | old=['blk_89'] -> new=['blk_81'] | score=0.964
+  OLD: 以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。
+  NEW: 以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。
+- MATCH | old=['blk_91'] -> new=['blk_82'] | score=0.964
+  OLD: 本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。
+  NEW: 本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；而过高的MRLB则表明源域数据质量欠佳、不确定性高。通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。
+[Span Alignment]
+- MATCH | old=['blk_89_span_0'] -> new=['blk_81_span_0'] | score=1.000
+  OLD: 以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。
+  NEW: 以1992年施肥预测为例（见图2），当施氮165 kg/ha、磷82 kg/ha时，本文迁移模型预测产量为7040 kg/ha，95%置信区间为[5695, 8385] kg/ha，对应的实际产量为6720 kg/ha，预测误差（MAE 320 kg/ha）低于5%且落入置信区间，实践上可接受。
+- MATCH | old=['blk_91_span_0'] -> new=['blk_82_span_0'] | score=1.000
+  OLD: 本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。
+  NEW: 本例中，机制参考下界（MRLB，508 kg/ha）量化了源域数据的不确定性。
+- MATCH | old=['blk_91_span_1'] -> new=['blk_82_span_1'] | score=1.000
+  OLD: 预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。
+  NEW: 预测MAE低于MRLB，证明迁移流程有效降低了源域误差，凸显了去偏与迁移的价值。
+- MATCH | old=['blk_91_span_2'] -> new=['blk_82_span_2'] | score=1.000
+  OLD: MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；
+  NEW: MRLB为评估改进可靠性提供了关键基准：若MAE远小于MRLB，可能提示性能评估过于乐观；
+- MATCH | old=['blk_91_span_3'] -> new=['blk_82_span_3'] | score=1.000
+  OLD: 而过高的MRLB则表明源域数据质量欠佳、不确定性高。
+  NEW: 而过高的MRLB则表明源域数据质量欠佳、不确定性高。
+- MATCH | old=['blk_91_span_4'] -> new=['blk_82_span_4'] | score=1.000
+  OLD: 通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。
+  NEW: 通过结合MRLB与区间预测，本文方法为数据稀缺条件下的产量预测与决策提供了贯穿全程的风险量化支撑。
+
+### Section: Conclusion -> Conclusion
+[Block Alignment]
+- MATCH | old=['blk_92'] -> new=['blk_83'] | score=0.964
+  OLD: 本研究面向有限数据样本条件下的校准迁移任务，构建了一套机理驱动的迁移学习框架。整体思路是利用作物机理模型的自身机制特性设计完美校准实验，系统识别并治理校准偏差，随后将经纠偏的机理先验与小样本真实数据稳健融合迁移，最终实现了同时输出点预测、置信区间及理论风险下界的产量预估。实验表明，该方法在提升预测精度的同时，能系统量化外推不确定性，为数据稀缺场景下的精准施肥提供了兼具效率与可靠性的决策支持。
+  NEW: 本研究面向有限数据样本条件下的校准迁移任务，构建了一套机理驱动的迁移学习框架。整体思路是利用作物机理模型的自身机制特性设计完美校准实验，系统识别并治理校准偏差，随后将经纠偏的机理先验与小样本真实数据稳健融合迁移，最终实现了同时输出点预测、置信区间及理论风险下界的产量预估。实验表明，该方法在提升预测精度的同时，能系统量化外推不确定性，为数据稀缺场景下的精准施肥提供了兼具效率与可靠性的决策支持。
+[Span Alignment]
+- MATCH | old=['blk_92_span_0'] -> new=['blk_83_span_0'] | score=1.000
+  OLD: 本研究面向有限数据样本条件下的校准迁移任务，构建了一套机理驱动的迁移学习框架。
+  NEW: 本研究面向有限数据样本条件下的校准迁移任务，构建了一套机理驱动的迁移学习框架。
+- MATCH | old=['blk_92_span_1'] -> new=['blk_83_span_1'] | score=1.000
+  OLD: 整体思路是利用作物机理模型的自身机制特性设计完美校准实验，系统识别并治理校准偏差，随后将经纠偏的机理先验与小样本真实数据稳健融合迁移，最终实现了同时输出点预测、置信区间及理论风险下界的产量预估。
+  NEW: 整体思路是利用作物机理模型的自身机制特性设计完美校准实验，系统识别并治理校准偏差，随后将经纠偏的机理先验与小样本真实数据稳健融合迁移，最终实现了同时输出点预测、置信区间及理论风险下界的产量预估。
+- MATCH | old=['blk_92_span_2'] -> new=['blk_83_span_2'] | score=1.000
+  OLD: 实验表明，该方法在提升预测精度的同时，能系统量化外推不确定性，为数据稀缺场景下的精准施肥提供了兼具效率与可靠性的决策支持。
+  NEW: 实验表明，该方法在提升预测精度的同时，能系统量化外推不确定性，为数据稀缺场景下的精准施肥提供了兼具效率与可靠性的决策支持。

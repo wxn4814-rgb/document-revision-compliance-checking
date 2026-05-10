@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "D:\pycharmProjects\scripts\revision_align\run_compare_pipeline_project_multimodal_batch.py", line 298, in run_single_case
+    image_summary = export_image_results(
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\pycharmProjects\model_revision_align\output_multimodal.py", line 473, in export_image_results
+    old_docx_image_map = _extract_docx_image_bytes_by_name(old_docx_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\pycharmProjects\model_revision_align\output_multimodal.py", line 81, in _extract_docx_image_bytes_by_name
+    doc = Document(docx_path)
+          ^^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\docx\api.py", line 27, in Document
+    document_part = cast("DocumentPart", Package.open(docx).main_document_part)
+                                         ^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\docx\opc\package.py", line 126, in open
+    pkg_reader = PackageReader.from_file(pkg_file)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\docx\opc\pkgreader.py", line 22, in from_file
+    phys_reader = PhysPkgReader(pkg_file)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\software\anachoda\Lib\site-packages\docx\opc\phys_pkg.py", line 21, in __new__
+    raise PackageNotFoundError("Package not found at '%s'" % pkg_file)
+docx.opc.exceptions.PackageNotFoundError: Package not found at 'D:\pycharmProjects\docs\multimodal_testset_20groups\group_01\original.pdf'

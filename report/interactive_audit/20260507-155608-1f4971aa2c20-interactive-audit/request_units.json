@@ -1,0 +1,39 @@
+{
+  "source": {
+    "request_comment": "论文仍存在明显草稿痕迹\n\n"
+  },
+  "counts": {
+    "request_units": 1
+  },
+  "request_units": [
+    {
+      "request_text": "论文仍存在明显草稿痕迹",
+      "target": {
+        "text_source": "论文",
+        "target_explicit": "论文",
+        "target_resolved": null,
+        "aspect_text": "草稿痕迹"
+      },
+      "action": {
+        "text_source": "存在明显草稿痕迹",
+        "suggestion_text": null,
+        "operations": [
+          "rewrite",
+          "delete",
+          "add"
+        ]
+      },
+      "location": {
+        "text_source": null,
+        "location_explicit": null,
+        "location_resolved": null
+      },
+      "reasons": [
+        "论文仍存在明显草稿痕迹"
+      ],
+      "comment_id": "C01",
+      "comment_text": "论文仍存在明显草稿痕迹",
+      "request_id": "C01-RU01"
+    }
+  ]
+}
